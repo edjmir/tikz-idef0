@@ -1,0 +1,36 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The box grows to hold its name (R012) and so that its arrows are at least
+% 'arrow sep' apart and away from the corners (R024, R151). Lengths in em
+% follow the font size.
+% Per-engine .tlg files: pdfTeX uses the Type 1 Computer Modern fonts and
+% LuaTeX and XeTeX use Latin Modern OpenType; their metrics differ a little,
+% and these results depend on the size of the text.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Minimum size: 7em x 4em}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {Brew};
+    \SHOWANCHORS{a}{north east, south west}}
+}
+\TEST{A long name makes the box taller}{
+  \PICTURE{\node [idef0 box={number=1}] (b)
+      {Develop Detailed Design Specification For Production};
+    \SHOWANCHORS{b}{north east, south west}}
+}
+\TEST{Many inputs make the box taller; many controls make it wider}{
+  \PICTURE{\node [idef0 box={number=1, inputs=5, controls=6}] (c) {};
+    \SHOWANCHORS{c}{north east, south west}}
+}
+\TEST{Mechanisms and call together set the width}{
+  \PICTURE{\node [idef0 box={number=1, mechanisms=4, call={A1}}] (d) {};
+    \SHOWANCHORS{d}{north east, south west}}
+}
+\TEST{Sizes in em follow the font size}{
+  {\large\PICTURE{\node [idef0 box={number=1}] (e) {};
+    \SHOWANCHORS{e}{north east, south west}}}
+}
+\END

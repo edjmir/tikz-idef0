@@ -1,0 +1,24 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Number of a leaf box
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+a.south east = (35.4, -20.4)
+a.number = (29, -14)
+============================================================
+============================================================
+TEST 2: Number of a decomposed box is in the same place
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=drawn
+b.south east = (35.4, -20.4)
+b.number = (29, -14)
+============================================================
+============================================================
+TEST 3: Box 0 and box -1 are accepted (R015)
+============================================================
+idef0 trace: box 0: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: box -1: I=1, C=1, O=1, M=1, call=no, corner=none
+c.number = (28.9, -13.9)
+d.number = (141.95, -13.14)
+============================================================

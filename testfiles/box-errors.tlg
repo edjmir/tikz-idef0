@@ -1,0 +1,74 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Ten inputs: error, nine are used
+============================================================
+! Package tikz-idef0 Error: A box can have at most 9 input arrows; '10' were requested.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+The IDEF0 standard sets no limit, but tikz-idef0 declares the anchors of the box shape in advance, so it needs a fixed maximum. FIPS 183 also advises few arrows per side (rule R154): bundle several arrows into one with a more general label and branch it later. The value 9 is used instead.
+a.input 9 = (-35.4, -60.32)
+============================================================
+============================================================
+TEST 2: Count that is not a number
+============================================================
+! Package tikz-idef0 Error: The number of control arrows must be an integer from 0 to 9, not 'two'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+The value is ignored.
+============================================================
+============================================================
+TEST 3: Invalid box numbers (R015)
+============================================================
+! Package tikz-idef0 Error: Box number '12' is not valid.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An IDEF0 box number is a single digit from 0 to 9 (IEEE 1320.1, sections 2.1.20 and 10.1; rule R015). The numbers -1 to -8 are reserved for optional context diagrams.
+! Package tikz-idef0 Error: Box number '-9' is not valid.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An IDEF0 box number is a single digit from 0 to 9 (IEEE 1320.1, sections 2.1.20 and 10.1; rule R015). The numbers -1 to -8 are reserved for optional context diagrams.
+! Package tikz-idef0 Error: Box number 'A' is not valid.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An IDEF0 box number is a single digit from 0 to 9 (IEEE 1320.1, sections 2.1.20 and 10.1; rule R015). The numbers -1 to -8 are reserved for optional context diagrams.
+============================================================
+============================================================
+TEST 4: Missing box number (R014)
+============================================================
+Package tikz-idef0 Warning: An IDEF0 box has no number (rule R014). Give it one with 'number=<digit>'.
+============================================================
+============================================================
+TEST 5: Anchor that does not exist
+============================================================
+! Package tikz-idef0 Error: This box has 2 input arrow(s): anchor 'input 3' does not exist.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Set the number of input arrows with 'inputs=<n>' in the options of the box. The center of the box is used instead.
+c.input 3 = (0, 0)
+============================================================
+============================================================
+TEST 6: Call anchor of a box without call arrow
+============================================================
+! Package tikz-idef0 Error: This box has no call arrow: anchor 'call end' does not exist.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Add a call arrow with 'call={<reference>}' in the options of the box. The center of the box is used instead.
+d.call end = (0, 0)
+============================================================
+============================================================
+TEST 7: Wrong boolean value
+============================================================
+! Package tikz-idef0 Error: Key 'detailed' only accepts 'true' or 'false', not 'maybe'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+The value is ignored.
+============================================================

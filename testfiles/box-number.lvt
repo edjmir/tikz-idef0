@@ -1,0 +1,28 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The box number sits inside the lower right corner (R014); a decomposed box
+% frames it with a closed corner (R016); a leaf box does not (R017).
+% Per-engine .tlg files: pdfTeX uses the Type 1 Computer Modern fonts and
+% LuaTeX and XeTeX use Latin Modern OpenType; their metrics differ a little,
+% and these results depend on the size of the text.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Number of a leaf box}{
+  \PICTURE{\tikzset{idef0={trace}}\node [idef0 box={number=1}] (a) {};
+    \SHOWANCHORS{a}{south east, number}}
+}
+\TEST{Number of a decomposed box is in the same place}{
+  \PICTURE{\tikzset{idef0={trace}}\node [idef0 box={number=1, detailed}] (b) {};
+    \SHOWANCHORS{b}{south east, number}}
+}
+\TEST{Box 0 and box -1 are accepted (R015)}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=0}] (c) {};
+    \node [idef0 box={number=-1}] (d) at (4cm,0) {};
+    \SHOWANCHORS{c}{number}\SHOWANCHORS{d}{number}}
+}
+\END

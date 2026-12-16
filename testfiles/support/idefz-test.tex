@@ -1,0 +1,33 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Helpers for the regression tests of tikz-idef0. Coordinates are written
+% in pt, rounded to 0.01pt, so that tiny differences between engines do not
+% matter.
+\ExplSyntaxOn
+% \SHOWANCHORS{<node>}{<comma list of anchors>}: one log line per anchor.
+\cs_new_protected:Npn \SHOWANCHORS #1#2
+  { \clist_map_inline:nn {#2} { \__idefztest_show:nn {#1} {##1} } }
+\cs_new_protected:Npn \__idefztest_show:nn #1#2
+  {
+    \pgfpointanchor {#1} {#2}
+    \TYPE
+      {
+        #1.#2~=~(
+        \fp_eval:n { round ( \dim_to_fp:n { \use:c { pgf@x } } , 2 ) } ,~
+        \fp_eval:n { round ( \dim_to_fp:n { \use:c { pgf@y } } , 2 ) } )
+      }
+  }
+% \SHOWEXISTS{<node>}: whether a node with that name exists.
+\cs_new_protected:Npn \SHOWEXISTS #1
+  {
+    \TYPE
+      {
+        node~'#1':~
+        \cs_if_exist:cTF { pgf@sh@ns@#1 } { exists } { does~not~exist }
+      }
+  }
+% \PICTURE{<tikz code>}: a tikzpicture that is built but not typeset.
+\cs_new_protected:Npn \PICTURE #1
+  { \hbox_set:Nn \l_tmpa_box { \begin{tikzpicture} #1 \end{tikzpicture} } }
+\ExplSyntaxOff

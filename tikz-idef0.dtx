@@ -59,8 +59,9 @@
 % arrows, the package aims to check the rules of the standard, so that
 % drawing a correct diagram is easy and drawing an incorrect one is hard.
 %
-% \textbf{This is an early development release.} The package can be loaded,
-% but it does not provide any user commands yet.
+% \textbf{This is an early development release.} Only the activity box and
+% the basic arrow styles exist, and their interface is provisional: it will
+% change before version~1.0.
 %
 % This package is not affiliated with, nor endorsed by, the IEEE or NIST.
 %
@@ -75,7 +76,112 @@
 % \begin{verbatim}
 %   \usepackage{tikz-idef0}
 % \end{verbatim}
-% The package loads TikZ itself. It does not accept any options yet.
+% The package loads TikZ and its \texttt{arrows.meta} library itself. It
+% does not accept any options yet.
+%
+% \section{Activity boxes (provisional interface)}
+%
+% An activity box is a TikZ node with the key \texttt{idef0 box}. All the
+% settings of the box go inside the value of that single key, so they never
+% clash with the keys of TikZ or of other packages:
+% \begin{verbatim}
+%   \begin{tikzpicture}
+%     \node [idef0 box={number=2, inputs=2, controls=1, outputs=1,
+%                       mechanisms=1, call={A42, QA/A3}}]
+%       (brew) {Brew Coffee};
+%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.input 1) -- (brew.input 1);
+%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.input 2) -- (brew.input 2);
+%     \draw [idef0 arrow] ([yshift=1cm] brew.control 1) -- (brew.control 1);
+%     \draw [idef0 arrow] (brew.output 1) -- ([xshift=1.5cm] brew.output 1);
+%     \draw [idef0 arrow] ([yshift=-1cm] brew.mechanism 1)
+%       -- (brew.mechanism 1);
+%   \end{tikzpicture}
+% \end{verbatim}
+% \begin{center}
+%   \begin{tikzpicture}
+%     \node [idef0 box={number=2, inputs=2, controls=1, outputs=1,
+%                       mechanisms=1, call={A42, QA/A3}}]
+%       (brew) {Brew Coffee};
+%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.input 1) -- (brew.input 1);
+%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.input 2) -- (brew.input 2);
+%     \draw [idef0 arrow] ([yshift=1cm] brew.control 1) -- (brew.control 1);
+%     \draw [idef0 arrow] (brew.output 1) -- ([xshift=1.5cm] brew.output 1);
+%     \draw [idef0 arrow] ([yshift=-1cm] brew.mechanism 1)
+%       -- (brew.mechanism 1);
+%   \end{tikzpicture}
+% \end{center}
+%
+% The box is a rectangle with square corners and a solid border; these two
+% properties are kept even if \texttt{rounded corners} or \texttt{dashed} are
+% active. The box grows to hold its name and its arrows.
+%
+% \subsection{Keys of a box}
+%
+% \begin{description}
+%   \item[\texttt{number=}\meta{digit}] Box number, drawn inside the lower
+%     right corner. It must be a single digit from 0 to 9 (0 only for the
+%     A0 function in context diagrams); $-1$ to $-8$ are accepted for the
+%     optional context diagrams planned for a later version. A box without
+%     a number gives a warning.
+%   \item[\texttt{inputs=}, \texttt{controls=}, \texttt{outputs=},
+%     \texttt{mechanisms=}\meta{n}] Number of arrows on each side, from 0
+%     to 9 (default~1). They define the anchors
+%     \texttt{input 1}\ldots\texttt{input }\meta{n} (left side, top to
+%     bottom), \texttt{control 1}\ldots (top side, left to right),
+%     \texttt{output 1}\ldots (right side, top to bottom) and
+%     \texttt{mechanism 1}\ldots (bottom side, left to right). The anchors
+%     are evenly spaced and never fall on a corner.
+%   \item[\texttt{call=}\meta{list of references}] Draws the call arrow: a
+%     straight arrow pointing down from the bottom side, to the right of all
+%     mechanism arrows, with the call references stacked to its right, just
+%     above the arrowhead. It defines the anchors \texttt{call},
+%     \texttt{call end} and \texttt{call reference}. A box has at most one
+%     call arrow.
+%   \item[\texttt{detailed}] The box is decomposed by a child diagram: its
+%     number is framed by a closed corner (IEEE Std~1320.1-1998, 5.1).
+%   \item[\texttt{detail marker=}\meta{choice}] The same as the global key
+%     (see below), for this box only.
+%   \item[\texttt{detail ref=}\meta{reference}] Reference to the child
+%     diagram (the detail reference expression of FIPS~183). It implies
+%     \texttt{detailed}. Whether it is drawn depends on
+%     \texttt{detail marker}.
+% \end{description}
+%
+% Appearance keys of a box, with their defaults: \texttt{text width}
+% (6em), \texttt{inner sep} (0.5em), \texttt{minimum width} (7em),
+% \texttt{minimum height} (4em), \texttt{number font} (\cs{small}),
+% \texttt{number sep} (0.3em), \texttt{arrow sep} (1.5em, the minimum
+% distance between two arrows on a side and between an arrow and a corner),
+% \texttt{call length} (3em), \texttt{call reference sep} (0.3em) and
+% \texttt{detail ref sep} (0.3em). They can be given for one box or for
+% all boxes with \verb|\tikzset{idef0={box/text width=8em}}|.
+%
+% \subsection{Global keys}
+%
+% Global keys go inside \texttt{idef0=\{\ldots\}}, for example in the
+% options of a \texttt{tikzpicture} or in \cs{tikzset}.
+% \begin{description}
+%   \item[\texttt{detail marker=corner|reference|both}] How a decomposed
+%     box is marked: the closed corner of IEEE Std~1320.1-1998
+%     (\texttt{corner}, the default), the detail reference written under
+%     the lower right corner as in FIPS~183 (\texttt{reference}), or both.
+%   \item[\texttt{box line width}] Line width of boxes (0.8pt).
+%   \item[\texttt{arrow line width}] Line width of arrows (0.6pt).
+%   \item[\texttt{corner radius}] Radius of the rounded bends of arrows
+%     (0.5em).
+%   \item[\texttt{trace}] Writes to the log file what is drawn for each box
+%     (for debugging and for the regression tests).
+% \end{description}
+%
+% \subsection{Arrow and label styles}
+%
+% \texttt{idef0 arrow} draws a solid line with a filled arrowhead that
+% touches the border of the box without entering it. \texttt{idef0 label}
+% is the style of arrow labels. Routing, branches, joins, tunnels and
+% squiggles are not available yet.
+%
+% An arrow drawn with plain TikZ is not known to the package: future rule
+% checks will only cover what is drawn with the commands of the package.
 %
 % \section{License}
 %
@@ -113,6 +219,13 @@
 %    \begin{macrocode}
 \RequirePackage{tikz}
 %    \end{macrocode}
+% TikZ libraries are read with the current category codes, so they must be
+% loaded outside the \pkg{expl3} syntax.
+%    \begin{macrocode}
+\ExplSyntaxOff
+\usetikzlibrary{arrows.meta}
+\ExplSyntaxOn
+%    \end{macrocode}
 %
 % \subsection{Package options}
 %
@@ -121,6 +234,962 @@
 %    \begin{macrocode}
 \keys_define:nn { tikz-idef0 } { }
 \ProcessKeyOptions [ tikz-idef0 ]
+%    \end{macrocode}
+%
+% \subsection{Messages}
+%
+%    \begin{macrocode}
+\msg_new:nnnn { tikz-idef0 } { too-many-arrows }
+  { A~box~can~have~at~most~9~#1~arrows;~'#2'~were~requested. }
+  {
+    The~IDEF0~standard~sets~no~limit,~but~tikz-idef0~declares~the~
+    anchors~of~the~box~shape~in~advance,~so~it~needs~a~fixed~maximum.~
+    FIPS~183~also~advises~few~arrows~per~side~(rule~R154):~bundle~
+    several~arrows~into~one~with~a~more~general~label~and~branch~it~
+    later.~The~value~9~is~used~instead.
+  }
+\msg_new:nnnn { tikz-idef0 } { invalid-count }
+  { The~number~of~#1~arrows~must~be~an~integer~from~0~to~9,~not~'#2'. }
+  { The~value~is~ignored. }
+\msg_new:nnnn { tikz-idef0 } { invalid-box-number }
+  { Box~number~'#1'~is~not~valid. }
+  {
+    An~IDEF0~box~number~is~a~single~digit~from~0~to~9~(IEEE~1320.1,~
+    sections~2.1.20~and~10.1;~rule~R015).~The~numbers~-1~to~-8~are~
+    reserved~for~optional~context~diagrams.
+  }
+\msg_new:nnn { tikz-idef0 } { missing-box-number }
+  {
+    An~IDEF0~box~has~no~number~(rule~R014).~
+    Give~it~one~with~'number=<digit>'.
+  }
+\msg_new:nnnn { tikz-idef0 } { anchor-not-available }
+  { This~box~has~#3~#1~arrow(s):~anchor~'#1~#2'~does~not~exist. }
+  {
+    Set~the~number~of~#1~arrows~with~'#1s=<n>'~in~the~options~of~the~
+    box.~The~center~of~the~box~is~used~instead.
+  }
+\msg_new:nnnn { tikz-idef0 } { no-call-arrow }
+  { This~box~has~no~call~arrow:~anchor~'#1'~does~not~exist. }
+  {
+    Add~a~call~arrow~with~'call={<reference>}'~in~the~options~of~the~
+    box.~The~center~of~the~box~is~used~instead.
+  }
+\msg_new:nnnn { tikz-idef0 } { invalid-boolean }
+  { Key~'#1'~only~accepts~'true'~or~'false',~not~'#2'. }
+  { The~value~is~ignored. }
+%    \end{macrocode}
+%
+% \subsection{Variables}
+%
+% \begin{variable}{\c_@@_max_arrows_int}
+%   Maximum number of arrows per side. The IDEF0 standard sets no limit;
+%   this is a design choice, because the anchors of a PGF shape are
+%   declared when the shape is declared.
+%    \begin{macrocode}
+\int_const:Nn \c_@@_max_arrows_int { 9 }
+%    \end{macrocode}
+% \end{variable}
+%
+% Data of the box being built. They are reset for every box.
+%    \begin{macrocode}
+\int_new:N \l_@@_inputs_int
+\int_new:N \l_@@_controls_int
+\int_new:N \l_@@_outputs_int
+\int_new:N \l_@@_mechanisms_int
+\clist_new:N \l_@@_call_clist
+\bool_new:N \l_@@_detailed_bool
+\tl_new:N \l_@@_number_tl
+\tl_new:N \l_@@_detail_ref_tl
+%    \end{macrocode}
+%
+% Appearance settings of boxes. Lengths that sit next to text are given in
+% \texttt{em}, so a diagram keeps its proportions when the font size
+% changes; they are evaluated when each box is built.
+% The default text width (6em) plus twice the inner separation
+% ($2 \times 0.5$em) equals the default minimum width (7em): a box with a
+% short name is exactly as wide as the text area plus its margins
+% (rule R012).
+%    \begin{macrocode}
+\tl_new:N \l_@@_text_width_tl
+\tl_set:Nn \l_@@_text_width_tl { 6em }
+\tl_new:N \l_@@_inner_sep_tl
+\tl_set:Nn \l_@@_inner_sep_tl { 0.5em }
+\tl_new:N \l_@@_min_width_tl
+\tl_set:Nn \l_@@_min_width_tl { 7em }
+\tl_new:N \l_@@_min_height_tl
+\tl_set:Nn \l_@@_min_height_tl { 4em }
+%    \end{macrocode}
+% The box number is set one size step below the main font: \cs{small} for
+% \cs{normalsize} (rule R014).
+%    \begin{macrocode}
+\tl_new:N \l_@@_number_font_tl
+\tl_set:Nn \l_@@_number_font_tl { \small }
+\tl_new:N \l_@@_number_sep_tl
+\tl_set:Nn \l_@@_number_sep_tl { 0.3em }
+%    \end{macrocode}
+% Minimum distance between two arrows on one side and between an arrow and
+% a corner (rules R024 and R151).
+%    \begin{macrocode}
+\tl_new:N \l_@@_arrow_sep_tl
+\tl_set:Nn \l_@@_arrow_sep_tl { 1.5em }
+\tl_new:N \l_@@_call_length_tl
+\tl_set:Nn \l_@@_call_length_tl { 3em }
+\tl_new:N \l_@@_call_ref_sep_tl
+\tl_set:Nn \l_@@_call_ref_sep_tl { 0.3em }
+\tl_new:N \l_@@_detail_ref_sep_tl
+\tl_set:Nn \l_@@_detail_ref_sep_tl { 0.3em }
+\tl_new:N \l_@@_corner_radius_tl
+\tl_set:Nn \l_@@_corner_radius_tl { 0.5em }
+\tl_new:N \l_@@_detail_marker_tl
+\tl_set:Nn \l_@@_detail_marker_tl { corner }
+\bool_new:N \l_@@_trace_bool
+%    \end{macrocode}
+% Line widths do not depend on the font (rules R011 and R022).
+%    \begin{macrocode}
+\dim_new:N \l_@@_box_line_width_dim
+\dim_set:Nn \l_@@_box_line_width_dim { 0.8pt }
+\dim_new:N \l_@@_arrow_line_width_dim
+\dim_set:Nn \l_@@_arrow_line_width_dim { 0.6pt }
+%    \end{macrocode}
+%
+% The arrowhead is a filled triangle whose length and width are multiples
+% of the arrow line width (rules R023 and R028).
+%    \begin{macrocode}
+\int_const:Nn \c_@@_tip_length_factor_int { 8 }
+\int_const:Nn \c_@@_tip_width_factor_int { 6 }
+%    \end{macrocode}
+%
+% Scratch variables.
+%    \begin{macrocode}
+\int_new:N \l_@@_bottom_slots_int
+\tl_new:N \l_@@_input_fractions_tl
+\tl_new:N \l_@@_control_fractions_tl
+\tl_new:N \l_@@_output_fractions_tl
+\tl_new:N \l_@@_mechanism_fractions_tl
+\tl_new:N \l_@@_call_fraction_tl
+\dim_new:N \l_@@_corner_dim
+\dim_new:N \l_@@_inner_ysep_dim
+\dim_new:N \l_@@_tmp_dim
+\dim_new:N \g_@@_tmp_dim
+\dim_new:N \l_@@_xb_dim
+\dim_new:N \l_@@_ya_dim
+\box_new:N \l_@@_tmp_box
+\tl_new:N \l_@@_t_tl
+\tl_new:N \l_@@_saved_program_tl
+%    \end{macrocode}
+%
+% Copies of the box data that the anchors and drawing code of the shape
+% read back after the box has been built.
+%    \begin{macrocode}
+\tl_new:N \l_@@_sv_inputs_tl
+\tl_new:N \l_@@_sv_controls_tl
+\tl_new:N \l_@@_sv_outputs_tl
+\tl_new:N \l_@@_sv_mechanisms_tl
+\tl_new:N \l_@@_sv_input_fractions_tl
+\tl_new:N \l_@@_sv_control_fractions_tl
+\tl_new:N \l_@@_sv_output_fractions_tl
+\tl_new:N \l_@@_sv_mechanism_fractions_tl
+\tl_new:N \l_@@_sv_call_fraction_tl
+\tl_new:N \l_@@_sv_has_call_tl
+\tl_new:N \l_@@_sv_number_tl
+\tl_new:N \l_@@_sv_number_font_tl
+\tl_new:N \l_@@_sv_draw_corner_tl
+\tl_new:N \l_@@_sv_corner_tl
+\tl_new:N \l_@@_sv_call_length_tl
+\tl_new:N \l_@@_sv_call_ref_sep_tl
+\tl_new:N \l_@@_sv_detail_ref_sep_tl
+\tl_new:N \l_@@_sv_tip_length_tl
+\tl_new:N \l_@@_sv_outer_xsep_tl
+\tl_new:N \l_@@_sv_outer_ysep_tl
+%    \end{macrocode}
+%
+% \subsection{Reading the keys of a box}
+%
+% \begin{macro}{\@@_box_reset:}
+%   Every box starts with one arrow on each of its four ICOM sides, no call
+%   arrow, no number and no decomposition.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_box_reset:
+  {
+    \int_set:Nn \l_@@_inputs_int { 1 }
+    \int_set:Nn \l_@@_controls_int { 1 }
+    \int_set:Nn \l_@@_outputs_int { 1 }
+    \int_set:Nn \l_@@_mechanisms_int { 1 }
+    \clist_clear:N \l_@@_call_clist
+    \bool_set_false:N \l_@@_detailed_bool
+    \tl_clear:N \l_@@_number_tl
+    \tl_clear:N \l_@@_detail_ref_tl
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_set_count:nn}
+%   Sets the number of arrows of side |#1| to |#2|, which must be an
+%   integer from 0 to \cs{c_@@_max_arrows_int}.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_set_count:nn #1#2
+  {
+    \regex_match:nnTF { \A \s* [0-9]+ \s* \Z } {#2}
+      {
+        \int_compare:nNnTF {#2} > { \c_@@_max_arrows_int }
+          {
+            \msg_error:nnnn { tikz-idef0 } { too-many-arrows } {#1} {#2}
+            \int_set:cn { l_@@_#1s_int } { \c_@@_max_arrows_int }
+          }
+          { \int_set:cn { l_@@_#1s_int } {#2} }
+      }
+      { \msg_error:nnnn { tikz-idef0 } { invalid-count } {#1} {#2} }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_set_bool:nNn}
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_set_bool:nNn #1#2#3
+  {
+    \str_case:nnF {#3}
+      {
+        { true } { \bool_set_true:N #2 }
+        { false } { \bool_set_false:N #2 }
+      }
+      { \msg_error:nnnn { tikz-idef0 } { invalid-boolean } {#1} {#3} }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_check_number:}
+%   Basic check of rule R015: a box number is a single digit from 0 to 9.
+%   The negative numbers $-1$ to $-8$ of optional context diagrams (IEEE
+%   1320.1 Table~1) are accepted already. A missing number breaks rule R014
+%   and gives a warning.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_check_number:
+  {
+    \tl_if_blank:VTF \l_@@_number_tl
+      { \msg_warning:nn { tikz-idef0 } { missing-box-number } }
+      {
+        \exp_args:NnV \regex_match:nnF
+          { \A (?: [0-9] | -[1-8] ) \Z } \l_@@_number_tl
+          {
+            \msg_error:nne { tikz-idef0 } { invalid-box-number }
+              { \tl_to_str:N \l_@@_number_tl }
+          }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_set_fractions:Nnn}
+%   Stores in |#1| the position of each of the first |#2| arrows of a side
+%   that has room for |#3| arrows, as a fraction of the length of the side.
+%   Arrow $k$ sits at $k/(n+1)$, so arrows are evenly spaced and never on a
+%   corner (rule R024). Keeping one fraction per anchor (instead of a
+%   formula) lets a later version move a single anchor along its side, to
+%   align arrows between boxes.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_set_fractions:Nnn #1#2#3
+  {
+    \tl_clear:N #1
+    \int_step_inline:nn {#2}
+      {
+        \tl_put_right:Ne #1
+          { { \fp_eval:n { round ( ##1 / ( (#3) + 1 ) , 5 ) } } }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_save:Nn}
+%   Adds to the saved program an assignment of |#2| (already expanded) to
+%   the token list |#1|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_save:Nn #1#2
+  {
+    \tl_put_right:Ne \l_@@_saved_program_tl
+      { \tl_set:Nn \exp_not:N #1 {#2} }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_set_length:Nn}
+%   Evaluates a length that may use \texttt{em} or \texttt{ex} with the font
+%   of the surrounding text, also inside a picture.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_set_length:Nn #1#2
+  { \pgfmathsetlength #1 {#2} }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_restore_font:}
+%   Inside a picture PGF replaces \cs{selectfont} by a version that ends
+%   with \cs{nullfont}, and keeps the original as
+%   \cs{pgf@selectfontorig}. Inside a group, this puts the original back
+%   and selects the font of the surrounding text, so that a box can be
+%   measured. Outside a picture it does nothing.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_restore_font:
+  {
+    \cs_if_exist:NT \pgf@selectfontorig
+      {
+        \cs_set_eq:NN \selectfont \pgf@selectfontorig
+        \selectfont
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_trace:e}
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_trace:e #1
+  { \bool_if:NT \l_@@_trace_bool { \iow_log:e { idef0~trace:~#1 } } }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_box_finish:}
+%   Computes everything the shape needs once all keys of a box are known,
+%   and passes the corresponding options to TikZ.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_box_finish:
+  {
+    \@@_check_number:
+    \tl_if_empty:NF \l_@@_detail_ref_tl
+      { \bool_set_true:N \l_@@_detailed_bool }
+%    \end{macrocode}
+% The bottom side holds the mechanism arrows and, to their right, the call
+% arrow (rule R034), so the call arrow takes the last slot of that side.
+%    \begin{macrocode}
+    \int_set:Nn \l_@@_bottom_slots_int
+      {
+        \l_@@_mechanisms_int
+        + \clist_if_empty:NTF \l_@@_call_clist { 0 } { 1 }
+      }
+    \@@_set_fractions:Nnn \l_@@_input_fractions_tl
+      { \l_@@_inputs_int } { \l_@@_inputs_int }
+    \@@_set_fractions:Nnn \l_@@_control_fractions_tl
+      { \l_@@_controls_int } { \l_@@_controls_int }
+    \@@_set_fractions:Nnn \l_@@_output_fractions_tl
+      { \l_@@_outputs_int } { \l_@@_outputs_int }
+    \@@_set_fractions:Nnn \l_@@_mechanism_fractions_tl
+      { \l_@@_mechanisms_int } { \l_@@_bottom_slots_int }
+    \tl_set:Ne \l_@@_call_fraction_tl
+      {
+        \fp_eval:n
+          {
+            round ( \l_@@_bottom_slots_int
+              / ( \l_@@_bottom_slots_int + 1 ) , 5 )
+          }
+      }
+%    \end{macrocode}
+% The number sits in a square in the lower right corner (rule R014). Its
+% side is the larger dimension of the number plus twice
+% \texttt{number sep}. When the box is decomposed, this square is the
+% closed corner that frames the number (rule R016). The vertical inner
+% separation is at least that side, so the name of the box never runs into
+% the number.
+%
+% Inside a picture the current font is \cs{nullfont}, so the number is
+% measured after \cs{@@_restore_font:}, which restores the font of the
+% surrounding text. All lengths given in \texttt{em} are evaluated with
+% \cs{pgfmathsetlength}, which also uses that font.
+%    \begin{macrocode}
+    \group_begin:
+      \@@_restore_font:
+      \hbox_set:Nn \l_@@_tmp_box
+        {
+          \tl_use:N \l_@@_number_font_tl
+          \tl_if_blank:VTF \l_@@_number_tl
+            { 0 } { \tl_use:N \l_@@_number_tl }
+        }
+      \dim_gset:Nn \g_@@_tmp_dim
+        {
+          \dim_max:nn { \box_wd:N \l_@@_tmp_box }
+            { \box_ht:N \l_@@_tmp_box + \box_dp:N \l_@@_tmp_box }
+        }
+    \group_end:
+    \@@_set_length:Nn \l_@@_tmp_dim { \l_@@_number_sep_tl }
+    \dim_set:Nn \l_@@_corner_dim
+      { \g_@@_tmp_dim + 2 \l_@@_tmp_dim }
+    \@@_set_length:Nn \l_@@_tmp_dim { \l_@@_inner_sep_tl }
+    \dim_set:Nn \l_@@_inner_ysep_dim
+      { \dim_max:nn { \l_@@_tmp_dim } { \l_@@_corner_dim } }
+%    \end{macrocode}
+% The program that the shape saves with the node.
+%    \begin{macrocode}
+    \tl_clear:N \l_@@_saved_program_tl
+    \@@_save:Nn \l_@@_sv_inputs_tl
+      { \int_use:N \l_@@_inputs_int }
+    \@@_save:Nn \l_@@_sv_controls_tl
+      { \int_use:N \l_@@_controls_int }
+    \@@_save:Nn \l_@@_sv_outputs_tl
+      { \int_use:N \l_@@_outputs_int }
+    \@@_save:Nn \l_@@_sv_mechanisms_tl
+      { \int_use:N \l_@@_mechanisms_int }
+    \@@_save:Nn \l_@@_sv_input_fractions_tl
+      { \exp_not:V \l_@@_input_fractions_tl }
+    \@@_save:Nn \l_@@_sv_control_fractions_tl
+      { \exp_not:V \l_@@_control_fractions_tl }
+    \@@_save:Nn \l_@@_sv_output_fractions_tl
+      { \exp_not:V \l_@@_output_fractions_tl }
+    \@@_save:Nn \l_@@_sv_mechanism_fractions_tl
+      { \exp_not:V \l_@@_mechanism_fractions_tl }
+    \@@_save:Nn \l_@@_sv_call_fraction_tl
+      { \exp_not:V \l_@@_call_fraction_tl }
+    \@@_save:Nn \l_@@_sv_has_call_tl
+      { \clist_if_empty:NTF \l_@@_call_clist { 0 } { 1 } }
+    \@@_save:Nn \l_@@_sv_number_tl
+      { \exp_not:V \l_@@_number_tl }
+    \@@_save:Nn \l_@@_sv_number_font_tl
+      { \exp_not:V \l_@@_number_font_tl }
+    \@@_save:Nn \l_@@_sv_draw_corner_tl
+      {
+        \bool_lazy_and:nnTF
+          { \l_@@_detailed_bool }
+          { ! \str_if_eq_p:Vn \l_@@_detail_marker_tl { reference } }
+          { 1 } { 0 }
+      }
+    \@@_save:Nn \l_@@_sv_corner_tl
+      { \dim_use:N \l_@@_corner_dim }
+%    \end{macrocode}
+% The call references sit below the box, just above the arrowhead (rule
+% R035). When there are several of them the call arrow grows, so that the
+% list never reaches the box: its length is at least the height of the
+% list, plus the arrowhead, plus \texttt{call reference sep}.
+%    \begin{macrocode}
+    \@@_set_length:Nn \l_@@_tmp_dim
+      { \l_@@_call_length_tl }
+    \clist_if_empty:NF \l_@@_call_clist
+      {
+        \group_begin:
+          \@@_restore_font:
+          \vbox_set:Nn \l_@@_tmp_box
+            {
+              \clist_map_inline:Nn \l_@@_call_clist
+                { \hbox:n {##1} }
+            }
+          \dim_gset:Nn \g_@@_tmp_dim
+            { \box_ht:N \l_@@_tmp_box + \box_dp:N \l_@@_tmp_box }
+        \group_end:
+        \@@_set_length:Nn \l_@@_xb_dim
+          { \l_@@_call_ref_sep_tl }
+        \dim_set:Nn \l_@@_tmp_dim
+          {
+            \dim_max:nn { \l_@@_tmp_dim }
+              {
+                \g_@@_tmp_dim + \l_@@_xb_dim
+                + \c_@@_tip_length_factor_int
+                  \l_@@_arrow_line_width_dim
+              }
+          }
+      }
+    \@@_save:Nn \l_@@_sv_call_length_tl
+      { \dim_use:N \l_@@_tmp_dim }
+    \@@_set_length:Nn \l_@@_tmp_dim
+      { \l_@@_call_ref_sep_tl }
+    \@@_save:Nn \l_@@_sv_call_ref_sep_tl
+      { \dim_use:N \l_@@_tmp_dim }
+    \@@_set_length:Nn \l_@@_tmp_dim
+      { \l_@@_detail_ref_sep_tl }
+    \@@_save:Nn \l_@@_sv_detail_ref_sep_tl
+      { \dim_use:N \l_@@_tmp_dim }
+    \@@_save:Nn \l_@@_sv_tip_length_tl
+      {
+        \dim_eval:n
+          { \c_@@_tip_length_factor_int \l_@@_arrow_line_width_dim }
+      }
+%    \end{macrocode}
+% Options for TikZ. The box grows so that its name fits (rule R012) and so
+% that its arrows are at least \texttt{arrow sep} apart and away from the
+% corners (rules R024 and R151).
+%    \begin{macrocode}
+    \exp_args:Ne \pgfkeysalso
+      {
+        /tikz/shape = idef0~box ,
+        /tikz/draw ,
+        /tikz/line~width = \dim_use:N \l_@@_box_line_width_dim ,
+        /tikz/align = center ,
+        /tikz/text~width = \l_@@_text_width_tl ,
+        /tikz/inner~xsep = \l_@@_inner_sep_tl ,
+        /tikz/inner~ysep = \dim_use:N \l_@@_inner_ysep_dim ,
+        /tikz/minimum~width =
+          {
+            max ( \l_@@_min_width_tl ,
+              ( \int_max:nn { \l_@@_controls_int }
+                  { \l_@@_bottom_slots_int } + 1 )
+              * \l_@@_arrow_sep_tl )
+          } ,
+        /tikz/minimum~height =
+          {
+            max ( \l_@@_min_height_tl ,
+              (
+                \int_max:nn { \l_@@_inputs_int } { \l_@@_outputs_int }
+                + 1
+              )
+              * \l_@@_arrow_sep_tl )
+          }
+      }
+    \@@_trace:e
+      {
+        box~\tl_to_str:N \l_@@_number_tl :~
+        I=\int_use:N \l_@@_inputs_int ,~
+        C=\int_use:N \l_@@_controls_int ,~
+        O=\int_use:N \l_@@_outputs_int ,~
+        M=\int_use:N \l_@@_mechanisms_int ,~
+        call=\clist_if_empty:NTF \l_@@_call_clist { no } { yes } ,~
+        corner=\bool_lazy_and:nnTF
+          { \l_@@_detailed_bool }
+          { ! \str_if_eq_p:Vn \l_@@_detail_marker_tl { reference } }
+          { drawn } { none }
+      }
+%    \end{macrocode}
+% The call arrow, its references and the detail reference are drawn after
+% the node, as ordinary TikZ objects, so that they follow the styles
+% \texttt{idef0 arrow}, \texttt{idef0 call reference} and
+% \texttt{idef0 detail reference}. When the box has a name, these nodes
+% are named \meta{name}\texttt{ call references} and
+% \meta{name}\texttt{ detail reference}.
+%    \begin{macrocode}
+    \clist_if_empty:NF \l_@@_call_clist
+      {
+        \@@_trace:e
+          { call~references:~\clist_use:Nn \l_@@_call_clist { ,~ } }
+        \exp_args:Ne \pgfkeysalso
+          {
+            /tikz/append~after~command =
+              {
+                \exp_not:N \pgfextra
+                  {
+                    \exp_not:N \@@_draw_call:n
+                      { \clist_use:Nn \l_@@_call_clist { \\ } }
+                  }
+              }
+          }
+      }
+    \bool_lazy_and:nnT
+      { ! \tl_if_empty_p:N \l_@@_detail_ref_tl }
+      { ! \str_if_eq_p:Vn \l_@@_detail_marker_tl { corner } }
+      {
+        \@@_trace:e
+          { detail~reference:~\tl_to_str:N \l_@@_detail_ref_tl }
+        \exp_args:Ne \pgfkeysalso
+          {
+            /tikz/append~after~command =
+              {
+                \exp_not:N \pgfextra
+                  {
+                    \exp_not:N \@@_draw_detail_ref:n
+                      { \exp_not:V \l_@@_detail_ref_tl }
+                  }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_draw_call:n, \@@_draw_detail_ref:n}
+%   The call references are stacked in a left-aligned list whose last line
+%   is just above the back of the arrowhead (rule R035).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_draw_call:n #1
+  {
+    \begin{pgfinterruptpath}
+      \draw [ idef0~arrow ]
+        ( \tikzlastnode.call ) -- ( \tikzlastnode.call~end ) ;
+      \node
+        [
+          idef0~call~reference ,
+          name = \tikzlastnode \c_space_tl call~references
+        ]
+        at ( \tikzlastnode.call~reference ) {#1} ;
+    \end{pgfinterruptpath}
+  }
+\cs_new_protected:Npn \@@_draw_detail_ref:n #1
+  {
+    \begin{pgfinterruptpath}
+      \node
+        [
+          idef0~detail~reference ,
+          name = \tikzlastnode \c_space_tl detail~reference
+        ]
+        at ( \tikzlastnode.detail~reference ) {#1} ;
+    \end{pgfinterruptpath}
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsection{Geometry of the box}
+%
+% \begin{macro}{\@@_point_nw:, \@@_point_se:}
+%   Corners not stored as saved anchors. Like \cs{northeast} and
+%   \cs{southwest}, they lie on the outer edge of the border line, so an
+%   arrow that ends there touches the box without entering it (rule R023).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_point_nw:
+  { \southwest \pgf@xa = \pgf@x \northeast \pgf@x = \pgf@xa }
+\cs_new_protected:Npn \@@_point_se:
+  { \northeast \pgf@xa = \pgf@x \southwest \pgf@x = \pgf@xa }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_side_point_input:n, \@@_side_point_control:n,
+%   \@@_side_point_output:n, \@@_side_point_mechanism:n}
+%   The point at fraction |#1| of a side. Inputs and outputs are counted
+%   from top to bottom, controls and mechanisms from left to right (rule
+%   R038).
+%    \begin{macrocode}
+\cs_new_protected:cpn { @@_side_point_input:n } #1
+  { \pgfpointlineattime {#1} { \@@_point_nw: } { \southwest } }
+\cs_new_protected:cpn { @@_side_point_output:n } #1
+  { \pgfpointlineattime {#1} { \northeast } { \@@_point_se: } }
+\cs_new_protected:cpn { @@_side_point_control:n } #1
+  { \pgfpointlineattime {#1} { \@@_point_nw: } { \northeast } }
+\cs_new_protected:cpn { @@_side_point_mechanism:n } #1
+  { \pgfpointlineattime {#1} { \southwest } { \@@_point_se: } }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_center_point:}
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_center_point:
+  { \pgfpointlineattime { 0.5 } { \southwest } { \northeast } }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_slot_anchor:nn}
+%   Anchor of arrow |#2| on side |#1|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_slot_anchor:nn #1#2
+  {
+    \@@_sv_data:
+    \int_compare:nNnTF {#2} > { \tl_use:c { l_@@_sv_#1s_tl } }
+      {
+        \use:e
+          {
+            \exp_not:N \msg_error:nnnnn { tikz-idef0 }
+              { anchor-not-available } {#1} {#2}
+              { \tl_use:c { l_@@_sv_#1s_tl } }
+          }
+        \@@_center_point:
+      }
+      {
+        \tl_set:Ne \l_@@_t_tl
+          { \tl_item:cn { l_@@_sv_#1_fractions_tl } {#2} }
+        \use:c { @@_side_point_#1:n } { \l_@@_t_tl }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_call_anchor:n}
+%   Anchors of the call arrow: its tail on the bottom side (|0|), its tip
+%   (|1|) and the lower left corner of its references (|2|), just above the
+%   back of the arrowhead and to the right of the arrow (rule R035).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_call_anchor:n #1
+  {
+    \@@_sv_data:
+    \str_if_eq:VnTF \l_@@_sv_has_call_tl { 1 }
+      {
+        \use:c { @@_side_point_mechanism:n }
+          { \l_@@_sv_call_fraction_tl }
+        \int_case:nn {#1}
+          {
+            { 1 }
+              { \pgf@y = \dim_eval:n
+                { \pgf@y - \l_@@_sv_call_length_tl } }
+            { 2 }
+              {
+                \pgf@y = \dim_eval:n
+                  {
+                    \pgf@y - \l_@@_sv_call_length_tl
+                    + \l_@@_sv_tip_length_tl
+                  }
+                \pgf@x = \dim_eval:n
+                  { \pgf@x + \l_@@_sv_call_ref_sep_tl }
+              }
+          }
+      }
+      {
+        \msg_error:nne { tikz-idef0 } { no-call-arrow }
+          {
+            \int_case:nn {#1}
+              { {0} {call} {1} {call~end} {2} {call~reference} }
+          }
+        \@@_center_point:
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_inner_corner:}
+%   Sets \cs{l_@@_xb_dim} and \cs{l_@@_ya_dim} to the lower right corner
+%   of the border line (without the outer separation).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_inner_corner:
+  {
+    \northeast
+    \dim_set:Nn \l_@@_xb_dim { \pgf@x - \l_@@_sv_outer_xsep_tl }
+    \southwest
+    \dim_set:Nn \l_@@_ya_dim { \pgf@y + \l_@@_sv_outer_ysep_tl }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_draw_number:}
+%   Draws the box number centred in the corner square (rule R014) and, for
+%   a decomposed box, the two lines that close that square (rule R016).
+%   The dash pattern is reset so the frame is always solid (rule R011).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_draw_number:
+  {
+    \@@_inner_corner:
+    \dim_set:Nn \l_@@_tmp_dim { \l_@@_sv_corner_tl }
+    \tl_if_blank:VF \l_@@_sv_number_tl
+      {
+        \pgftext
+          [
+            at =
+              {
+                \pgfqpoint
+                  { \dim_eval:n
+                    { \l_@@_xb_dim - 0.5 \l_@@_tmp_dim } }
+                  { \dim_eval:n
+                    { \l_@@_ya_dim + 0.5 \l_@@_tmp_dim } }
+              }
+          ]
+          { \l_@@_sv_number_font_tl \l_@@_sv_number_tl }
+      }
+    \str_if_eq:VnT \l_@@_sv_draw_corner_tl { 1 }
+      {
+        \pgfsetdash { } { 0pt }
+        \pgfpathmoveto
+          {
+            \pgfqpoint { \dim_eval:n
+              { \l_@@_xb_dim - \l_@@_tmp_dim } }
+              { \l_@@_ya_dim }
+          }
+        \pgfpathlineto
+          {
+            \pgfqpoint { \dim_eval:n
+              { \l_@@_xb_dim - \l_@@_tmp_dim } }
+              { \dim_eval:n { \l_@@_ya_dim + \l_@@_tmp_dim } }
+          }
+        \pgfpathlineto
+          {
+            \pgfqpoint { \l_@@_xb_dim }
+              { \dim_eval:n { \l_@@_ya_dim + \l_@@_tmp_dim } }
+          }
+        \pgfusepath { stroke }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsection{The shape}
+%
+% \begin{variable}{\g_@@_box_int}
+% \begin{macro}{\@@_restore:n}
+%   PGF stores a saved macro with \cs{edef}, which fully expands it. The
+%   data of a box contain user material (the number font, for example) that
+%   must not be expanded, so they are kept in a global token list numbered
+%   by \cs{g_@@_box_int}; the saved macro only holds
+%   \cs{@@_restore:n}\Arg{number}, which survives the expansion because
+%   \cs{@@_restore:n} is protected.
+%    \begin{macrocode}
+\int_new:N \g_@@_box_int
+\cs_new_protected:Npn \@@_restore:n #1
+  { \tl_use:c { g_@@_box_ #1 _tl } }
+%    \end{macrocode}
+% \end{macro}
+% \end{variable}
+%
+% The shape reuses the size computation of the \texttt{rectangle} shape.
+% Its border is always a rectangle with square corners and a solid line
+% (rules R010 and R011), whatever \texttt{rounded corners} or dash pattern
+% is active. PGF builds the background path and draws it in the same
+% group, but TikZ applies the dash pattern of the node just before
+% drawing; so the background path sets a solid line and then disables
+% \cs{pgfsetdash} locally. The change ends with that group.
+%    \begin{macrocode}
+\pgfdeclareshape { idef0~box }
+  {
+    \inheritsavedanchors [ from = rectangle ]
+    \inheritanchorborder [ from = rectangle ]
+    \clist_map_inline:nn
+      {
+        center , mid , base , north , south , east , west ,
+        north~west , north~east , south~west , south~east ,
+        mid~west , mid~east , base~west , base~east
+      }
+      { \inheritanchor [ from = rectangle ] {#1} }
+    \savedmacro \@@_sv_data:
+      {
+        \pgfmathsetlength \pgf@xa { \pgfkeysvalueof { /pgf/outer~xsep } }
+        \pgfmathsetlength \pgf@ya { \pgfkeysvalueof { /pgf/outer~ysep } }
+        \@@_save:Nn \l_@@_sv_outer_xsep_tl
+          { \dim_use:N \pgf@xa }
+        \@@_save:Nn \l_@@_sv_outer_ysep_tl
+          { \dim_use:N \pgf@ya }
+        \int_gincr:N \g_@@_box_int
+        \tl_gclear_new:c { g_@@_box_ \int_use:N \g_@@_box_int _tl }
+        \tl_gset_eq:cN { g_@@_box_ \int_use:N \g_@@_box_int _tl }
+          \l_@@_saved_program_tl
+        \cs_set:Npe \@@_sv_data:
+          { \@@_restore:n { \int_use:N \g_@@_box_int } }
+      }
+    \int_step_inline:nn { \c_@@_max_arrows_int }
+      {
+        \anchor { input~#1 } { \@@_slot_anchor:nn { input } {#1} }
+        \anchor { control~#1 }
+          { \@@_slot_anchor:nn { control } {#1} }
+        \anchor { output~#1 } { \@@_slot_anchor:nn { output } {#1} }
+        \anchor { mechanism~#1 }
+          { \@@_slot_anchor:nn { mechanism } {#1} }
+      }
+    \anchor { call } { \@@_call_anchor:n { 0 } }
+    \anchor { call~end } { \@@_call_anchor:n { 1 } }
+    \anchor { call~reference } { \@@_call_anchor:n { 2 } }
+    \anchor { number }
+      {
+        \@@_sv_data:
+        \@@_inner_corner:
+        \dim_set:Nn \l_@@_tmp_dim { \l_@@_sv_corner_tl }
+        \pgfqpoint
+          { \dim_eval:n { \l_@@_xb_dim - 0.5 \l_@@_tmp_dim } }
+          { \dim_eval:n { \l_@@_ya_dim + 0.5 \l_@@_tmp_dim } }
+      }
+    \anchor { detail~reference }
+      {
+        \@@_sv_data:
+        \southwest
+        \pgf@ya = \pgf@y
+        \northeast
+        \pgf@y = \dim_eval:n { \pgf@ya - \l_@@_sv_detail_ref_sep_tl }
+      }
+    \backgroundpath
+      {
+        \@@_sv_data:
+        \pgfsetdash { } { 0pt }
+        \cs_set_eq:NN \pgfsetdash \use_none:nn
+        \pgfsetcornersarced { \pgfpointorigin }
+        \pgfpathrectanglecorners
+          {
+            \pgfpointadd { \southwest }
+              {
+                \pgfqpoint { \l_@@_sv_outer_xsep_tl }
+                  { \l_@@_sv_outer_ysep_tl }
+              }
+          }
+          {
+            \pgfpointadd { \northeast }
+              {
+                \pgfqpoint { - \l_@@_sv_outer_xsep_tl }
+                  { - \l_@@_sv_outer_ysep_tl }
+              }
+          }
+      }
+    \beforeforegroundpath
+      {
+        \@@_sv_data:
+        \@@_draw_number:
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Keys and styles}
+%
+%    \begin{macrocode}
+\pgfkeys
+  {
+    /tikz/idef0/.code = { \pgfqkeys { /idef0 } {#1} } ,
+    /tikz/idef0~box/.code =
+      {
+        \@@_box_reset:
+        \pgfqkeys { /idef0/box } {#1}
+        \@@_box_finish:
+      } ,
+    /tikz/idef0~box/.default = { } ,
+    /idef0/box/number/.code = { \tl_set:Nn \l_@@_number_tl {#1} } ,
+    /idef0/box/inputs/.code = { \@@_set_count:nn { input } {#1} } ,
+    /idef0/box/controls/.code = { \@@_set_count:nn { control } {#1} } ,
+    /idef0/box/outputs/.code = { \@@_set_count:nn { output } {#1} } ,
+    /idef0/box/mechanisms/.code =
+      { \@@_set_count:nn { mechanism } {#1} } ,
+    /idef0/box/call/.code = { \clist_set:Nn \l_@@_call_clist {#1} } ,
+    /idef0/box/detailed/.code =
+      { \@@_set_bool:nNn { detailed } \l_@@_detailed_bool {#1} } ,
+    /idef0/box/detailed/.default = true ,
+    /idef0/box/detail~ref/.code =
+      { \tl_set:Nn \l_@@_detail_ref_tl {#1} } ,
+    /idef0/box/text~width/.code =
+      { \tl_set:Nn \l_@@_text_width_tl {#1} } ,
+    /idef0/box/inner~sep/.code =
+      { \tl_set:Nn \l_@@_inner_sep_tl {#1} } ,
+    /idef0/box/minimum~width/.code =
+      { \tl_set:Nn \l_@@_min_width_tl {#1} } ,
+    /idef0/box/minimum~height/.code =
+      { \tl_set:Nn \l_@@_min_height_tl {#1} } ,
+    /idef0/box/number~font/.code =
+      { \tl_set:Nn \l_@@_number_font_tl {#1} } ,
+    /idef0/box/number~sep/.code =
+      { \tl_set:Nn \l_@@_number_sep_tl {#1} } ,
+    /idef0/box/arrow~sep/.code =
+      { \tl_set:Nn \l_@@_arrow_sep_tl {#1} } ,
+    /idef0/box/call~length/.code =
+      { \tl_set:Nn \l_@@_call_length_tl {#1} } ,
+    /idef0/box/call~reference~sep/.code =
+      { \tl_set:Nn \l_@@_call_ref_sep_tl {#1} } ,
+    /idef0/box/detail~marker/.code =
+      { \pgfqkeys { /idef0 } { detail~marker = {#1} } } ,
+    /idef0/box/detail~ref~sep/.code =
+      { \tl_set:Nn \l_@@_detail_ref_sep_tl {#1} } ,
+    /idef0/detail~marker/.is~choice ,
+    /idef0/detail~marker/corner/.code =
+      { \tl_set:Nn \l_@@_detail_marker_tl { corner } } ,
+    /idef0/detail~marker/reference/.code =
+      { \tl_set:Nn \l_@@_detail_marker_tl { reference } } ,
+    /idef0/detail~marker/both/.code =
+      { \tl_set:Nn \l_@@_detail_marker_tl { both } } ,
+    /idef0/box~line~width/.code =
+      { \dim_set:Nn \l_@@_box_line_width_dim {#1} } ,
+    /idef0/arrow~line~width/.code =
+      { \dim_set:Nn \l_@@_arrow_line_width_dim {#1} } ,
+    /idef0/corner~radius/.code =
+      { \tl_set:Nn \l_@@_corner_radius_tl {#1} } ,
+    /idef0/trace/.code =
+      { \@@_set_bool:nNn { trace } \l_@@_trace_bool {#1} } ,
+    /idef0/trace/.default = true
+  }
+%    \end{macrocode}
+%
+% Styles. The arrowhead is a filled triangle whose size follows the arrow
+% line width (rule R028). The factors 8 and 6 must match
+% \cs{c_@@_tip_length_factor_int} and \cs{c_@@_tip_width_factor_int}: the
+% arrow specification is parsed by TikZ and cannot use those constants.
+%    \begin{macrocode}
+\tikzset
+  {
+    idef0~arrow/.style =
+      {
+        draw ,
+        solid ,
+        line~width = \l_@@_arrow_line_width_dim ,
+        rounded~corners = \l_@@_corner_radius_tl ,
+        -{ Triangle [ length = 0pt~8 , width = 0pt~6 ] }
+      } ,
+    idef0~label/.style = { align = center , inner~sep = 0.2em } ,
+    idef0~call~reference/.style =
+      {
+        anchor = south~west , align = left ,
+        inner~sep = 0pt , outer~sep = 0pt
+      } ,
+    idef0~detail~reference/.style =
+      {
+        anchor = north~east , inner~sep = 0pt , outer~sep = 0pt ,
+        font = \l_@@_number_font_tl
+      }
+  }
 %    \end{macrocode}
 %
 %    \begin{macrocode}

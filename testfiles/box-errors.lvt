@@ -1,0 +1,38 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Errors and warnings for wrong input: more than 9 arrows on a side, a count
+% that is not a number, an invalid or missing box number (R015, R014), an
+% anchor that does not exist, a wrong boolean value.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Ten inputs: error, nine are used}{
+  \PICTURE{\node [idef0 box={number=1, inputs=10}] (a) {};
+    \SHOWANCHORS{a}{input 9}}
+}
+\TEST{Count that is not a number}{
+  \PICTURE{\node [idef0 box={number=1, controls=two}] (b) {};}
+}
+\TEST{Invalid box numbers (R015)}{
+  \PICTURE{\node [idef0 box={number=12}] {};
+    \node [idef0 box={number=-9}] {};
+    \node [idef0 box={number=A}] {};}
+}
+\TEST{Missing box number (R014)}{
+  \PICTURE{\node [idef0 box] {};}
+}
+\TEST{Anchor that does not exist}{
+  \PICTURE{\node [idef0 box={number=1, inputs=2}] (c) {};
+    \SHOWANCHORS{c}{input 3}}
+}
+\TEST{Call anchor of a box without call arrow}{
+  \PICTURE{\node [idef0 box={number=1}] (d) {};
+    \SHOWANCHORS{d}{call end}}
+}
+\TEST{Wrong boolean value}{
+  \PICTURE{\node [idef0 box={number=1, detailed=maybe}] {};}
+}
+\END

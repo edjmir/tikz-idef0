@@ -1,0 +1,33 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Marker of a decomposed box: closed corner by default (IEEE 1320.1, R016),
+% detail reference under the lower right corner as an option (FIPS 183,
+% R019), or both.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{detail marker=corner (default)}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=3, detail ref=A3}] (a) {};
+    \SHOWEXISTS{a detail reference}}
+}
+\TEST{detail marker=reference}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=3, detail ref=A3, detail marker=reference}] (b) {};
+    \SHOWEXISTS{b detail reference}
+    \SHOWANCHORS{b}{south east, detail reference}}
+}
+\TEST{detail marker=both, set for the whole picture}{
+  \PICTURE{\tikzset{idef0={trace, detail marker=both}}
+    \node [idef0 box={number=3, detail ref=A3}] (c) {};
+    \SHOWEXISTS{c detail reference}}
+}
+\TEST{detailed without a reference draws only the corner}{
+  \PICTURE{\tikzset{idef0={trace, detail marker=both}}
+    \node [idef0 box={number=3, detailed}] (d) {};
+    \SHOWEXISTS{d detail reference}}
+}
+\END

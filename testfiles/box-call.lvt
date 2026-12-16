@@ -1,0 +1,32 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Call arrow: straight, pointing down from the bottom side, to the right of
+% the mechanisms (R034); references to its right, the last one just above
+% the arrowhead (R035).
+% Per-engine .tlg files: pdfTeX uses the Type 1 Computer Modern fonts and
+% LuaTeX and XeTeX use Latin Modern OpenType; their metrics differ a little,
+% and these results depend on the size of the text.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{One call reference}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=4, call={A5332}}] (a) {};
+    \SHOWANCHORS{a}{call, call end, call reference}
+    \SHOWEXISTS{a call references}
+    \SHOWANCHORS{a call references}{south west}}
+}
+\TEST{Three call references: the arrow grows}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=4, call={A5332, QA/A3, MFG/A21}}] (b) {};
+    \SHOWANCHORS{b}{call, call end, call reference}}
+}
+\TEST{No call arrow}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=4}] (c) {};
+    \SHOWEXISTS{c call references}}
+}
+\END

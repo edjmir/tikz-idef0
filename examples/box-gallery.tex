@@ -1,0 +1,118 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Gallery of activity boxes (Phase 2): visual check of the box shape, its
+% anchors, the box number, the decomposition marker and the call arrow.
+% The model (making coffee) is our own example.
+\documentclass{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{tikz-idef0}
+
+% Short stub arrows on every ICOM anchor of a box:
+% \stubs{<node>}{<inputs>}{<controls>}{<outputs>}{<mechanisms>}
+\newcommand\stubs[5]{%
+  \ifnum#2>0 \foreach \k in {1,...,#2}
+    {\draw[idef0 arrow] ([xshift=-1.2cm] #1.input \k) -- (#1.input \k);}\fi
+  \ifnum#3>0 \foreach \k in {1,...,#3}
+    {\draw[idef0 arrow] ([yshift=1cm] #1.control \k) -- (#1.control \k);}\fi
+  \ifnum#4>0 \foreach \k in {1,...,#4}
+    {\draw[idef0 arrow] (#1.output \k) -- ([xshift=1.2cm] #1.output \k);}\fi
+  \ifnum#5>0 \foreach \k in {1,...,#5}
+    {\draw[idef0 arrow] ([yshift=-1cm] #1.mechanism \k) -- (#1.mechanism \k);}\fi
+}
+
+\begin{document}
+
+\section*{1. One box with all ICOM arrows and a call arrow}
+
+\begin{center}
+\begin{tikzpicture}
+  % Wider than the default so that the labels of the arrows do not touch.
+  \node [idef0 box={number=1, inputs=2, controls=2, outputs=2,
+                    mechanisms=2, call={A42}, minimum width=12em}] (b)
+    {Brew Coffee};
+  \stubs{b}{2}{2}{2}{2}
+  \node [idef0 label, anchor=east] at ([xshift=-1.2cm] b.input 1) {Ground Coffee};
+  \node [idef0 label, anchor=east] at ([xshift=-1.2cm] b.input 2) {Water};
+  \node [idef0 label, anchor=south] at ([yshift=1cm] b.control 1) {Recipe};
+  \node [idef0 label, anchor=south] at ([yshift=1cm] b.control 2) {Taste};
+  \node [idef0 label, anchor=west] at ([xshift=1.2cm] b.output 1) {Coffee};
+  \node [idef0 label, anchor=west] at ([xshift=1.2cm] b.output 2) {Used Grounds};
+  \node [idef0 label, anchor=north east] at ([yshift=-1cm] b.mechanism 1) {Barista};
+  \node [idef0 label, anchor=north west] at ([yshift=-1cm] b.mechanism 2) {Machine};
+\end{tikzpicture}
+\end{center}
+
+\section*{2. Decomposed box: the three detail markers}
+
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=3}] at (0,0) {Serve Cup};
+  \node [idef0 box={number=3, detail ref=A3}] at (3.5,0) {Serve Cup};
+  \node [idef0 box={number=3, detail ref=A3, detail marker=reference}]
+    at (7,0) {Serve Cup};
+  \node [idef0 box={number=3, detail ref=A3, detail marker=both}]
+    at (10.5,0) {Serve Cup};
+  \node [font=\small] at (0,-1.4) {leaf};
+  \node [font=\small] at (3.5,-1.4) {corner (default)};
+  \node [font=\small] at (7,-1.4) {reference};
+  \node [font=\small] at (10.5,-1.4) {both};
+\end{tikzpicture}
+\end{center}
+
+\section*{3. Call arrow with one and with three references}
+
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=4, mechanisms=1, call={A5332}}] (c1) at (0,0)
+    {Clean Machine};
+  \stubs{c1}{1}{1}{1}{1}
+  \node [idef0 box={number=4, mechanisms=2, call={A5332, QA/A3, MFG/A21}}]
+    (c2) at (6,0) {Clean Machine};
+  \stubs{c2}{1}{1}{1}{2}
+\end{tikzpicture}
+\end{center}
+
+\section*{4. Many arrows on each side: the box grows}
+
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=5, inputs=5, controls=4, outputs=3,
+                    mechanisms=3, call={A6}}] (m) {Roast Beans};
+  \stubs{m}{5}{4}{3}{3}
+\end{tikzpicture}
+\end{center}
+
+\section*{5. The same box in small and large type}
+
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=2, detailed}] (s) {Grind Beans};
+  \stubs{s}{1}{1}{1}{1}
+\end{tikzpicture}\qquad
+{\small
+\begin{tikzpicture}
+  \node [idef0 box={number=2, detailed}] (s) {Grind Beans};
+  \stubs{s}{1}{1}{1}{1}
+\end{tikzpicture}}\qquad
+{\large
+\begin{tikzpicture}
+  \node [idef0 box={number=2, detailed}] (s) {Grind Beans};
+  \stubs{s}{1}{1}{1}{1}
+\end{tikzpicture}}
+\end{center}
+
+\section*{6. Style options cannot break the shape}
+
+With \texttt{dashed, rounded corners, draw=blue, text=blue}: the border stays
+solid with square corners; colours are allowed.
+
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=6, detailed}, dashed, rounded corners,
+         draw=blue, text=blue] (d) {Pour Coffee};
+  \stubs{d}{1}{1}{1}{1}
+\end{tikzpicture}
+\end{center}
+
+\end{document}

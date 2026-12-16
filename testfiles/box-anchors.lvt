@@ -1,0 +1,35 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Anchors of the ICOM arrows: evenly spaced on each side, never on a corner
+% (R024), numbered left to right and top to bottom (R038); the call arrow is
+% to the right of the mechanisms (R034).
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Default box: one arrow on each ICOM side}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \SHOWANCHORS{a}{north east, south west, input 1, control 1, output 1,
+      mechanism 1}}
+}
+\TEST{Order of the anchors on each side (R038)}{
+  \PICTURE{\node [idef0 box={number=2, inputs=2, controls=3, outputs=3,
+      mechanisms=2}] (b) {};
+    \SHOWANCHORS{b}{input 1, input 2, control 1, control 2, control 3,
+      output 1, output 2, output 3, mechanism 1, mechanism 2}}
+}
+\TEST{Mechanisms and call share the bottom side (R034)}{
+  \PICTURE{\node [idef0 box={number=3, mechanisms=2, call={A42}}] (c) {};
+    \SHOWANCHORS{c}{south west, south east, mechanism 1, mechanism 2, call}}
+}
+\TEST{Nine arrows on one side}{
+  \PICTURE{\node [idef0 box={number=4, inputs=9}] (d) {};
+    \SHOWANCHORS{d}{north west, south west, input 1, input 5, input 9}}
+}
+\TEST{Box placed away from the origin}{
+  \PICTURE{\node [idef0 box={number=5}] (e) at (3cm,-2cm) {};
+    \SHOWANCHORS{e}{center, input 1, output 1}}
+}
+\END
