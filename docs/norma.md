@@ -11,7 +11,7 @@ figuras copiadas. Para el texto exacto hay que consultar la norma citada.
 ## Identificadores de las reglas
 
 - Los IDs se asignan **por bloques de diez por sección** (§2 → R010–R019, §3 → R020–R029…),
-  para poder añadir reglas a una sección sin renumerar. Por eso hay 105 reglas aunque el
+  para poder añadir reglas a una sección sin renumerar. Por eso hay 106 reglas aunque el
   último ID sea R157.
 - Los números libres de cada bloque quedan **reservados** para esa sección. El bloque
   R120–R139 se reserva para los diagramas de contexto opcionales A-1…A-9 (v1.1).
@@ -75,6 +75,7 @@ figuras copiadas. Para el texto exacto hay que consultar la norma citada.
 | R025 | Flechas y cajas nunca comparten espacio: si una flecha pasa junto a una caja a la que no se une, la esquiva. | IEEE §9.1 | O | M |
 | R026 | Las ramificaciones, las uniones y los codos también llevan esquinas curvas. | FIPS §B.2.4.3 | E | D |
 | R027 | Una flecha puede ramificarse (branch/fork) o unirse (join); en el punto de unión confluyen tres o más tramos. | IEEE §5.2, §6.2 | O | D |
+| R028 | Toda flecha termina en una punta de flecha en su extremo de destino. | IEEE §5.2, §2.1.8 | O | D |
 
 ## 4. Flechas: unión a la caja (ICOM)
 
@@ -83,13 +84,17 @@ figuras copiadas. Para el texto exacto hay que consultar la norma citada.
 | R030 | Solo hay cinco formas de unir una flecha a una caja: por la punta a la izquierda (input), arriba (control) o abajo (mechanism); por la cola a la derecha (output) o abajo (call). | IEEE §5.4, §6.1d | O | D + V |
 | R031 | Toda caja tiene al menos un control y al menos un output. | IEEE §5.4, §6.1b; FIPS §3.3.3 regla 8 | O | V |
 | R032 | Una caja puede tener cero o más inputs y cero o más mechanisms. | IEEE §5.4 | O | D |
-| R033 | Una caja tiene como máximo una flecha de llamada. | IEEE §5.4, §5.5 | O | V |
+| R033 | Una caja tiene como máximo una flecha de llamada. Con el paquete no se puede romper: solo existe una llave `call` por caja. Una flecha dibujada a mano con TikZ queda fuera de toda validación (ver nota al final de la §4). | IEEE §5.4, §5.5 | O | D |
 | R034 | La flecha de llamada es recta, de un solo tramo, sale de la parte inferior y se coloca a la derecha de todos los mechanisms. | IEEE §5.5 | O | D |
 | R035 | Justo encima de la punta de la flecha de llamada, a su derecha, se ponen sus referencias (una o varias; son referencias de página), sin squiggle. Varias forman una columna alineada a la izquierda, cuya última línea queda donde iría una sola. | IEEE §5.2, §5.5 | O | D |
 | R036 | Una referencia de llamada no puede apuntar a un diagrama de contexto; debe apuntar a un diagrama de descomposición. | IEEE §5.5 | O | V |
 | R037 | Si una caja puede llamar a varios diagramas, o si las flechas no coinciden con las del diagrama llamado, una nota de modelo lo explica. | IEEE §5.5 | O | M |
 | R038 | Las posiciones se cuentan de izquierda a derecha para controles y mechanisms, y de arriba abajo para inputs y outputs. | IEEE §9.3.2, §9.4.2 | O | D |
 | R039 | Cuando un mismo objeto es control e input de una caja y ambos papeles salen de la misma raíz, basta con dibujarlo como control; algún diagrama descendiente debe separar después los dos papeles. | IEEE §6.6; FIPS §B.2.4.1 | R | M |
+
+**Nota sobre la validación.** El paquete solo puede comprobar lo que se dibuja con sus propios
+comandos y llaves. Una flecha dibujada con `\draw` de TikZ, sin pasar por el paquete, no se
+registra y queda fuera de todas las comprobaciones (R030–R039 y siguientes). El manual lo dirá.
 
 ## 5. Nombres y etiquetas
 
