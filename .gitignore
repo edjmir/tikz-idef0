@@ -1,0 +1,38 @@
+# --- Reference standards: copyrighted, never commit or ship ---
+ref/
+fipspub183.pdf
+13201-1998.pdf
+*31320*.pdf
+*1320.1*.pdf
+*1320-1*.pdf
+
+# --- Any PDF is generated (manual, examples) or a reference document ---
+*.pdf
+
+# --- l3build output ---
+build/
+
+# --- LaTeX auxiliary files ---
+*.aux
+*.log
+*.out
+*.toc
+*.idx
+*.ind
+*.ilg
+*.glo
+*.gls
+*.hd
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.dvi
+
+# --- Files generated from the .dtx ---
+*.sty
+*.code.tex
+
+# --- Editor / OS ---
+*~
+.DS_Store
