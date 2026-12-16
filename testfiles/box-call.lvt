@@ -11,6 +11,57 @@
 \input{regression-test}
 \usepackage{tikz-idef0}
 \input{idefz-test}
+\makeatletter
+\ExplSyntaxOn
+% \CHECKREFS{<node>}{<references>}: regression test (Phase 2 visual review)
+% for the list of call references. Logs how many lines it has (its height
+% divided by \baselineskip, rounded), whether its width is that of the
+% widest reference (so the references are not joined on one line), and
+% whether at least 0.3em is left between the box and the first reference.
+\cs_new_protected:Npn \CHECKREFS #1#2
+  {
+    \pgfpointanchor {#1~call~references} {north~east}
+    \dim_set_eq:NN \l_tmpa_dim \pgf@x
+    \dim_set_eq:NN \l_tmpb_dim \pgf@y
+    \pgfpointanchor {#1~call~references} {south~west}
+    \TYPE
+      {
+        lines:~
+        \fp_eval:n
+          { round ( ( \l_tmpb_dim - \pgf@y ) / \baselineskip ) }
+      }
+    \dim_set:Nn \l_tmpa_dim { \l_tmpa_dim - \pgf@x }
+    \dim_gzero:N \g_tmpa_dim
+    \group_begin:
+      \cs_set_eq:NN \selectfont \pgf@selectfontorig
+      \selectfont
+      \clist_map_inline:nn {#2}
+        {
+          \hbox_set:Nn \l_tmpa_box {##1}
+          \dim_gset:Nn \g_tmpa_dim
+            { \dim_max:nn { \g_tmpa_dim } { \box_wd:N \l_tmpa_box } }
+        }
+    \group_end:
+    \dim_set_eq:NN \l_tmpb_dim \g_tmpa_dim
+    \TYPE
+      {
+        width~of~the~widest~reference:~
+        \dim_compare:nNnTF
+          { \dim_abs:n { \l_tmpa_dim - \l_tmpb_dim } } < { 0.01pt }
+          { true } { false }
+      }
+    \pgfpointanchor {#1~call~references} {north~west}
+    \dim_set_eq:NN \l_tmpa_dim \pgf@y
+    \pgfpointanchor {#1} {south}
+    \TYPE
+      {
+        gap~to~the~box~at~least~0.3em:~
+        \dim_compare:nNnTF { \pgf@y - \l_tmpa_dim + 0.005pt } < { 0.3em }
+          { false } { true }
+      }
+  }
+\ExplSyntaxOff
+\makeatother
 \START
 \TEST{One call reference}{
   \PICTURE{\tikzset{idef0={trace}}
@@ -28,5 +79,14 @@
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=4}] (c) {};
     \SHOWEXISTS{c call references}}
+}
+\TEST{Each reference on its own line, away from the box}{
+  \PICTURE{\node [idef0 box={number=4, call={A5332}}] (a) {};
+    \CHECKREFS{a}{A5332}
+    \node [idef0 box={number=4, call={A5332, QA/A3}}] (b) at (4cm,0) {};
+    \CHECKREFS{b}{A5332, QA/A3}
+    \node [idef0 box={number=4, call={A5332, QA/A3, MFG/A21}}] (c)
+      at (8cm,0) {};
+    \CHECKREFS{c}{A5332, QA/A3, MFG/A21}}
 }
 \END

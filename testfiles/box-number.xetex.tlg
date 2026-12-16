@@ -32,9 +32,15 @@ TEST 4: The number takes the colour of the text
 idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
 idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+colour set: blue
 idef0 trace: text colour: blue
+colour set: blue
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=yes, corner=drawn
 idef0 trace: call references: A1
 idef0 trace: detail reference: A3
+colour set: red
 idef0 trace: text colour: red
+colour set: red
+colour set: red
+colour set: red
 ============================================================

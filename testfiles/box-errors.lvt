@@ -3,7 +3,9 @@
 %
 % Errors and warnings for wrong input: more than 9 arrows on a side, a count
 % that is not a number, an invalid or missing box number (R015, R014), an
-% anchor that does not exist, a wrong boolean value.
+% anchor that does not exist, a wrong boolean value. Regression test (Phase
+% 2 visual review): the message about a missing call arrow names the anchor
+% ('call', 'call end', 'call reference'), not the code that chooses it.
 \documentclass{article}
 \input{regression-test}
 \usepackage{tikz-idef0}
@@ -30,7 +32,7 @@
 }
 \TEST{Call anchor of a box without call arrow}{
   \PICTURE{\node [idef0 box={number=1}] (d) {};
-    \SHOWANCHORS{d}{call end}}
+    \SHOWANCHORS{d}{call, call end, call reference}}
 }
 \TEST{Wrong boolean value}{
   \PICTURE{\node [idef0 box={number=1, detailed=maybe}] {};}

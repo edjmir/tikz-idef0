@@ -56,12 +56,24 @@ c.input 3 = (0, 0)
 ============================================================
 TEST 6: Call anchor of a box without call arrow
 ============================================================
+! Package tikz-idef0 Error: This box has no call arrow: anchor 'call' does not exist.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Add a call arrow with 'call={<reference>}' in the options of the box. The center of the box is used instead.
+d.call = (0, 0)
 ! Package tikz-idef0 Error: This box has no call arrow: anchor 'call end' does not exist.
 For immediate help type H <return>.
  ...                                              
 l. ...}
 Add a call arrow with 'call={<reference>}' in the options of the box. The center of the box is used instead.
 d.call end = (0, 0)
+! Package tikz-idef0 Error: This box has no call arrow: anchor 'call reference' does not exist.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Add a call arrow with 'call={<reference>}' in the options of the box. The center of the box is used instead.
+d.call reference = (0, 0)
 ============================================================
 ============================================================
 TEST 7: Wrong boolean value

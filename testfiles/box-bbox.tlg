@@ -1,0 +1,32 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Box at the origin
+============================================================
+current bounding box.south west = (-35.4, -20.4)
+current bounding box.north east = (35.4, 20.4)
+a.south west = (-35.4, -20.4)
+a.north east = (35.4, 20.4)
+south west matches: true
+north east matches: true
+============================================================
+============================================================
+TEST 2: Box away from the origin
+============================================================
+current bounding box.south west = (21.51, -1.95)
+current bounding box.north east = (92.31, 58.85)
+b.south west = (21.51, -1.95)
+b.north east = (92.31, 58.85)
+south west matches: true
+north east matches: true
+============================================================
+============================================================
+TEST 3: Decomposed box with dashed and rounded corners
+============================================================
+current bounding box.south west = (-63.85, 64.96)
+current bounding box.north east = (6.95, 105.76)
+c.south west = (-63.85, 64.96)
+c.north east = (6.95, 105.76)
+south west matches: true
+north east matches: true
+============================================================

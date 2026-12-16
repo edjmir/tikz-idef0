@@ -10,6 +10,13 @@
 \input{regression-test}
 \usepackage{tikz-idef0}
 \input{idefz-test}
+% Logs the colours that are set while a box is drawn (\pgfutil@color is
+% what both TikZ and tikz-idef0 use to colour text).
+\makeatletter
+\newif\iflogcolor
+\let\origpgfutilcolor\pgfutil@color
+\def\pgfutil@color#1{\iflogcolor\TYPE{colour set: #1}\fi\origpgfutilcolor{#1}}
+\makeatother
 \START
 \TEST{Number of a leaf box}{
   \PICTURE{\tikzset{idef0={trace}}\node [idef0 box={number=1}] (a) {};
@@ -26,7 +33,7 @@
     \SHOWANCHORS{c}{number}\SHOWANCHORS{d}{number}}
 }
 \TEST{The number takes the colour of the text}{
-  \PICTURE{\tikzset{idef0={trace}}
+  \PICTURE{\tikzset{idef0={trace}}\logcolortrue
     \node [idef0 box={number=1}] {};
     \node [idef0 box={number=2}, text=blue] at (4cm,0) {};
     \node [idef0 box={number=3, detail ref=A3, detail marker=both,

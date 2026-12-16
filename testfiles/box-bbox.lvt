@@ -1,0 +1,49 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Regression test (Phase 2 visual review): the border of the box was drawn
+% away from its anchors. The bounding box of a picture that holds only a
+% box must match the outer corners of the box.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\ExplSyntaxOn
+% \CHECKBBOX{<node>}: compares the corners of the picture's bounding box
+% with the corners of the node, within 0.5pt.
+\cs_new_protected:Npn \CHECKBBOX #1
+  {
+    \SHOWANCHORS {current~bounding~box} { south~west , north~east }
+    \SHOWANCHORS {#1} { south~west , north~east }
+    \clist_map_inline:nn { south~west , north~east }
+      {
+        \pgfpointanchor {current~bounding~box} {##1}
+        \dim_set_eq:NN \l_tmpa_dim \pgf@x
+        \dim_set_eq:NN \l_tmpb_dim \pgf@y
+        \pgfpointanchor {#1} {##1}
+        \TYPE
+          {
+            ##1~matches:~
+            \bool_lazy_and:nnTF
+              { \dim_compare_p:n { \dim_abs:n { \l_tmpa_dim - \pgf@x } <= 0.5pt } }
+              { \dim_compare_p:n { \dim_abs:n { \l_tmpb_dim - \pgf@y } <= 0.5pt } }
+              { true } { false }
+          }
+      }
+  }
+\ExplSyntaxOff
+\makeatother
+\START
+\TEST{Box at the origin}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {}; \CHECKBBOX{a}}
+}
+\TEST{Box away from the origin}{
+  \PICTURE{\node [idef0 box={number=1, inputs=3}] (b) at (2cm,1cm) {};
+    \CHECKBBOX{b}}
+}
+\TEST{Decomposed box with dashed and rounded corners}{
+  \PICTURE{\node [idef0 box={number=1, detailed}, dashed,
+      rounded corners] (c) at (-1cm,3cm) {}; \CHECKBBOX{c}}
+}
+\END

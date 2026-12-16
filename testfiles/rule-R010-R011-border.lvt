@@ -1,0 +1,43 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R010 and R011 (IEEE 1320.1 §5.1): the border of a box is a
+% rectangle with square corners drawn with a solid line. Regression test
+% (Phase 2 visual review): a 'dashed' or 'rounded corners' given by the
+% user must not change it. The test logs the dash patterns and path
+% operations sent to the driver while the box is drawn: the last dash
+% pattern before the stroke must be the solid one ({}{0pt}) and the path
+% must have no curves.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newif\iflogging
+\let\origsetdash\pgfsys@setdash
+\def\pgfsys@setdash#1#2{\iflogging\TYPE{setdash {#1}{#2}}\fi\origsetdash{#1}{#2}}
+\let\origcurveto\pgfsys@curveto
+\def\pgfsys@curveto#1#2#3#4#5#6{\iflogging\TYPE{curveto}\fi
+  \origcurveto{#1}{#2}{#3}{#4}{#5}{#6}}
+\let\origlineto\pgfsys@lineto
+\def\pgfsys@lineto#1#2{\iflogging\TYPE{lineto}\fi\origlineto{#1}{#2}}
+\let\origrect\pgfsys@rect
+\def\pgfsys@rect#1#2#3#4{\iflogging\TYPE{rect}\fi\origrect{#1}{#2}{#3}{#4}}
+\let\origstroke\pgfsys@stroke
+\def\pgfsys@stroke{\iflogging\TYPE{stroke}\fi\origstroke}
+\makeatother
+\START
+\TEST{Plain box}{
+  \PICTURE{\loggingtrue\node [idef0 box={number=1}] {};}
+}
+\TEST{dashed}{
+  \PICTURE{\loggingtrue\node [idef0 box={number=1}, dashed] {};}
+}
+\TEST{rounded corners}{
+  \PICTURE{\loggingtrue\node [idef0 box={number=1}, rounded corners] {};}
+}
+\TEST{dashed and rounded corners for the whole picture}{
+  \PICTURE{\tikzset{every node/.style={dashed, rounded corners=5pt}}
+    \loggingtrue\node [idef0 box={number=1}] {};}
+}
+\END

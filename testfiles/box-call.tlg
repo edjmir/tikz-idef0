@@ -29,3 +29,16 @@ idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
 node 'c call references': does not exist
 ============================================================
+============================================================
+TEST 4: Each reference on its own line, away from the box
+============================================================
+lines: 1
+width of the widest reference: true
+gap to the box at least 0.3em: true
+lines: 2
+width of the widest reference: true
+gap to the box at least 0.3em: true
+lines: 3
+width of the widest reference: true
+gap to the box at least 0.3em: true
+============================================================
