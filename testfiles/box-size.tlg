@@ -30,3 +30,28 @@ TEST 5: Sizes in em follow the font size
 e.north east = (41.52, 23.9)
 e.south west = (-41.52, -23.9)
 ============================================================
+============================================================
+TEST 6: Corner: number one size smaller + 2 x number sep (R014)
+============================================================
+text size 9pt
+number size 8pt
+number extent 5.15556pt
+number sep 2.77501pt
+corner side 10.70558pt
+s.south east = (32.77, -18.9)
+s.number = (27.02, -13.15)
+text size 10pt
+number size 9pt
+number extent 5.79999pt
+number sep 3.00003pt
+corner side 11.80005pt
+n.south east = (35.4, -20.4)
+n.number = (29.1, -14.1)
+text size 12pt
+number size 10pt
+number extent 6.44444pt
+number sep 3.525pt
+corner side 13.49443pt
+l.south east = (41.52, -23.9)
+l.number = (34.38, -16.75)
+============================================================

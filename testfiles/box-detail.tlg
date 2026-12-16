@@ -4,6 +4,7 @@ Don't change this file in any respect.
 TEST 1: detail marker=corner (default)
 ============================================================
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=drawn
+idef0 trace: text colour: default
 node 'a detail reference': does not exist
 ============================================================
 ============================================================
@@ -11,6 +12,7 @@ TEST 2: detail marker=reference
 ============================================================
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: detail reference: A3
+idef0 trace: text colour: default
 node 'b detail reference': exists
 b.south east = (35.4, -20.4)
 b.detail reference = (35.4, -23.4)
@@ -20,11 +22,13 @@ TEST 3: detail marker=both, set for the whole picture
 ============================================================
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=drawn
 idef0 trace: detail reference: A3
+idef0 trace: text colour: default
 node 'c detail reference': exists
 ============================================================
 ============================================================
 TEST 4: detailed without a reference draws only the corner
 ============================================================
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=drawn
+idef0 trace: text colour: default
 node 'd detail reference': does not exist
 ============================================================

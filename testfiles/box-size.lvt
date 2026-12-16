@@ -33,4 +33,12 @@
   {\large\PICTURE{\node [idef0 box={number=1}] (e) {};
     \SHOWANCHORS{e}{north east, south west}}}
 }
+\TEST{Corner: number one size smaller + 2 x number sep (R014)}{
+  {\small\PICTURE{\node [idef0 box={number=1}] (s) {};
+    \SHOWSIZES\SHOWANCHORS{s}{south east, number}}}
+  \PICTURE{\node [idef0 box={number=1}] (n) {};
+    \SHOWSIZES\SHOWANCHORS{n}{south east, number}}
+  {\large\PICTURE{\node [idef0 box={number=1}] (l) {};
+    \SHOWSIZES\SHOWANCHORS{l}{south east, number}}}
+}
 \END

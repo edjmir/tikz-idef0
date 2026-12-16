@@ -113,7 +113,9 @@
 %
 % The box is a rectangle with square corners and a solid border; these two
 % properties are kept even if \texttt{rounded corners} or \texttt{dashed} are
-% active. The box grows to hold its name and its arrows.
+% active. Colours are allowed: the box number, the call references and the
+% detail reference take the colour given by \texttt{text=}, like the name.
+% The box grows to hold its name and its arrows.
 %
 % \subsection{Keys of a box}
 %
@@ -149,7 +151,8 @@
 %
 % Appearance keys of a box, with their defaults: \texttt{text width}
 % (6em), \texttt{inner sep} (0.5em), \texttt{minimum width} (7em),
-% \texttt{minimum height} (4em), \texttt{number font} (\cs{small}),
+% \texttt{minimum height} (4em), \texttt{number font} (one size step
+% below the surrounding text, for example \cs{small} for \cs{normalsize}),
 % \texttt{number sep} (0.3em), \texttt{arrow sep} (1.5em, the minimum
 % distance between two arrows on a side and between an arrow and a corner),
 % \texttt{call length} (3em), \texttt{call reference sep} (0.3em) and
@@ -320,11 +323,12 @@
 \tl_new:N \l_@@_min_height_tl
 \tl_set:Nn \l_@@_min_height_tl { 4em }
 %    \end{macrocode}
-% The box number is set one size step below the main font: \cs{small} for
-% \cs{normalsize} (rule R014).
+% The box number is set one size step below the surrounding text (rule
+% R014): \cs{small} for \cs{normalsize}, \cs{normalsize} for \cs{large},
+% and so on. \cs{@@_smaller_size:} chooses that size (see below).
 %    \begin{macrocode}
 \tl_new:N \l_@@_number_font_tl
-\tl_set:Nn \l_@@_number_font_tl { \small }
+\tl_set:Nn \l_@@_number_font_tl { \@@_smaller_size: }
 \tl_new:N \l_@@_number_sep_tl
 \tl_set:Nn \l_@@_number_sep_tl { 0.3em }
 %    \end{macrocode}
@@ -372,6 +376,12 @@
 \dim_new:N \l_@@_inner_ysep_dim
 \dim_new:N \l_@@_tmp_dim
 \dim_new:N \g_@@_tmp_dim
+%    \end{macrocode}
+% Sizes measured for the last box (for the regression tests), and the text
+% colour of the last box drawn.
+%    \begin{macrocode}
+\tl_new:N \g_@@_box_sizes_tl
+\tl_new:N \g_@@_text_color_tl
 \dim_new:N \l_@@_xb_dim
 \dim_new:N \l_@@_ya_dim
 \box_new:N \l_@@_tmp_box
@@ -521,6 +531,40 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}{\@@_smaller_size:}
+%   Selects the largest of the standard size commands, from \cs{tiny} to
+%   \cs{Huge}, whose size is smaller than the current one: one size step
+%   down. Each command is tried in a group and its \cs{f@size} compared
+%   with the current one. If the current size is already the smallest,
+%   nothing changes. This is a design choice, not normative: the standard
+%   only asks for a number smaller than the box name.
+%    \begin{macrocode}
+\dim_new:N \l_@@_size_dim
+\dim_new:N \g_@@_size_dim
+\tl_new:N \l_@@_size_cmd_tl
+\tl_const:Nn \c_@@_sizes_tl
+  {
+    \tiny \scriptsize \footnotesize \small \normalsize
+    \large \Large \LARGE \huge \Huge
+  }
+\cs_new_protected:Npn \@@_smaller_size:
+  {
+    \dim_set:Nn \l_@@_size_dim { \use:c { f@size } pt }
+    \tl_clear:N \l_@@_size_cmd_tl
+    \tl_map_inline:Nn \c_@@_sizes_tl
+      {
+        \group_begin:
+          ##1
+          \dim_gset:Nn \g_@@_size_dim { \use:c { f@size } pt }
+        \group_end:
+        \dim_compare:nNnT { \g_@@_size_dim } < { \l_@@_size_dim }
+          { \tl_set:Nn \l_@@_size_cmd_tl {##1} }
+      }
+    \tl_use:N \l_@@_size_cmd_tl
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}{\@@_restore_font:}
 %   Inside a picture PGF replaces \cs{selectfont} by a version that ends
 %   with \cs{nullfont}, and keeps the original as
@@ -595,9 +639,13 @@
 %    \begin{macrocode}
     \group_begin:
       \@@_restore_font:
+      \tl_gset:Ne \g_@@_box_sizes_tl
+        { text~size~\use:c { f@size } pt }
       \hbox_set:Nn \l_@@_tmp_box
         {
           \tl_use:N \l_@@_number_font_tl
+          \tl_gput_right:Ne \g_@@_box_sizes_tl
+            { ,~number~size~\use:c { f@size } pt }
           \tl_if_blank:VTF \l_@@_number_tl
             { 0 } { \tl_use:N \l_@@_number_tl }
         }
@@ -610,6 +658,12 @@
     \@@_set_length:Nn \l_@@_tmp_dim { \l_@@_number_sep_tl }
     \dim_set:Nn \l_@@_corner_dim
       { \g_@@_tmp_dim + 2 \l_@@_tmp_dim }
+    \tl_gput_right:Ne \g_@@_box_sizes_tl
+      {
+        ,~number~extent~\dim_use:N \g_@@_tmp_dim ,
+        ~number~sep~\dim_use:N \l_@@_tmp_dim ,
+        ~corner~side~\dim_use:N \l_@@_corner_dim
+      }
     \@@_set_length:Nn \l_@@_tmp_dim { \l_@@_inner_sep_tl }
     \dim_set:Nn \l_@@_inner_ysep_dim
       { \dim_max:nn { \l_@@_tmp_dim } { \l_@@_corner_dim } }
@@ -799,6 +853,7 @@
       \node
         [
           idef0~call~reference ,
+          idef0~box~text~color ,
           name = \tikzlastnode \c_space_tl call~references
         ]
         at ( \tikzlastnode.call~reference ) {#1} ;
@@ -810,6 +865,7 @@
       \node
         [
           idef0~detail~reference ,
+          idef0~box~text~color ,
           name = \tikzlastnode \c_space_tl detail~reference
         ]
         at ( \tikzlastnode.detail~reference ) {#1} ;
@@ -936,6 +992,42 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}{\@@_get_text_color:}
+%   The box number, the call references and the detail reference are text
+%   of the box, so they take the colour that \texttt{text=} gives to its
+%   name. TikZ keeps that colour in \cs{tikz@textcolor} (empty when not
+%   set); it is copied while the box is drawn, before the nodes of the call
+%   and detail references, which are drawn later, read it through the
+%   internal style \texttt{idef0 box text color}.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_get_text_color:
+  {
+    \cs_if_exist:cTF { tikz@textcolor }
+      { \tl_gset_eq:Nc \g_@@_text_color_tl { tikz@textcolor } }
+      { \tl_gclear:N \g_@@_text_color_tl }
+    \@@_trace:e
+      {
+        text~colour:~
+        \tl_if_empty:NTF \g_@@_text_color_tl
+          { default } { \tl_use:N \g_@@_text_color_tl }
+      }
+  }
+\tikzset
+  {
+    idef0~box~text~color/.code =
+      {
+        \tl_if_empty:NF \g_@@_text_color_tl
+          { \pgfkeysalso { text = \g_@@_text_color_tl } }
+      }
+  }
+\cs_new_protected:Npn \@@_use_text_color:
+  {
+    \tl_if_empty:NF \g_@@_text_color_tl
+      { \exp_args:NV \pgfutil@color \g_@@_text_color_tl }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}{\@@_draw_number:}
 %   Draws the box number centred in the corner square (rule R014) and, for
 %   a decomposed box, the two lines that close that square (rule R016).
@@ -958,7 +1050,10 @@
                     { \l_@@_ya_dim + 0.5 \l_@@_tmp_dim } }
               }
           ]
-          { \l_@@_sv_number_font_tl \l_@@_sv_number_tl }
+          {
+            \@@_use_text_color:
+            \l_@@_sv_number_font_tl \l_@@_sv_number_tl
+          }
       }
     \str_if_eq:VnT \l_@@_sv_draw_corner_tl { 1 }
       {
@@ -1092,6 +1187,7 @@
     \beforeforegroundpath
       {
         \@@_sv_data:
+        \@@_get_text_color:
         \@@_draw_number:
       }
   }

@@ -83,23 +83,20 @@
 \end{tikzpicture}
 \end{center}
 
-\section*{5. The same box in small and large type}
+\section*{5. The same box in small, normal and large type}
+
+The box number is one size step below the text and its corner grows with it.
 
 \begin{center}
-\begin{tikzpicture}
-  \node [idef0 box={number=2, detailed}] (s) {Grind Beans};
-  \stubs{s}{1}{1}{1}{1}
-\end{tikzpicture}\qquad
-{\small
-\begin{tikzpicture}
-  \node [idef0 box={number=2, detailed}] (s) {Grind Beans};
-  \stubs{s}{1}{1}{1}{1}
-\end{tikzpicture}}\qquad
-{\large
-\begin{tikzpicture}
-  \node [idef0 box={number=2, detailed}] (s) {Grind Beans};
-  \stubs{s}{1}{1}{1}{1}
-\end{tikzpicture}}
+\newcommand\sizedbox[2]{% #1 = size command, #2 = label
+  \begin{tikzpicture}
+    {#1\node [idef0 box={number=2, detailed}] (s) {Grind Beans};}
+    \stubs{s}{1}{1}{1}{1}
+    \node [font=\small, anchor=north] at ([yshift=-1.2cm] s.south) {#2};
+  \end{tikzpicture}}
+\sizedbox{\small}{small}\qquad
+\sizedbox{\normalsize}{normal}\qquad
+\sizedbox{\large}{large}
 \end{center}
 
 \section*{6. Style options cannot break the shape}

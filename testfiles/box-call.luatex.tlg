@@ -5,6 +5,7 @@ TEST 1: One call reference
 ============================================================
 idef0 trace: box 4: I=1, C=1, O=1, M=1, call=yes, corner=none
 idef0 trace: call references: A5332
+idef0 trace: text colour: default
 a.call = (11.8, -20.4)
 a.call end = (11.8, -50.4)
 a.call reference = (14.8, -45.6)
@@ -16,6 +17,7 @@ TEST 2: Three call references: the arrow grows
 ============================================================
 idef0 trace: box 4: I=1, C=1, O=1, M=1, call=yes, corner=none
 idef0 trace: call references: A5332, QA/A3, MFG/A21
+idef0 trace: text colour: default
 b.call = (11.8, -20.4)
 b.call end = (11.8, -61.86)
 b.call reference = (14.8, -57.06)
@@ -24,5 +26,6 @@ b.call reference = (14.8, -57.06)
 TEST 3: No call arrow
 ============================================================
 idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
 node 'c call references': does not exist
 ============================================================

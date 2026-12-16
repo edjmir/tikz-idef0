@@ -30,4 +30,10 @@
 % \PICTURE{<tikz code>}: a tikzpicture that is built but not typeset.
 \cs_new_protected:Npn \PICTURE #1
   { \hbox_set:Nn \l_tmpa_box { \begin{tikzpicture} #1 \end{tikzpicture} } }
+% \SHOWSIZES: the sizes measured for the last box, one per line.
+\cs_new_protected:Npn \SHOWSIZES
+  {
+    \clist_map_inline:Nn \g__idefz_box_sizes_tl
+      { \TYPE { \tl_trim_spaces:n {##1} } }
+  }
 \ExplSyntaxOff
