@@ -1,0 +1,132 @@
+% \iffalse meta-comment
+%
+% File: tikz-idef0.dtx
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+%
+% This work may be distributed and/or modified under the conditions of
+% the LaTeX Project Public License (LPPL), either version 1.3c of this
+% license or (at your option) any later version. The latest version of
+% this license is in
+%
+%   https://www.latex-project.org/lppl.txt
+%
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+%
+% The Current Maintainer of this work is Eduardo Jiménez M.
+%
+% This work consists of the files tikz-idef0.dtx and tikz-idef0.ins
+% and the derived file tikz-idef0.sty.
+%
+% \fi
+%
+% \iffalse
+%<*driver>
+\documentclass[full]{l3doc}
+\usepackage{tikz-idef0}
+\begin{document}
+  \DocInput{\jobname.dtx}
+\end{document}
+%</driver>
+% \fi
+%
+% \title{^^A
+%   The \pkg{tikz-idef0} package\\
+%   IDEF0 function diagrams with TikZ^^A
+% }
+%
+% \author{^^A
+%   Eduardo Jiménez M.\thanks
+%     {^^A
+%       E-mail:
+%         \href{mailto:eduardo.jimenez.mir@proton.me}
+%           {eduardo.jimenez.mir@proton.me}^^A
+%     }^^A
+% }
+%
+% \date{Released 2026-12-16\quad Version 0.1}
+%
+% \maketitle
+%
+% \begin{documentation}
+%
+% \section{Introduction}
+%
+% The \pkg{tikz-idef0} package will draw IDEF0 function models with
+% PGF/TikZ, following IEEE Std~1320.1-1998. Besides drawing boxes and
+% arrows, the package aims to check the rules of the standard, so that
+% drawing a correct diagram is easy and drawing an incorrect one is hard.
+%
+% \textbf{This is an early development release.} The package can be loaded,
+% but it does not provide any user commands yet.
+%
+% This package is not affiliated with, nor endorsed by, the IEEE or NIST.
+%
+% \section{Requirements}
+%
+% The package needs a \LaTeX{} kernel dated 2022-06-01 or later and
+% PGF/TikZ. It works with pdf\LaTeX{}, Lua\LaTeX{} and Xe\LaTeX{}.
+%
+% \section{Loading the package}
+%
+% Load the package in the preamble:
+% \begin{verbatim}
+%   \usepackage{tikz-idef0}
+% \end{verbatim}
+% The package loads TikZ itself. It does not accept any options yet.
+%
+% \section{License}
+%
+% This work may be distributed and/or modified under the conditions of the
+% \LaTeX{} Project Public License, version 1.3c or (at your option) any
+% later version.
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{\pkg{tikz-idef0} implementation}
+%
+%    \begin{macrocode}
+%<*package>
+%    \end{macrocode}
+%
+%    \begin{macrocode}
+%<@@=idefz>
+%    \end{macrocode}
+%
+% \subsection{Identification}
+%
+% The package declares the minimum kernel it needs: key-value package
+% options (used in later versions) are processed with the kernel
+% mechanism available since 2022-06-01.
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesExplPackage{tikz-idef0}{2026-12-16}{0.1}
+  {IDEF0 function diagrams with TikZ}
+%    \end{macrocode}
+%
+% \subsection{Dependencies}
+%
+%    \begin{macrocode}
+\RequirePackage{tikz}
+%    \end{macrocode}
+%
+% \subsection{Package options}
+%
+% No options are defined yet. Processing the (empty) set of keys means that
+% an unknown option raises the standard kernel error.
+%    \begin{macrocode}
+\keys_define:nn { tikz-idef0 } { }
+\ProcessKeyOptions [ tikz-idef0 ]
+%    \end{macrocode}
+%
+%    \begin{macrocode}
+%</package>
+%    \end{macrocode}
+%
+% \end{implementation}
+%
+% \PrintIndex

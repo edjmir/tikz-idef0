@@ -1,0 +1,12 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The package loads without errors and registers itself as loaded.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\START
+\TEST{Package is loaded}{
+  \TYPE{\IfPackageLoadedTF{tikz-idef0}{loaded}{not loaded}}
+}
+\END

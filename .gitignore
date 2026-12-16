@@ -36,3 +36,6 @@ build/
 # --- Editor / OS ---
 *~
 .DS_Store
+
+# --- l3build CTAN archive ---
+*.zip
