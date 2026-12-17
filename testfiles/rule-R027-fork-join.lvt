@@ -3,7 +3,7 @@
 %
 % Rule R027 (IEEE 1320.1 §5.2, §6.2): an arrow may branch or join; at a
 % junction three or more segments meet. A junction is a named coordinate
-% with the direction of its trunk ('idef0 junction' for a branch point,
+% with the direction of its trunk ('idef0 fork' for a branch point (fork),
 % 'idef0 join' for a join). The trace gives the points of each route: at
 % a branch point the trunk ends, and the branches start, one corner
 % radius (5pt) before the junction; at a join the branches end, and the
@@ -20,7 +20,7 @@
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
     \node [idef0 box={number=3}] (c) at (8cm,-4cm) {};
-    \coordinate [idef0 junction=east] (m) at (-1cm,-6cm);
+    \coordinate [idef0 fork=east] (m) at (-1cm,-6cm);
     \draw [idef0 arrow] (-3cm,-6cm) to [idef0 route] (m);
     \draw [idef0 arrow] (m) to [idef0 route] (a.mechanism 1);
     \draw [idef0 arrow] (m) to [idef0 route] (b.mechanism 1);
@@ -30,7 +30,7 @@
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
-    \coordinate [idef0 junction=east] (i) at (-2cm,0);
+    \coordinate [idef0 fork=east] (i) at (-2cm,0);
     \draw [idef0 arrow] (-4cm,0) to [idef0 route] (i);
     \draw [idef0 arrow] (i) to [idef0 route] (a.input 1);
     \draw [idef0 arrow] (i) to [idef0 route] (b.input 1);}
@@ -39,7 +39,7 @@
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
-    \coordinate [idef0 junction=south] (k) at (2cm,2cm);
+    \coordinate [idef0 fork=south] (k) at (2cm,2cm);
     \draw [idef0 arrow] (k) to [idef0 route] (a.control 1);
     \draw [idef0 arrow] (k) to [idef0 route] (b.control 1);
     \draw [idef0 arrow] (2cm,3cm) to [idef0 route] (k);}
@@ -65,23 +65,23 @@
     \draw [idef0 arrow] (s) to [idef0 route] (4cm,-3cm);}
 }
 \TEST{Fewer than three segments: warning at the end of the picture}{
-  \PICTURE{\coordinate [idef0 junction=east] (j) at (2cm,0);
+  \PICTURE{\coordinate [idef0 fork=east] (j) at (2cm,0);
     \draw [idef0 arrow] (0,0) to [idef0 route] (j);
     \draw [idef0 arrow] (j) to [idef0 route] (4cm,0);}
   \PICTURE{\coordinate [idef0 join=east] (j) at (2cm,0);}
 }
 \TEST{The same names in another picture: counted again}{
-  \PICTURE{\coordinate [idef0 junction=east] (j) at (2cm,0);
+  \PICTURE{\coordinate [idef0 fork=east] (j) at (2cm,0);
     \draw [idef0 arrow] (0,0) to [idef0 route] (j);
     \draw [idef0 arrow] (j) to [idef0 route] (4cm,0);
     \draw [idef0 arrow] (j) to [idef0 route] (4cm,1cm);}
 }
 \TEST{Against the direction of the trunk; unknown direction}{
   \PICTURE{\tikzset{idef0={trace}}
-    \coordinate [idef0 junction=east] (x) at (2cm,0);
+    \coordinate [idef0 fork=east] (x) at (2cm,0);
     \draw [idef0 arrow] (4cm,0) to [idef0 route] (x);
     \draw [idef0 arrow] (x) to [idef0 route] (4cm,1cm);
     \draw [idef0 arrow] (x) to [idef0 route] (4cm,-1cm);}
-  \PICTURE{\coordinate [idef0 junction=up] (y) at (0,0);}
+  \PICTURE{\coordinate [idef0 fork=up] (y) at (0,0);}
 }
 \END

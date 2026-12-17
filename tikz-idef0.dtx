@@ -311,14 +311,53 @@
 % named coordinate with the direction in which its trunk flows
 % (\texttt{east}, \texttt{west}, \texttt{north} or \texttt{south}):
 % \begin{description}
-%   \item[\texttt{idef0 junction=}\meta{direction}] a branch point: one
-%     arrow (the trunk) arrives, two or more leave;
+%   \item[\texttt{idef0 fork=}\meta{direction}] a branch point (fork):
+%     one arrow (the trunk) arrives, two or more leave;
 %   \item[\texttt{idef0 join=}\meta{direction}] a join: two or more arrows
 %     arrive, one (the root) leaves.
 % \end{description}
+% The direction is where the trunk flows: towards the junction for a
+% fork, away from it for a join. The dot marks the junction (it is not
+% drawn):
+% \begin{center}
+% \begin{tikzpicture}[baseline=(current bounding box.south)]
+%   \begin{scope}
+%     \coordinate [idef0 fork=east] (f) at (1,0);
+%     \draw [idef0 arrow] (0,0) to [idef0 route] (f);
+%     \draw [idef0 arrow] (f) to [idef0 route] (2,0.5);
+%     \draw [idef0 arrow] (f) to [idef0 route] (2,-0.5);
+%     \fill [gray!70] (f) circle (1.8pt);
+%     \node [font=\small] at (1,-1) {\texttt{idef0 fork=east}};
+%   \end{scope}
+%   \begin{scope}[xshift=3.2cm]
+%     \coordinate [idef0 fork=south] (f) at (1,0.3);
+%     \draw [idef0 arrow] (1,0.8) to [idef0 route] (f);
+%     \draw [idef0 arrow] (f) to [idef0 route] (0.3,-0.5);
+%     \draw [idef0 arrow] (f) to [idef0 route] (1.7,-0.5);
+%     \fill [gray!70] (f) circle (1.8pt);
+%     \node [font=\small] at (1,-1) {\texttt{idef0 fork=south}};
+%   \end{scope}
+%   \begin{scope}[xshift=6.4cm]
+%     \coordinate [idef0 join=east] (j) at (1,0);
+%     \draw [idef0 arrow] (0,0.5) to [idef0 route] (j);
+%     \draw [idef0 arrow] (0,-0.5) to [idef0 route] (j);
+%     \draw [idef0 arrow] (j) to [idef0 route] (2,0);
+%     \fill [gray!70] (j) circle (1.8pt);
+%     \node [font=\small] at (1,-1) {\texttt{idef0 join=east}};
+%   \end{scope}
+%   \begin{scope}[xshift=9.6cm]
+%     \coordinate [idef0 join=north] (j) at (1,0);
+%     \draw [idef0 arrow] (0.3,-0.5) to [idef0 route] (j);
+%     \draw [idef0 arrow] (1.7,-0.5) to [idef0 route] (j);
+%     \draw [idef0 arrow] (j) to [idef0 route] (1,0.8);
+%     \fill [gray!70] (j) circle (1.8pt);
+%     \node [font=\small] at (1,-1) {\texttt{idef0 join=north}};
+%   \end{scope}
+% \end{tikzpicture}
+% \end{center}
 % Routes start or end at the junction like at a box:
 % \begin{verbatim}
-% \coordinate [idef0 junction=east] (bakers) at (-1,-3);
+% \coordinate [idef0 fork=east] (bakers) at (-1,-3);
 % \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
 % \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
 % \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
@@ -348,7 +387,7 @@
 % \begin{tikzpicture}
 %   \node [idef0 box={number=1}] (mix) {Mix Dough};
 %   \node [idef0 box={number=2}] (bake) at (4,-1.5) {Bake Loaves};
-%   \coordinate [idef0 junction=east] (bakers) at (-1,-3);
+%   \coordinate [idef0 fork=east] (bakers) at (-1,-3);
 %   \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
 %   \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
 %   \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
@@ -362,7 +401,7 @@
 % \begin{tikzpicture}
 %   \node [idef0 box={number=1}] (mix) {Mix Dough};
 %   \node [idef0 box={number=2}] (bake) at (4,-1.5) {Bake Loaves};
-%   \coordinate [idef0 junction=east] (bakers) at (-1,-3);
+%   \coordinate [idef0 fork=east] (bakers) at (-1,-3);
 %   \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
 %   \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
 %   \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
@@ -489,7 +528,7 @@
     end~is~treated~as~a~free~point.
   }
 \msg_new:nnnn { tikz-idef0 } { junction-direction }
-  { Unknown~direction~'#1'~for~an~idef0~junction. }
+  { Unknown~direction~'#1'~for~an~idef0~fork~or~join. }
   {
     The~direction~of~a~junction~is~the~direction~in~which~its~trunk~
     flows:~east,~west,~north~or~south.~'east'~is~used.
@@ -1556,7 +1595,7 @@
 %   arrows join (rule R027, IEEE 1320.1 \S5.2, \S6.2).
 %   \cs{g_@@_junctions_prop} maps its name to the
 %   direction in which its trunk flows; \cs{g_@@_junction_roles_prop}
-%   to |branch| or |join|; \cs{g_@@_junction_count_prop} counts the routes
+%   to |fork| or |join|; \cs{g_@@_junction_count_prop} counts the routes
 %   that start or end there.
 %    \begin{macrocode}
 \prop_new:N \g_@@_junctions_prop
@@ -1567,7 +1606,7 @@
 %
 % \begin{macro}{\@@_register_junction:nn}
 %   Called after the coordinate is made, with the direction and the role
-%   (|branch| for \texttt{idef0 junction}, |join| for
+%   (|fork| for \texttt{idef0 fork}, |join| for
 %   \texttt{idef0 join}).
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_register_junction:nn #1#2
@@ -2374,13 +2413,13 @@
               { \l_@@_xs_dim } { \l_@@_ys_dim }
               { \l_@@_start_index_tl }
               {
-                \str_if_eq:VnT \l_@@_junction_role_tl { branch } { - }
+                \str_if_eq:VnT \l_@@_junction_role_tl { fork } { - }
                 \l_@@_tmp_dim
               }
           }
       }
       {
-        \str_if_eq:VnT \l_@@_junction_role_tl { branch }
+        \str_if_eq:VnT \l_@@_junction_role_tl { fork }
           {
             \bool_set_true:N \l_@@_route_moveto_bool
             \bool_set_true:N \l_@@_route_free_first_bool
@@ -2419,7 +2458,7 @@
               { \l_@@_xe_dim } { \l_@@_ye_dim }
               { \l_@@_end_index_tl }
               {
-                \str_if_eq:VnT \l_@@_junction_role_tl { branch } { - }
+                \str_if_eq:VnT \l_@@_junction_role_tl { fork } { - }
                 \l_@@_tmp_dim
               }
           }
@@ -2955,13 +2994,13 @@
           }
       } ,
     idef0~route/.default = { } ,
-    idef0~junction/.style =
+    idef0~fork/.style =
       {
         shape = coordinate ,
         append~after~command =
-          { \pgfextra { \@@_register_junction:nn {#1} { branch } } }
+          { \pgfextra { \@@_register_junction:nn {#1} { fork } } }
       } ,
-    idef0~junction/.default = { east } ,
+    idef0~fork/.default = { east } ,
     idef0~join/.style =
       {
         shape = coordinate ,

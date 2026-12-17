@@ -75,7 +75,7 @@
 % junction (at x = 51.91 for a junction at 56.91) and turn with an arc
 % tangent to the trunk; at a join they end one radius after it.
 \TEST{Branch and join: arcs tangent to the trunk}{
-  \PICTURE{\coordinate [idef0 junction=east] (j) at (2cm,0);
+  \PICTURE{\coordinate [idef0 fork=east] (j) at (2cm,0);
     \draw [idef0 arrow] (0,0) to [idef0 route] (j);
     \loggingtrue
     \draw [idef0 arrow] (j) to [idef0 route] (4cm,1cm);

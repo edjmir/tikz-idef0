@@ -74,7 +74,7 @@ Package tikz-idef0 Warning: An arrow at junction 'x' runs against the direction 
 idef0 trace: route straight: (113.81, 0) (56.91, 0) 
 idef0 trace: route z: (51.91, 0) (56.91, 0) (56.91, 28.45) (113.81, 28.45) 
 idef0 trace: route z: (51.91, 0) (56.91, 0) (56.91, -28.45) (113.81, -28.45) 
-! Package tikz-idef0 Error: Unknown direction 'up' for an idef0 junction.
+! Package tikz-idef0 Error: Unknown direction 'up' for an idef0 fork or join.
 For immediate help type H <return>.
  ...                                              
 l. ...}

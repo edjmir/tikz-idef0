@@ -32,7 +32,7 @@ of the boundary arrows.
   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.control 1);
   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (bake.input 1);
   % One output to two arrows: a branch point (3b).
-  \coordinate [idef0 junction=east] (loaves) at (6.6,-2.2);
+  \coordinate [idef0 fork=east] (loaves) at (6.6,-2.2);
   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (loaves);
   \draw [idef0 arrow] (loaves) to [idef0 route] (pack.input 1);
   \draw [idef0 arrow] (loaves) to [idef0 route] (pack.control 1);
@@ -134,14 +134,14 @@ arrowhead.
   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.input 1);
   \draw [idef0 arrow] (pack.output 1) to [idef0 route] (11.5,-4.4);
   % The trunk flows east under the boxes.
-  \coordinate [idef0 junction=east] (bakers) at (-1,-6);
+  \coordinate [idef0 fork=east] (bakers) at (-1,-6);
   \draw [idef0 arrow] (-2.5,-6) node [left, font=\small] {Bakers}
     to [idef0 route] (bakers);
   \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
   \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
   \draw [idef0 arrow] (bakers) to [idef0 route] (pack.mechanism 1);
   % A T: both branches turn.
-  \coordinate [idef0 junction=south] (recipe) at (2.3,1.6);
+  \coordinate [idef0 fork=south] (recipe) at (2.3,1.6);
   \draw [idef0 arrow] (2.3,2.4) node [above, font=\small] {Recipe}
     to [idef0 route] (recipe);
   \draw [idef0 arrow] (recipe) to [idef0 route] (mix.control 1);
