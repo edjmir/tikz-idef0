@@ -55,6 +55,32 @@
     \node [idef0 box={place=free}] (f) at (6cm,1cm) {};
   \end{idef0diagram}}
 }
+\TEST{A free box inserted between two others: rerun}{
+  % The last run saw two free boxes, Clean (free 1) at the lower left and
+  % Order (free 2) at the upper right: numbers 3 and 4 after a staircase
+  % of two. Now Weigh is written between them, at the right: it becomes
+  % free 2 and Order free 3. This run numbers the boxes with the old,
+  % now wrong, order (Weigh 3, Clean 4; Order has no saved key, so 5),
+  % writes the new order and asks for a rerun. With that order (diagram
+  % A8, the next run) Weigh is 3, Order 4 and Clean 5, and there is no
+  % rerun.
+  \SAVED{A7}{70pt}{40pt}{70pt}{40pt}{2}{free 2,free 1}
+  \setbox0\hbox{\begin{idef0diagram}[number=A7][idef0={trace}]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    \node [idef0 box={place=free}] (clean) at (0,-4cm) {};
+    \node [idef0 box={place=free}] (weigh) at (6cm,-2cm) {};
+    \node [idef0 box={place=free}] (order) at (6cm,1cm) {};
+  \end{idef0diagram}}
+  \SAVED{A8}{70pt}{40pt}{70pt}{40pt}{2}{free 2,free 3,free 1}
+  \setbox0\hbox{\begin{idef0diagram}[number=A8][idef0={trace}]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    \node [idef0 box={place=free}] (clean) at (0,-4cm) {};
+    \node [idef0 box={place=free}] (weigh) at (6cm,-2cm) {};
+    \node [idef0 box={place=free}] (order) at (6cm,1cm) {};
+  \end{idef0diagram}}
+}
 \TEST{Explicit numbers, scaled picture, box moved with at}{
   \SAVED{A4}{70pt}{40pt}{70pt}{40pt}{2}{}
   \setbox0\hbox{\begin{idef0diagram}[number=A4][scale=0.5, idef0={trace}]

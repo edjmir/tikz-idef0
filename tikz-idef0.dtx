@@ -658,8 +658,9 @@
 % \end{description}
 %
 % \begin{verbatim}
-% \begin{idef0diagram}[number=A1, step y=0.6cm]
-%   \node [idef0 box={outputs=2}] (mix) {Mix Dough by Hand};
+% \begin{idef0diagram}[number=A1, step y=0.75cm]
+%   \node [idef0 box={outputs=2, output 1 at=0.25, output 2 at=0.7}]
+%     (mix) {Mix Dough by Hand};
 %   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
 %   \node [idef0 box] (proof) {Proof Loaves};
 %   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
@@ -668,8 +669,9 @@
 % \end{idef0diagram}
 % \end{verbatim}
 % \begin{center}
-% \begin{idef0diagram}[number=A1, step y=0.6cm]
-%   \node [idef0 box={outputs=2}] (mix) {Mix Dough by Hand};
+% \begin{idef0diagram}[number=A1, step y=0.75cm]
+%   \node [idef0 box={outputs=2, output 1 at=0.25, output 2 at=0.7}]
+%     (mix) {Mix Dough by Hand};
 %   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
 %   \node [idef0 box] (proof) {Proof Loaves};
 %   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
