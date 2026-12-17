@@ -269,8 +269,9 @@ todas estas reglas son de estilo.
 - Diagramas de contexto opcionales A-1…A-9 (R114–R116); bloque de IDs R120–R139 reservado.
 
 **Fuera (v1.x o nunca)**
-- Páginas de texto y glosario (R004, R005): se escriben con LaTeX normal. El manual muestra
-  cómo ponerlas en la hoja de diagrama.
+- Páginas de texto y glosario (R004, R005): se escriben con LaTeX normal. En la v1.0 la
+  llave `page type` de la hoja solo admite `diagram` y `feo`; `text` y `glossary` (hoja con
+  letra T o G) quedan para la v1.1 (decisión del 2026-12-17, Fase 4).
 - Árbol e índice de nodos (R107), convención "to all" (R155) y otros tipos de página (R007).
 - Ruteo que esquiva cajas automáticamente (R025): el usuario indica el recorrido y el paquete
   pone las esquinas.
