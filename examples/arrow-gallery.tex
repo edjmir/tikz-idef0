@@ -278,7 +278,7 @@ arrowhead in the middle (rule R156, \verb|idef0 mid tip|).
 \begin{center}
 \begin{tikzpicture}[idef0={crossing warnings=false}]
   \node [idef0 box={number=1}] (mix) {Mix};
-  \node [idef0 box={number=2}] (bake) at (4.6,-2) {Bake};
+  \node [idef0 box={number=2}] (bake) at (5.4,-2) {Bake};
   \draw [idef0 arrow] (mix.output 1) to [idef0 route={x=3.3cm}]
     (bake.input 1);
   \draw [idef0 arrow, idef0 mid tip] (2.2,1.2) to [idef0 route]
@@ -286,7 +286,7 @@ arrowhead in the middle (rule R156, \verb|idef0 mid tip|).
 \end{tikzpicture}\qquad
 \begin{tikzpicture}[idef0={crossings=gap, crossing warnings=false}]
   \node [idef0 box={number=1}] (mix) {Mix};
-  \node [idef0 box={number=2}] (bake) at (4.6,-2) {Bake};
+  \node [idef0 box={number=2}] (bake) at (5.4,-2) {Bake};
   \draw [idef0 arrow] (mix.output 1) to [idef0 route={x=3.3cm}]
     (bake.input 1);
   \draw [idef0 arrow, idef0 mid tip] (2.2,1.2) to [idef0 route]

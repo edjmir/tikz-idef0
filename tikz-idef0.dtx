@@ -761,6 +761,13 @@
     almost~aligned,~consider~aligning~the~anchors~with~the~key~'at'~
     of~the~box.
   }
+\msg_new:nnn { tikz-idef0 } { route-short-end }
+  {
+    The~last~segment~of~the~arrow~#1~is~only~#2pt~long,~less~than~
+    its~arrowhead~and~0.2em~(#3pt):~the~arrowhead~hides~the~bend.~
+    Move~the~segment~before~it~with~the~route~keys~'x'~or~'y',~or~
+    move~the~box.
+  }
 \msg_new:nnn { tikz-idef0 } { diagonal-segment }
   {
     An~idef0~arrow~has~a~diagonal~segment~from~#1~to~#2.~Arrows~are~
@@ -2797,7 +2804,9 @@
 %   a squiggle (rule R041). The piece of a branch that lies on the trunk,
 %   before or after a junction, has no limit, and a route that ends at a
 %   junction has no arrowhead. This is not an error: only a note goes to the
-%   log file. Lengths are compared on the page, that is, after the scale of
+%   log file. But when the last segment of a route with bends is shorter
+%   than its arrowhead plus 0.2em, the arrowhead hides the bend and the
+%   arrow seems to hit the box from the side: that gives a warning. Lengths are compared on the page, that is, after the scale of
 %   the picture. A design choice, not normative.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_route_radius:
@@ -2844,6 +2853,14 @@
       {
         \dim_sub:Nn \l_tmpa_dim
           { \c_@@_tip_length_factor_int \l_@@_arrow_line_width_dim }
+        \bool_lazy_or:nnF
+          { \l_@@_route_free_last_bool }
+          { \str_if_eq_p:Vn \l_@@_end_side_tl { free } }
+          {
+            \@@_set_length:Nn \l_tmpb_dim { 0.2em }
+            \dim_compare:nNnT { \l_tmpa_dim } < { \l_tmpb_dim }
+              { \@@_short_end:n { \l_tmpa_dim } }
+          }
       }
     \bool_lazy_or:nnT
       {
@@ -2866,6 +2883,34 @@
       {
         \dim_max:nn { 0pt }
           { \dim_min:nn { \l_@@_max_radius_dim } { \l_tmpa_dim } }
+      }
+  }
+%    \end{macrocode}
+% The warning about a short last segment; |#1| is its length without the
+% arrowhead.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_short_end:n #1
+  {
+    \msg_warning:nneee { tikz-idef0 } { route-short-end }
+      {
+        to~
+        \@@_end_desc:VVVNN \l_@@_end_box_tl \l_@@_end_side_tl
+          \l_@@_end_index_tl \l_@@_xe_dim \l_@@_ye_dim
+      }
+      {
+        \@@_pt:n
+          {
+            #1 + \c_@@_tip_length_factor_int
+              \l_@@_arrow_line_width_dim
+          }
+      }
+      {
+        \@@_pt:n
+          {
+            \l_tmpb_dim
+            + \c_@@_tip_length_factor_int
+              \l_@@_arrow_line_width_dim
+          }
       }
   }
 %    \end{macrocode}
