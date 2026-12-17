@@ -1,0 +1,33 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R022 (FIPS 183 §3.2.1.3): arrows are drawn with a solid line. A dash
+% pattern given by the user, before or after 'idef0 arrow', does not reach
+% the stroke: the test logs the dash patterns sent to the driver.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newif\iflogging
+\let\origsetdash\pgfsys@setdash
+\def\pgfsys@setdash#1#2{\iflogging\TYPE{setdash {#1}{#2}}\fi\origsetdash{#1}{#2}}
+\let\origstroke\pgfsys@stroke
+\def\pgfsys@stroke{\iflogging\TYPE{stroke}\fi\origstroke}
+\makeatother
+\START
+\TEST{dashed after idef0 arrow}{
+  \PICTURE{\loggingtrue\draw [idef0 arrow, dashed] (0,0) -- (1cm,0);}
+}
+\TEST{dotted before idef0 arrow}{
+  \PICTURE{\loggingtrue\draw [dotted, idef0 arrow] (0,0) -- (1cm,0);}
+}
+\TEST{dash pattern for every path}{
+  \PICTURE{\tikzset{every path/.style={dash pattern=on 2pt off 1pt}}
+    \loggingtrue\draw [idef0 arrow] (0,0) -- (1cm,0);}
+}
+\TEST{The keys work again after the arrow}{
+  \PICTURE{\draw [idef0 arrow] (0,0) -- (1cm,0);
+    \loggingtrue\draw [dashed] (0,0) -- (1cm,0);}
+}
+\END

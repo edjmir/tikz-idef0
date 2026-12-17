@@ -1,0 +1,49 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R064 (IEEE 1320.1 §9.2): a loopback towards a control goes up and
+% over the boxes; towards an input or a mechanism, down and under. Several
+% loopbacks need their own 'loop clearance'; two loopbacks that run along
+% the same line give a warning.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Up and over towards a control}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1, controls=2}] (a) {};
+    \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
+    \draw [idef0 arrow] (b.output 1) to [idef0 route] (a.control 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={loop clearance=3em}]
+      (a.control 2);}
+}
+\TEST{Down and under towards an input and a mechanism}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2, inputs=2, outputs=3}] (b) at (4cm,-2cm) {};
+    \draw [idef0 arrow] (b.output 1) to [idef0 route] (a.input 1);
+    \draw [idef0 arrow] (b.output 2) to [idef0 route={loop clearance=3em}]
+      (a.mechanism 1);
+    \draw [idef0 arrow] (b.output 3) to [idef0 route={y=-5cm, loop clearance=4.5em}]
+      (b.input 2);}
+}
+\TEST{Two loopbacks with the same clearance: warning}{
+  \PICTURE{\node [idef0 box={number=1, controls=2}] (a) {};
+    \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};
+    \draw [idef0 arrow] (b.output 1) to [idef0 route] (a.control 1);
+    \draw [idef0 arrow] (b.output 2) to [idef0 route] (a.control 2);}
+}
+\TEST{Two loopbacks with their own clearance: no warning}{
+  \PICTURE{\node [idef0 box={number=1, controls=2}] (a) {};
+    \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};
+    \draw [idef0 arrow] (b.output 1) to [idef0 route] (a.control 1);
+    \draw [idef0 arrow] (b.output 2) to [idef0 route={loop clearance=3em}]
+      (a.control 2);}
+}
+\TEST{The same loopbacks in another picture: no warning}{
+  \PICTURE{\node [idef0 box={number=1, controls=2}] (a) {};
+    \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};
+    \draw [idef0 arrow] (b.output 1) to [idef0 route] (a.control 1);}
+}
+\END

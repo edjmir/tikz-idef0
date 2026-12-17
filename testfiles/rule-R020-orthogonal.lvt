@@ -1,0 +1,29 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R020 (IEEE 1320.1 §5.2): arrows are made of horizontal and vertical
+% segments. Routes are orthogonal by construction; an arrow drawn by hand
+% with a diagonal segment or a curve that is not a 90-degree bend gives a
+% warning, once per arrow.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Orthogonal arrows: no warning}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
+    \draw [idef0 arrow] (a.output 1) -| ++(1cm,-1cm) |- (b.input 1);
+    \draw [idef0 arrow] (b.output 1) to [idef0 route] (a.control 1);}
+}
+\TEST{Diagonal segment}{
+  \PICTURE{\draw [idef0 arrow] (0,0) -- (1cm,0) -- (2cm,1cm);}
+}
+\TEST{Curve that is not a bend}{
+  \PICTURE{\draw [idef0 arrow] (0,0) to [out=0, in=180] (2cm,1cm);}
+}
+\TEST{Two diagonal segments: one warning}{
+  \PICTURE{\draw [idef0 arrow] (0,0) -- (1cm,1cm) -- (2cm,0);}
+}
+\END

@@ -1,0 +1,62 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Routes chosen from the sides of the ends (Phase 3a). The trace gives the
+% kind of route and its points. Boxes have no text, so their size does not
+% depend on the fonts.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{output to input}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2, inputs=2}] (b) at (5cm,-2cm) {};
+    \node [idef0 box={number=3}] (c) at (5cm,0) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={x=3cm}] (b.input 2);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={x={(2cm,0)}}] (b.input 2);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (c.input 1);
+    % Vertical leg at the target: the repeated point is dropped.
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={x={(b.input 1)}}]
+      (b.input 1);}
+}
+\TEST{output to control and mechanism}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (4cm,-3cm) {};
+    \node [idef0 box={number=3}] (c) at (4cm,3cm) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.control 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (c.control 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (c.mechanism 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.mechanism 1);
+    \draw [idef0 arrow] (a.output 1)
+      to [idef0 route={x=2cm, y=-5cm}] (b.mechanism 1);}
+}
+\TEST{Free ends}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \draw [idef0 arrow] (-3cm,0) to [idef0 route] (a.input 1);
+    \draw [idef0 arrow] (-3cm,1cm) to [idef0 route] (a.input 1);
+    \draw [idef0 arrow] (0,2cm) to [idef0 route] (a.control 1);
+    \draw [idef0 arrow] (-1cm,2cm) to [idef0 route={y=1.5cm}] (a.control 1);
+    \draw [idef0 arrow] (1cm,-2cm) to [idef0 route] (a.mechanism 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (3cm,-1cm);
+    \draw [idef0 arrow] (3cm,3cm) to [idef0 route] (4cm,4cm);}
+}
+\TEST{Box inside a shifted scope}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \begin{scope}[shift={(2cm,1cm)}]
+      \node [idef0 box={number=1}] (a) {};
+      \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
+      \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
+    \end{scope}}
+}
+\TEST{A key that does nothing on the route}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,0) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={x=1cm, y=1cm}]
+      (b.input 1);}
+}
+\END

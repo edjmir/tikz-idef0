@@ -1,0 +1,36 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R023 (FIPS 183 §3.2.1.3) and R028 (IEEE 1320.1 §5.2): an arrow ends
+% in one arrowhead, at its end only, and the arrowhead touches the border
+% of the box without entering it. The test logs the arrow tips that PGF
+% draws (start or end) and the strokes, and compares the bounding box of a
+% lone arrow with its end point: the tip of the arrowhead is exactly
+% there. The anchors of a box lie on the outer edge of its border (see
+% box-bbox).
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newif\iflogging
+\let\origdrawarrow\pgf@arrow@draw@arrow
+\def\pgf@arrow@draw@arrow#1#2{\iflogging\TYPE{tip: \string#1}\fi
+  \origdrawarrow{#1}{#2}}
+\let\origstroke\pgfsys@stroke
+\def\pgfsys@stroke{\iflogging\TYPE{stroke}\fi\origstroke}
+\makeatother
+\START
+\TEST{One arrowhead, at the end}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
+    \loggingtrue
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);}
+}
+\TEST{The tip of the arrowhead is the end point}{
+  \PICTURE{\draw [idef0 arrow] (0,0) -- (2cm,0);
+    \SHOWANCHORS{current bounding box}{east}}
+  \PICTURE{\draw [idef0 arrow] (0,0) -- (0,-2cm);
+    \SHOWANCHORS{current bounding box}{south}}
+}
+\END

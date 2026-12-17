@@ -1,0 +1,28 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R030 (IEEE 1320.1 §5.4): an arrow leaves a box only by an output and
+% enters it only by an input, a control or a mechanism; the call arrow is
+% drawn by the box. A route with a wrong end gives an error and treats
+% that end as a free point. (The full check of R030, also for arrows drawn
+% by hand, comes with the rule checks of Phase 5.)
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Wrong starts}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1, call={A2}}] (a) {};
+    \draw [idef0 arrow] (a.input 1) to [idef0 route] (-3cm,0);
+    \draw [idef0 arrow] (a.control 1) to [idef0 route] (0,3cm);
+    \draw [idef0 arrow] (a.mechanism 1) to [idef0 route] (0,-3cm);
+    \draw [idef0 arrow] (a.call) to [idef0 route] (1cm,-3cm);}
+}
+\TEST{Wrong ends}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1, call={A2}}] (a) {};
+    \draw [idef0 arrow] (3cm,0) to [idef0 route] (a.output 1);
+    \draw [idef0 arrow] (3cm,-3cm) to [idef0 route] (a.call);}
+}
+\END

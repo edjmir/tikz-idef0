@@ -1,0 +1,54 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Wrong starts
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=yes, corner=none
+idef0 trace: call references: A2
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: An arrow cannot start at anchor 'input 1' of box 'a'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An arrow leaves a box only by an output, on its right side (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn by the box itself (key 'call'). The start is treated as a free point.
+idef0 trace: route straight: (-35.4, 0) (-85.36, 0) 
+! Package tikz-idef0 Error: An arrow cannot start at anchor 'control 1' of box 'a'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An arrow leaves a box only by an output, on its right side (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn by the box itself (key 'call'). The start is treated as a free point.
+idef0 trace: route straight: (0, 20.4) (0, 85.36) 
+! Package tikz-idef0 Error: An arrow cannot start at anchor 'mechanism 1' of box 'a'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An arrow leaves a box only by an output, on its right side (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn by the box itself (key 'call'). The start is treated as a free point.
+Package tikz-idef0 Info: The bends of a route were drawn with radius 1.1pt instead of 5pt, because one of its segments is too short.
+idef0 trace: route z: (-11.8, -20.4) (-5.9, -20.4) (-5.9, -85.36) (0, -85.36) 
+! Package tikz-idef0 Error: An arrow cannot start at anchor 'call' of box 'a'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An arrow leaves a box only by an output, on its right side (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn by the box itself (key 'call'). The start is treated as a free point.
+Package tikz-idef0 Info: The bends of a route were drawn with radius 3.53pt instead of 5pt, because one of its segments is too short.
+idef0 trace: route z: (11.8, -20.4) (20.13, -20.4) (20.13, -85.36) (28.45, -85.36) 
+============================================================
+============================================================
+TEST 2: Wrong ends
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=yes, corner=none
+idef0 trace: call references: A2
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: An arrow cannot end at anchor 'output 1' of box 'a'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An arrow enters a box only by an input (left side), a control (top) or a mechanism (bottom) (rule R030, IEEE 1320.1 section 5.4). The end is treated as a free point.
+idef0 trace: route straight: (85.36, 0) (35.4, 0) 
+! Package tikz-idef0 Error: An arrow cannot end at anchor 'call' of box 'a'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An arrow enters a box only by an input (left side), a control (top) or a mechanism (bottom) (rule R030, IEEE 1320.1 section 5.4). The end is treated as a free point.
+idef0 trace: route z: (85.36, -85.36) (48.58, -85.36) (48.58, -20.4) (11.8, -20.4) 
+============================================================

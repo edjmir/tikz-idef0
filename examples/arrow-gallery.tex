@@ -1,0 +1,115 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Gallery of arrows (Phase 3a): routes, bends, arrowheads and loopbacks.
+% The model (a bakery) is our own example.
+\documentclass{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{tikz-idef0}
+
+% Each section of the gallery is kept on one page: its title together with
+% its drawing.
+\newenvironment{gallerysection}[1]
+  {\par\noindent\begin{minipage}{\linewidth}\section*{#1}}
+  {\end{minipage}\par\bigskip}
+
+\begin{document}
+
+\begin{gallerysection}{1. Routes between boxes in a staircase}
+Every arrow is \verb|to [idef0 route]|: no coordinates except the free ends
+of the boundary arrows.
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1, inputs=2, outputs=2}] (mix) {Mix Dough};
+  \node [idef0 box={number=2, controls=2}] (bake) at (4.5,-2.2) {Bake Loaves};
+  \node [idef0 box={number=3, inputs=1}] (pack) at (9,-4.4) {Pack Bread};
+  % Boundary arrows: the free end is placed relative to the anchor.
+  \draw [idef0 arrow] (mix.input 1) ++(-1.5,0) to [idef0 route] (mix.input 1);
+  \draw [idef0 arrow] (mix.input 2) ++(-1.5,0) to [idef0 route] (mix.input 2);
+  \draw [idef0 arrow] (mix.control 1) ++(0,1) to [idef0 route] (mix.control 1);
+  \draw [idef0 arrow] (bake.control 2) ++(0,2.8)
+    to [idef0 route] (bake.control 2);
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.control 1);
+  \draw [idef0 arrow] (mix.output 2) to [idef0 route] (bake.input 1);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.input 1);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.control 1);
+  \draw [idef0 arrow] (pack.output 1) to [idef0 route] (11.5,-4.4);
+  % A free end that is not aligned: a vertical z route.
+  \draw [idef0 arrow] (2.5,-4.6) to [idef0 route] (bake.mechanism 1);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{2. Two loopbacks over the same box}
+Both arrows go back to the controls of box 1, up and over (rule R064). The
+second one needs its own \verb|loop clearance|; with the same clearance
+the package warns that they overlap.
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1, controls=2}] (mix) {Mix Dough};
+  \node [idef0 box={number=2, outputs=2}] (bake) at (4.5,-2.2) {Bake Loaves};
+  \node [idef0 box={number=3}] (pack) at (9,-4.4) {Pack Bread};
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.input 1);
+  \draw [idef0 arrow] (bake.output 2) to [idef0 route] (mix.control 2);
+  \draw [idef0 arrow] (pack.output 1)
+    to [idef0 route={loop clearance=3em}] (mix.control 1);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{3. Loopbacks down and under}
+Back to an input and to a mechanism: down and under (rule R064).
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1, inputs=2}] (mix) {Mix Dough};
+  \node [idef0 box={number=2, outputs=2}] (bake) at (4.5,-2.2) {Bake Loaves};
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (mix.input 2);
+  \draw [idef0 arrow] (bake.output 2)
+    to [idef0 route={loop clearance=3em}] (mix.mechanism 1);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{4. Over and under a box to the right}
+When the control of the target is higher than the output, the route goes
+over the target; when its mechanism is lower, under it.
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1, outputs=2}] (a) {Weigh Flour};
+  \node [idef0 box={number=2}] (b) at (5,1.5) {Sift Flour};
+  \node [idef0 box={number=3}] (c) at (5,-2) {Store Flour};
+  \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.control 1);
+  \draw [idef0 arrow] (a.output 2) to [idef0 route] (c.mechanism 1);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{5. Short segments: smaller bends}
+The boxes are close, so the radius of the bends is reduced (a note goes to
+the log file).
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1}] (a) {Knead Dough};
+  \node [idef0 box={number=2}] (b) at (3,-0.3) {Shape Loaves};
+  \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{6. Arrows drawn by hand}
+With \verb+-|+ and \verb+|-+, and with \verb|dashed, sharp corners| given by
+the user: the arrow stays solid with rounded bends.
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1}] (a) {Proof Dough};
+  \node [idef0 box={number=2}] (b) at (5,-2) {Bake Loaves};
+  \draw [idef0 arrow] (a.output 1) -| ++(1,-1) |- (b.input 1);
+  \draw [idef0 arrow, dashed, sharp corners] (2,-3.6)
+    node [left, font=\small] {hand-drawn} -| (b.mechanism 1);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\end{document}

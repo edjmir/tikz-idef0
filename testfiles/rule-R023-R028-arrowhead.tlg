@@ -1,0 +1,14 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: One arrowhead, at the end
+============================================================
+stroke
+tip: \pgf@end@tip@sequence
+============================================================
+============================================================
+TEST 2: The tip of the arrowhead is the end point
+============================================================
+current bounding box.east = (57.21, 0)
+current bounding box.south = (0, -57.21)
+============================================================

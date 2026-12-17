@@ -1,0 +1,51 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R021 (IEEE 1320.1 §5.2): every bend of an arrow is a 90-degree arc.
+% The test logs the curves sent to the driver, with the point where each
+% starts and ends: an arc of radius r starts r before the corner and ends
+% r after it. 'sharp corners' given by the user has no effect; the radius
+% is the global key 'corner radius'; when a segment is too short the
+% radius is reduced and a note (Info) goes to the log.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\ExplSyntaxOn
+% Coordinates are rounded to 0.01pt, as in every other test.
+\cs_new:Npn \R #1 { \fp_eval:n { round ( \dim_to_fp:n {#1} , 2 ) } }
+\ExplSyntaxOff
+\newif\iflogging
+\let\origmoveto\pgfsys@moveto
+\def\pgfsys@moveto#1#2{\edef\lastpt{\R{#1}, \R{#2}}\origmoveto{#1}{#2}}
+\let\origlineto\pgfsys@lineto
+\def\pgfsys@lineto#1#2{\edef\lastpt{\R{#1}, \R{#2}}\origlineto{#1}{#2}}
+\let\origcurveto\pgfsys@curveto
+\def\pgfsys@curveto#1#2#3#4#5#6{%
+  \iflogging\TYPE{arc from (\lastpt) to (\R{#5}, \R{#6})}\fi
+  \edef\lastpt{\R{#5}, \R{#6}}\origcurveto{#1}{#2}{#3}{#4}{#5}{#6}}
+\makeatother
+\START
+\TEST{Bends of a route, radius 0.5em}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
+    \loggingtrue
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);}
+}
+\TEST{sharp corners from the user is ignored}{
+  \PICTURE{\loggingtrue
+    \draw [idef0 arrow, sharp corners] (0,0) -| (2cm,-2cm);
+    \draw [sharp corners, idef0 arrow] (0,0) -| (2cm,-2cm);}
+}
+\TEST{Global corner radius}{
+  \PICTURE{\tikzset{idef0={corner radius=10pt}}\loggingtrue
+    \draw [idef0 arrow] (0,0) -| (2cm,-2cm);}
+}
+\TEST{Short segment: smaller radius and a note in the log}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (3cm,-0.2cm) {};
+    \loggingtrue
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);}
+}
+\END
