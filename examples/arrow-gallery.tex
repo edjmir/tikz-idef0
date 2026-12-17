@@ -50,8 +50,10 @@ the package warns that they overlap.
   \node [idef0 box={number=2, outputs=2}] (bake) at (4.5,-2.2) {Bake Loaves};
   \node [idef0 box={number=3}] (pack) at (9,-4.4) {Pack Bread};
   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
-  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.input 1);
-  \draw [idef0 arrow] (bake.output 2) to [idef0 route] (mix.control 2);
+  % The higher output takes the loopback that goes up; the lower one, the
+  % arrow that goes down: no crossing.
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (mix.control 2);
+  \draw [idef0 arrow] (bake.output 2) to [idef0 route] (pack.input 1);
   \draw [idef0 arrow] (pack.output 1)
     to [idef0 route={loop clearance=3em}] (mix.control 1);
 \end{tikzpicture}

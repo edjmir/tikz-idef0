@@ -261,8 +261,11 @@
 %   \item up and over: the lower output takes the larger clearance and
 %     goes to the control farther left.
 % \end{itemize}
-% The package does not choose the clearances: it cannot know which
-% loopbacks belong together.
+% Among the outputs of one box, the higher output carries the loopback
+% that goes up; the lower one, the arrow that goes down or continues
+% forward. The package does not choose the clearances nor reorder the
+% outputs: it cannot know which loopbacks belong together, and the order
+% of the outputs is part of the model (their ICOM codes).
 %
 % When a segment is too short for its bends, the radius of the whole route
 % is reduced so that at least half of every segment stays straight (a
