@@ -1,0 +1,72 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Uniform box size in a diagram (Phase 4a; design choice, not normative).
+% Inside idef0diagram the boxes with 'size=uniform' (the default) take
+% the size of the largest of them, saved in the .aux file by the previous
+% run; the first run uses the natural sizes and asks for a rerun, and so
+% does a run whose saved values differ from the new ones. 'natural' and a
+% fixed size {w}{h} are also available. A box outside a diagram keeps its
+% natural size. Here the .aux data of a previous run is given by hand.
+% The largest box has a name of three lines, so the sizes depend on the
+% fonts: one .tlg per engine.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newcommand\SAVED[7]{\csname idefz@diagram\endcsname{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
+\makeatother
+\newcommand\BOXES{%
+  \node [idef0 box={place=free}] (a) at (0,0) {Mix};
+  \node [idef0 box={place=free}] (b) at (4cm,0)
+    {Bake Loaves in the Big Oven Today};
+  \node [idef0 box={place=free, size=natural}] (c) at (8cm,0) {Pack};
+  \node [idef0 box={place=free, size={10em}{3em}}] (d) at (12cm,0) {Sell};
+  \SHOWANCHORS{a}{north east}\SHOWANCHORS{b}{north east}%
+  \SHOWANCHORS{c}{north east}\SHOWANCHORS{d}{north east}}
+\START
+\TEST{First run: natural sizes and a rerun}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A1][idef0={trace}]
+    \BOXES
+  \end{idef0diagram}}
+}
+\TEST{Saved size from the last run is used}{
+  \SAVED{A2}{90pt}{60pt}{}{}{0}{}
+  \setbox0\hbox{\begin{idef0diagram}[number=A2][idef0={trace}]
+    \node [idef0 box={place=free}] (a) {};
+    \node [idef0 box={place=free, size=natural}] (b) at (5cm,0) {};
+    \SHOWANCHORS{a}{north east}\SHOWANCHORS{b}{north east}
+  \end{idef0diagram}}
+}
+\TEST{Saved values equal to the new ones: no rerun}{
+  \SAVED{A7}{70pt}{40pt}{70pt}{40pt}{2}{}
+  \setbox0\hbox{\begin{idef0diagram}[number=A7]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+  \end{idef0diagram}}
+}
+\TEST{Saved values of another diagram are not used}{
+  \SAVED{A3}{90pt}{90pt}{}{}{0}{}
+  \setbox0\hbox{\begin{idef0diagram}[number=A4]
+    \node [idef0 box={place=free}] (a) {Mix};
+    \SHOWANCHORS{a}{north east}
+  \end{idef0diagram}}
+}
+\TEST{box size=natural for the whole diagram}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A5, box size=natural]
+    \BOXES
+  \end{idef0diagram}}
+}
+\TEST{Outside a diagram: natural size}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {Mix};
+    \SHOWANCHORS{a}{north east}}
+}
+\TEST{Errors and duplicate numbers}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A6]
+    \node [idef0 box={place=free, size=big}] (a) {Mix};
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A6]
+  \end{idef0diagram}}
+}
+\END

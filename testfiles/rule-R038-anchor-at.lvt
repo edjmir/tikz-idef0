@@ -1,0 +1,64 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R038 (IEEE 1320.1 §9.3.2) and the key '<side> <k> at' (Phase 4a).
+% An anchor moves along its side to a fraction of the side (counted from
+% top to bottom for inputs and outputs, from left to right for controls
+% and mechanisms), or to the height (or abscissa) of a point, so that an
+% arrow between two boxes can be straight. Warnings: a point beyond the
+% side (the anchor stays 1em from the corner), anchors in the wrong order
+% (R038), anchors closer than 1em (R151). Errors: no such arrow, invalid
+% value. A box with no 'at' is not checked. Boxes have no text.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Fractions}{
+  \PICTURE{\node [idef0 box={number=1, inputs=2, controls=2,
+      input 1 at=0.25, control 2 at=.9}] (a) {};
+    \SHOWANCHORS{a}{input 1,input 2,control 1,control 2,north west,
+      south west,north east}}
+}
+\TEST{Aligned with a point: a straight arrow; anchor of the node}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1, outputs=2}] (a) {};
+    \node [idef0 box={number=2, input 1 at=(a.output 2)}] (b)
+      at (4cm,-0.6cm) {};
+    \SHOWANCHORS{a}{output 2}\SHOWANCHORS{b}{input 1}
+    \draw [idef0 arrow] (a.output 2) to [idef0 route] (b.input 1);
+    \node [idef0 box={number=3, mechanism 1 at={(1cm,-4cm)}}] (c)
+      at (0,-3cm) {};
+    \SHOWANCHORS{c}{mechanism 1}
+    \node [idef0 box={number=4, input 1 at=(a.output 1)}, anchor=north west]
+      (d) at (5cm,1cm) {Bake};
+    \SHOWANCHORS{d}{input 1}}
+}
+\TEST{Scaled picture}{
+  \PICTURE{\begin{scope}[scale=0.5]
+    \node [idef0 box={number=1, outputs=2}] (a) {};
+    \node [idef0 box={number=2, input 1 at=(a.output 2)}] (b)
+      at (8cm,-1.2cm) {};
+    \SHOWANCHORS{a}{output 2}\SHOWANCHORS{b}{input 1}
+    \end{scope}}
+}
+\TEST{Point beyond the side: clamped}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2, input 1 at=(a.output 1)}] (b)
+      at (4cm,-3cm) {};
+    \SHOWANCHORS{b}{input 1,north west}}
+}
+\TEST{Wrong order (R038) and anchors too close}{
+  \PICTURE{\node [idef0 box={number=1, inputs=2, input 1 at=0.8,
+      input 2 at=0.2}] (a) {};
+    \node [idef0 box={number=2, outputs=2, output 1 at=0.45,
+      output 2 at=0.5}] (b) at (4cm,0) {};
+    \node [idef0 box={number=3, mechanism 1 at=0.95, call=A5}] (c)
+      at (8cm,0) {};}
+}
+\TEST{Errors}{
+  \PICTURE{\node [idef0 box={number=1, inputs=2, input 3 at=0.5,
+      output 1 at=1.5, control 1 at=abc, mechanism 1 at=0}] (a) {};
+    \SHOWANCHORS{a}{output 1,control 1,mechanism 1}}
+}
+\END

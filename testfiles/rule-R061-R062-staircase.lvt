@@ -1,0 +1,75 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R061 (IEEE 1320.1 §9.1) and R062 (IEEE 1320.1 §10.1b), Phase 4a.
+% In idef0diagram the boxes go down a staircase from the upper left:
+% box k has its centre at ((k-1) sx, -(k-1) sy), where the steps are the
+% size of the largest box of the staircase plus 'gap x' (3em) and 'gap y'
+% (2.5em), or 'step x' and 'step y'; 'nudge' moves one box. They are
+% numbered 1, 2, 3... in that order; boxes off the diagonal ('place=free')
+% come next, from the lower right counterclockwise. An explicit number
+% wins. A staircase box placed with 'at' gives a warning. Boxes have no
+% text, so their size does not depend on the fonts.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newcommand\SAVED[7]{\csname idefz@diagram\endcsname{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
+\makeatother
+\START
+\TEST{Staircase of three boxes, first run}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A0][idef0={trace}]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    \node [idef0 box={nudge={0pt}{-1em}}] (c) {};
+    \SHOWANCHORS{a}{center}\SHOWANCHORS{b}{center}\SHOWANCHORS{c}{center}
+  \end{idef0diagram}}
+}
+\TEST{Saved size of the largest box; step x}{
+  \SAVED{A1}{70pt}{40pt}{90pt}{50pt}{2}{}
+  \setbox0\hbox{\begin{idef0diagram}[number=A1, step x=4cm][idef0={trace}]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    \SHOWANCHORS{b}{center}
+  \end{idef0diagram}}
+}
+\TEST{Boxes off the diagonal: counterclockwise from the lower right}{
+  \SAVED{A2}{70pt}{40pt}{70pt}{40pt}{3}{free 2,free 3,free 1}
+  \setbox0\hbox{\begin{idef0diagram}[number=A2][idef0={trace}]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    \node [idef0 box] (c) {};
+    \node [idef0 box={place=free}] (d) at (-1cm,-4cm) {};
+    \node [idef0 box={place=free}] (e) at (6cm,-1cm) {};
+    \node [idef0 box={place=free}] (f) at (6cm,1cm) {};
+  \end{idef0diagram}}
+}
+\TEST{First run of the same diagram: provisional numbers and a rerun}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A3][idef0={trace}]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    \node [idef0 box] (c) {};
+    \node [idef0 box={place=free}] (d) at (-1cm,-4cm) {};
+    \node [idef0 box={place=free}] (e) at (6cm,-1cm) {};
+    \node [idef0 box={place=free}] (f) at (6cm,1cm) {};
+  \end{idef0diagram}}
+}
+\TEST{Explicit numbers, scaled picture, box moved with at}{
+  \SAVED{A4}{70pt}{40pt}{70pt}{40pt}{2}{}
+  \setbox0\hbox{\begin{idef0diagram}[number=A4][scale=0.5, idef0={trace}]
+    \node [idef0 box={number=2}] (a) {};
+    \node [idef0 box={number=1}] (b) {};
+    \SHOWANCHORS{b}{center}
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A5]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) at (5cm,0) {};
+  \end{idef0diagram}}
+}
+\TEST{Unknown place}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A6]
+    \node [idef0 box={place=left}] (a) {};
+  \end{idef0diagram}}
+}
+\END

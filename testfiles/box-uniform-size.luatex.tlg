@@ -1,0 +1,80 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: First run: natural sizes and a rerun
+============================================================
+idef0 trace: diagram A1, box 1: off the diagonal (free 1)
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: off the diagonal (free 2)
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 3: off the diagonal (free 3)
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 4: off the diagonal (free 4)
+idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+a.north east = (35.4, 20.4)
+b.north east = (149.21, 28.89)
+c.north east = (263.02, 20.4)
+d.north east = (391.83, 20.4)
+idef0 trace: diagram A1: uniform size 70pt x 56.98pt, staircase box  x , 0 on the staircase, off the diagonal: free 3,free 4,free 1,free 2
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{56.98pt}{}{}{0}{free 3,free 4,free 1,free 2}
+============================================================
+============================================================
+TEST 2: Saved size from the last run is used
+============================================================
+idef0 trace: diagram A2, box 1: off the diagonal (free 1)
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A2, box 2: off the diagonal (free 2)
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+a.north east = (45.4, 30.4)
+b.north east = (177.66, 20.4)
+idef0 trace: diagram A2: uniform size 70pt x 40pt, staircase box  x , 0 on the staircase, off the diagonal: free 2,free 1
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have changed. Rerun to get them right.
+\idefz@diagram{A2}{70pt}{40pt}{}{}{0}{free 2,free 1}
+============================================================
+============================================================
+TEST 3: Saved values equal to the new ones: no rerun
+============================================================
+\idefz@diagram{A7}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 4: Saved values of another diagram are not used
+============================================================
+a.north east = (35.4, 20.4)
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A4' have changed. Rerun to get them right.
+\idefz@diagram{A4}{70pt}{40pt}{}{}{0}{free 1}
+============================================================
+============================================================
+TEST 5: box size=natural for the whole diagram
+============================================================
+a.north east = (35.4, 20.4)
+b.north east = (149.21, 28.89)
+c.north east = (263.02, 20.4)
+d.north east = (391.83, 20.4)
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A5' have changed. Rerun to get them right.
+\idefz@diagram{A5}{}{}{}{}{0}{free 3,free 4,free 1,free 2}
+============================================================
+============================================================
+TEST 6: Outside a diagram: natural size
+============================================================
+a.north east = (35.4, 20.4)
+============================================================
+============================================================
+TEST 7: Errors and duplicate numbers
+============================================================
+! Package tikz-idef0 Error: Invalid box size 'big'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use 'natural', 'uniform' or a width and a height, as in {8em}{5em}.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A6' have changed. Rerun to get them right.
+\idefz@diagram{A6}{}{}{}{}{0}{free 1}
+Package tikz-idef0 Warning: Two diagrams have the number 'A6': the values saved for one of them in the .aux file are used for both.
+\idefz@diagram{A6}{}{}{}{}{0}{}
+============================================================

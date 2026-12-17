@@ -1,0 +1,111 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Staircase of three boxes, first run
+============================================================
+idef0 trace: diagram A0, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A0, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A0, box 3: staircase 3 at (200, -140), steps 100, 65
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+a.center = (0, 0)
+b.center = (100, -65)
+c.center = (200, -140)
+idef0 trace: diagram A0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have changed. Rerun to get them right.
+\idefz@diagram{A0}{70pt}{40pt}{70pt}{40pt}{3}{}
+============================================================
+============================================================
+TEST 2: Saved size of the largest box; step x
+============================================================
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 113.81, 75
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (113.81, -75), steps 113.81, 75
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+b.center = (113.81, -75)
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 3: Boxes off the diagonal: counterclockwise from the lower right
+============================================================
+idef0 trace: diagram A2, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A2, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A2, box 3: staircase 3 at (200, -130), steps 100, 65
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A2, box 6: off the diagonal (free 1)
+idef0 trace: box 6: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A2, box 4: off the diagonal (free 2)
+idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A2, box 5: off the diagonal (free 3)
+idef0 trace: box 5: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: free 2,free 3,free 1
+\idefz@diagram{A2}{70pt}{40pt}{70pt}{40pt}{3}{free 2,free 3,free 1}
+============================================================
+============================================================
+TEST 4: First run of the same diagram: provisional numbers and a rerun
+============================================================
+idef0 trace: diagram A3, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A3, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A3, box 3: staircase 3 at (200, -130), steps 100, 65
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A3, box 4: off the diagonal (free 1)
+idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A3, box 5: off the diagonal (free 2)
+idef0 trace: box 5: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A3, box 6: off the diagonal (free 3)
+idef0 trace: box 6: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A3: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: free 2,free 3,free 1
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
+\idefz@diagram{A3}{70pt}{40pt}{70pt}{40pt}{3}{free 2,free 3,free 1}
+============================================================
+============================================================
+TEST 5: Explicit numbers, scaled picture, box moved with at
+============================================================
+idef0 trace: diagram A4, box 2: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A4, box 1: staircase 2 at (200, -130), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+b.center = (200, -130)
+idef0 trace: diagram A4: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+\idefz@diagram{A4}{70pt}{40pt}{70pt}{40pt}{2}{}
+Package tikz-idef0 Warning: Box 2 of diagram 'A5' is on the staircase but was placed with 'at'. Use 'nudge' to move it a little, or 'place=free' for a box off the diagonal.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A5' have changed. Rerun to get them right.
+\idefz@diagram{A5}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 6: Unknown place
+============================================================
+! Package tikz-idef0 Error: Unknown value 'left' for the key 'place'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use 'place=stair' or 'place=free'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A6' have changed. Rerun to get them right.
+\idefz@diagram{A6}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================

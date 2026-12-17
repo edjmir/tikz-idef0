@@ -1,0 +1,94 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Gallery of diagrams (Phase 4): staircase, uniform box size, anchors
+% moved with 'at' (4a); node numbers and the A-0 diagram (4b); diagram
+% sheets (4c). The model (a bakery) is our own example. Run LaTeX twice:
+% box sizes and the staircase use the .aux file.
+\documentclass{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{tikz-idef0}
+
+\newenvironment{gallerysection}[1]
+  {\par\noindent\begin{minipage}{\linewidth}\section*{#1}}
+  {\end{minipage}\par\bigskip}
+
+\begin{document}
+
+\begin{gallerysection}{1. A staircase of boxes of one size}
+The four boxes go down a staircase from the upper left (rule R061) and are
+numbered in that order (rule R062). No box has a position or a number:
+the package computes them. All boxes take the size of the largest one,
+whose name needs three lines.
+\begin{center}
+\begin{idef0diagram}[number=A0]
+  \node [idef0 box={inputs=2, outputs=2}] (mix) {Mix Dough};
+  \node [idef0 box={controls=2}] (bake) {Bake Loaves in the Stone Oven};
+  \node [idef0 box] (cool) {Cool Loaves};
+  \node [idef0 box] (pack) {Pack Bread};
+  \draw [idef0 arrow] (mix.input 1) ++(-1.5,0) to [idef0 route] (mix.input 1);
+  \draw [idef0 arrow] (mix.input 2) ++(-1.5,0) to [idef0 route] (mix.input 2);
+  \draw [idef0 arrow] (mix.control 1) ++(0,1) to [idef0 route] (mix.control 1);
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.control 1);
+  \draw [idef0 arrow] (mix.output 2) to [idef0 route] (bake.input 1);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (cool.input 1);
+  \draw [idef0 arrow] (cool.output 1) to [idef0 route] (pack.input 1);
+  \draw [idef0 arrow] (pack.output 1) to [idef0 route] ++(1.5,0);
+\end{idef0diagram}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{2. Moving anchors with at}
+With a shorter vertical step (\verb|step y|) the boxes overlap in height,
+so an input can be aligned with the output that feeds it:
+\verb|input 1 at=(mix.output 2)| gives a straight arrow instead of a
+short z. On box~3, \verb|control 2 at=0.8| moves a control towards the
+right corner.
+\begin{center}
+\begin{idef0diagram}[number=A1, step y=0.6cm]
+  \node [idef0 box={outputs=2}] (mix) {Mix Dough by Hand};
+  \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
+  \node [idef0 box={controls=2, control 2 at=0.8}] (proof) {Proof Loaves};
+  \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (proof.control 1);
+  \draw [idef0 arrow] (shape.output 1) to [idef0 route] (proof.input 1);
+  \draw [idef0 arrow] (proof.control 2) ++(0,1.2)
+    to [idef0 route] (proof.control 2);
+\end{idef0diagram}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{3. Boxes off the diagonal, nudge}
+Boxes 4 and 5 are off the diagonal (\verb|place=free|, placed with
+\verb|at|): they are numbered after the staircase, from the lower right
+counterclockwise (rule R062). Box~2 is moved down a little with
+\verb|nudge|.
+\begin{center}
+\begin{idef0diagram}[number=A2]
+  \node [idef0 box] (mix) {Mix Dough};
+  \node [idef0 box={nudge={0pt}{-0.5cm}}] (bake) {Bake Loaves};
+  \node [idef0 box] (pack) {Pack Bread};
+  \node [idef0 box={place=free}] (clean) at (0,-4.2) {Clean Tools};
+  \node [idef0 box={place=free}] (order) at (7,0.4) {Order Flour};
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.input 1);
+\end{idef0diagram}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{4. Natural and fixed sizes}
+Left: \verb|box size=natural|, each box with its own size. Right: one
+box with a fixed size, \verb|size={9em}{6em}|; the others are uniform.
+\begin{center}
+\begin{idef0diagram}[number=A3, box size=natural]
+  \node [idef0 box] (a) {Weigh};
+  \node [idef0 box] (b) {Bake Loaves in the Stone Oven};
+\end{idef0diagram}\qquad
+\begin{idef0diagram}[number=A4]
+  \node [idef0 box={size={9em}{6em}}] (a) {Weigh};
+  \node [idef0 box] (b) {Bake Loaves in the Stone Oven};
+\end{idef0diagram}
+\end{center}
+\end{gallerysection}
+
+\end{document}

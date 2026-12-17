@@ -147,6 +147,24 @@
 %     diagram (the detail reference expression of FIPS~183). It implies
 %     \texttt{detailed}. Whether it is drawn depends on
 %     \texttt{detail marker}.
+%   \item[\meta{side}~\meta{k}~\texttt{at=}\meta{position}] Moves
+%     an anchor along its side (for instance, \texttt{input 2 at=0.3}). The
+%     position is a fraction of the side, strictly between 0 and 1, counted
+%     like the arrows (rule R038): from top to bottom for inputs and
+%     outputs, from left to right for controls and mechanisms. It can also
+%     be a point in parentheses, as in
+%     \texttt{input 1 at=(mix.output 2)}. Then the anchor takes the height of the point (on the left and right
+%     sides) or its abscissa (on the top and bottom sides), so that the
+%     arrow between the two anchors is straight. A point with a comma
+%     goes in braces: \verb|mechanism 1 at={(2,-3)}|. The point must exist when
+%     the box is drawn. Warnings: a point beyond the side (the anchor stays
+%     1em from the corner), anchors in the wrong order, anchors less than
+%     1em apart.
+%   \item[\texttt{size=natural\textbar uniform\textbar}\marg{width}\marg{height}]
+%     Only in a diagram (section~\ref{sec:diagrams}): the size of this box.
+%   \item[\texttt{place=stair\textbar free}, \texttt{nudge=}\marg{x}\marg{y}]
+%     Only in a diagram: whether the box is on the staircase, and a small
+%     shift from its place on the staircase.
 % \end{description}
 %
 % Appearance keys of a box, with their defaults: \texttt{text width}
@@ -582,6 +600,84 @@
 % known to the package: rule checks only cover what is drawn with the
 % styles and commands of the package.
 %
+% \section{Diagrams (provisional interface)}\label{sec:diagrams}
+%
+% The environment \texttt{idef0diagram} draws one diagram. It is a
+% \texttt{tikzpicture}: its first optional argument holds the keys of the
+% diagram, its second the options of the picture.
+% \begin{verbatim}
+% \begin{idef0diagram}[number=A0][scale=0.9]
+%   \node [idef0 box] (mix) {Mix Dough};
+%   \node [idef0 box] (bake) {Bake Loaves};
+%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
+% \end{idef0diagram}
+% \end{verbatim}
+%
+% \emph{Staircase.} The boxes go down a staircase from the upper left to
+% the lower right (rule R061), in the order in which they are written, and
+% are numbered 1, 2, 3\ldots{} in that order (rule R062): they need
+% neither a position nor a number. Box $k$ has its centre at
+% $((k-1)s_x, -(k-1)s_y)$. The steps $s_x$ and $s_y$ are the width and the
+% height of the largest box of the staircase plus \texttt{gap x} and
+% \texttt{gap y}, unless \texttt{step x} or \texttt{step y} are given. The
+% box key \texttt{nudge=\{\meta{x}\}\{\meta{y}\}} moves one box a little.
+% A box off the diagonal has \texttt{place=free} and its own position
+% (\texttt{at}); it is numbered after the boxes of the staircase, from the
+% lower right of the diagram counterclockwise (rule R062). A box with an
+% explicit \texttt{number} keeps it. A box of the staircase placed with
+% \texttt{at} gives a warning: its position is no longer the one of the
+% staircase.
+%
+% \emph{Uniform size.} The boxes of a diagram have the size of the largest
+% of them, as in the figures of the standards (a design choice, not
+% normative: the standards only ask that the name fits, rule R012). The key
+% \texttt{box size} of the diagram, or \texttt{size} of a box, chooses
+% \texttt{uniform} (the default), \texttt{natural} (each box its own size)
+% or a fixed size \texttt{\{\meta{width}\}\{\meta{height}\}}; a box always
+% grows if its name or its arrows need more room. A box outside a diagram
+% keeps its natural size.
+%
+% \emph{Two runs.} The size of the largest box and the number of boxes on
+% the staircase are only known at the end of the diagram: they are saved
+% in the \texttt{.aux} file and used in the next run, like the
+% cross-references of \LaTeX. A diagram is identified there by its
+% \texttt{number}; give each diagram its number, so that a diagram added
+% before it does not take its values. When the values change, a warning
+% asks for one more run. \texttt{step x}, \texttt{step y} and a fixed
+% \texttt{box size} need no second run for the positions and sizes.
+%
+% Keys of the diagram:
+% \begin{description}
+%   \item[\texttt{number=}\meta{diagram number}] The diagram number, such
+%     as \texttt{A0} or \texttt{A42}.
+%   \item[\texttt{box size=uniform\textbar natural\textbar}\marg{width}\marg{height}]
+%     The size of the boxes (\texttt{uniform}).
+%   \item[\texttt{step x}, \texttt{step y}] The steps of the staircase.
+%   \item[\texttt{gap x}, \texttt{gap y}] The space between two boxes of
+%     the staircase, when the steps are computed (3em and 2.5em).
+% \end{description}
+%
+% \begin{verbatim}
+% \begin{idef0diagram}[number=A1, step y=0.6cm]
+%   \node [idef0 box={outputs=2}] (mix) {Mix Dough by Hand};
+%   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
+%   \node [idef0 box] (proof) {Proof Loaves};
+%   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
+%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (proof.control 1);
+%   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (proof.input 1);
+% \end{idef0diagram}
+% \end{verbatim}
+% \begin{center}
+% \begin{idef0diagram}[number=A1, step y=0.6cm]
+%   \node [idef0 box={outputs=2}] (mix) {Mix Dough by Hand};
+%   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
+%   \node [idef0 box] (proof) {Proof Loaves};
+%   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
+%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (proof.control 1);
+%   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (proof.input 1);
+% \end{idef0diagram}
+% \end{center}
+%
 % \section{License}
 %
 % This work may be distributed and/or modified under the conditions of the
@@ -747,6 +843,56 @@
 \msg_new:nnnn { tikz-idef0 } { crossings-value }
   { Unknown~value~'#1'~for~'crossings'. }
   { Use~'crossings=gap'~or~'crossings=none'. }
+\msg_new:nnnn { tikz-idef0 } { at-no-arrow }
+  { The~box~has~no~anchor~'#1~#2':~it~has~#3~#1~arrow(s). }
+  { The~key~'#1~#2~at'~is~ignored. }
+\msg_new:nnnn { tikz-idef0 } { at-value }
+  { Invalid~position~'#3'~for~anchor~'#1~#2'. }
+  {
+    Give~a~fraction~of~the~side~strictly~between~0~and~1,~or~a~point~
+    in~parentheses~such~as~(mix.output~1).~The~key~is~ignored.
+  }
+\msg_new:nnn { tikz-idef0 } { at-clamped }
+  {
+    Anchor~'#2'~of~box~#1~was~aligned~with~a~point~beyond~its~side~
+    (or~too~close~to~a~corner):~it~was~moved~back~along~the~side.
+  }
+\msg_new:nnn { tikz-idef0 } { at-order }
+  {
+    Anchors~'#2'~and~'#3'~of~box~#1~are~in~the~wrong~order.~Inputs~and~
+    outputs~are~numbered~from~top~to~bottom,~controls~and~mechanisms~
+    from~left~to~right~(rule~R038,~IEEE~1320.1~section~9.3.2).
+  }
+\msg_new:nnn { tikz-idef0 } { at-close }
+  {
+    '#2'~and~'#3'~of~box~#1~are~less~than~1em~apart,~so~the~arrows~
+    are~hard~to~tell~apart~(rule~R151).
+  }
+\msg_new:nnn { tikz-idef0 } { diagram-duplicate }
+  {
+    Two~diagrams~have~the~number~'#1':~the~values~saved~for~one~of~
+    them~in~the~.aux~file~are~used~for~both.
+  }
+\msg_new:nnn { tikz-idef0 } { diagram-rerun }
+  {
+    The~box~sizes~or~the~staircase~of~diagram~'#1'~have~changed.~
+    Rerun~to~get~them~right.
+  }
+\msg_new:nnnn { tikz-idef0 } { place-value }
+  { Unknown~value~'#1'~for~the~key~'place'. }
+  { Use~'place=stair'~or~'place=free'. }
+\msg_new:nnnn { tikz-idef0 } { size-value }
+  { Invalid~box~size~'#1'. }
+  { Use~'natural',~'uniform'~or~a~width~and~a~height,~as~in~{8em}{5em}. }
+\msg_new:nnnn { tikz-idef0 } { nudge-value }
+  { Invalid~nudge~'#1'. }
+  { Give~a~horizontal~and~a~vertical~length,~as~in~{1em}{-0.5em}. }
+\msg_new:nnn { tikz-idef0 } { stair-moved }
+  {
+    Box~#1~of~diagram~'#2'~is~on~the~staircase~but~was~placed~with~
+    'at'.~Use~'nudge'~to~move~it~a~little,~or~'place=free'~for~a~box~
+    off~the~diagonal.
+  }
 \msg_new:nnn { tikz-idef0 } { route-key-unused }
   { Route~key~'#1'~has~no~effect~on~a~'#2'~route. }
 \msg_new:nnn { tikz-idef0 } { loops-overlap }
@@ -932,6 +1078,10 @@
     \bool_set_false:N \l_@@_detailed_bool
     \tl_clear:N \l_@@_number_tl
     \tl_clear:N \l_@@_detail_ref_tl
+    \prop_clear:N \l_@@_at_prop
+    \tl_clear:N \l_@@_size_tl
+    \tl_clear:N \l_@@_place_tl
+    \tl_set:Nn \l_@@_nudge_tl { { 0pt } { 0pt } }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -1100,6 +1250,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_box_finish:
   {
+    \bool_if:NT \l_@@_in_diagram_bool { \@@_box_diagram: }
     \@@_check_number:
     \tl_if_empty:NF \l_@@_detail_ref_tl
       { \bool_set_true:N \l_@@_detailed_bool }
@@ -1128,6 +1279,9 @@
               / ( \l_@@_bottom_slots_int + 1 ) , 5 )
           }
       }
+    \@@_box_at:
+    \@@_set_length:Nn \l_tmpa_dim { 1em }
+    \tl_set:Ne \l_@@_at_min_tl { \dim_use:N \l_tmpa_dim }
 %    \end{macrocode}
 % The number sits in a square in the lower right corner (rule R014). Its
 % side is the larger dimension of the number plus twice
@@ -1287,6 +1441,14 @@
               * \l_@@_arrow_sep_tl )
           }
       }
+    \bool_if:NT \l_@@_in_diagram_bool
+      {
+        \exp_args:Ne \pgfkeysalso
+          {
+            /tikz/minimum~width = \dim_use:N \l_@@_min_w_dim ,
+            /tikz/minimum~height = \dim_use:N \l_@@_min_h_dim
+          }
+      }
     \@@_trace:e
       {
         box~\tl_to_str:N \l_@@_number_tl :~
@@ -1437,6 +1599,8 @@
         \tl_set:Ne \l_@@_t_tl
           { \tl_item:cn { l_@@_sv_#1_fractions_tl } {#2} }
         \use:c { @@_side_point_#1:n } { \l_@@_t_tl }
+        \tl_set:Nn \l_@@_at_k_tl {#2}
+        \@@_at_override:n {#1}
       }
   }
 %    \end{macrocode}
@@ -1631,6 +1795,8 @@
           { \dim_use:N \pgf@xa }
         \@@_save:Nn \l_@@_sv_outer_ysep_tl
           { \dim_use:N \pgf@ya }
+        \@@_at_resolve:
+        \@@_dg_measure:
         \int_gincr:N \g_@@_box_int
         \tl_gclear_new:c
           { g_@@_box_ \int_use:N \g_@@_box_int _tl }
@@ -1695,11 +1861,915 @@
       {
         \@@_sv_data:
         \@@_register_box:
+        \@@_at_check:
         \@@_get_text_color:
         \@@_draw_number:
       }
   }
 %    \end{macrocode}
+%
+% \subsection{Diagrams}
+%
+% \subsubsection{Moving an anchor along its side}
+%
+% \begin{macro}{\@@_box_at:}
+%   Applies the keys \meta{side}~\meta{k}~\texttt{at} of a box, once its
+%   fractions are known. A fraction replaces the one computed by
+%   \cs{@@_set_fractions:Nnn}. A point, written in parentheses, is kept in
+%   \cs{l_@@_at_points_tl}: it can only be resolved when the node is built,
+%   in its own coordinates (see \cs{@@_at_resolve:}). The positions are
+%   counted as in rule R038: from top to bottom for inputs and outputs,
+%   from left to right for controls and mechanisms.
+%    \begin{macrocode}
+\prop_new:N \l_@@_at_prop
+\tl_new:N \l_@@_at_points_tl
+\bool_new:N \l_@@_at_any_bool
+\cs_new_protected:Npn \@@_box_at:
+  {
+    \tl_clear:N \l_@@_at_points_tl
+    \bool_set_false:N \l_@@_at_any_bool
+    \prop_map_inline:Nn \l_@@_at_prop
+      { \@@_box_at:nnn ##2 }
+  }
+%    \end{macrocode}
+% |#1| is the side, |#2| the arrow, |#3| the value.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_box_at:nnn #1#2#3
+  {
+    \int_compare:nNnTF {#2} > { \int_use:c { l_@@_#1s_int } }
+      {
+        \msg_error:nneee { tikz-idef0 } { at-no-arrow } {#1} {#2}
+          { \int_use:c { l_@@_#1s_int } }
+      }
+      {
+        \bool_set_true:N \l_@@_at_any_bool
+        \tl_if_head_eq_charcode:nNTF {#3} (
+          {
+            \tl_put_right:Nn \l_@@_at_points_tl
+              { \@@_at_resolve:nnn {#1} {#2} {#3} }
+          }
+          {
+            \regex_match:nnTF
+              { \A \s* (0?\.[0-9]+ | [01]) \s* \Z } {#3}
+              {
+                \fp_compare:nNnTF { 0 } < {#3}
+                  {
+                    \fp_compare:nNnTF {#3} < { 1 }
+                      { \@@_set_fraction:nnn {#1} {#2} {#3} }
+                      { \@@_at_bad:nnn {#1} {#2} {#3} }
+                  }
+                  { \@@_at_bad:nnn {#1} {#2} {#3} }
+              }
+              { \@@_at_bad:nnn {#1} {#2} {#3} }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_at_bad:nnn #1#2#3
+  { \msg_error:nnnnn { tikz-idef0 } { at-value } {#1} {#2} {#3} }
+\cs_generate_variant:Nn \tl_if_head_eq_charcode:nNTF { e }
+%    \end{macrocode}
+% Replaces item |#2| of the fractions of side |#1|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_set_fraction:nnn #1#2#3
+  {
+    \tl_clear:N \l_tmpa_tl
+    \int_step_inline:nn { \tl_count:c { l_@@_#1_fractions_tl } }
+      {
+        \tl_put_right:Ne \l_tmpa_tl
+          {
+            {
+              \int_compare:nNnTF {##1} = {#2}
+                { \fp_eval:n { round ( #3 , 5 ) } }
+                { \tl_item:cn { l_@@_#1_fractions_tl } {##1} }
+            }
+          }
+      }
+    \tl_set_eq:cN { l_@@_#1_fractions_tl } \l_tmpa_tl
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_at_resolve:, \@@_at_resolve:nnn}
+%   Called while the node is built: the origin of the coordinate system is
+%   then the point where the node is placed, that is, its anchor
+%   (\texttt{center} unless the user says otherwise), so a point read by
+%   TikZ is relative to that anchor. The coordinates of the shape itself
+%   have another origin (the text), so the name of the anchor is saved
+%   too, and the point is completed in \cs{@@_at_override:n}. The result
+%   goes to the saved program as the property list \cs{l_@@_sv_at_prop}.
+%    \begin{macrocode}
+\prop_new:N \l_@@_sv_at_prop
+\tl_new:N \l_@@_sv_at_any_tl
+\tl_new:N \l_@@_sv_at_min_tl
+\tl_new:N \l_@@_at_resolved_tl
+\tl_new:N \l_@@_at_min_tl
+\tl_new:N \l_@@_sv_at_anchor_tl
+\cs_new_protected:Npn \@@_at_resolve:
+  {
+    \tl_clear:N \l_@@_at_resolved_tl
+    \tl_use:N \l_@@_at_points_tl
+    \tl_put_right:Ne \l_@@_saved_program_tl
+      {
+        \tl_set:Nn \exp_not:N \l_@@_sv_at_anchor_tl
+          { \cs_if_exist_use:N \tikz@anchor }
+        \prop_set_from_keyval:Nn \exp_not:N \l_@@_sv_at_prop
+          { \exp_not:V \l_@@_at_resolved_tl }
+        \tl_set:Nn \exp_not:N \l_@@_sv_at_any_tl
+          { \bool_if:NTF \l_@@_at_any_bool { 1 } { 0 } }
+        \tl_set:Nn \exp_not:N \l_@@_sv_at_min_tl
+          { \exp_not:V \l_@@_at_min_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_at_resolve:nnn #1#2#3
+  {
+    \tikz@scan@one@point \pgf@process #3
+    \tl_put_right:Ne \l_@@_at_resolved_tl
+      { #1~#2 = { { \dim_use:N \pgf@x } { \dim_use:N \pgf@y } } , }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_at_override:n}
+%   In the code of an anchor, after the point at the fraction of side |#1|:
+%   when the anchor was aligned with a point, its coordinate along the
+%   side replaces the computed one, kept at least \texttt{at min} (1em)
+%   from the corners. The arrow number is in \cs{l_@@_at_k_tl}.
+%    \begin{macrocode}
+\tl_new:N \l_@@_at_k_tl
+\dim_new:N \l_@@_at_lo_dim
+\dim_new:N \l_@@_at_hi_dim
+\bool_new:N \l_@@_at_clamped_bool
+\cs_new_protected:Npn \@@_at_override:n #1
+  {
+    \bool_set_false:N \l_@@_at_clamped_bool
+    \prop_get:NeNT \l_@@_sv_at_prop
+      { #1 ~ \l_@@_at_k_tl } \l_tmpa_tl
+      {
+        \dim_set_eq:NN \l_tmpa_dim \pgf@x
+        \dim_set_eq:NN \l_tmpb_dim \pgf@y
+        \@@_at_anchor_point:
+        \str_case:nnTF {#1} { { input } { } { output } { } }
+          {
+            \tl_set:Ne \l_tmpa_tl
+              {
+                \dim_eval:n
+                  { \pgf@y + \exp_after:wN \use_ii:nn \l_tmpa_tl }
+              }
+          }
+          {
+            \tl_set:Ne \l_tmpa_tl
+              {
+                \dim_eval:n { \pgf@x + \exp_after:wN \use_i:nn \l_tmpa_tl }
+              }
+          }
+        \str_case:nnTF {#1} { { input } { } { output } { } }
+          {
+            \northeast
+            \dim_set:Nn \l_@@_at_hi_dim
+              { \pgf@y - \l_@@_sv_at_min_tl }
+            \southwest
+            \dim_set:Nn \l_@@_at_lo_dim
+              { \pgf@y + \l_@@_sv_at_min_tl }
+            \dim_set_eq:NN \pgf@x \l_tmpa_dim
+            \dim_set:Nn \pgf@y { \@@_clamp:n { \l_tmpa_tl } }
+            \dim_compare:nNnT
+              { \dim_abs:n { \pgf@y - \l_tmpa_tl } } > { 0.01pt }
+              { \bool_set_true:N \l_@@_at_clamped_bool }
+          }
+          {
+            \northeast
+            \dim_set:Nn \l_@@_at_hi_dim
+              { \pgf@x - \l_@@_sv_at_min_tl }
+            \southwest
+            \dim_set:Nn \l_@@_at_lo_dim
+              { \pgf@x + \l_@@_sv_at_min_tl }
+            \dim_set:Nn \pgf@x { \@@_clamp:n { \l_tmpa_tl } }
+            \dim_set_eq:NN \pgf@y \l_tmpb_dim
+            \dim_compare:nNnT
+              { \dim_abs:n { \pgf@x - \l_tmpa_tl } } > { 0.01pt }
+              { \bool_set_true:N \l_@@_at_clamped_bool }
+          }
+      }
+  }
+\cs_generate_variant:Nn \prop_get:NnNT { Ne }
+%    \end{macrocode}
+% The local coordinates of the anchor where the node was placed. An
+% anchor of an arrow cannot serve (it could depend on this very key): the
+% centre is used instead.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_at_anchor_point:
+  {
+    \bool_lazy_or:nnTF
+      { \tl_if_blank_p:V \l_@@_sv_at_anchor_tl }
+      {
+        \bool_lazy_any_p:n
+          {
+            {
+              \@@_str_prefix_p:Vn \l_@@_sv_at_anchor_tl { input }
+            }
+            {
+              \@@_str_prefix_p:Vn \l_@@_sv_at_anchor_tl
+                { output }
+            }
+            {
+              \@@_str_prefix_p:Vn \l_@@_sv_at_anchor_tl
+                { control }
+            }
+            {
+              \@@_str_prefix_p:Vn \l_@@_sv_at_anchor_tl
+                { mechanism }
+            }
+          }
+      }
+      { \@@_center_point: }
+      {
+        \cs_if_exist:cTF
+          { pgf@anchor@idef0~box@ \l_@@_sv_at_anchor_tl }
+          { \use:c { pgf@anchor@idef0~box@ \l_@@_sv_at_anchor_tl } }
+          { \@@_center_point: }
+      }
+  }
+\prg_new_conditional:Npnn \@@_str_prefix:nn #1#2 { p }
+  {
+    \str_if_eq:eeTF { \str_range:nnn {#1} { 1 } { \str_count:n {#2} } }
+      {#2}
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\prg_generate_conditional_variant:Nnn \@@_str_prefix:nn { Vn } { p }
+\cs_new:Npn \@@_clamp:n #1
+  {
+    \dim_eval:n
+      {
+        \dim_max:nn { \l_@@_at_lo_dim }
+          { \dim_min:nn { \l_@@_at_hi_dim } {#1} }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_at_check:}
+%   When a box moves any of its anchors, the positions of each side are
+%   checked once, when the box is drawn: a point beyond the side was
+%   clamped; two anchors in the wrong order break the numbering of rule
+%   R038 (IEEE 1320.1 \S 9.3.2); two neighbours closer than
+%   \texttt{at min}, or an anchor that close to a corner, are hard to tell
+%   apart (rule R151; the distance is a design choice).
+%    \begin{macrocode}
+\seq_new:N \l_@@_at_positions_seq
+\tl_new:N \l_@@_at_box_tl
+\cs_new_protected:Npn \@@_at_check:
+  {
+    \str_if_eq:VnT \l_@@_sv_at_any_tl { 1 }
+      {
+        \tl_if_empty:NTF \pgf@node@name
+          {
+            \tl_set:Ne \l_@@_at_box_tl
+              { number~\l_@@_sv_number_tl }
+          }
+          { \tl_set:Ne \l_@@_at_box_tl { '\pgf@node@name' } }
+        \@@_at_check:nn { input } { y }
+        \@@_at_check:nn { output } { y }
+        \@@_at_check:nn { control } { x }
+        \@@_at_check:nn { mechanism } { x }
+      }
+  }
+\cs_new_protected:Npn \@@_at_check:nn #1#2
+  {
+    \seq_clear:N \l_@@_at_positions_seq
+    \str_if_eq:nnTF {#2} { y }
+      { \northeast \dim_set:Nn \l_tmpa_dim { - \pgf@y } }
+      { \southwest \dim_set:Nn \l_tmpa_dim { \pgf@x } }
+    \seq_put_right:Ne \l_@@_at_positions_seq
+      { { a~corner } { \dim_use:N \l_tmpa_dim } }
+    \int_step_inline:nn { \tl_use:c { l_@@_sv_#1s_tl } }
+      {
+        \@@_slot_anchor:nn {#1} {##1}
+        \seq_put_right:Ne \l_@@_at_positions_seq
+          {
+            { #1~##1 }
+            {
+              \str_if_eq:nnTF {#2} { y }
+                { \dim_eval:n { - \pgf@y } } { \dim_use:N \pgf@x }
+            }
+          }
+        \bool_if:NT \l_@@_at_clamped_bool
+          {
+            \msg_warning:nnee { tikz-idef0 } { at-clamped }
+              { \l_@@_at_box_tl } { #1~##1 }
+          }
+      }
+    \bool_lazy_and:nnT
+      { \str_if_eq_p:nn {#1} { mechanism } }
+      { \str_if_eq_p:Vn \l_@@_sv_has_call_tl { 1 } }
+      {
+        \@@_call_anchor:n { 0 }
+        \seq_put_right:Ne \l_@@_at_positions_seq
+          { { the~call~arrow } { \dim_use:N \pgf@x } }
+      }
+    \str_if_eq:nnTF {#2} { y }
+      { \southwest \dim_set:Nn \l_tmpa_dim { - \pgf@y } }
+      { \northeast \dim_set:Nn \l_tmpa_dim { \pgf@x } }
+    \seq_put_right:Ne \l_@@_at_positions_seq
+      { { a~corner } { \dim_use:N \l_tmpa_dim } }
+    \tl_clear:N \l_@@_at_prev_name_tl
+    \seq_map_inline:Nn \l_@@_at_positions_seq
+      { \@@_at_check_pair:nn ##1 }
+  }
+\tl_new:N \l_@@_at_prev_name_tl
+\dim_new:N \l_@@_at_prev_dim
+%    \end{macrocode}
+% Positions grow in the order of numbering; |#1| is the name of the
+% anchor, |#2| its position.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_at_check_pair:nn #1#2
+  {
+    \tl_if_empty:NF \l_@@_at_prev_name_tl
+      {
+        \dim_compare:nNnTF { #2 - \l_@@_at_prev_dim } < { -0.01pt }
+          {
+            \msg_warning:nneee { tikz-idef0 } { at-order }
+              { \l_@@_at_box_tl } { \l_@@_at_prev_name_tl } {#1}
+          }
+          {
+            \dim_compare:nNnT
+              { #2 - \l_@@_at_prev_dim }
+              < { \l_@@_sv_at_min_tl - 0.01pt }
+              {
+                \msg_warning:nneee { tikz-idef0 } { at-close }
+                  { \l_@@_at_box_tl } { \l_@@_at_prev_name_tl }
+                    {#1}
+              }
+          }
+      }
+    \tl_set:Nn \l_@@_at_prev_name_tl {#1}
+    \dim_set:Nn \l_@@_at_prev_dim {#2}
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{Boxes in a diagram}
+%
+% Inside the environment \texttt{idef0diagram} the boxes share a size and
+% the boxes on the staircase are placed by the package. Both need values
+% that are only known at the end of the diagram (the largest box, the
+% number of boxes): they are written to the \texttt{.aux} file and used in
+% the next run. A diagram is identified there by its diagram number, or by
+% its position among the unnumbered diagrams. When the values computed at
+% the end differ from those that were used, a warning asks for a new run.
+% These are design choices, not normative: the standards do not ask for
+% boxes of one size, but their figures use them.
+%
+% \begin{variable}{\l_@@_in_diagram_bool, \g_@@_aux_prop}
+%    \begin{macrocode}
+\bool_new:N \l_@@_in_diagram_bool
+\prop_new:N \g_@@_aux_prop
+\tl_new:N \l_@@_dg_number_tl
+\tl_new:N \l_@@_dg_id_tl
+\tl_new:N \l_@@_dg_box_size_tl
+\tl_set:Nn \l_@@_dg_box_size_tl { uniform }
+\tl_new:N \l_@@_dg_step_x_tl
+\tl_new:N \l_@@_dg_step_y_tl
+\tl_new:N \l_@@_dg_gap_x_tl
+\tl_set:Nn \l_@@_dg_gap_x_tl { 3em }
+\tl_new:N \l_@@_dg_gap_y_tl
+\tl_set:Nn \l_@@_dg_gap_y_tl { 2.5em }
+\int_new:N \g_@@_dg_unnumbered_int
+\seq_new:N \g_@@_dg_ids_seq
+\tl_new:N \l_@@_dg_saved_tl
+\int_new:N \g_@@_dg_stair_int
+\int_new:N \g_@@_dg_free_int
+\int_new:N \g_@@_dg_uniform_int
+\dim_new:N \g_@@_dg_uw_dim
+\dim_new:N \g_@@_dg_uh_dim
+\dim_new:N \g_@@_dg_sw_dim
+\dim_new:N \g_@@_dg_sh_dim
+\seq_new:N \g_@@_dg_free_seq
+\seq_new:N \g_@@_dg_stair_seq
+\cs_new_protected:cpn { idefz@diagram } #1#2#3#4#5#6#7
+  {
+    \prop_gput:Nnn \g_@@_aux_prop {#1}
+      { {#2} {#3} {#4} {#5} {#6} {#7} }
+  }
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_diagram_begin:n, \@@_diagram_end:}
+%   The saved values of a diagram are, in order: the size of its uniform
+%   boxes, the size of the largest box of the staircase, the number of
+%   boxes on the staircase, and the boxes off the diagonal in the order of
+%   their numbers.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_diagram_begin:n #1
+  {
+    \bool_set_true:N \l_@@_in_diagram_bool
+    \pgfqkeys { /idef0/diagram } {#1}
+    \tl_if_blank:VTF \l_@@_dg_number_tl
+      {
+        \int_gincr:N \g_@@_dg_unnumbered_int
+        \tl_set:Ne \l_@@_dg_id_tl
+          { unnumbered~\int_use:N \g_@@_dg_unnumbered_int }
+      }
+      {
+        \tl_set:Ne \l_@@_dg_id_tl
+          { \tl_trim_spaces:V \l_@@_dg_number_tl }
+      }
+    \seq_if_in:NVTF \g_@@_dg_ids_seq \l_@@_dg_id_tl
+      {
+        \msg_warning:nnV { tikz-idef0 } { diagram-duplicate }
+          \l_@@_dg_id_tl
+      }
+      { \seq_gput_right:NV \g_@@_dg_ids_seq \l_@@_dg_id_tl }
+    \prop_get:NVNF \g_@@_aux_prop \l_@@_dg_id_tl
+      \l_@@_dg_saved_tl
+      { \tl_set:Nn \l_@@_dg_saved_tl { { } { } { } { } { 0 } { } } }
+    \int_gzero:N \g_@@_dg_stair_int
+    \int_gzero:N \g_@@_dg_free_int
+    \int_gzero:N \g_@@_dg_uniform_int
+    \dim_gzero:N \g_@@_dg_uw_dim
+    \dim_gzero:N \g_@@_dg_uh_dim
+    \dim_gzero:N \g_@@_dg_sw_dim
+    \dim_gzero:N \g_@@_dg_sh_dim
+    \seq_gclear:N \g_@@_dg_free_seq
+    \seq_gclear:N \g_@@_dg_stair_seq
+  }
+\cs_generate_variant:Nn \seq_if_in:NnTF { NV }
+\cs_generate_variant:Nn \tl_trim_spaces:n { V }
+\cs_generate_variant:Nn \prop_get:NnNF { NV }
+\cs_new:Npn \@@_saved:n #1
+  { \tl_item:Nn \l_@@_dg_saved_tl {#1} }
+%    \end{macrocode}
+% At the end: the order of the boxes off the diagonal, the new values,
+% the comparison with the saved ones and the \texttt{.aux} file.
+%    \begin{macrocode}
+\tl_new:N \l_@@_dg_new_tl
+\cs_new_protected:Npn \@@_diagram_end:
+  {
+    \@@_free_order:
+    \tl_set:Ne \l_@@_dg_new_tl
+      {
+        {
+          \int_compare:nNnF { \g_@@_dg_uniform_int } = { 0 }
+            { \@@_pt:n { \g_@@_dg_uw_dim } pt }
+        }
+        {
+          \int_compare:nNnF { \g_@@_dg_uniform_int } = { 0 }
+            { \@@_pt:n { \g_@@_dg_uh_dim } pt }
+        }
+        {
+          \int_compare:nNnF { \g_@@_dg_stair_int } = { 0 }
+            { \@@_pt:n { \g_@@_dg_sw_dim } pt }
+        }
+        {
+          \int_compare:nNnF { \g_@@_dg_stair_int } = { 0 }
+            { \@@_pt:n { \g_@@_dg_sh_dim } pt }
+        }
+        { \int_use:N \g_@@_dg_stair_int }
+        { \seq_use:Nn \l_@@_free_order_seq { , } }
+      }
+    \@@_trace:e
+      {
+        diagram~\l_@@_dg_id_tl :~
+        uniform~size~\@@_saved_new:n { 1 } \c_space_tl x~
+        \@@_saved_new:n { 2 } ,~
+        staircase~box~\@@_saved_new:n { 3 } \c_space_tl x~
+        \@@_saved_new:n { 4 } ,~
+        \@@_saved_new:n { 5 } \c_space_tl on~the~staircase ,~
+        off~the~diagonal:~
+        \tl_if_blank:eTF { \@@_saved_new:n { 6 } }
+          { none } { \@@_saved_new:n { 6 } }
+      }
+    \str_if_eq:VVF \l_@@_dg_new_tl \l_@@_dg_saved_tl
+      {
+        \msg_warning:nnV { tikz-idef0 } { diagram-rerun }
+          \l_@@_dg_id_tl
+      }
+    \legacy_if:nT { @filesw }
+      {
+        \iow_now:Ne \@auxout
+          {
+            \c_backslash_str idefz@diagram
+            { \l_@@_dg_id_tl } \exp_not:V \l_@@_dg_new_tl
+          }
+      }
+  }
+\cs_new:Npn \@@_saved_new:n #1
+  { \tl_item:Nn \l_@@_dg_new_tl {#1} }
+\cs_generate_variant:Nn \str_if_eq:nnF { VV }
+\cs_generate_variant:Nn \msg_warning:nnn { nnV }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_free_order:}
+%   Boxes off the diagonal are numbered after those on it, starting at the
+%   lower right and going counterclockwise (rule R062, IEEE 1320.1
+%   \S 10.1b). Their order is the angle of their centre around the centre
+%   of the staircase (of all boxes, when there is no staircase), measured
+%   counterclockwise from straight down.
+%    \begin{macrocode}
+\seq_new:N \l_@@_free_order_seq
+\fp_new:N \l_@@_cx_fp
+\fp_new:N \l_@@_cy_fp
+\cs_new_protected:Npn \@@_free_order:
+  {
+    \seq_clear:N \l_@@_free_order_seq
+    \seq_if_empty:NF \g_@@_dg_free_seq
+      {
+        \seq_if_empty:NTF \g_@@_dg_stair_seq
+          { \@@_centre:N \g_@@_dg_free_seq }
+          { \@@_centre:N \g_@@_dg_stair_seq }
+        \seq_set_map_e:NNn \l_tmpa_seq \g_@@_dg_free_seq
+          { \@@_free_angle:nnn ##1 }
+        \seq_sort:Nn \l_tmpa_seq
+          {
+            \fp_compare:nNnTF
+              { \use_i:nn ##1 } > { \use_i:nn ##2 }
+              { \sort_return_swapped: }
+              { \sort_return_same: }
+          }
+        \seq_set_map_e:NNn \l_@@_free_order_seq \l_tmpa_seq
+          { \use_ii:nn ##1 }
+      }
+  }
+\cs_new:Npn \@@_free_angle:nnn #1#2#3
+  {
+      {
+        \fp_eval:n
+          {
+            round
+              (
+                (
+                  atand ( #3 - \l_@@_cy_fp , #2 - \l_@@_cx_fp )
+                  + 450
+                )
+                - 360 * floor
+                  (
+                    (
+                      atand ( #3 - \l_@@_cy_fp , #2 - \l_@@_cx_fp )
+                      + 450
+                    )
+                    / 360
+                  )
+                , 3
+              )
+          }
+      }
+      { \exp_not:n {#1} }
+  }
+%    \end{macrocode}
+% The centre of the bounding box of the centres in a sequence of items
+% |{|\meta{key}|}{|\meta{x}|}{|\meta{y}|}|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_centre:N #1
+  {
+    \tl_set:Ne \l_tmpa_tl
+      {
+        \seq_map_function:NN #1 \@@_item_x:n
+        \exp_last_unbraced:Ne \use_ii:nnn { \seq_item:Nn #1 { 1 } }
+      }
+    \tl_set:Ne \l_tmpb_tl
+      {
+        \seq_map_function:NN #1 \@@_item_y:n
+        \exp_last_unbraced:Ne \use_iii:nnn { \seq_item:Nn #1 { 1 } }
+      }
+    \fp_set:Nn \l_@@_cx_fp
+      { ( max ( \l_tmpa_tl ) + min ( \l_tmpa_tl ) ) / 2 }
+    \fp_set:Nn \l_@@_cy_fp
+      { ( max ( \l_tmpb_tl ) + min ( \l_tmpb_tl ) ) / 2 }
+  }
+\cs_new:Npn \@@_item_x:n #1 { \use_ii:nnn #1 , }
+\cs_new:Npn \@@_item_y:n #1 { \use_iii:nnn #1 , }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_box_diagram:}
+%   Called by \cs{@@_box_finish:} for a box in a diagram, before its
+%   number is checked: places the box, numbers it when it has no number,
+%   and sets its minimum size.
+%    \begin{macrocode}
+\tl_new:N \l_@@_size_tl
+\tl_new:N \l_@@_place_tl
+\tl_new:N \l_@@_nudge_tl
+\tl_new:N \l_@@_dg_key_tl
+\dim_new:N \l_@@_nat_w_dim
+\dim_new:N \l_@@_nat_h_dim
+\dim_new:N \l_@@_min_w_dim
+\dim_new:N \l_@@_min_h_dim
+\dim_new:N \l_@@_sx_dim
+\dim_new:N \l_@@_sy_dim
+\dim_new:N \l_@@_stx_dim
+\dim_new:N \l_@@_sty_dim
+\dim_new:N \l_@@_stcx_dim
+\dim_new:N \l_@@_stcy_dim
+\bool_new:N \l_@@_box_uniform_bool
+\bool_new:N \l_@@_box_stair_bool
+\cs_new_protected:Npn \@@_box_diagram:
+  {
+    \tl_if_blank:VT \l_@@_size_tl
+      { \tl_set_eq:NN \l_@@_size_tl \l_@@_dg_box_size_tl }
+    \tl_if_blank:VT \l_@@_place_tl
+      { \tl_set:Nn \l_@@_place_tl { stair } }
+    \int_set:Nn \l_@@_bottom_slots_int
+      {
+        \l_@@_mechanisms_int
+        + \clist_if_empty:NTF \l_@@_call_clist { 0 } { 1 }
+      }
+    \@@_set_length:Nn \l_@@_nat_w_dim { \l_@@_min_width_tl }
+    \@@_set_length:Nn \l_tmpa_dim { \l_@@_arrow_sep_tl }
+    \dim_set:Nn \l_@@_nat_w_dim
+      {
+        \dim_max:nn { \l_@@_nat_w_dim }
+          {
+            \l_tmpa_dim *
+              ( \int_max:nn { \l_@@_controls_int }
+                  { \l_@@_bottom_slots_int } + 1 )
+          }
+      }
+    \@@_set_length:Nn \l_@@_nat_h_dim
+      { \l_@@_min_height_tl }
+    \dim_set:Nn \l_@@_nat_h_dim
+      {
+        \dim_max:nn { \l_@@_nat_h_dim }
+          {
+            \l_tmpa_dim *
+              ( \int_max:nn { \l_@@_inputs_int }
+                { \l_@@_outputs_int } + 1 )
+          }
+      }
+    \dim_set_eq:NN \l_@@_min_w_dim \l_@@_nat_w_dim
+    \dim_set_eq:NN \l_@@_min_h_dim \l_@@_nat_h_dim
+    \bool_set_false:N \l_@@_box_uniform_bool
+    \str_case:VnF \l_@@_size_tl
+      {
+        { natural } { }
+        { uniform }
+          {
+            \bool_set_true:N \l_@@_box_uniform_bool
+            \tl_if_blank:eF { \@@_saved:n { 1 } }
+              {
+                \dim_set:Nn \l_@@_min_w_dim
+                  {
+                    \dim_max:nn { \l_@@_min_w_dim }
+                      { \@@_saved:n { 1 } }
+                  }
+                \dim_set:Nn \l_@@_min_h_dim
+                  {
+                    \dim_max:nn { \l_@@_min_h_dim }
+                      { \@@_saved:n { 2 } }
+                  }
+              }
+          }
+      }
+      {
+        \int_compare:nNnTF { \tl_count:N \l_@@_size_tl } = { 2 }
+          {
+            \exp_last_unbraced:NV \@@_box_fixed_size:nn
+              \l_@@_size_tl
+          }
+          {
+            \msg_error:nnV { tikz-idef0 } { size-value } \l_@@_size_tl
+          }
+      }
+    \str_case:VnF \l_@@_place_tl
+      {
+        { stair } { \@@_box_stair: }
+        { free } { \@@_box_free: }
+      }
+      {
+        \msg_error:nnV { tikz-idef0 } { place-value } \l_@@_place_tl
+        \@@_box_stair:
+      }
+  }
+\cs_generate_variant:Nn \str_case:nnF { Vn }
+%    \end{macrocode}
+% A fixed size, |{|\meta{width}|}{|\meta{height}|}|: the box still grows
+% if its name or its arrows need more room.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_box_fixed_size:nn #1#2
+  {
+    \@@_set_length:Nn \l_tmpa_dim {#1}
+    \@@_set_length:Nn \l_tmpb_dim {#2}
+    \dim_set:Nn \l_@@_min_w_dim
+      { \dim_max:nn { \l_@@_min_w_dim } { \l_tmpa_dim } }
+    \dim_set:Nn \l_@@_min_h_dim
+      { \dim_max:nn { \l_@@_min_h_dim } { \l_tmpb_dim } }
+  }
+%    \end{macrocode}
+% A box on the staircase (rule R061): box $k$ has its centre at
+% $((k-1)s_x, -(k-1)s_y)$, moved by \texttt{nudge}. The steps $s_x$ and
+% $s_y$ are \texttt{step x} and \texttt{step y}, or the size of the
+% largest box of the staircase (from the last run; in the first run, this
+% box) plus \texttt{gap x} and \texttt{gap y}. Lengths are measured on the
+% page, like the boxes: without \texttt{transform shape} they are divided
+% by the scale of the picture. Without a number, the box takes its place
+% on the staircase (rule R062).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_box_stair:
+  {
+    \bool_set_true:N \l_@@_box_stair_bool
+    \int_gincr:N \g_@@_dg_stair_int
+    \tl_set:Ne \l_@@_dg_key_tl { \int_use:N \g_@@_dg_stair_int }
+    \tl_if_blank:VT \l_@@_number_tl
+      {
+        \tl_set:Ne \l_@@_number_tl
+          { \int_use:N \g_@@_dg_stair_int }
+      }
+    \tl_if_blank:VTF \l_@@_dg_step_x_tl
+      {
+        \@@_set_length:Nn \l_@@_sx_dim { \l_@@_dg_gap_x_tl }
+        \dim_add:Nn \l_@@_sx_dim
+          {
+            \tl_if_blank:eTF { \@@_saved:n { 3 } }
+              { \l_@@_min_w_dim } { \@@_saved:n { 3 } }
+          }
+      }
+      {
+        \@@_set_length:Nn \l_@@_sx_dim
+          { \l_@@_dg_step_x_tl }
+      }
+    \tl_if_blank:VTF \l_@@_dg_step_y_tl
+      {
+        \@@_set_length:Nn \l_@@_sy_dim { \l_@@_dg_gap_y_tl }
+        \dim_add:Nn \l_@@_sy_dim
+          {
+            \tl_if_blank:eTF { \@@_saved:n { 4 } }
+              { \l_@@_min_h_dim } { \@@_saved:n { 4 } }
+          }
+      }
+      {
+        \@@_set_length:Nn \l_@@_sy_dim
+          { \l_@@_dg_step_y_tl }
+      }
+    \int_compare:nNnTF { \tl_count:N \l_@@_nudge_tl } = { 2 }
+      { \exp_last_unbraced:NV \@@_nudge:nn \l_@@_nudge_tl }
+      {
+        \msg_error:nnV { tikz-idef0 } { nudge-value } \l_@@_nudge_tl
+        \dim_zero:N \l_tmpa_dim
+        \dim_zero:N \l_tmpb_dim
+      }
+    \dim_set:Nn \l_@@_stx_dim
+      {
+        \l_@@_sx_dim * ( \g_@@_dg_stair_int - 1 ) + \l_tmpa_dim
+      }
+    \dim_set:Nn \l_@@_sty_dim
+      {
+        - \l_@@_sy_dim * ( \g_@@_dg_stair_int - 1 ) + \l_tmpb_dim
+      }
+    \@@_current_scale:
+    \legacy_if:nF { tikz@fullytransformed }
+      {
+        \dim_set:Nn \l_@@_stx_dim
+          { \fp_to_dim:n { \l_@@_stx_dim / \l_@@_scale_fp } }
+        \dim_set:Nn \l_@@_sty_dim
+          { \fp_to_dim:n { \l_@@_sty_dim / \l_@@_scale_fp } }
+      }
+    \pgfpointtransformed
+      { \pgfqpoint { \l_@@_stx_dim } { \l_@@_sty_dim } }
+    \dim_set_eq:NN \l_@@_stcx_dim \pgf@x
+    \dim_set_eq:NN \l_@@_stcy_dim \pgf@y
+    \@@_trace:e
+      {
+        diagram~\l_@@_dg_id_tl ,~box~\l_@@_number_tl :~
+        staircase~\int_use:N \g_@@_dg_stair_int \c_space_tl at~
+        ( \@@_pt:n { \l_@@_stx_dim } ,~ \@@_pt:n
+          { \l_@@_sty_dim } ) ,~
+        steps~\@@_pt:n { \l_@@_sx_dim } ,~ \@@_pt:n
+          { \l_@@_sy_dim }
+      }
+    \exp_args:Ne \pgfkeysalso
+      {
+        /tikz/at =
+          {
+            (
+              \dim_use:N \l_@@_stx_dim ,
+              \dim_use:N \l_@@_sty_dim
+            )
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_nudge:nn #1#2
+  {
+    \@@_set_length:Nn \l_tmpa_dim {#1}
+    \@@_set_length:Nn \l_tmpb_dim {#2}
+  }
+%    \end{macrocode}
+% A box off the diagonal: the user places it with \texttt{at}. It is
+% known as \texttt{free }\meta{k}, by its place among the boxes off the
+% diagonal (its name is not known yet when its options are read). Without
+% a number, it takes its place in the order saved in the last run, or, in
+% the first run, its place among the boxes off the diagonal.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_box_free:
+  {
+    \bool_set_false:N \l_@@_box_stair_bool
+    \int_gincr:N \g_@@_dg_free_int
+    \tl_set:Ne \l_@@_dg_key_tl
+      { free~\int_use:N \g_@@_dg_free_int }
+    \tl_if_blank:VT \l_@@_number_tl
+      {
+        \clist_set:Ne \l_tmpa_clist { \@@_saved:n { 6 } }
+        \int_zero:N \l_tmpa_int
+        \int_zero:N \l_tmpb_int
+        \clist_map_inline:Nn \l_tmpa_clist
+          {
+            \int_incr:N \l_tmpb_int
+            \str_if_eq:nVT {##1} \l_@@_dg_key_tl
+              { \int_set_eq:NN \l_tmpa_int \l_tmpb_int }
+          }
+        \tl_set:Ne \l_@@_number_tl
+          {
+            \int_compare:nNnTF { \l_tmpa_int } = { 0 }
+              {
+                \int_eval:n
+                  { \g_@@_dg_stair_int + \g_@@_dg_free_int }
+              }
+              { \int_eval:n { \@@_saved:n { 5 } + \l_tmpa_int } }
+          }
+      }
+    \@@_trace:e
+      {
+        diagram~\l_@@_dg_id_tl ,~box~\l_@@_number_tl :~
+        off~the~diagonal~( \l_@@_dg_key_tl )
+      }
+  }
+\cs_generate_variant:Nn \clist_set:Nn { Ne }
+\cs_generate_variant:Nn \str_if_eq:nnT { nV }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_dg_measure:}
+%   Called while the node is built, in its own coordinates: records the
+%   natural size of the box (as the rectangle shape computes its size, but
+%   with the natural minimum size), its actual size, and its centre on the
+%   canvas. A box on the staircase that is not where the package put it
+%   was placed with \texttt{at} by the user: a warning.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_dg_measure:
+  {
+    \bool_if:NT \l_@@_in_diagram_bool
+      {
+        \pgfmathsetlength \pgf@xa { \pgfkeysvalueof { /pgf/inner~xsep } }
+        \pgfmathsetlength \pgf@ya { \pgfkeysvalueof { /pgf/inner~ysep } }
+        \dim_set:Nn \l_tmpa_dim
+          {
+            \dim_max:nn { \l_@@_nat_w_dim }
+              { \box_wd:N \pgfnodeparttextbox + 2 \pgf@xa }
+          }
+        \dim_set:Nn \l_tmpb_dim
+          {
+            \dim_max:nn { \l_@@_nat_h_dim }
+              {
+                \box_ht:N \pgfnodeparttextbox
+                + \box_dp:N \pgfnodeparttextbox + 2 \pgf@ya
+              }
+          }
+        \bool_if:NT \l_@@_box_uniform_bool
+          {
+            \int_gincr:N \g_@@_dg_uniform_int
+            \dim_gset:Nn \g_@@_dg_uw_dim
+              { \dim_max:nn { \g_@@_dg_uw_dim } { \l_tmpa_dim } }
+            \dim_gset:Nn \g_@@_dg_uh_dim
+              { \dim_max:nn { \g_@@_dg_uh_dim } { \l_tmpb_dim } }
+          }
+        \pgfpointtransformed { \pgfpointorigin }
+        \tl_set:Ne \l_tmpa_tl
+          {
+            { \l_@@_dg_key_tl }
+            { \dim_to_decimal:n { \pgf@x } }
+            { \dim_to_decimal:n { \pgf@y } }
+          }
+        \bool_if:NTF \l_@@_box_stair_bool
+          {
+            \dim_gset:Nn \g_@@_dg_sw_dim
+              {
+                \dim_max:nn { \g_@@_dg_sw_dim }
+                  { \dim_max:nn { \l_tmpa_dim } { \l_@@_min_w_dim } }
+              }
+            \dim_gset:Nn \g_@@_dg_sh_dim
+              {
+                \dim_max:nn { \g_@@_dg_sh_dim }
+                  { \dim_max:nn { \l_tmpb_dim } { \l_@@_min_h_dim } }
+              }
+            \seq_gput_right:NV \g_@@_dg_stair_seq \l_tmpa_tl
+            \bool_lazy_or:nnT
+              {
+                \dim_compare_p:n
+                  { \dim_abs:n { \pgf@x - \l_@@_stcx_dim } > 0.01pt }
+              }
+              {
+                \dim_compare_p:n
+                  { \dim_abs:n { \pgf@y - \l_@@_stcy_dim } > 0.01pt }
+              }
+              {
+                \msg_warning:nnee { tikz-idef0 } { stair-moved }
+                  { \l_@@_number_tl } { \l_@@_dg_id_tl }
+              }
+          }
+          { \seq_gput_right:NV \g_@@_dg_free_seq \l_tmpa_tl }
+      }
+  }
+\cs_generate_variant:Nn \seq_gput_right:Nn { NV }
+%    \end{macrocode}
+% \end{macro}
 %
 % \subsection{Arrows}
 %
@@ -2092,6 +3162,18 @@
 \fp_new:N \l_@@_scale_fp
 \cs_new_protected:Npn \@@_route_scale:
   {
+    \@@_current_scale:
+    \legacy_if:nF { tikz@fullytransformed }
+      {
+        \dim_set:Nn \l_@@_clearance_dim
+          {
+            \fp_to_dim:n
+              { \l_@@_clearance_dim / \l_@@_scale_fp }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_current_scale:
+  {
     \pgfgettransformentries
       \l_@@_ta_tl \l_@@_tb_tl \l_@@_tc_tl \l_@@_td_tl
       \l_tmpa_tl \l_tmpb_tl
@@ -2102,14 +3184,6 @@
       }
     \fp_compare:nNnT { \l_@@_scale_fp } < { 0.001 }
       { \fp_set:Nn \l_@@_scale_fp { 1 } }
-    \legacy_if:nF { tikz@fullytransformed }
-      {
-        \dim_set:Nn \l_@@_clearance_dim
-          {
-            \fp_to_dim:n
-              { \l_@@_clearance_dim / \l_@@_scale_fp }
-          }
-      }
   }
 \tl_new:N \l_@@_ta_tl
 \tl_new:N \l_@@_tb_tl
@@ -4059,6 +5133,21 @@
       } ,
     /tikz/idef0~box/.default = { } ,
     /idef0/box/number/.code = { \tl_set:Nn \l_@@_number_tl {#1} } ,
+    /idef0/box/size/.code = { \tl_set:Nn \l_@@_size_tl {#1} } ,
+    /idef0/box/place/.code = { \tl_set:Nn \l_@@_place_tl {#1} } ,
+    /idef0/box/nudge/.code = { \tl_set:Nn \l_@@_nudge_tl {#1} } ,
+    /idef0/diagram/number/.code =
+      { \tl_set:Nn \l_@@_dg_number_tl {#1} } ,
+    /idef0/diagram/box~size/.code =
+      { \tl_set:Nn \l_@@_dg_box_size_tl {#1} } ,
+    /idef0/diagram/step~x/.code =
+      { \tl_set:Nn \l_@@_dg_step_x_tl {#1} } ,
+    /idef0/diagram/step~y/.code =
+      { \tl_set:Nn \l_@@_dg_step_y_tl {#1} } ,
+    /idef0/diagram/gap~x/.code =
+      { \tl_set:Nn \l_@@_dg_gap_x_tl {#1} } ,
+    /idef0/diagram/gap~y/.code =
+      { \tl_set:Nn \l_@@_dg_gap_y_tl {#1} } ,
     /idef0/box/inputs/.code = { \@@_set_count:nn { input } {#1} } ,
     /idef0/box/controls/.code = { \@@_set_count:nn { control } {#1} } ,
     /idef0/box/outputs/.code = { \@@_set_count:nn { output } {#1} } ,
@@ -4158,6 +5247,20 @@
     /idef0/trace/.code =
       { \@@_set_bool:nNn { trace } \l_@@_trace_bool {#1} } ,
     /idef0/trace/.default = true
+  }
+\clist_map_inline:nn { input , control , output , mechanism }
+  {
+    \int_step_inline:nn { \c_@@_max_arrows_int }
+      {
+        \pgfkeys
+          {
+            /idef0/box/#1~##1~at/.code =
+              {
+                \prop_put:Nnn \l_@@_at_prop { #1~##1 }
+                  { {#1} {##1} {####1} }
+              }
+          }
+      }
   }
 %    \end{macrocode}
 %
@@ -4320,6 +5423,23 @@
       }
   }
 %    \end{macrocode}
+%
+% \begin{environment}{idef0diagram}
+%   A diagram: a \texttt{tikzpicture} whose boxes share a size and are
+%   placed on a staircase. The first optional argument holds the keys of
+%   the diagram, the second the options of the picture.
+%    \begin{macrocode}
+\NewDocumentEnvironment { idef0diagram } { O { } O { } }
+  {
+    \begin { tikzpicture } [ #2 ]
+    \@@_diagram_begin:n {#1}
+  }
+  {
+    \@@_diagram_end:
+    \end { tikzpicture }
+  }
+%    \end{macrocode}
+% \end{environment}
 %
 %    \begin{macrocode}
 %</package>
