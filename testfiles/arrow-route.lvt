@@ -53,6 +53,29 @@
       \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
     \end{scope}}
 }
+% Visual review of 3a: in scaled pictures the route finds the box and the
+% side of each end as without a scale (the same kinds of route). The
+% points are in the coordinates of the picture; the clearance is divided
+% by the scale unless 'transform shape' is on.
+\TEST{Scaled pictures}{
+  \def\ROUTES{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2, outputs=2}] (b) at (5cm,-2cm) {};
+    \node [idef0 box={number=3}] (c) at (6cm,3cm) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (c.control 1);
+    \draw [idef0 arrow] (b.output 2) to [idef0 route] (a.control 1);
+    \draw [idef0 arrow] (b.output 1) to [idef0 route={loop clearance=3em}]
+      (a.input 1);
+    \draw [idef0 arrow] (-2cm,0) to [idef0 route] (a.input 1);}
+  \TYPE{scale=0.8}
+  \PICTURE{\begin{scope}[scale=0.8]\ROUTES\end{scope}}
+  \TYPE{scale=0.8, transform shape}
+  \PICTURE{\begin{scope}[scale=0.8, transform shape]\ROUTES\end{scope}}
+  \TYPE{scope with xshift and scale}
+  \PICTURE{\begin{scope}[xshift=3cm, yshift=-1cm, scale=0.7]
+    \ROUTES\end{scope}}
+}
 \TEST{A key that does nothing on the route}{
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,0) {};

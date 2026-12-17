@@ -23,14 +23,14 @@ For immediate help type H <return>.
  ...                                              
 l. ...}
 An arrow leaves a box only by an output, on its right side (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn by the box itself (key 'call'). The start is treated as a free point.
-Package tikz-idef0 Info: The bends of a route were drawn with radius 1.1pt instead of 5pt, because one of its segments is too short.
+Package tikz-idef0 Info: The bends of a route were drawn with radius 0.55pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 idef0 trace: route z: (-11.8, -20.4) (-5.9, -20.4) (-5.9, -85.36) (0, -85.36) 
 ! Package tikz-idef0 Error: An arrow cannot start at anchor 'call' of box 'a'.
 For immediate help type H <return>.
  ...                                              
 l. ...}
 An arrow leaves a box only by an output, on its right side (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn by the box itself (key 'call'). The start is treated as a free point.
-Package tikz-idef0 Info: The bends of a route were drawn with radius 3.53pt instead of 5pt, because one of its segments is too short.
+Package tikz-idef0 Info: The bends of a route were drawn with radius 1.76pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 idef0 trace: route z: (11.8, -20.4) (20.13, -20.4) (20.13, -85.36) (28.45, -85.36) 
 ============================================================
 ============================================================

@@ -6,7 +6,15 @@
 % starts and ends: an arc of radius r starts r before the corner and ends
 % r after it. 'sharp corners' given by the user has no effect; the radius
 % is the global key 'corner radius'; when a segment is too short the
-% radius is reduced and a note (Info) goes to the log.
+% radius is reduced and a note (Info) goes to the log. The reduced radius
+% keeps at least half of every segment straight (design choice, from the
+% visual review of 3a: a short segment made only of arcs looks like a
+% squiggle, rule R041): in TEST 4 the middle segment is 6.42pt long, its
+% arcs end at -1.24 and start at -4.45, leaving 3.21pt straight. In TEST 5
+% the last segment is 7.28pt long, 4.8pt of it is the arrowhead, and the
+% arc takes half of the rest. TEST 6 is TEST 5 drawn with scale=0.5 and
+% the points twice as far: the lengths on the page, and so the radius, are
+% the same (without the scale the radius would be 4.88pt).
 \documentclass{article}
 \input{regression-test}
 \usepackage{tikz-idef0}
@@ -42,10 +50,24 @@
   \PICTURE{\tikzset{idef0={corner radius=10pt}}\loggingtrue
     \draw [idef0 arrow] (0,0) -| (2cm,-2cm);}
 }
-\TEST{Short segment: smaller radius and a note in the log}{
+\TEST{Short middle segment: smaller radius, half of it straight}{
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (3cm,-0.2cm) {};
     \loggingtrue
     \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);}
+}
+\TEST{Short first and last segments: half of each straight}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (3cm,-1cm) {};
+    \loggingtrue
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);}
+}
+\TEST{Scaled picture: lengths are compared on the page}{
+  \PICTURE{\begin{scope}[scale=0.5]
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (6cm,-0.8cm) {};
+    \loggingtrue
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
+    \end{scope}}
 }
 \END

@@ -251,11 +251,30 @@
 % \texttt{loop clearance} are drawn on top of each other. Give each one its
 % own clearance, for example \texttt{loop clearance=1.5em} and
 % \texttt{loop clearance=3em}; when two loopbacks still run along the same
-% line, the package gives a warning.
+% line, the package gives a warning. To nest them without crossings, give
+% the larger clearance to the loopback that is outside the others:
+% \begin{itemize}
+%   \item down and under: the higher output takes the larger clearance
+%     (output 1 outside, output 2 inside), and goes to the target farther
+%     out: an input before a mechanism, the higher input, the mechanism
+%     farther left;
+%   \item up and over: the lower output takes the larger clearance and
+%     goes to the control farther left.
+% \end{itemize}
+% The package does not choose the clearances: it cannot know which
+% loopbacks belong together.
 %
-% When a segment is too short for the arcs of its bends (and, for the last
-% one, its arrowhead), the radius of the whole route is reduced so that the
-% arcs fit. This is not a mistake: only a note is written to the log file.
+% When a segment is too short for its bends, the radius of the whole route
+% is reduced so that at least half of every segment stays straight (a
+% short segment made only of arcs would look like a squiggle). This is not
+% a mistake: only a note is written to the log file. Usually the two ends
+% are almost aligned, and aligning them gives a straight arrow.
+%
+% \textbf{Scaled pictures.} Routes work in pictures and scopes with
+% \texttt{scale} or \texttt{shift}, with or without \texttt{transform
+% shape}. The clearance is measured like the boxes: on the page, unless
+% \texttt{transform shape} scales the boxes too; the radius of the bends,
+% like the line width, is never scaled.
 %
 % \begin{verbatim}
 % \begin{tikzpicture}
@@ -403,7 +422,9 @@
 \msg_new:nnn { tikz-idef0 } { radius-reduced }
   {
     The~bends~of~a~route~were~drawn~with~radius~#1pt~instead~of~#2pt,~
-    because~one~of~its~segments~is~too~short.
+    because~one~of~its~segments~is~too~short.~If~the~two~ends~are~
+    almost~aligned,~consider~aligning~the~anchors~with~the~key~'at'~
+    of~the~box.
   }
 \msg_new:nnn { tikz-idef0 } { diagonal-segment }
   {
@@ -1564,6 +1585,7 @@
     \@@_route_check_ends:
     \@@_set_length:Nn \l_@@_clearance_dim
       { \l_@@_route_clearance_tl }
+    \@@_route_scale:
     \seq_clear:N \l_@@_route_seq
     \@@_route_add:nn { \l_@@_xs_dim } { \l_@@_ys_dim }
     \use:c
@@ -1595,6 +1617,45 @@
           }
       }
   }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_route_scale:}
+%   The points of a route are in the coordinates of the picture, which a
+%   \texttt{scale} transforms; the radius of the bends and the line width
+%   are not transformed. \cs{l_@@_scale_fp} is the scale of the current
+%   transformation (the square root of its determinant, so a uniform
+%   scale). The clearance is measured like the boxes: a box is scaled only
+%   with \texttt{transform shape}, so without it the clearance is divided
+%   by the scale and keeps its size on the page. A design choice, not
+%   normative.
+%    \begin{macrocode}
+\fp_new:N \l_@@_scale_fp
+\cs_new_protected:Npn \@@_route_scale:
+  {
+    \pgfgettransformentries
+      \l_@@_ta_tl \l_@@_tb_tl \l_@@_tc_tl \l_@@_td_tl
+      \l_tmpa_tl \l_tmpb_tl
+    \fp_set:Nn \l_@@_scale_fp
+      {
+        sqrt ( abs ( \l_@@_ta_tl * \l_@@_td_tl
+          - \l_@@_tb_tl * \l_@@_tc_tl ) )
+      }
+    \fp_compare:nNnT { \l_@@_scale_fp } < { 0.001 }
+      { \fp_set:Nn \l_@@_scale_fp { 1 } }
+    \legacy_if:nF { tikz@fullytransformed }
+      {
+        \dim_set:Nn \l_@@_clearance_dim
+          {
+            \fp_to_dim:n
+              { \l_@@_clearance_dim / \l_@@_scale_fp }
+          }
+      }
+  }
+\tl_new:N \l_@@_ta_tl
+\tl_new:N \l_@@_tb_tl
+\tl_new:N \l_@@_tc_tl
+\tl_new:N \l_@@_td_tl
 \cs_new:Npn \@@_route_trace_point:n #1
   { \@@_route_trace_point:nn #1 }
 \cs_new:Npn \@@_route_trace_point:nn #1#2
@@ -1922,10 +1983,14 @@
 %
 % \begin{macro}{\@@_route_radius:}
 %   A bend needs room for its arc on both segments, and the last segment
-%   also needs room for the arrowhead. When a segment is too short for the
-%   arcs, the radius of the whole route is reduced so that the arcs fit.
-%   This is not an error: only a note goes to the log file. A design
-%   choice, not normative.
+%   also needs room for the arrowhead. When a segment is too short, the
+%   radius of the whole route is reduced so that at least half of every
+%   segment stays straight: at most a quarter of a segment between two
+%   bends, at most half of the first segment or of the last one (without
+%   its arrowhead). A short segment with no straight piece would look like
+%   a squiggle (rule R041). This is not an error: only a note goes to the
+%   log file. Lengths are compared on the page, that is, after the scale of
+%   the picture. A design choice, not normative.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_route_radius:
   {
@@ -1957,15 +2022,23 @@
 \cs_new_protected:Npn \@@_radius_seg:nnnnn #1#2#3#4#5
   {
     \dim_set:Nn \l_tmpa_dim
-      { \dim_abs:n { #3 - #1 } + \dim_abs:n { #4 - #2 } }
+      {
+        \fp_to_dim:n
+          {
+            \l_@@_scale_fp
+            * ( abs ( \dim_to_fp:n { #3 - #1 } )
+              + abs ( \dim_to_fp:n { #4 - #2 } ) )
+          }
+      }
     \int_compare:nNnT {#5} = { \l_tmpa_int }
       {
         \dim_sub:Nn \l_tmpa_dim
           { \c_@@_tip_length_factor_int \l_@@_arrow_line_width_dim }
       }
-    \bool_lazy_and:nnT
+    \bool_lazy_and:nnTF
       { \int_compare_p:nNn {#5} > { 1 } }
       { \int_compare_p:nNn {#5} < { \l_tmpa_int } }
+      { \dim_set:Nn \l_tmpa_dim { \l_tmpa_dim / 4 } }
       { \dim_set:Nn \l_tmpa_dim { \l_tmpa_dim / 2 } }
     \dim_set:Nn \l_@@_max_radius_dim
       {
