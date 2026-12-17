@@ -31,8 +31,11 @@ of the boundary arrows.
     to [idef0 route] (bake.control 2);
   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.control 1);
   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (bake.input 1);
-  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.input 1);
-  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.control 1);
+  % One output to two arrows: a branch point (3b).
+  \coordinate [idef0 junction=east] (loaves) at (6.6,-2.2);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (loaves);
+  \draw [idef0 arrow] (loaves) to [idef0 route] (pack.input 1);
+  \draw [idef0 arrow] (loaves) to [idef0 route] (pack.control 1);
   \draw [idef0 arrow] (pack.output 1) to [idef0 route] (11.5,-4.4);
   % A free end that is not aligned: a vertical z route.
   \draw [idef0 arrow] (2.5,-4.6) to [idef0 route] (bake.mechanism 1);
@@ -113,6 +116,61 @@ the user: the arrow stays solid with rounded bends.
   \draw [idef0 arrow] (a.output 1) -| ++(1,-1) |- (b.input 1);
   \draw [idef0 arrow, dashed, sharp corners] (2,-3.6)
     node [left, font=\small] {hand-drawn} -| (b.mechanism 1);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{7. Branches}
+The mechanism Bakers branches to the three boxes, and the control Recipe
+to boxes 1 and 2 (rule R027). Where a branch turns, its bend is an arc
+tangent to the trunk (rule R026); arrows that end at a junction have no
+arrowhead.
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1}] (mix) {Mix Dough};
+  \node [idef0 box={number=2}] (bake) at (4.5,-2.2) {Bake Loaves};
+  \node [idef0 box={number=3}] (pack) at (9,-4.4) {Pack Bread};
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.input 1);
+  \draw [idef0 arrow] (pack.output 1) to [idef0 route] (11.5,-4.4);
+  % The trunk flows east under the boxes.
+  \coordinate [idef0 junction=east] (bakers) at (-1,-6);
+  \draw [idef0 arrow] (-2.5,-6) node [left, font=\small] {Bakers}
+    to [idef0 route] (bakers);
+  \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
+  \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
+  \draw [idef0 arrow] (bakers) to [idef0 route] (pack.mechanism 1);
+  % A T: both branches turn.
+  \coordinate [idef0 junction=south] (recipe) at (2.3,1.6);
+  \draw [idef0 arrow] (2.3,2.4) node [above, font=\small] {Recipe}
+    to [idef0 route] (recipe);
+  \draw [idef0 arrow] (recipe) to [idef0 route] (mix.control 1);
+  \draw [idef0 arrow] (recipe) to [idef0 route] (bake.control 1);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{8. Joins}
+The second output of each box (Waste) joins one boundary output (rule
+R027). Each joining point is an \verb|idef0 join| whose root flows east;
+the lower output of each box is the one that goes down.
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1, outputs=2}] (mix) {Mix Dough};
+  \node [idef0 box={number=2, outputs=2}] (bake) at (4.5,-2.2) {Bake Loaves};
+  \node [idef0 box={number=3, outputs=2}] (pack) at (9,-4.4) {Pack Bread};
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.input 1);
+  \draw [idef0 arrow] (pack.output 1) to [idef0 route] ++(1.8,0);
+  \coordinate [idef0 join=east] (w2) at (6.1,-6);
+  \coordinate [idef0 join=east] (w3) at (10.6,-6);
+  % The middle segment of the z goes down right after box 1.
+  \draw [idef0 arrow] (mix.output 2) to [idef0 route={x=1.6cm}] (w2);
+  \draw [idef0 arrow] (bake.output 2) to [idef0 route] (w2);
+  \draw [idef0 arrow] (pack.output 2) to [idef0 route] (w3);
+  \draw [idef0 arrow] (w2) to [idef0 route] (w3);
+  \draw [idef0 arrow] (w3) to [idef0 route] (12,-6)
+    node [right, font=\small] {Waste};
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}

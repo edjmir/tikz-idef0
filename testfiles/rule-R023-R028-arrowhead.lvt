@@ -7,7 +7,8 @@
 % draws (start or end) and the strokes, and compares the bounding box of a
 % lone arrow with its end point: the tip of the arrowhead is exactly
 % there. The anchors of a box lie on the outer edge of its border (see
-% box-bbox).
+% box-bbox). An arrow that ends at a junction has no arrowhead: it goes on
+% along the trunk.
 \documentclass{article}
 \input{regression-test}
 \usepackage{tikz-idef0}
@@ -32,5 +33,18 @@
     \SHOWANCHORS{current bounding box}{east}}
   \PICTURE{\draw [idef0 arrow] (0,0) -- (0,-2cm);
     \SHOWANCHORS{current bounding box}{south}}
+}
+\TEST{No arrowhead towards a junction}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
+    \coordinate [idef0 junction=east] (j) at (-2cm,0);
+    \loggingtrue
+    \TYPE{trunk}
+    \draw [idef0 arrow] (-3cm,0) to [idef0 route] (j);
+    \TYPE{branches}
+    \draw [idef0 arrow] (j) to [idef0 route] (a.input 1);
+    \draw [idef0 arrow] (j) to [idef0 route] (b.input 1);
+    \TYPE{next arrow}
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.control 1);}
 }
 \END

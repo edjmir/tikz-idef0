@@ -1,0 +1,87 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R027 (IEEE 1320.1 §5.2, §6.2): an arrow may branch or join; at a
+% junction three or more segments meet. A junction is a named coordinate
+% with the direction of its trunk ('idef0 junction' for a branch point,
+% 'idef0 join' for a join). The trace gives the points of each route: at
+% a branch point the trunk ends, and the branches start, one corner
+% radius (5pt) before the junction; at a join the branches end, and the
+% root starts, one radius after it. The order in which the arrows are
+% drawn does not matter. Boxes have no text, so their size does not
+% depend on the fonts.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Branch: a mechanism to three boxes}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
+    \node [idef0 box={number=3}] (c) at (8cm,-4cm) {};
+    \coordinate [idef0 junction=east] (m) at (-1cm,-6cm);
+    \draw [idef0 arrow] (-3cm,-6cm) to [idef0 route] (m);
+    \draw [idef0 arrow] (m) to [idef0 route] (a.mechanism 1);
+    \draw [idef0 arrow] (m) to [idef0 route] (b.mechanism 1);
+    \draw [idef0 arrow] (m) to [idef0 route] (c.mechanism 1);}
+}
+\TEST{Branch: one branch turns, one goes on}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
+    \coordinate [idef0 junction=east] (i) at (-2cm,0);
+    \draw [idef0 arrow] (-4cm,0) to [idef0 route] (i);
+    \draw [idef0 arrow] (i) to [idef0 route] (a.input 1);
+    \draw [idef0 arrow] (i) to [idef0 route] (b.input 1);}
+}
+\TEST{Branch: both branches turn (T), drawn before the trunk}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
+    \coordinate [idef0 junction=south] (k) at (2cm,2cm);
+    \draw [idef0 arrow] (k) to [idef0 route] (a.control 1);
+    \draw [idef0 arrow] (k) to [idef0 route] (b.control 1);
+    \draw [idef0 arrow] (2cm,3cm) to [idef0 route] (k);}
+}
+\TEST{Join: two outputs into one}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
+    \coordinate [idef0 join=south] (w) at (7cm,-3cm);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (w);
+    \draw [idef0 arrow] (b.output 1) to [idef0 route] (w);
+    \draw [idef0 arrow] (w) to [idef0 route] (7cm,-5cm);}
+}
+\TEST{Join: T and with a branch that goes on}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \coordinate [idef0 join=east] (t) at (2cm,0);
+    \draw [idef0 arrow] (0,1cm) to [idef0 route] (t);
+    \draw [idef0 arrow] (0,-1cm) to [idef0 route] (t);
+    \draw [idef0 arrow] (t) to [idef0 route] (4cm,0);
+    \coordinate [idef0 join=east] (s) at (2cm,-3cm);
+    \draw [idef0 arrow] (0,-3cm) to [idef0 route] (s);
+    \draw [idef0 arrow] (0,-4cm) to [idef0 route] (s);
+    \draw [idef0 arrow] (s) to [idef0 route] (4cm,-3cm);}
+}
+\TEST{Fewer than three segments: warning at the end of the picture}{
+  \PICTURE{\coordinate [idef0 junction=east] (j) at (2cm,0);
+    \draw [idef0 arrow] (0,0) to [idef0 route] (j);
+    \draw [idef0 arrow] (j) to [idef0 route] (4cm,0);}
+  \PICTURE{\coordinate [idef0 join=east] (j) at (2cm,0);}
+}
+\TEST{The same names in another picture: counted again}{
+  \PICTURE{\coordinate [idef0 junction=east] (j) at (2cm,0);
+    \draw [idef0 arrow] (0,0) to [idef0 route] (j);
+    \draw [idef0 arrow] (j) to [idef0 route] (4cm,0);
+    \draw [idef0 arrow] (j) to [idef0 route] (4cm,1cm);}
+}
+\TEST{Against the direction of the trunk; unknown direction}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \coordinate [idef0 junction=east] (x) at (2cm,0);
+    \draw [idef0 arrow] (4cm,0) to [idef0 route] (x);
+    \draw [idef0 arrow] (x) to [idef0 route] (4cm,1cm);
+    \draw [idef0 arrow] (x) to [idef0 route] (4cm,-1cm);}
+  \PICTURE{\coordinate [idef0 junction=up] (y) at (0,0);}
+}
+\END

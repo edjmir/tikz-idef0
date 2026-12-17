@@ -207,7 +207,8 @@
 % \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
 % \end{verbatim}
 % Each end is either an ICOM anchor of a named \texttt{idef0 box} of the
-% same picture, or a free point (any other coordinate). The package finds
+% same picture, a junction (section~\ref{sec:junctions}), or a free point
+% (any other coordinate). The package finds
 % the box and the side from the coordinates of the end. An arrow leaves a
 % box only by an output and enters it only by an input, a control or a
 % mechanism (rule R030): any other end is an error, and the end is then
@@ -224,6 +225,9 @@
 %     (\texttt{loop-under}) \\
 %   output or free & input or free & straight or \texttt{z} \\
 %   free & control or mechanism & straight or \texttt{vertical-z} \\
+%   junction, or to a junction & any & straight, \texttt{z},
+%     \texttt{vertical-z}, \texttt{bend} or \texttt{u-turn}
+%     (section~\ref{sec:junctions}) \\
 % \end{tabular}
 % \end{center}
 %
@@ -300,10 +304,79 @@
 % \end{tikzpicture}
 % \end{center}
 %
+% \subsection{Branches and joins}\label{sec:junctions}
+%
+% An arrow may branch into several arrows, and several arrows may join
+% into one (rule R027). The point where they meet is a \emph{junction}: a
+% named coordinate with the direction in which its trunk flows
+% (\texttt{east}, \texttt{west}, \texttt{north} or \texttt{south}):
+% \begin{description}
+%   \item[\texttt{idef0 junction=}\meta{direction}] a branch point: one
+%     arrow (the trunk) arrives, two or more leave;
+%   \item[\texttt{idef0 join=}\meta{direction}] a join: two or more arrows
+%     arrive, one (the root) leaves.
+% \end{description}
+% Routes start or end at the junction like at a box:
+% \begin{verbatim}
+% \coordinate [idef0 junction=east] (bakers) at (-1,-3);
+% \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
+% \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
+% \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
+% \end{verbatim}
+% A route that ends at a junction has no arrowhead: the arrow goes on
+% along the trunk. Where a branch turns, its bend is an arc tangent to the
+% trunk (rule R026): it leaves the trunk one corner radius before the
+% junction, or joins it one radius after. The trunk stops where the
+% branches start, so the drawing has no spike and the order in which the
+% arrows are drawn does not matter.
+%
+% The route to or from a junction follows the directions of its ends: an
+% output leaves to the east, an input is entered to the east, a control to
+% the south and a mechanism to the north; a free end takes the direction
+% of the other end. With equal directions the route is straight, or a
+% \texttt{z} whose middle segment is at the junction; with perpendicular
+% directions it has one \texttt{bend}; with opposite directions it goes
+% beyond both ends by the loop clearance and comes back (\texttt{u-turn}).
+% The keys \texttt{x} and \texttt{y} move the middle segment.
+%
+% Warnings: at the end of the picture, a junction that joins fewer than
+% three segments (rule R027; only routes are counted); a route that runs
+% against the direction of the trunk at the junction. The directions and
+% the construction of the arcs are design choices, not normative.
+%
+% \begin{verbatim}
+% \begin{tikzpicture}
+%   \node [idef0 box={number=1}] (mix) {Mix Dough};
+%   \node [idef0 box={number=2}] (bake) at (4,-1.5) {Bake Loaves};
+%   \coordinate [idef0 junction=east] (bakers) at (-1,-3);
+%   \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
+%   \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
+%   \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
+%   \coordinate [idef0 join=south] (waste) at (6.5,-2.5);
+%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (waste);
+%   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (waste);
+%   \draw [idef0 arrow] (waste) to [idef0 route] (6.5,-3.5);
+% \end{tikzpicture}
+% \end{verbatim}
+% \begin{center}
+% \begin{tikzpicture}
+%   \node [idef0 box={number=1}] (mix) {Mix Dough};
+%   \node [idef0 box={number=2}] (bake) at (4,-1.5) {Bake Loaves};
+%   \coordinate [idef0 junction=east] (bakers) at (-1,-3);
+%   \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
+%   \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
+%   \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
+%   \coordinate [idef0 join=south] (waste) at (6.5,-2.5);
+%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (waste);
+%   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (waste);
+%   \draw [idef0 arrow] (waste) to [idef0 route] (6.5,-3.5);
+% \end{tikzpicture}
+% \end{center}
+%
 % \subsection{Labels}
 %
-% \texttt{idef0 label} is the style of arrow labels. Branches, joins,
-% tunnels, squiggles and ICOM codes are not available yet.
+% \texttt{idef0 label} is the style of arrow labels. Tunnels, squiggles
+% and ICOM codes are not available yet.
 %
 % An arrow drawn with plain TikZ, without \texttt{idef0 arrow}, is not
 % known to the package: rule checks only cover what is drawn with the
@@ -414,6 +487,23 @@
     An~arrow~enters~a~box~only~by~an~input~(left~side),~a~control~(top)~
     or~a~mechanism~(bottom)~(rule~R030,~IEEE~1320.1~section~5.4).~The~
     end~is~treated~as~a~free~point.
+  }
+\msg_new:nnnn { tikz-idef0 } { junction-direction }
+  { Unknown~direction~'#1'~for~an~idef0~junction. }
+  {
+    The~direction~of~a~junction~is~the~direction~in~which~its~trunk~
+    flows:~east,~west,~north~or~south.~'east'~is~used.
+  }
+\msg_new:nnn { tikz-idef0 } { junction-segments }
+  {
+    Junction~'#1'~joins~#2~segment(s).~A~branch~or~a~join~has~at~least~
+    three:~the~trunk~and~two~branches~(rule~R027,~IEEE~1320.1~
+    section~5.2).~Only~arrows~drawn~with~'idef0~route'~are~counted.
+  }
+\msg_new:nnn { tikz-idef0 } { junction-against }
+  {
+    An~arrow~at~junction~'#1'~runs~against~the~direction~of~its~trunk~
+    (#2).~Move~the~junction~or~change~its~direction.
   }
 \msg_new:nnn { tikz-idef0 } { route-key-unused }
   { Route~key~'#1'~has~no~effect~on~a~'#2'~route. }
@@ -1422,6 +1512,7 @@
               { \@@_match_box:nnnnnn {##1} ##2 }
           }
       }
+    \@@_match_junctions:
   }
 \cs_new_protected:Npn \@@_match_box:nnnnnn #1#2#3#4#5#6
   {
@@ -1453,6 +1544,116 @@
         \tl_set:Nn \l_@@_match_box_tl {#1}
         \tl_set:Nn \l_@@_match_side_tl {#3}
         \tl_set:Nn \l_@@_match_index_tl {#4}
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{Junctions}
+%
+% \begin{variable}{\g_@@_junctions_prop, \g_@@_junction_count_prop}
+%   A junction is a named coordinate where an arrow branches or where
+%   arrows join (rule R027, IEEE 1320.1 \S5.2, \S6.2).
+%   \cs{g_@@_junctions_prop} maps its name to the
+%   direction in which its trunk flows; \cs{g_@@_junction_roles_prop}
+%   to |branch| or |join|; \cs{g_@@_junction_count_prop} counts the routes
+%   that start or end there.
+%    \begin{macrocode}
+\prop_new:N \g_@@_junctions_prop
+\prop_new:N \g_@@_junction_roles_prop
+\prop_new:N \g_@@_junction_count_prop
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_register_junction:nn}
+%   Called after the coordinate is made, with the direction and the role
+%   (|branch| for \texttt{idef0 junction}, |join| for
+%   \texttt{idef0 join}).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_register_junction:nn #1#2
+  {
+    \prop_gput:Nen \g_@@_junction_roles_prop { \tikzlastnode } {#2}
+    \str_case:nnF {#1}
+      {
+        { east } { } { west } { } { north } { } { south } { }
+      }
+      {
+        \msg_error:nnn { tikz-idef0 } { junction-direction } {#1}
+      }
+    \prop_gput:Nee \g_@@_junctions_prop { \tikzlastnode }
+      {
+        \str_case:nnF {#1}
+          {
+            { west } { west } { north } { north } { south } { south }
+          }
+          { east }
+      }
+    \prop_gput:Nen \g_@@_junction_count_prop { \tikzlastnode } { 0 }
+  }
+\cs_generate_variant:Nn \prop_gput:Nnn { Nen , Nne }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_match_junctions:}
+%   After the boxes, \cs{@@_match_point:NN} looks at the junctions of the
+%   current picture: a point at a junction (within 0.01pt) has side
+%   |junction|; its index is the direction of the trunk.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_match_junctions:
+  {
+    \prop_map_inline:Nn \g_@@_junctions_prop
+      {
+        \cs_if_exist:cT { pgf@sh@pi@ ##1 }
+          {
+            \str_if_eq:eeT { \use:c { pgf@sh@pi@ ##1 } } { \pgfpictureid }
+              {
+                \@@_match_anchor:nnnn
+                  {##1} { center } { junction } {##2}
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_junction_count:n, \@@_check_junctions:}
+%   Every route that starts or ends at a junction adds one to its count.
+%   At the end of the picture each junction of the picture must join at
+%   least three segments (rule R027); a junction joined only by arrows
+%   drawn by hand is not counted, and gives a warning.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_junction_count:n #1
+  {
+    \prop_get:NnNT \g_@@_junction_count_prop {#1} \l_tmpa_tl
+      {
+        \prop_gput:Nne \g_@@_junction_count_prop {#1}
+          { \int_eval:n { \l_tmpa_tl + 1 } }
+      }
+  }
+\cs_generate_variant:Nn \@@_junction_count:n { V }
+\seq_new:N \l_@@_junctions_done_seq
+\cs_new_protected:Npn \@@_check_junctions:
+  {
+    \seq_clear:N \l_@@_junctions_done_seq
+    \prop_map_inline:Nn \g_@@_junctions_prop
+      {
+        \cs_if_exist:cT { pgf@sh@pi@ ##1 }
+          {
+            \str_if_eq:eeT { \use:c { pgf@sh@pi@ ##1 } } { \pgfpictureid }
+              { \seq_put_right:Nn \l_@@_junctions_done_seq {##1} }
+          }
+      }
+    \seq_map_inline:Nn \l_@@_junctions_done_seq
+      {
+        \prop_get:NnN \g_@@_junction_count_prop {##1} \l_tmpa_tl
+        \int_compare:nNnT { \l_tmpa_tl } < { 3 }
+          {
+            \msg_warning:nnee { tikz-idef0 } { junction-segments }
+              {##1} { \l_tmpa_tl }
+          }
+        \prop_gremove:Nn \g_@@_junctions_prop {##1}
+        \prop_gremove:Nn \g_@@_junction_count_prop {##1}
+        \prop_gremove:Nn \g_@@_junction_roles_prop {##1}
       }
   }
 %    \end{macrocode}
@@ -1491,6 +1692,9 @@
 \tl_new:N \l_@@_route_clearance_tl
 \bool_new:N \l_@@_route_x_used_bool
 \bool_new:N \l_@@_route_y_used_bool
+\bool_new:N \g_@@_route_no_tip_bool
+\tl_new:N \l_@@_dir_a_tl
+\tl_new:N \l_@@_dir_e_tl
 %    \end{macrocode}
 % Distance between a box and the legs of a loopback, and between the box
 % and the horizontal leg that goes over or under it. A design choice, not
@@ -1594,6 +1798,7 @@
     \use:c
       { @@_route_ \l_@@_start_side_tl _ \l_@@_end_side_tl : }
     \@@_route_add:nn { \l_@@_xe_dim } { \l_@@_ye_dim }
+    \@@_route_junction_ends:
     \str_if_in:NnT \l_@@_route_kind_tl
       { loop } { \@@_route_record_loop: }
     \@@_route_radius:
@@ -1676,7 +1881,7 @@
 \cs_new_protected:Npn \@@_route_check_ends:
   {
     \str_case:VnF \l_@@_start_side_tl
-      { { free } { } { output } { } }
+      { { free } { } { output } { } { junction } { } }
       {
         \msg_error:nneee { tikz-idef0 } { route-bad-start }
           {
@@ -1687,7 +1892,10 @@
         \tl_set:Nn \l_@@_start_side_tl { free }
       }
     \str_case:VnF \l_@@_end_side_tl
-      { { free } { } { input } { } { control } { } { mechanism } { } }
+      {
+        { free } { } { input } { } { control } { } { mechanism } { }
+        { junction } { }
+      }
       {
         \msg_error:nneee { tikz-idef0 } { route-bad-end }
           {
@@ -1890,6 +2098,357 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}{\@@_route_dirs:}
+%   Routes to and from a junction (rules R026, R027). Each end has a
+%   direction: the one in which the arrow leaves the start
+%   (\cs{l_@@_dir_a_tl}) and the one in which it arrives at the end
+%   (\cs{l_@@_dir_e_tl}). An output leaves |east|; an input is entered
+%   |east|, a control |south| and a mechanism |north|; a junction has the
+%   direction of its trunk; a free end takes the direction of the other
+%   end. The route is
+%   \begin{itemize}
+%     \item for two equal directions, straight when the ends are aligned,
+%       otherwise a \texttt{z} (horizontal) or \texttt{vertical-z} whose
+%       middle segment is at the junction, so that the branch turns
+%       there;
+%     \item for two perpendicular directions, one \texttt{bend};
+%     \item for opposite directions, a \texttt{u-turn} beyond both ends,
+%       at the loop clearance.
+%   \end{itemize}
+%    \begin{macrocode}
+\cs_new:Npn \@@_dir_h:n #1
+  { \@@_dir_case:nnnnn {#1} { 1 } { 1 } { 0 } { 0 } }
+\cs_new:Npn \@@_dir_dx:n #1
+  { \@@_dir_case:nnnnn {#1} { 1 } { -1 } { 0 } { 0 } }
+\cs_new:Npn \@@_dir_dy:n #1
+  { \@@_dir_case:nnnnn {#1} { 0 } { 0 } { 1 } { -1 } }
+%    \end{macrocode}
+% The direction may be given as a variable: \cs{str_if_eq:eeTF} expands
+% it.
+%    \begin{macrocode}
+\cs_new:Npn \@@_dir_case:nnnnn #1#2#3#4#5
+  {
+    \str_if_eq:eeTF {#1} { east } {#2}
+      {
+        \str_if_eq:eeTF {#1} { west } {#3}
+          { \str_if_eq:eeTF {#1} { north } {#4} {#5} }
+      }
+  }
+\cs_generate_variant:Nn \@@_dir_h:n { V }
+\cs_generate_variant:Nn \@@_dir_dx:n { V }
+\cs_generate_variant:Nn \@@_dir_dy:n { V }
+\cs_new_protected:Npn \@@_route_dirs:
+  {
+    \str_if_eq:VVTF \l_@@_dir_a_tl \l_@@_dir_e_tl
+      {
+        \int_compare:nNnTF { \@@_dir_h:V \l_@@_dir_a_tl } = { 1 }
+          { \@@_route_dirs_same:nnnn { y } { x } { z } { xm } }
+          { \@@_route_dirs_same:nnnn { x } { y } { vertical-z } { ym } }
+      }
+      {
+        \int_compare:nNnTF
+          { \@@_dir_h:V \l_@@_dir_a_tl }
+          = { \@@_dir_h:V \l_@@_dir_e_tl }
+          { \@@_route_u_turn: }
+          {
+            \tl_set:Nn \l_@@_route_kind_tl { bend }
+            \int_compare:nNnTF
+              { \@@_dir_h:V \l_@@_dir_a_tl } = { 1 }
+              {
+                \@@_route_add:nn
+                  { \l_@@_xe_dim } { \l_@@_ys_dim }
+              }
+              {
+                \@@_route_add:nn
+                  { \l_@@_xs_dim } { \l_@@_ye_dim }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% Equal directions. |#1| is the coordinate across the direction, |#2| the
+% one along it, |#3| the kind and |#4| the name of the middle coordinate.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_dirs_same:nnnn #1#2#3#4
+  {
+    \dim_compare:nNnTF
+      {
+        \dim_abs:n
+          { \use:c { l_@@_ #1 e_dim } - \use:c { l_@@_ #1 s_dim } }
+      }
+      < { 0.01pt }
+      { \tl_set:Nn \l_@@_route_kind_tl { straight } }
+      {
+        \tl_set:Nn \l_@@_route_kind_tl {#3}
+        \dim_set:cn { l_@@_ #4 _dim }
+          {
+            \str_if_eq:VnTF \l_@@_start_side_tl { junction }
+              { \use:c { l_@@_ #2 s_dim } }
+              {
+                \str_if_eq:VnTF \l_@@_end_side_tl { junction }
+                  { \use:c { l_@@_ #2 e_dim } }
+                  {
+                    ( \use:c { l_@@_ #2 s_dim }
+                      + \use:c { l_@@_ #2 e_dim } ) / 2
+                  }
+              }
+          }
+        \@@_route_get:cvn
+          { l_@@_ #4 _dim } { l_@@_route_ #2 _tl } {#2}
+        \str_if_eq:nnTF {#2} { x }
+          {
+            \@@_route_add:nn { \l_@@_xm_dim } { \l_@@_ys_dim }
+            \@@_route_add:nn { \l_@@_xm_dim } { \l_@@_ye_dim }
+          }
+          {
+            \@@_route_add:nn { \l_@@_xs_dim } { \l_@@_ym_dim }
+            \@@_route_add:nn { \l_@@_xe_dim } { \l_@@_ym_dim }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_route_get:Nnn { cv }
+%    \end{macrocode}
+% Opposite directions: the route goes beyond both ends by the clearance,
+% then comes back.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_u_turn:
+  {
+    \tl_set:Nn \l_@@_route_kind_tl { u-turn }
+    \int_compare:nNnTF { \@@_dir_h:V \l_@@_dir_a_tl } = { 1 }
+      {
+        \dim_set:Nn \l_@@_xm_dim
+          {
+            \int_compare:nNnTF
+              { \@@_dir_dx:V \l_@@_dir_a_tl } > { 0 }
+              { \dim_max:nn { \l_@@_xs_dim } { \l_@@_xe_dim } + }
+              { \dim_min:nn { \l_@@_xs_dim } { \l_@@_xe_dim } - }
+            \l_@@_clearance_dim
+          }
+        \@@_route_get:NVn \l_@@_xm_dim \l_@@_route_x_tl { x }
+        \@@_route_add:nn { \l_@@_xm_dim } { \l_@@_ys_dim }
+        \@@_route_add:nn { \l_@@_xm_dim } { \l_@@_ye_dim }
+      }
+      {
+        \dim_set:Nn \l_@@_ym_dim
+          {
+            \int_compare:nNnTF
+              { \@@_dir_dy:V \l_@@_dir_a_tl } > { 0 }
+              { \dim_max:nn { \l_@@_ys_dim } { \l_@@_ye_dim } + }
+              { \dim_min:nn { \l_@@_ys_dim } { \l_@@_ye_dim } - }
+            \l_@@_clearance_dim
+          }
+        \@@_route_get:NVn \l_@@_ym_dim \l_@@_route_y_tl { y }
+        \@@_route_add:nn { \l_@@_xs_dim } { \l_@@_ym_dim }
+        \@@_route_add:nn { \l_@@_xe_dim } { \l_@@_ym_dim }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}
+%   {
+%     \@@_route_output_junction:, \@@_route_free_junction:,
+%     \@@_route_junction_input:, \@@_route_junction_control:,
+%     \@@_route_junction_mechanism:, \@@_route_junction_free:,
+%     \@@_route_junction_junction:
+%   }
+%   The directions of the ends, then \cs{@@_route_dirs:}.
+%    \begin{macrocode}
+\cs_new_protected:cpn { @@_route_output_junction: }
+  { \@@_route_dirs:nV { east } \l_@@_end_index_tl }
+\cs_new_protected:cpn { @@_route_free_junction: }
+  { \@@_route_dirs:VV \l_@@_end_index_tl \l_@@_end_index_tl }
+\cs_new_protected:cpn { @@_route_junction_input: }
+  { \@@_route_dirs:Vn \l_@@_start_index_tl { east } }
+\cs_new_protected:cpn { @@_route_junction_control: }
+  { \@@_route_dirs:Vn \l_@@_start_index_tl { south } }
+\cs_new_protected:cpn { @@_route_junction_mechanism: }
+  { \@@_route_dirs:Vn \l_@@_start_index_tl { north } }
+\cs_new_protected:cpn { @@_route_junction_free: }
+  {
+    \@@_route_dirs:VV
+      \l_@@_start_index_tl \l_@@_start_index_tl
+  }
+\cs_new_protected:cpn { @@_route_junction_junction: }
+  {
+    \@@_route_dirs:VV
+      \l_@@_start_index_tl \l_@@_end_index_tl
+  }
+\cs_new_protected:Npn \@@_route_dirs:nn #1#2
+  {
+    \tl_set:Nn \l_@@_dir_a_tl {#1}
+    \tl_set:Nn \l_@@_dir_e_tl {#2}
+    \@@_route_dirs:
+  }
+\cs_generate_variant:Nn \@@_route_dirs:nn { nV , Vn , VV }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_route_junction_ends:}
+%   Where a route meets a junction, the arrow must be continuous and
+%   without a spike: every piece must stop where the arcs of the turning
+%   branches start (rule R026, FIPS 183 \S B.2.4.3). With $P$ the junction, $d$ the direction
+%   of its trunk and $r$ the corner radius:
+%   \begin{itemize}
+%     \item at a branch point, the trunk ends at $P-rd$, and every branch
+%       starts there: a branch that turns at $P$ starts one radius before
+%       it, on the trunk, so that its bend is an arc tangent to the
+%       trunk;
+%     \item at a join, every branch ends at $P+rd$: a branch that turns at
+%       $P$ ends one radius after it, on the root; the root starts there.
+%   \end{itemize}
+%   A route that ends at a junction has no arrowhead: the arrow goes on
+%   along the trunk (rule R023). A route that runs against the direction
+%   of the trunk at the junction gives a warning. A design choice, not
+%   normative: the standard shows branches and joins with curved corners
+%   but gives no construction.
+%    \begin{macrocode}
+\bool_new:N \l_@@_route_moveto_bool
+\bool_new:N \l_@@_route_exact_end_bool
+\bool_new:N \l_@@_route_free_first_bool
+\bool_new:N \l_@@_route_free_last_bool
+\tl_new:N \l_@@_junction_role_tl
+\tl_new:N \l_@@_seg_dir_tl
+\cs_new:Npn \@@_seg_dir:nnnn #1#2#3#4
+  {
+    \dim_compare:nNnTF { #3 - #1 } > { 0.01pt }
+      { east }
+      {
+        \dim_compare:nNnTF { #3 - #1 } < { -0.01pt }
+          { west }
+          {
+            \dim_compare:nNnTF { #4 - #2 } > { 0pt }
+              { north } { south }
+          }
+      }
+  }
+\cs_new:Npn \@@_opposite:n #1
+  {
+    \str_case:nn {#1}
+      {
+        { east } { west } { west } { east }
+        { north } { south } { south } { north }
+      }
+  }
+\cs_new:Npn \@@_shift_point:nnnn #1#2#3#4
+  {
+    { \dim_eval:n { #1 + #4 * \@@_dir_dx:n {#3} } }
+    { \dim_eval:n { #2 + #4 * \@@_dir_dy:n {#3} } }
+  }
+\cs_new_protected:Npn \@@_route_junction_ends:
+  {
+    \bool_set_false:N \l_@@_route_moveto_bool
+    \bool_set_true:N \l_@@_route_exact_end_bool
+    \bool_set_false:N \l_@@_route_free_first_bool
+    \bool_set_false:N \l_@@_route_free_last_bool
+    \@@_set_length:Nn \l_@@_tmp_dim { \l_@@_corner_radius_tl }
+    \dim_set:Nn \l_@@_tmp_dim
+      { \fp_to_dim:n { \l_@@_tmp_dim / \l_@@_scale_fp } }
+    \str_if_eq:VnT \l_@@_start_side_tl { junction }
+      { \@@_route_junction_start: }
+    \str_if_eq:VnT \l_@@_end_side_tl { junction }
+      { \@@_route_junction_end: }
+  }
+\cs_new_protected:Npn \@@_route_junction_start:
+  {
+    \@@_junction_count:V \l_@@_start_box_tl
+    \prop_get:NVN \g_@@_junction_roles_prop \l_@@_start_box_tl
+      \l_@@_junction_role_tl
+    \tl_set:Ne \l_@@_seg_dir_tl
+      {
+        \exp_last_unbraced:Ne \@@_seg_dir:nnnn
+          {
+            \seq_item:Nn \l_@@_route_seq { 1 }
+            \seq_item:Nn \l_@@_route_seq { 2 }
+          }
+      }
+    \@@_route_junction_check:VV
+      \l_@@_start_box_tl \l_@@_start_index_tl
+    \str_if_eq:VVTF \l_@@_seg_dir_tl \l_@@_start_index_tl
+      {
+        \seq_pop_left:NN \l_@@_route_seq \l_tmpa_tl
+        \bool_set_true:N \l_@@_route_moveto_bool
+        \seq_put_left:Ne \l_@@_route_seq
+          {
+            \@@_shift_point:nnnn
+              { \l_@@_xs_dim } { \l_@@_ys_dim }
+              { \l_@@_start_index_tl }
+              {
+                \str_if_eq:VnT \l_@@_junction_role_tl { branch } { - }
+                \l_@@_tmp_dim
+              }
+          }
+      }
+      {
+        \str_if_eq:VnT \l_@@_junction_role_tl { branch }
+          {
+            \bool_set_true:N \l_@@_route_moveto_bool
+            \bool_set_true:N \l_@@_route_free_first_bool
+            \seq_put_left:Ne \l_@@_route_seq
+              {
+                \@@_shift_point:nnnn
+                  { \l_@@_xs_dim } { \l_@@_ys_dim }
+                  { \l_@@_start_index_tl } { - \l_@@_tmp_dim }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_route_junction_end:
+  {
+    \@@_junction_count:V \l_@@_end_box_tl
+    \bool_gset_true:N \g_@@_route_no_tip_bool
+    \bool_set_false:N \l_@@_route_exact_end_bool
+    \prop_get:NVN \g_@@_junction_roles_prop \l_@@_end_box_tl
+      \l_@@_junction_role_tl
+    \tl_set:Ne \l_@@_seg_dir_tl
+      {
+        \exp_last_unbraced:Ne \@@_seg_dir:nnnn
+          {
+            \seq_item:Nn \l_@@_route_seq { -2 }
+            \seq_item:Nn \l_@@_route_seq { -1 }
+          }
+      }
+    \@@_route_junction_check:VV
+      \l_@@_end_box_tl \l_@@_end_index_tl
+    \str_if_eq:VVTF \l_@@_seg_dir_tl \l_@@_end_index_tl
+      {
+        \seq_pop_right:NN \l_@@_route_seq \l_tmpa_tl
+        \seq_put_right:Ne \l_@@_route_seq
+          {
+            \@@_shift_point:nnnn
+              { \l_@@_xe_dim } { \l_@@_ye_dim }
+              { \l_@@_end_index_tl }
+              {
+                \str_if_eq:VnT \l_@@_junction_role_tl { branch } { - }
+                \l_@@_tmp_dim
+              }
+          }
+      }
+      {
+        \str_if_eq:VnT \l_@@_junction_role_tl { join }
+          {
+            \bool_set_true:N \l_@@_route_free_last_bool
+            \seq_put_right:Ne \l_@@_route_seq
+              {
+                \@@_shift_point:nnnn
+                  { \l_@@_xe_dim } { \l_@@_ye_dim }
+                  { \l_@@_end_index_tl } { \l_@@_tmp_dim }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_route_junction_check:nn #1#2
+  {
+    \str_if_eq:eeT { \l_@@_seg_dir_tl } { \@@_opposite:n {#2} }
+      {
+        \msg_warning:nnnn { tikz-idef0 } { junction-against } {#1} {#2}
+      }
+  }
+\cs_generate_variant:Nn \@@_route_junction_check:nn { VV }
+\cs_generate_variant:Nn \prop_get:NnN { NVN }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}{\@@_route_record_loop:}
 %   Several loopbacks around the same boxes need their own
 %   \texttt{loop clearance}, or their legs fall on top of each other. Every
@@ -1991,7 +2550,9 @@
 %   segment stays straight: at most a quarter of a segment between two
 %   bends, at most half of the first segment or of the last one (without
 %   its arrowhead). A short segment with no straight piece would look like
-%   a squiggle (rule R041). This is not an error: only a note goes to the
+%   a squiggle (rule R041). The piece of a branch that lies on the trunk,
+%   before or after a junction, has no limit, and a route that ends at a
+%   junction has no arrowhead. This is not an error: only a note goes to the
 %   log file. Lengths are compared on the page, that is, after the scale of
 %   the picture. A design choice, not normative.
 %    \begin{macrocode}
@@ -2033,11 +2594,25 @@
               + abs ( \dim_to_fp:n { #4 - #2 } ) )
           }
       }
-    \int_compare:nNnT {#5} = { \l_tmpa_int }
+    \bool_lazy_and:nnT
+      { \int_compare_p:nNn {#5} = { \l_tmpa_int } }
+      { ! \str_if_eq_p:Vn \l_@@_end_side_tl { junction } }
       {
         \dim_sub:Nn \l_tmpa_dim
           { \c_@@_tip_length_factor_int \l_@@_arrow_line_width_dim }
       }
+    \bool_lazy_or:nnT
+      {
+        \bool_lazy_and_p:nn
+          { \l_@@_route_free_first_bool }
+          { \int_compare_p:nNn {#5} = { 1 } }
+      }
+      {
+        \bool_lazy_and_p:nn
+          { \l_@@_route_free_last_bool }
+          { \int_compare_p:nNn {#5} = { \l_tmpa_int } }
+      }
+      { \dim_set:Nn \l_tmpa_dim { \c_max_dim } }
     \bool_lazy_and:nnTF
       { \int_compare_p:nNn {#5} > { 1 } }
       { \int_compare_p:nNn {#5} < { \l_tmpa_int } }
@@ -2054,8 +2629,10 @@
 %
 % \begin{macro}{\@@_route_build:}
 %   The path: an optional change of radius (it applies to the bends that
-%   follow), the intermediate points, and the target as the user wrote it,
-%   followed by the nodes of the \texttt{to} operation.
+%   follow), a new start when the route starts away from the current
+%   point (at a junction), the intermediate points, and the target as the
+%   user wrote it (or the computed end, at a junction), followed by the
+%   nodes of the \texttt{to} operation.
 %    \begin{macrocode}
 \cs_new_eq:NN \@@_pgfsetcornersarced:n \pgfsetcornersarced
 \cs_new_protected:Npn \@@_arc_radius:n #1
@@ -2077,14 +2654,29 @@
       }
     \seq_set_eq:NN \l_tmpa_seq \l_@@_route_seq
     \seq_pop_left:NN \l_tmpa_seq \l_tmpa_tl
-    \seq_pop_right:NN \l_tmpa_seq \l_tmpa_tl
+    \bool_if:NT \l_@@_route_moveto_bool
+      {
+        \tl_gput_right:Ne \g_@@_route_path_tl
+          { \exp_after:wN \@@_route_coord:nn \l_tmpa_tl }
+      }
+    \seq_pop_right:NN \l_tmpa_seq \l_tmpb_tl
     \seq_map_inline:Nn \l_tmpa_seq
       {
         \tl_gput_right:Ne \g_@@_route_path_tl
           { -- \@@_route_coord:nn ##1 }
       }
-    \tl_gput_right:Ne \g_@@_route_path_tl
-      { -- ( \exp_not:o \tikztotarget ) \exp_not:N \tikztonodes }
+    \bool_if:NTF \l_@@_route_exact_end_bool
+      {
+        \tl_gput_right:Ne \g_@@_route_path_tl
+          { -- ( \exp_not:o \tikztotarget ) \exp_not:N \tikztonodes }
+      }
+      {
+        \tl_gput_right:Ne \g_@@_route_path_tl
+          {
+            -- \exp_after:wN \@@_route_coord:nn \l_tmpb_tl
+            \exp_not:N \tikztonodes
+          }
+      }
   }
 \cs_new:Npn \@@_route_coord:nn #1#2 { ( #1 , #2 ) }
 %    \end{macrocode}
@@ -2310,6 +2902,12 @@
     idef0~arrow~lock/.code =
       {
         \tikz@addoption { \pgfsetdash { } { 0pt } }
+        \bool_gset_false:N \g_@@_route_no_tip_bool
+        \tikz@addoption
+          {
+            \bool_if:NT \g_@@_route_no_tip_bool
+              { \pgfsetarrowsend { } }
+          }
         \@@_set_length:Nn \l_@@_tmp_dim
           { \l_@@_corner_radius_tl }
         \@@_arc_radius:n { \l_@@_tmp_dim }
@@ -2357,6 +2955,22 @@
           }
       } ,
     idef0~route/.default = { } ,
+    idef0~junction/.style =
+      {
+        shape = coordinate ,
+        append~after~command =
+          { \pgfextra { \@@_register_junction:nn {#1} { branch } } }
+      } ,
+    idef0~junction/.default = { east } ,
+    idef0~join/.style =
+      {
+        shape = coordinate ,
+        append~after~command =
+          { \pgfextra { \@@_register_junction:nn {#1} { join } } }
+      } ,
+    idef0~join/.default = { east } ,
+    every~picture/.append~style =
+      { execute~at~end~picture = { \@@_check_junctions: } } ,
     idef0~label/.style = { align = center , inner~sep = 0.2em } ,
     idef0~call~reference/.style =
       {

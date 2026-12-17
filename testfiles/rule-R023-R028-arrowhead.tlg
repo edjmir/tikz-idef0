@@ -12,3 +12,17 @@ TEST 2: The tip of the arrowhead is the end point
 current bounding box.east = (57.21, 0)
 current bounding box.south = (0, -57.21)
 ============================================================
+============================================================
+TEST 3: No arrowhead towards a junction
+============================================================
+trunk
+stroke
+branches
+stroke
+tip: \pgf@end@tip@sequence
+stroke
+tip: \pgf@end@tip@sequence
+next arrow
+stroke
+tip: \pgf@end@tip@sequence
+============================================================

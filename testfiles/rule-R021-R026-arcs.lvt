@@ -1,7 +1,8 @@
 % Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
 % LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
 %
-% Rule R021 (IEEE 1320.1 §5.2): every bend of an arrow is a 90-degree arc.
+% Rules R021 (IEEE 1320.1 §5.2) and R026 (FIPS 183 §B.2.4.3): every bend of
+% an arrow, also at a branch or a join, is a 90-degree arc.
 % The test logs the curves sent to the driver, with the point where each
 % starts and ends: an arc of radius r starts r before the corner and ends
 % r after it. 'sharp corners' given by the user has no effect; the radius
@@ -69,5 +70,22 @@
     \loggingtrue
     \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
     \end{scope}}
+}
+% R026: at a branch point the branches start one radius before the
+% junction (at x = 51.91 for a junction at 56.91) and turn with an arc
+% tangent to the trunk; at a join they end one radius after it.
+\TEST{Branch and join: arcs tangent to the trunk}{
+  \PICTURE{\coordinate [idef0 junction=east] (j) at (2cm,0);
+    \draw [idef0 arrow] (0,0) to [idef0 route] (j);
+    \loggingtrue
+    \draw [idef0 arrow] (j) to [idef0 route] (4cm,1cm);
+    \draw [idef0 arrow] (j) to [idef0 route] (4cm,-1cm);
+    \loggingfalse
+    \coordinate [idef0 join=east] (k) at (2cm,-3cm);
+    \loggingtrue
+    \draw [idef0 arrow] (0,-2cm) to [idef0 route] (k);
+    \draw [idef0 arrow] (0,-4cm) to [idef0 route] (k);
+    \loggingfalse
+    \draw [idef0 arrow] (k) to [idef0 route] (4cm,-3cm);}
 }
 \END

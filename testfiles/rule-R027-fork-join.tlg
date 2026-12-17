@@ -1,0 +1,83 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Branch: a mechanism to three boxes
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route straight: (-85.36, -170.72) (-33.45, -170.72) 
+idef0 trace: route bend: (-33.45, -170.72) (0, -170.72) (0, -20.4) 
+idef0 trace: route bend: (-33.45, -170.72) (113.81, -170.72) (113.81, -77.31) 
+idef0 trace: route bend: (-33.45, -170.72) (227.62, -170.72) (227.62, -134.21) 
+============================================================
+============================================================
+TEST 2: Branch: one branch turns, one goes on
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route straight: (-113.81, 0) (-61.91, 0) 
+idef0 trace: route straight: (-61.91, 0) (-35.4, 0) 
+idef0 trace: route z: (-61.91, 0) (-56.91, 0) (-56.91, -56.91) (78.41, -56.91) 
+============================================================
+============================================================
+TEST 3: Branch: both branches turn (T), drawn before the trunk
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route vertical-z: (56.91, 61.91) (56.91, 56.91) (0, 56.91) (0, 20.4) 
+idef0 trace: route vertical-z: (56.91, 61.91) (56.91, 56.91) (113.81, 56.91) (113.81, -36.51) 
+idef0 trace: route straight: (56.91, 85.36) (56.91, 61.91) 
+============================================================
+============================================================
+TEST 4: Join: two outputs into one
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route bend: (35.4, 0) (199.17, 0) (199.17, -90.36) 
+idef0 trace: route bend: (149.21, -56.91) (199.17, -56.91) (199.17, -90.36) 
+idef0 trace: route straight: (199.17, -90.36) (199.17, -142.26) 
+============================================================
+============================================================
+TEST 5: Join: T and with a branch that goes on
+============================================================
+idef0 trace: route z: (0, 28.45) (56.91, 28.45) (56.91, 0) (61.91, 0) 
+idef0 trace: route z: (0, -28.45) (56.91, -28.45) (56.91, 0) (61.91, 0) 
+idef0 trace: route straight: (61.91, 0) (113.81, 0) 
+idef0 trace: route straight: (0, -85.36) (61.91, -85.36) 
+idef0 trace: route z: (0, -113.81) (56.91, -113.81) (56.91, -85.36) (61.91, -85.36) 
+idef0 trace: route straight: (61.91, -85.36) (113.81, -85.36) 
+============================================================
+============================================================
+TEST 6: Fewer than three segments: warning at the end of the picture
+============================================================
+Package tikz-idef0 Warning: Junction 'j' joins 2 segment(s). A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
+Package tikz-idef0 Warning: Junction 'j' joins 0 segment(s). A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
+============================================================
+============================================================
+TEST 7: The same names in another picture: counted again
+============================================================
+============================================================
+============================================================
+TEST 8: Against the direction of the trunk; unknown direction
+============================================================
+Package tikz-idef0 Warning: An arrow at junction 'x' runs against the direction of its trunk (east). Move the junction or change its direction.
+idef0 trace: route straight: (113.81, 0) (56.91, 0) 
+idef0 trace: route z: (51.91, 0) (56.91, 0) (56.91, 28.45) (113.81, 28.45) 
+idef0 trace: route z: (51.91, 0) (56.91, 0) (56.91, -28.45) (113.81, -28.45) 
+! Package tikz-idef0 Error: Unknown direction 'up' for an idef0 junction.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+The direction of a junction is the direction in which its trunk flows: east, west, north or south. 'east' is used.
+Package tikz-idef0 Warning: Junction 'y' joins 0 segment(s). A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
+============================================================
