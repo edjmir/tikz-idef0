@@ -169,8 +169,125 @@ the lower output of each box is the one that goes down.
   \draw [idef0 arrow] (bake.output 2) to [idef0 route] (w2);
   \draw [idef0 arrow] (pack.output 2) to [idef0 route] (w3);
   \draw [idef0 arrow] (w2) to [idef0 route] (w3);
-  \draw [idef0 arrow] (w3) to [idef0 route] (12,-6)
-    node [right, font=\small] {Waste};
+  \draw [idef0 arrow] (w3) to [idef0 route={label=Waste, icom=O2}] (12,-6);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{9. Boundary arrows: labels and ICOM codes}
+Each boundary arrow has its ICOM code beyond its free end (rules R067,
+R157) and its label at that end, never with a squiggle (rule R042):
+over the segment beside a horizontal end, after the code beyond a
+vertical one. The internal arrows have their labels on their longest
+segment.
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1, inputs=2, controls=2}] (mix) {Mix Dough};
+  \node [idef0 box={number=2}] (bake) at (5,-2.4) {Bake Loaves};
+  \draw [idef0 arrow] (mix.input 1) ++(-2.6,0)
+    to [idef0 route={label=Flour, icom=I1}] (mix.input 1);
+  \draw [idef0 arrow] (mix.input 2) ++(-2.6,0)
+    to [idef0 route={label=Water, icom=I2}] (mix.input 2);
+  \draw [idef0 arrow] (mix.control 1) ++(0,1.6)
+    to [idef0 route={label=Recipe, icom=C1}] (mix.control 1);
+  \draw [idef0 arrow] (mix.control 2) ++(0,0.9)
+    to [idef0 route={label=Batch Size, icom=C2}] (mix.control 2);
+  \draw [idef0 arrow] (mix.mechanism 1) ++(0,-1.4)
+    to [idef0 route={label=Mixer, icom=M1}] (mix.mechanism 1);
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route={label=Dough}]
+    (bake.input 1);
+  \draw [idef0 arrow] (bake.mechanism 1) ++(0,-1.4)
+    to [idef0 route={label=Oven, icom=M2}] (bake.mechanism 1);
+  \draw [idef0 arrow] (bake.output 1)
+    to [idef0 route={label=Loaves, icom=O1}] ++(2.6,0);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{10. Labels on branches, squiggles}
+Each branch of a fork carries its own label: the part of the trunk that
+it carries. When a label could be read as belonging to a nearby arrow, the
+key \verb|squiggle| moves it away and joins it to its segment (rule
+R041).
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1}] (mix) {Mix Dough};
+  \node [idef0 box={number=2}] (bake) at (4.5,-2.2) {Bake Loaves};
+  \node [idef0 box={number=3}] (pack) at (9,-4.4) {Pack Bread};
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route={label=Dough}]
+    (bake.input 1);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route={label=Loaves}]
+    (pack.input 1);
+  \coordinate [idef0 fork=east] (staff) at (-1.6,-6);
+  \draw [idef0 arrow] (-3,-6) to [idef0 route={label=Staff, icom=M1}]
+    (staff);
+  \draw [idef0 arrow] (staff) to [idef0 route={label=Bakers,
+    label segment=2, label side=left}] (mix.mechanism 1);
+  \draw [idef0 arrow] (staff) to [idef0 route={label=Bakers,
+    label segment=2}] (bake.mechanism 1);
+  \draw [idef0 arrow] (staff) to [idef0 route={label=Packers,
+    label segment=2}] (pack.mechanism 1);
+  \draw [idef0 arrow] (pack.output 1)
+    to [idef0 route={label=Bread, icom=O1}] ++(2,0);
+  \coordinate [idef0 fork=east] (orders) at (2,1.6);
+  \draw [idef0 arrow] (-3,1.6) to [idef0 route={label=Orders, icom=C1}]
+    (orders);
+  \draw [idef0 arrow] (orders) to [idef0 route={label=Bake List,
+    squiggle, label segment=2, label pos=0.3}] (bake.control 1);
+  \draw [idef0 arrow] (orders) to [idef0 route={label=Delivery List,
+    squiggle, label segment=2, label pos=0.3}] (pack.control 1);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{11. Tunnels}
+Rules R080--R082. Box 1: the mechanism Mixer is not shown in the child
+diagram (tunnel at the head, next to the box), and the output Scraps is
+not shown in the parent (tunnel at the free head, with the full code).
+Box 2: the control Oven Log comes from a distant part of the model
+(tunnel at the free tail, with the full code).
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1, outputs=2}] (mix) {Mix Dough};
+  \node [idef0 box={number=2}] (bake) at (5,-2.2) {Bake Loaves};
+  \draw [idef0 arrow] (mix.input 1) ++(-2.6,0)
+    to [idef0 route={label=Flour, icom=I1}] (mix.input 1);
+  \draw [idef0 arrow] (mix.mechanism 1) ++(0,-1.4)
+    to [idef0 route={label=Mixer, icom=M1, tunnel=head}] (mix.mechanism 1);
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route={label=Dough}]
+    (bake.input 1);
+  \draw [idef0 arrow] (mix.output 2) to [idef0 route={x=1.8cm,
+    label=Scraps, icom=A0.1O2, tunnel=head}] (3.6,-3.6);
+  \draw [idef0 arrow] (bake.control 1) ++(0,1.6)
+    to [idef0 route={label=Oven Log, icom=A3.2C1, tunnel=tail}]
+    (bake.control 1);
+  \draw [idef0 arrow] (bake.output 1)
+    to [idef0 route={label=Loaves, icom=O1, tunnel=tail}] ++(2.6,0);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{12. Crossings and an arrowhead in the middle}
+Left: crossings drawn plainly (the default); each pair of crossing arrows
+gives the warning ``arrows X and Y cross (R152)'' (turned off here). Right:
+the same picture with \verb|crossings=gap|. The long control arrow has an
+arrowhead in the middle (rule R156, \verb|idef0 mid tip|).
+\begin{center}
+\begin{tikzpicture}[idef0={crossing warnings=false}]
+  \node [idef0 box={number=1}] (mix) {Mix};
+  \node [idef0 box={number=2}] (bake) at (4.6,-2) {Bake};
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route={x=3.3cm}]
+    (bake.input 1);
+  \draw [idef0 arrow, idef0 mid tip] (2.2,1.2) to [idef0 route]
+    (2.2,-3.4);
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[idef0={crossings=gap, crossing warnings=false}]
+  \node [idef0 box={number=1}] (mix) {Mix};
+  \node [idef0 box={number=2}] (bake) at (4.6,-2) {Bake};
+  \draw [idef0 arrow] (mix.output 1) to [idef0 route={x=3.3cm}]
+    (bake.input 1);
+  \draw [idef0 arrow, idef0 mid tip] (2.2,1.2) to [idef0 route]
+    (2.2,-3.4);
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}

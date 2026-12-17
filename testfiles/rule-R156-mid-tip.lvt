@@ -1,0 +1,20 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R156 (FIPS 183 §B.2.4.2): arrowheads may be added in the middle of
+% an arrow where they help reading. 'idef0 mid tip=<position>' (default
+% 0.5, the middle) adds one, the same as the arrowhead at the end. The
+% trace gives the distance of each tip along the path.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{One arrowhead in the middle, one at the end}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \draw [idef0 arrow, idef0 mid tip] (0,0) -- (4cm,0);
+    \draw [idef0 arrow, idef0 mid tip=0.3, idef0 mid tip=0.7]
+      (0,0) -| (4cm,-2cm);
+    \draw [idef0 arrow, idef0 mid tip] (0,-3cm) to [idef0 route] (4cm,-4cm);}
+}
+\END

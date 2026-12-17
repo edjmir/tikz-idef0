@@ -1,0 +1,33 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R150 (FIPS 183 §B.2.4.2): labels keep a reasonable distance from
+% boxes. At the end of the picture every label and ICOM code of a route is
+% compared with the boxes and with the other labels; an overlap gives a
+% warning. Labels are not compared with arrows. The overlaps here are
+% large, so the result does not depend on the fonts.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{A label over a box}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (3cm,0.4cm) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough Pieces}]
+      (b.input 1);}
+}
+\TEST{Two labels on top of each other}{
+  \PICTURE{\draw [idef0 arrow] (0,0) to [idef0 route={label=Dough}] (4cm,0);
+    \draw [idef0 arrow] (0,0.1cm) to [idef0 route={label=Dough}]
+      (4cm,0.1cm);}
+}
+\TEST{Labels apart: no warning}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (6cm,-2cm) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}]
+      (b.input 1);
+    \draw [idef0 arrow] (a.input 1) ++(-3cm,0)
+      to [idef0 route={label=Flour, icom=I1}] (a.input 1);}
+}
+\END

@@ -1,0 +1,46 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Labels on segments (Phase 3c). By default a label goes on the longest
+% segment, at its middle, 0.3em (3pt) above a horizontal segment or to the
+% right of a vertical one; 'label pos', 'label segment' and 'label side'
+% move it. Each branch of a fork or a join can have its own label: the
+% piece of a branch that lies on the trunk is never chosen. The trace
+% gives the anchor point of each label. Boxes have no text.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Default place: longest segment, middle}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
+    \node [idef0 box={number=3}] (c) at (2cm,-5cm) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}] (b.input 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Crumbs}]
+      (c.control 1);}
+}
+\TEST{label pos, label segment, label side}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
+    \draw [idef0 arrow] (a.output 1)
+      to [idef0 route={label=Dough, label pos=0.25}] (b.input 1);
+    \draw [idef0 arrow] (a.output 1)
+      to [idef0 route={label=Dough, label segment=1, label side=below}]
+      (b.input 1);
+    \draw [idef0 arrow] (a.output 1)
+      to [idef0 route={label=Dough, label segment=2, label side=left}]
+      (b.input 1);}
+}
+\TEST{Labels on the branches of a fork}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
+    \coordinate [idef0 fork=east] (f) at (-2cm,0);
+    \draw [idef0 arrow] (-4cm,0) to [idef0 route] (f);
+    \draw [idef0 arrow] (f) to [idef0 route={label=Rye}] (a.input 1);
+    \draw [idef0 arrow] (f) to [idef0 route={label=Wheat}] (b.input 1);}
+}
+\END

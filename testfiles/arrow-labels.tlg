@@ -1,0 +1,43 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Default place: longest segment, middle
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (74.13, -28.45) anchor west
+idef0 trace: route z: (35.4, 0) (71.13, 0) (71.13, -56.91) (106.86, -56.91) 
+idef0 trace: label 'Crumbs': (59.91, -60.93) anchor west
+idef0 trace: route bend: (35.4, 0) (56.91, 0) (56.91, -121.86) 
+============================================================
+============================================================
+TEST 2: label pos, label segment, label side
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (74.13, -14.23) anchor west
+idef0 trace: route z: (35.4, 0) (71.13, 0) (71.13, -56.91) (106.86, -56.91) 
+idef0 trace: label 'Dough': (53.27, -3) anchor north
+idef0 trace: route z: (35.4, 0) (71.13, 0) (71.13, -56.91) (106.86, -56.91) 
+idef0 trace: label 'Dough': (68.13, -28.45) anchor east
+idef0 trace: route z: (35.4, 0) (71.13, 0) (71.13, -56.91) (106.86, -56.91) 
+============================================================
+============================================================
+TEST 3: Labels on the branches of a fork
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route straight: (-113.81, 0) (-61.91, 0) 
+idef0 trace: label 'Rye': (-48.65, 3) anchor south
+idef0 trace: route straight: (-61.91, 0) (-35.4, 0) 
+idef0 trace: label 'Wheat': (10.75, -53.91) anchor south
+idef0 trace: route z: (-61.91, 0) (-56.91, 0) (-56.91, -56.91) (78.41, -56.91) 
+============================================================

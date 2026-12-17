@@ -1,0 +1,11 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: One arrowhead in the middle, one at the end
+============================================================
+idef0 trace: mid tip at 56.91 of 113.81
+idef0 trace: mid tip at 50.57 of 168.56
+idef0 trace: mid tip at 117.99 of 168.56
+idef0 trace: route z: (0, -85.36) (56.91, -85.36) (56.91, -113.81) (113.81, -113.81) 
+idef0 trace: mid tip at 68.98 of 137.95
+============================================================

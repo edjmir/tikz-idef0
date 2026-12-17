@@ -1,0 +1,53 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R042 (IEEE 1320.1 §5.2), R067 (IEEE 1320.1 §9.3.2) and R157
+% (FIPS 183 §B.2.4.2): the label of a boundary arrow goes at its free end,
+% never with a squiggle, and its ICOM code (a letter I, C, O or M and a
+% positive integer) beyond the free end. Beside a horizontal end the label
+% lies over the segment from the end; beyond a vertical end it follows the
+% code on the same line. The trace gives the anchor point of each node.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Input, control, mechanism and output}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \draw [idef0 arrow] (a.input 1) ++(-3cm,0)
+      to [idef0 route={label=Flour, icom=I1}] (a.input 1);
+    \draw [idef0 arrow] (a.control 1) ++(0,2cm)
+      to [idef0 route={label=Recipe, icom=C1}] (a.control 1);
+    \draw [idef0 arrow] (a.mechanism 1) ++(0,-2cm)
+      to [idef0 route={label=Baker, icom=M1}] (a.mechanism 1);
+    \draw [idef0 arrow] (a.output 1)
+      to [idef0 route={label=Dough, icom=O1}] ++(3cm,0);}
+}
+\TEST{Control without a code; both ends free}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \draw [idef0 arrow] (a.control 1) ++(0,2cm)
+      to [idef0 route={label=Recipe}] (a.control 1);
+    \draw [idef0 arrow] (0,-3cm) to [idef0 route={label=Dough, icom=O2}]
+      (3cm,-3cm);
+    \draw [idef0 arrow] (0,-4cm) to [idef0 route={label=Flour, icom=I2}]
+      (3cm,-4cm);}
+}
+\TEST{A label away from the free end goes on a segment}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \draw [idef0 arrow] (a.input 1) ++(-3cm,0)
+      to [idef0 route={label=Flour, label pos=0.5}] (a.input 1);}
+}
+\TEST{Wrong code, no free end, squiggle}{
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
+    \draw [idef0 arrow] (a.input 1) ++(-3cm,0)
+      to [idef0 route={icom=X1}] (a.input 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={icom=C3}]
+      (b.input 1);
+    \draw [idef0 arrow] (a.control 1) ++(0,2cm)
+      to [idef0 route={label=Recipe, squiggle}] (a.control 1);}
+}
+\END

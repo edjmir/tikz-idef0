@@ -1,0 +1,51 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R041 (IEEE 1320.1 §5.2): a label is joined to its segment by a
+% squiggle when the relation is not obvious. By default there is no
+% squiggle and the label is 0.3em from the segment; with 'squiggle' the
+% label moves to 'label distance' (1em) and an S-shaped curve joins it to
+% the segment: from the point of the segment to 0.7em away, shifted 0.3em
+% along the segment. The test logs the trace and the curves sent to the
+% driver.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newif\iflogging
+\let\origcurveto\pgfsys@curveto
+\def\pgfsys@curveto#1#2#3#4#5#6{\iflogging\TYPE{curve to (\fpeval{round(#5,2)}, \fpeval{round(#6,2)})}\fi
+  \origcurveto{#1}{#2}{#3}{#4}{#5}{#6}}
+\makeatother
+\START
+\TEST{No squiggle by default}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,0) {};
+    \loggingtrue
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}]
+      (b.input 1);}
+}
+\TEST{squiggle: label at 1em, S-shaped curve}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,0) {};
+    \node [idef0 box={number=3}] (c) at (5cm,-4cm) {};
+    \loggingtrue
+    \draw [idef0 arrow] (a.output 1)
+      to [idef0 route={label=Dough, squiggle}] (b.input 1);
+    \draw [idef0 arrow] (a.output 1)
+      to [idef0 route={label=Crumbs, squiggle}] (c.input 1);
+    \draw [idef0 arrow] (a.output 1)
+      to [idef0 route={label=Dough, squiggle, label side=below,
+        label pos=0.3}] (b.input 1);}
+}
+\TEST{Global label distance}{
+  \PICTURE{\tikzset{idef0={trace, label distance=2em}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,0) {};
+    \draw [idef0 arrow] (a.output 1)
+      to [idef0 route={label=Dough, squiggle}] (b.input 1);}
+}
+\END

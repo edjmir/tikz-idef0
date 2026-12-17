@@ -9,6 +9,7 @@ idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
 idef0 trace: route loop-over: (149.21, -56.91) (164.21, -56.91) (164.21, 35.4) (-11.8, 35.4) (-11.8, 20.4) 
 idef0 trace: route loop-over: (35.4, 0) (65.4, 0) (65.4, 50.4) (11.8, 50.4) (11.8, 20.4) 
+Package tikz-idef0 Warning: The arrows from 'b' output 1 to 'a' control 1 and from 'a' output 1 to 'a' control 2 cross at (65.4, 35.4). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
 ============================================================
 ============================================================
 TEST 2: Down and under towards an input and a mechanism
@@ -19,7 +20,10 @@ idef0 trace: box 2: I=2, C=1, O=3, M=1, call=no, corner=none
 idef0 trace: text colour: default
 idef0 trace: route loop-under: (149.21, -41.71) (164.21, -41.71) (164.21, -102.31) (-50.4, -102.31) (-50.4, 0) (-35.4, 0) 
 idef0 trace: route loop-under: (149.21, -56.91) (179.21, -56.91) (179.21, -117.31) (0, -117.31) (0, -20.4) 
+Package tikz-idef0 Warning: The arrows from 'b' output 1 to 'a' input 1 and from 'b' output 2 to 'a' mechanism 1 cross at (164.21, -56.91). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
 idef0 trace: route loop-under: (149.21, -72.11) (194.21, -72.11) (194.21, -142.26) (33.41, -142.26) (33.41, -67.04) (78.41, -67.04) 
+Package tikz-idef0 Warning: The arrows from 'b' output 1 to 'a' input 1 and from 'b' output 3 to 'b' input 2 cross at (164.21, -72.11). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows from 'b' output 2 to 'a' mechanism 1 and from 'b' output 3 to 'b' input 2 cross at (179.21, -72.11). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
 ============================================================
 ============================================================
 TEST 3: Two loopbacks with the same clearance: warning

@@ -1,0 +1,48 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R080-R082 (IEEE 1320.1 §9.4.1): a tunnel is a pair of short flat
+% arcs, like parentheses, around the head or the tail of an arrow: at an
+% end attached to a box (R081 a, R082 b) just off the side of the box, at
+% a free end (R081 b, R082 a) around the end, with the full ICOM code
+% beyond. The trace gives the centre of the pair and the direction out of
+% the arrow; the arcs are 0.8em high, 0.15em deep and 0.6em apart (3pt
+% from the centre). The test logs the curves sent to the driver.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newif\iflogging
+\let\origcurveto\pgfsys@curveto
+\def\pgfsys@curveto#1#2#3#4#5#6{\iflogging\TYPE{curve to (\fpeval{round(#5,2)}, \fpeval{round(#6,2)})}\fi
+  \origcurveto{#1}{#2}{#3}{#4}{#5}{#6}}
+\makeatother
+\START
+\TEST{At an end attached to a box}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \loggingtrue
+    \draw [idef0 arrow] (a.input 1) ++(-3cm,0)
+      to [idef0 route={tunnel=head}] (a.input 1);
+    \loggingfalse
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={tunnel=tail}]
+      ++(3cm,0);}
+}
+\TEST{At a free end, with a full ICOM code}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \draw [idef0 arrow] (a.control 1) ++(0,2cm)
+      to [idef0 route={tunnel=tail, icom=A0.3C1}] (a.control 1);
+    \draw [idef0 arrow] (a.output 1)
+      to [idef0 route={tunnel=head, icom=A3.4O1, label=Loaves}] ++(3cm,0);}
+}
+\TEST{Errors}{
+  \PICTURE{\coordinate [idef0 fork=east] (f) at (2cm,0);
+    \draw [idef0 arrow] (0,0) to [idef0 route={tunnel=head}] (f);
+    \draw [idef0 arrow] (f) to [idef0 route] (4cm,1cm);
+    \draw [idef0 arrow] (f) to [idef0 route] (4cm,-1cm);
+    \draw [idef0 arrow] (0,-2cm) to [idef0 route={tunnel=middle}]
+      (4cm,-2cm);}
+}
+\END

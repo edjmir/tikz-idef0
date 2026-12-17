@@ -1,0 +1,36 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Warning once for each pair of arrows
+============================================================
+Package tikz-idef0 Warning: The arrows drawn by hand from (0, 0) and drawn by hand from (56.91, 28.45) cross at (56.91, 0). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows drawn by hand from (56.91, 28.45) and drawn by hand from (0, 14.23) cross at (56.91, 14.23). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows drawn by hand from (0, 0) and drawn by hand from (0, 14.23) cross at (85.36, 0). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+============================================================
+============================================================
+TEST 2: Ends that meet, arrows along each other: no warning
+============================================================
+============================================================
+============================================================
+TEST 3: crossing warnings=false
+============================================================
+============================================================
+============================================================
+TEST 4: crossings=gap
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route z: (35.4, 0) (71.13, 0) (71.13, -56.91) (106.86, -56.91) 
+idef0 trace: crossing gap at (56.91, 0)
+============================================================
+============================================================
+TEST 5: Unknown value
+============================================================
+! Package tikz-idef0 Error: Unknown value 'jump' for 'crossings'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use 'crossings=gap' or 'crossings=none'.
+============================================================

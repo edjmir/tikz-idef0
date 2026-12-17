@@ -1,0 +1,47 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: No squiggle by default
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (71.13, 3) anchor south
+idef0 trace: route straight: (35.4, 0) (106.86, 0) 
+============================================================
+============================================================
+TEST 2: squiggle: label at 1em, S-shaped curve
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: squiggle: (71.13, 0) to (74.13, 7)
+idef0 trace: label 'Dough': (74.13, 10) anchor south
+idef0 trace: route straight: (35.4, 0) (106.86, 0) 
+curve to (74.13, 7)
+idef0 trace: squiggle: (71.13, -56.91) to (78.13, -59.91)
+idef0 trace: label 'Crumbs': (81.13, -59.91) anchor west
+idef0 trace: route z: (35.4, 0) (71.13, 0) (71.13, -113.81) (106.86, -113.81) 
+curve to (71.13, -5)
+curve to (76.13, -113.81)
+curve to (78.13, -59.91)
+idef0 trace: squiggle: (56.84, 0) to (59.84, -7)
+idef0 trace: label 'Dough': (59.84, -10) anchor north
+idef0 trace: route straight: (35.4, 0) (106.86, 0) 
+curve to (59.84, -7)
+============================================================
+============================================================
+TEST 3: Global label distance
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: squiggle: (71.13, 0) to (74.13, 17)
+idef0 trace: label 'Dough': (74.13, 20) anchor south
+idef0 trace: route straight: (35.4, 0) (106.86, 0) 
+============================================================

@@ -1,0 +1,41 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R152 (FIPS 183 §B.2.4.3): crossings are kept few. Two arrows that
+% cross away from their ends give a warning, once for each pair; the key
+% 'crossing warnings=false' turns it off. Arrows that meet at an end, or
+% run along each other, do not cross. With 'crossings=gap' (off by
+% default; neither standard says how to draw a crossing) the arrow drawn
+% later interrupts the one below: the trace gives each gap, and the test
+% logs the colour and width of the piece drawn under the new arrow.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Warning once for each pair of arrows}{
+  \PICTURE{\draw [idef0 arrow] (0,0) -- (4cm,0);
+    \draw [idef0 arrow] (2cm,1cm) -- (2cm,-1cm);
+    \draw [idef0 arrow] (0,0.5cm) -| (3cm,-1cm);}
+}
+\TEST{Ends that meet, arrows along each other: no warning}{
+  \PICTURE{\draw [idef0 arrow] (0,0) -- (4cm,0);
+    \draw [idef0 arrow] (4cm,0) -- (4cm,-2cm);
+    \draw [idef0 arrow] (1cm,0) -- (3cm,0);}
+}
+\TEST{crossing warnings=false}{
+  \PICTURE{\tikzset{idef0={crossing warnings=false}}
+    \draw [idef0 arrow] (0,0) -- (4cm,0);
+    \draw [idef0 arrow] (2cm,1cm) -- (2cm,-1cm);}
+}
+\TEST{crossings=gap}{
+  \PICTURE{\tikzset{idef0={crossings=gap, crossing warnings=false, trace}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
+    \draw [idef0 arrow] (2cm,1cm) -- (2cm,-3cm);}
+}
+\TEST{Unknown value}{
+  \PICTURE{\tikzset{idef0={crossings=jump}}}
+}
+\END

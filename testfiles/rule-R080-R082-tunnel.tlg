@@ -1,0 +1,37 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: At an end attached to a box
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the end: centre (-40.9, 0), pointing east
+idef0 trace: route straight: (-120.76, 0) (-35.4, 0) 
+curve to (-37.9, 4)
+curve to (-43.9, 4)
+idef0 trace: tunnel at the start: centre (42.9, 0), pointing west
+idef0 trace: route straight: (35.4, 0) (120.76, 0) 
+============================================================
+============================================================
+TEST 2: At a free end, with a full ICOM code
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the start: centre (0, 75.31), pointing north
+idef0 trace: label 'A0.3C1': (0, 82.81) anchor south
+idef0 trace: route straight: (0, 77.31) (0, 20.4) 
+idef0 trace: tunnel at the end: centre (118.76, 0), pointing east
+idef0 trace: label 'A3.4O1': (126.26, 0) anchor west
+idef0 trace: label 'Loaves': (111.26, 3) anchor south east
+idef0 trace: route straight: (35.4, 0) (120.76, 0) 
+============================================================
+============================================================
+TEST 3: Errors
+============================================================
+Package tikz-idef0 Warning: A tunnel is drawn at an end attached to a box or at a free end, not at a fork or a join (rules R080--R082): it is ignored.
+! Package tikz-idef0 Error: Unknown tunnel 'middle'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use 'tunnel=head' or 'tunnel=tail'.
+============================================================

@@ -164,7 +164,7 @@
 % Global keys go inside \texttt{idef0=\{\ldots\}}, for example in the
 % options of a \texttt{tikzpicture} or in \cs{tikzset}.
 % \begin{description}
-%   \item[\texttt{detail marker=corner|reference|both}] How a decomposed
+%   \item[\texttt{detail marker=corner\textbar reference\textbar both}] How a decomposed
 %     box is marked: the closed corner of IEEE Std~1320.1-1998
 %     (\texttt{corner}, the default), the detail reference written under
 %     the lower right corner as in FIPS~183 (\texttt{reference}), or both.
@@ -174,6 +174,21 @@
 %     (0.5em).
 %   \item[\texttt{loop clearance}] Default distance between boxes and the
 %     legs of loopbacks (1.5em); see section~\ref{sec:routes}.
+%   \item[\texttt{label sep}] Distance between a label or an ICOM code and
+%     its arrow (0.3em); see section~\ref{sec:labels}.
+%   \item[\texttt{label distance}] Distance between a label with a squiggle
+%     and its segment (1em).
+%   \item[\texttt{tunnel height}, \texttt{tunnel depth},
+%     \texttt{tunnel gap}] Height of the arcs of a tunnel (0.8em), how much
+%     they bulge (0.15em), and the distance between them (0.6em).
+%   \item[\texttt{crossings=none\textbar gap}] How crossing arrows are drawn
+%     (\texttt{none}); see section~\ref{sec:crossings}.
+%   \item[\texttt{crossing gap}] Width of the gap on each side of the arrow
+%     drawn later (0.15em).
+%   \item[\texttt{crossing gap color}] Colour of the gaps, that of the page
+%     (\texttt{white}).
+%   \item[\texttt{crossing warnings}] Warns about every pair of arrows that
+%     cross (\texttt{true}).
 %   \item[\texttt{trace}] Writes to the log file what is drawn for each box
 %     and the points of each route (for debugging and for the regression
 %     tests).
@@ -412,10 +427,156 @@
 % \end{tikzpicture}
 % \end{center}
 %
-% \subsection{Labels}
+% \subsection{Labels and ICOM codes}\label{sec:labels}
 %
-% \texttt{idef0 label} is the style of arrow labels. Tunnels, squiggles
-% and ICOM codes are not available yet.
+% A route can carry a label and, at its free end, an ICOM code. The keys
+% go in \texttt{idef0 route=\{\ldots\}}:
+% \begin{description}
+%   \item[\texttt{label=\meta{text}}] The label of the arrow, in the font of
+%     the surrounding text; |\\| breaks lines.
+%   \item[\texttt{icom=\meta{code}}] The ICOM code of a boundary arrow,
+%     such as \texttt{I1} or \texttt{C2}: a letter I, C, O or M and a
+%     positive integer (rule R067); otherwise an error. With a tunnel at
+%     the free end, a full code such as \texttt{A42.3C3} is accepted.
+%   \item[\texttt{label pos=\meta{fraction}}] Where the label goes along its
+%     segment, from 0 (start) to 1 (end); 0.5 by default.
+%   \item[\texttt{label segment=\meta{n}}] The segment of the label,
+%     counted from the start of the route.
+%   \item[\texttt{label side=above\textbar below\textbar left\textbar right}] The side of the
+%     segment.
+%   \item[\texttt{squiggle}] Joins the label to its segment with a squiggle.
+% \end{description}
+%
+% \emph{Boundary arrows.} An arrow with one free end is a boundary arrow.
+% Its ICOM code goes beyond the free end (rule R157) and its label at that
+% end (rule R042): over the segment, starting at the end, when the end is
+% horizontal; after the code, on the same line, when the end is vertical.
+% The label of a boundary arrow never has a squiggle: \texttt{squiggle}
+% is then ignored with a warning. When both ends are free, a code that
+% starts with O goes at the head and any other code at the tail. A
+% \texttt{label pos} or a \texttt{label segment} puts the label of a
+% boundary arrow on a segment instead.
+%
+% \emph{Other arrows.} The label goes on the longest segment, at its middle,
+% above a horizontal segment or to the right of a vertical one, at
+% \texttt{label sep} from it. At a fork or a join each branch is a route
+% of its own, so each branch can have its own label: the part of the
+% contents of the trunk that it carries. The small piece of a branch that
+% lies along the trunk is never chosen for the label.
+%
+% \emph{Squiggles.} Rule R041 asks for a squiggle only when it is not
+% obvious which segment a label belongs to. With \texttt{squiggle} the
+% label moves to \texttt{label distance} from its segment and a short
+% S-shaped line joins them. The default place, the default distances and
+% the shape of the squiggle are design choices, not normative.
+%
+% \begin{verbatim}
+% \begin{tikzpicture}
+%   \node [idef0 box={number=1}] (mix) {Mix Dough};
+%   \node [idef0 box={number=2}] (bake) at (5,-2) {Bake Loaves};
+%   \draw [idef0 arrow] (mix.input 1) ++(-2.5,0)
+%     to [idef0 route={label=Flour, icom=I1}] (mix.input 1);
+%   \draw [idef0 arrow] (mix.control 1) ++(0,1.2)
+%     to [idef0 route={label=Recipe, icom=C1}] (mix.control 1);
+%   \draw [idef0 arrow] (mix.output 1)
+%     to [idef0 route={label=Dough, squiggle}] (bake.input 1);
+%   \draw [idef0 arrow] (bake.output 1)
+%     to [idef0 route={label=Loaves, icom=O1}] ++(2.5,0);
+% \end{tikzpicture}
+% \end{verbatim}
+% \begin{center}
+% \begin{tikzpicture}
+%   \node [idef0 box={number=1}] (mix) {Mix Dough};
+%   \node [idef0 box={number=2}] (bake) at (5,-2) {Bake Loaves};
+%   \draw [idef0 arrow] (mix.input 1) ++(-2.5,0)
+%     to [idef0 route={label=Flour, icom=I1}] (mix.input 1);
+%   \draw [idef0 arrow] (mix.control 1) ++(0,1.2)
+%     to [idef0 route={label=Recipe, icom=C1}] (mix.control 1);
+%   \draw [idef0 arrow] (mix.output 1)
+%     to [idef0 route={label=Dough, squiggle}] (bake.input 1);
+%   \draw [idef0 arrow] (bake.output 1)
+%     to [idef0 route={label=Loaves, icom=O1}] ++(2.5,0);
+% \end{tikzpicture}
+% \end{center}
+%
+% At the end of the picture every label and ICOM code of a route is
+% compared with the boxes and with the other labels; an overlap gives a
+% warning (rule R150). Labels are not compared with arrows.
+%
+% \subsection{Tunnels}
+%
+% A tunneled arrow (rules R080--R082) is marked by two short, flat arcs,
+% like parentheses, around one of its ends. The route key
+% \texttt{tunnel=head} puts them at the head, \texttt{tunnel=tail} at the
+% tail. At an end attached to a box they stand just off the side of the
+% box, with the arrowhead between them at a head; at a free end they
+% surround the end, and the ICOM code goes beyond them. A tunnel at a fork
+% or a join is ignored with a warning. Which end is tunneled depends on
+% the model: an input, control or mechanism that is not shown in the
+% child diagram has the tunnel at its head (rule R081); an output that
+% is not shown in the parent diagram has it at the head of its boundary
+% arrow (rule R082). The size of the arcs is a design choice, not
+% normative.
+%
+% \begin{verbatim}
+% \begin{tikzpicture}
+%   \node [idef0 box={number=3}] (pack) {Pack Bread};
+%   \draw [idef0 arrow] (pack.mechanism 1) ++(0,-1.2)
+%     to [idef0 route={label=Bags, tunnel=head}] (pack.mechanism 1);
+%   \draw [idef0 arrow] (pack.output 1)
+%     to [idef0 route={label=Receipts, icom=A0.3O2, tunnel=head}]
+%     ++(2.8,0);
+% \end{tikzpicture}
+% \end{verbatim}
+% \begin{center}
+% \begin{tikzpicture}
+%   \node [idef0 box={number=3}] (pack) {Pack Bread};
+%   \draw [idef0 arrow] (pack.mechanism 1) ++(0,-1.2)
+%     to [idef0 route={label=Bags, tunnel=head}] (pack.mechanism 1);
+%   \draw [idef0 arrow] (pack.output 1)
+%     to [idef0 route={label=Receipts, icom=A0.3O2, tunnel=head}]
+%     ++(2.8,0);
+% \end{tikzpicture}
+% \end{center}
+%
+% \subsection{Crossings and arrowheads in the middle}\label{sec:crossings}
+%
+% Neither standard says how to draw two arrows that cross, and their
+% figures draw them plainly; FIPS~183 only asks to keep crossings few
+% (rule R152). The package warns about each pair of crossing arrows; the
+% key \texttt{crossing warnings=false} turns the warning off. With
+% \texttt{crossings=gap} (off by default) the arrow drawn later
+% interrupts the one below it: a short piece of the page colour is drawn
+% under it at each crossing. Jumps in half circles are not offered: they
+% look like the arcs of a tunnel or a squiggle. These are design choices,
+% not normative. The package never reorders the outputs of a box to avoid
+% a crossing: that would change the ICOM codes of the model.
+%
+% The style \texttt{idef0 mid tip=\meta{position}} adds an arrowhead in
+% the middle of an arrow (rule R156), where it helps to read a long or
+% winding arrow; the position goes from 0 to 1 along the path, 0.5 by
+% default.
+%
+% \begin{verbatim}
+% \begin{tikzpicture}[idef0={crossings=gap, crossing warnings=false}]
+%   \node [idef0 box={number=1}] (mix) {Mix Dough};
+%   \node [idef0 box={number=2}] (bake) at (5.5,-1.5) {Bake Loaves};
+%   \draw [idef0 arrow] (mix.output 1) to [idef0 route={x=3.4cm}]
+%     (bake.input 1);
+%   \draw [idef0 arrow, idef0 mid tip] (2.1,1) -- (2.1,-2.5);
+% \end{tikzpicture}
+% \end{verbatim}
+% \begin{center}
+% \begin{tikzpicture}[idef0={crossings=gap, crossing warnings=false}]
+%   \node [idef0 box={number=1}] (mix) {Mix Dough};
+%   \node [idef0 box={number=2}] (bake) at (5.5,-1.5) {Bake Loaves};
+%   \draw [idef0 arrow] (mix.output 1) to [idef0 route={x=3.4cm}]
+%     (bake.input 1);
+%   \draw [idef0 arrow, idef0 mid tip] (2.1,1) -- (2.1,-2.5);
+% \end{tikzpicture}
+% \end{center}
+%
+% \texttt{idef0 label} is the style of the labels and codes of routes.
 %
 % An arrow drawn with plain TikZ, without \texttt{idef0 arrow}, is not
 % known to the package: rule checks only cover what is drawn with the
@@ -461,7 +622,7 @@
 % loaded outside the \pkg{expl3} syntax.
 %    \begin{macrocode}
 \ExplSyntaxOff
-\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.markings}
 \ExplSyntaxOn
 %    \end{macrocode}
 %
@@ -544,6 +705,48 @@
     An~arrow~at~junction~'#1'~runs~against~the~direction~of~its~trunk~
     (#2).~Move~the~junction~or~change~its~direction.
   }
+\msg_new:nnn { tikz-idef0 } { squiggle-boundary }
+  {
+    The~label~of~a~boundary~arrow~is~never~joined~by~a~squiggle~
+    (rule~R042,~IEEE~1320.1~section~5.2):~'squiggle'~is~ignored.
+  }
+\msg_new:nnn { tikz-idef0 } { icom-no-free-end }
+  {
+    ICOM~code~'#1'~is~ignored:~it~goes~at~the~free~end~of~a~boundary~
+    arrow,~and~this~arrow~has~none~(rule~R157).
+  }
+\msg_new:nnnn { tikz-idef0 } { icom-code }
+  { '#1'~is~not~an~ICOM~code. }
+  {
+    A~boundary~ICOM~code~is~a~letter~I,~C,~O~or~M~followed~by~a~
+    positive~integer,~such~as~C2~(rule~R067,~IEEE~1320.1~section~
+    9.3.2).~A~full~box~code~such~as~A42.3C3~goes~with~a~tunnel~at~
+    that~end.
+  }
+\msg_new:nnnn { tikz-idef0 } { tunnel-value }
+  { Unknown~tunnel~'#1'. }
+  { Use~'tunnel=head'~or~'tunnel=tail'. }
+\msg_new:nnn { tikz-idef0 } { tunnel-junction }
+  {
+    A~tunnel~is~drawn~at~an~end~attached~to~a~box~or~at~a~free~end,~
+    not~at~a~fork~or~a~join~(rules~R080--R082):~it~is~ignored.
+  }
+\msg_new:nnn { tikz-idef0 } { arrows-cross }
+  {
+    The~arrows~#1~and~#2~cross~at~#3.~Crossings~are~kept~few~(rule~
+    R152,~FIPS~183~section~B.2.4.3).~This~warning~can~be~turned~off~
+    with~'crossing~warnings=false'.
+  }
+\msg_new:nnn { tikz-idef0 } { label-box }
+  {
+    Label~'#1'~overlaps~box~'#2'.~Labels~keep~a~reasonable~distance~
+    from~boxes~(rule~R150,~FIPS~183~section~B.2.4.2).
+  }
+\msg_new:nnn { tikz-idef0 } { label-label }
+  { Label~'#1'~overlaps~label~'#2'~(rule~R150). }
+\msg_new:nnnn { tikz-idef0 } { crossings-value }
+  { Unknown~value~'#1'~for~'crossings'. }
+  { Use~'crossings=gap'~or~'crossings=none'. }
 \msg_new:nnn { tikz-idef0 } { route-key-unused }
   { Route~key~'#1'~has~no~effect~on~a~'#2'~route. }
 \msg_new:nnn { tikz-idef0 } { loops-overlap }
@@ -1842,6 +2045,8 @@
       { loop } { \@@_route_record_loop: }
     \@@_route_radius:
     \@@_route_build:
+    \@@_route_desc:
+    \@@_route_marks:
     \@@_trace:e
       {
         route~\l_@@_route_kind_tl :~
@@ -2742,7 +2947,9 @@
     \dim_set_eq:NN \l_@@_xs_dim \pgf@x
     \dim_set_eq:NN \l_@@_ys_dim \pgf@y
     \pgfpointdecoratedinputsegmentlast \scan_stop:
-    \bool_lazy_or:nnF
+    \dim_set_eq:NN \l_@@_xe_dim \pgf@x
+    \dim_set_eq:NN \l_@@_ye_dim \pgf@y
+    \bool_lazy_or:nnTF
       {
         \dim_compare_p:n
           { \dim_abs:n { \pgf@x - \l_@@_xs_dim } < 0.01pt }
@@ -2751,6 +2958,7 @@
         \dim_compare_p:n
           { \dim_abs:n { \pgf@y - \l_@@_ys_dim } < 0.01pt }
       }
+      { \@@_record_segment: }
       { \@@_check_warn:n { diagonal-segment } }
   }
 \cs_new_protected:Npn \@@_check_curveto:
@@ -2841,6 +3049,957 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \subsubsection{Labels, ICOM codes and tunnels}
+%
+% Measures of labels, ICOM codes, squiggles and tunnels: all are design
+% choices, not normative; the standard gives no sizes.
+%    \begin{macrocode}
+\tl_new:N \l_@@_label_sep_tl
+\tl_set:Nn \l_@@_label_sep_tl { 0.3em }
+\tl_new:N \l_@@_label_distance_tl
+\tl_set:Nn \l_@@_label_distance_tl { 1em }
+\tl_new:N \l_@@_tunnel_height_tl
+\tl_set:Nn \l_@@_tunnel_height_tl { 0.8em }
+\tl_new:N \l_@@_tunnel_depth_tl
+\tl_set:Nn \l_@@_tunnel_depth_tl { 0.15em }
+\tl_new:N \l_@@_tunnel_gap_tl
+\tl_set:Nn \l_@@_tunnel_gap_tl { 0.6em }
+%    \end{macrocode}
+% Keys of one route.
+%    \begin{macrocode}
+\tl_new:N \l_@@_route_label_tl
+\tl_new:N \l_@@_route_label_pos_tl
+\tl_new:N \l_@@_route_label_segment_tl
+\tl_new:N \l_@@_route_label_side_tl
+\bool_new:N \l_@@_route_squiggle_bool
+\tl_new:N \l_@@_route_icom_tl
+\tl_new:N \l_@@_route_tunnel_tl
+\cs_new_protected:Npn \@@_route_reset_marks:
+  {
+    \tl_clear:N \l_@@_route_label_tl
+    \tl_clear:N \l_@@_route_label_pos_tl
+    \tl_clear:N \l_@@_route_label_segment_tl
+    \tl_clear:N \l_@@_route_label_side_tl
+    \bool_set_false:N \l_@@_route_squiggle_bool
+    \tl_clear:N \l_@@_route_icom_tl
+    \tl_clear:N \l_@@_route_tunnel_tl
+  }
+%    \end{macrocode}
+%
+% \begin{macro}{\@@_set_page_length:Nn}
+%   A length measured on the page, in the coordinates of the picture:
+%   labels, codes and tunnels keep their size when the picture is scaled
+%   (unless \texttt{transform shape}, as for the boxes).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_set_page_length:Nn #1#2
+  {
+    \@@_set_length:Nn #1 {#2}
+    \legacy_if:nF { tikz@fullytransformed }
+      { \dim_set:Nn #1 { \fp_to_dim:n { #1 / \l_@@_scale_fp } } }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_route_marks:}
+%   Called at the end of \cs{@@_route:}. Adds the label and ICOM code
+%   nodes to the path of the route, and keeps in
+%   \cs{g_@@_route_marks_tl} the PGF code of the squiggle and of the
+%   tunnel, which a postaction of \texttt{idef0 arrow} draws.
+%
+%   A \emph{boundary} arrow has one free end (rule R042): its label and its
+%   ICOM code go at that end. When both ends are free, a code that starts
+%   with |O| goes at the head, any other at the tail. Any other label goes
+%   on a segment, by default the longest one (not counting the piece on
+%   the trunk at a fork or a join), at its middle, above a horizontal
+%   segment or to the right of a vertical one.
+%    \begin{macrocode}
+\tl_new:N \g_@@_route_marks_tl
+\tl_new:N \l_@@_icom_node_tl
+\tl_new:N \l_@@_bend_tl
+\tl_new:N \l_@@_out_tl
+\tl_new:N \l_@@_label_anchor_tl
+\dim_new:N \l_@@_sep_dim
+\dim_new:N \l_@@_dist_dim
+\dim_new:N \l_@@_px_dim
+\dim_new:N \l_@@_py_dim
+\dim_new:N \l_@@_qx_dim
+\dim_new:N \l_@@_qy_dim
+\dim_new:N \l_@@_ext_in_dim
+\dim_new:N \l_@@_ext_out_dim
+\int_new:N \g_@@_label_int
+\seq_new:N \g_@@_labels_seq
+\cs_new_protected:Npn \@@_route_marks:
+  {
+    \tl_gclear:N \g_@@_route_marks_tl
+    \@@_set_page_length:Nn \l_@@_sep_dim {
+      \l_@@_label_sep_tl }
+    \@@_route_boundary_end:
+    \@@_route_tunnel:
+    \tl_if_blank:VF \l_@@_route_icom_tl { \@@_route_icom: }
+    \tl_if_blank:VF \l_@@_route_label_tl
+      {
+        \bool_lazy_and:nnTF
+          { ! \str_if_eq_p:Vn \l_@@_bend_tl { none } }
+          {
+            \tl_if_blank_p:V \l_@@_route_label_pos_tl
+            && \tl_if_blank_p:V \l_@@_route_label_segment_tl
+          }
+          { \@@_route_boundary_label: }
+          { \@@_route_segment_label: }
+      }
+  }
+%    \end{macrocode}
+% Which end is the boundary end (|start|, |end| or |none|), and the
+% direction that points out of the arrow there.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_boundary_end:
+  {
+    \bool_lazy_and:nnTF
+      { \str_if_eq_p:Vn \l_@@_start_side_tl { free } }
+      { \str_if_eq_p:Vn \l_@@_end_side_tl { free } }
+      {
+        \tl_if_head_eq_charcode:VNTF \l_@@_route_icom_tl O
+          { \tl_set:Nn \l_@@_bend_tl { end } }
+          { \tl_set:Nn \l_@@_bend_tl { start } }
+      }
+      {
+        \str_if_eq:VnTF \l_@@_start_side_tl { free }
+          { \tl_set:Nn \l_@@_bend_tl { start } }
+          {
+            \str_if_eq:VnTF \l_@@_end_side_tl { free }
+              { \tl_set:Nn \l_@@_bend_tl { end } }
+              { \tl_set:Nn \l_@@_bend_tl { none } }
+          }
+      }
+    \str_if_eq:VnTF \l_@@_bend_tl { start }
+      { \@@_route_end_point:nn { 2 } { 1 } }
+      { \@@_route_end_point:nn { -2 } { -1 } }
+  }
+\cs_generate_variant:Nn \tl_if_head_eq_charcode:nNTF { V }
+%    \end{macrocode}
+% |#2| is the end point, |#1| its neighbour: sets the end point and the
+% direction from the neighbour to the end (out of the arrow).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_end_point:nn #1#2
+  {
+    \tl_set:Ne \l_tmpa_tl
+      {
+        \seq_item:Nn \l_@@_route_seq {#1}
+        \seq_item:Nn \l_@@_route_seq {#2}
+      }
+    \exp_last_unbraced:NV \@@_route_end_point:nnnn \l_tmpa_tl
+  }
+\cs_new_protected:Npn \@@_route_end_point:nnnn #1#2#3#4
+  {
+    \dim_set:Nn \l_@@_px_dim {#3}
+    \dim_set:Nn \l_@@_py_dim {#4}
+    \tl_set:Ne \l_@@_out_tl { \@@_seg_dir:nnnn {#1} {#2} {#3}
+      {#4} }
+  }
+%    \end{macrocode}
+% A node of the route: a label or an ICOM code, at a point, with an anchor;
+% |#4| is the variable that holds the text, |#5| are more options. The node is named, so that its box can be
+% compared with the boxes and the other labels at the end of the picture.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_node:nnnNn #1#2#3#4#5
+  {
+    \@@_trace:e
+      {
+        label~' \tl_to_str:V #4 ':~
+        \tl_if_blank:nTF {#5}
+          { ( \@@_pt:n {#1} ,~ \@@_pt:n {#2} ) }
+          { after~the~ICOM~code }
+        \c_space_tl anchor~#3
+      }
+    \int_gincr:N \g_@@_label_int
+    \seq_gput_right:Ne \g_@@_labels_seq
+      {
+        { idef0~label~\int_use:N \g_@@_label_int }
+        { \exp_not:V #4 }
+      }
+    \tl_gput_right:Ne \g_@@_route_path_tl
+      {
+        node
+          [
+            idef0~label , anchor = #3 ,
+            name = idef0~label~\int_use:N \g_@@_label_int ,
+            at = { ( \dim_eval:n {#1} , \dim_eval:n {#2} ) } , #5
+          ]
+          { \exp_not:V #4 }
+      }
+  }
+\cs_new:Npn \@@_out_anchor:n #1
+  {
+    \str_case:nn {#1}
+      {
+        { east } { west } { west } { east }
+        { north } { south } { south } { north }
+      }
+  }
+%    \end{macrocode}
+% A boundary label (rule R042): never with a squiggle. Beside a horizontal
+% end it lies over the segment, starting at the end; beyond a vertical end
+% it follows the ICOM code on the same line.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_boundary_label:
+  {
+    \bool_if:NT \l_@@_route_squiggle_bool
+      { \msg_warning:nn { tikz-idef0 } { squiggle-boundary } }
+    \int_compare:nNnTF { \@@_dir_h:V \l_@@_out_tl } = { 1 }
+      {
+        \@@_route_node:nnnNn
+          {
+            \l_@@_px_dim - ( \l_@@_sep_dim +
+              \l_@@_ext_in_dim )
+              * \@@_dir_dx:V \l_@@_out_tl
+          }
+          { \l_@@_py_dim + \l_@@_sep_dim }
+          { south ~ \l_@@_out_tl }
+          { \l_@@_route_label_tl } { }
+      }
+      {
+        \tl_if_blank:VTF \l_@@_route_icom_tl
+          {
+            \@@_route_node:nnnNn
+              { \l_@@_px_dim }
+              {
+                \l_@@_py_dim + ( \l_@@_sep_dim +
+                  \l_@@_ext_out_dim )
+                  * \@@_dir_dy:V \l_@@_out_tl
+              }
+              { \@@_out_anchor:V \l_@@_out_tl }
+              { \l_@@_route_label_tl } { }
+          }
+          {
+            \@@_route_node:nnnNn { 0pt } { 0pt } { base~west }
+              { \l_@@_route_label_tl }
+              {
+                at = { ( \l_@@_icom_node_tl .base~east ) } ,
+                xshift = \dim_use:N \l_@@_sep_dim
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_out_anchor:n { V }
+%    \end{macrocode}
+% An ICOM code (rules R067, R157): beyond the free end. Without a tunnel
+% it is a letter |I|, |C|, |O| or |M| and a positive integer; with a
+% tunnel at that end it is a full code such as |A42.3C3|, whose form is
+% checked with the rule checks (rule R084).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_icom:
+  {
+    \str_if_eq:VnTF \l_@@_bend_tl { none }
+      {
+        \msg_warning:nnV { tikz-idef0 } { icom-no-free-end }
+          \l_@@_route_icom_tl
+      }
+      {
+        \str_if_eq:eeTF
+          { \l_@@_bend_tl }
+          {
+            \str_case:Vn \l_@@_route_tunnel_tl
+              { { head } { end } { tail } { start } }
+          }
+          { \bool_set_true:N \l_tmpa_bool }
+          {
+            \regex_match:nVTF { \A [ICOM] [1-9] [0-9]* \Z }
+              \l_@@_route_icom_tl
+              { \bool_set_true:N \l_tmpa_bool }
+              { \bool_set_false:N \l_tmpa_bool }
+          }
+        \bool_if:NF \l_tmpa_bool
+          {
+            \msg_error:nnV { tikz-idef0 } { icom-code }
+              \l_@@_route_icom_tl
+          }
+        \@@_route_node:nnnNn
+          {
+            \l_@@_px_dim + ( \l_@@_sep_dim +
+              \l_@@_ext_out_dim )
+              * \@@_dir_dx:V \l_@@_out_tl
+          }
+          {
+            \l_@@_py_dim + ( \l_@@_sep_dim +
+              \l_@@_ext_out_dim )
+              * \@@_dir_dy:V \l_@@_out_tl
+          }
+          { \@@_out_anchor:V \l_@@_out_tl }
+          { \l_@@_route_icom_tl } { }
+        \tl_set:Ne \l_@@_icom_node_tl
+          { idef0~label~\int_use:N \g_@@_label_int }
+      }
+  }
+\cs_generate_variant:Nn \msg_warning:nnn { nnV }
+\cs_generate_variant:Nn \msg_error:nnn { nnV }
+\prg_generate_conditional_variant:Nnn \regex_match:nn { nV } { TF }
+%    \end{macrocode}
+% A label on a segment. |label segment| counts the segments from the
+% start; |label pos| goes from 0 (start of the segment) to 1 (its end).
+% With \texttt{squiggle}, the label moves to \texttt{label distance} and
+% an S-shaped line of two curves joins it to the segment (rule R041).
+%    \begin{macrocode}
+\tl_new:N \l_@@_seg_tl
+\fp_new:N \l_@@_label_pos_fp
+\cs_new_protected:Npn \@@_route_segment_label:
+  {
+    \tl_if_blank:VTF \l_@@_route_label_segment_tl
+      { \@@_longest_segment: }
+      {
+        \int_set:Nn \l_tmpa_int
+          {
+            \int_min:nn
+              { \int_max:nn { 1 } { \l_@@_route_label_segment_tl } }
+              { \seq_count:N \l_@@_route_seq - 1 }
+          }
+      }
+    \tl_set:Ne \l_@@_seg_tl
+      {
+        \seq_item:Nn \l_@@_route_seq { \l_tmpa_int }
+        \seq_item:Nn \l_@@_route_seq { \l_tmpa_int + 1 }
+      }
+    \fp_set:Nn \l_@@_label_pos_fp
+      {
+        \tl_if_blank:VTF \l_@@_route_label_pos_tl
+          { 0.5 } { \l_@@_route_label_pos_tl }
+      }
+    \exp_last_unbraced:NV \@@_segment_label:nnnn \l_@@_seg_tl
+  }
+\cs_new_protected:Npn \@@_longest_segment:
+  {
+    \int_set:Nn \l_tmpa_int { 1 }
+    \dim_zero:N \l_tmpa_dim
+    \int_step_inline:nn { \seq_count:N \l_@@_route_seq - 1 }
+      {
+        \bool_lazy_or:nnF
+          {
+            \l_@@_route_free_first_bool
+            && \int_compare_p:nNn {##1} = { 1 }
+          }
+          {
+            \l_@@_route_free_last_bool
+            && \int_compare_p:nNn {##1}
+              = { \seq_count:N \l_@@_route_seq - 1 }
+          }
+          {
+            \tl_set:Ne \l_tmpb_tl
+              {
+                \seq_item:Nn \l_@@_route_seq {##1}
+                \seq_item:Nn \l_@@_route_seq { ##1 + 1 }
+              }
+            \dim_set:Nn \l_tmpb_dim
+              { \exp_last_unbraced:NV \@@_seg_length:nnnn
+                \l_tmpb_tl }
+            \dim_compare:nNnT { \l_tmpb_dim } > { \l_tmpa_dim + 0.01pt }
+              {
+                \dim_set_eq:NN \l_tmpa_dim \l_tmpb_dim
+                \int_set:Nn \l_tmpa_int {##1}
+              }
+          }
+      }
+  }
+\cs_new:Npn \@@_seg_length:nnnn #1#2#3#4
+  { \dim_abs:n { #3 - #1 } + \dim_abs:n { #4 - #2 } }
+\cs_new_protected:Npn \@@_segment_label:nnnn #1#2#3#4
+  {
+    \tl_set:Ne \l_tmpa_tl { \@@_seg_dir:nnnn {#1} {#2} {#3} {#4} }
+    \tl_set:Ne \l_tmpb_tl
+      {
+        \tl_if_blank:VTF \l_@@_route_label_side_tl
+          {
+            \int_compare:nNnTF { \@@_dir_h:V \l_tmpa_tl } = { 1 }
+              { north } { east }
+          }
+          {
+            \str_case:VnF \l_@@_route_label_side_tl
+              {
+                { above } { north } { below } { south }
+                { left } { west } { right } { east }
+              }
+              { north }
+          }
+      }
+    \dim_set:Nn \l_@@_qx_dim
+      { \fp_to_dim:n { #1 + \l_@@_label_pos_fp * ( #3 - #1 ) } }
+    \dim_set:Nn \l_@@_qy_dim
+      { \fp_to_dim:n { #2 + \l_@@_label_pos_fp * ( #4 - #2 ) } }
+    \bool_if:NTF \l_@@_route_squiggle_bool
+      {
+        \@@_set_page_length:Nn \l_@@_dist_dim
+          { \l_@@_label_distance_tl }
+        \@@_set_page_length:Nn \l_tmpa_dim { 0.3em }
+        \dim_sub:Nn \l_@@_dist_dim { \l_@@_sep_dim }
+        \dim_set:Nn \l_@@_px_dim
+          {
+            \l_@@_qx_dim + \@@_dir_dx:V \l_tmpb_tl
+              \l_@@_dist_dim
+            + \@@_dir_dx:V \l_tmpa_tl \l_tmpa_dim
+          }
+        \dim_set:Nn \l_@@_py_dim
+          {
+            \l_@@_qy_dim + \@@_dir_dy:V \l_tmpb_tl
+              \l_@@_dist_dim
+            + \@@_dir_dy:V \l_tmpa_tl \l_tmpa_dim
+          }
+        \@@_trace:e
+          {
+            squiggle:~( \@@_pt:n { \l_@@_qx_dim } ,~
+              \@@_pt:n { \l_@@_qy_dim } )~to~
+            ( \@@_pt:n { \l_@@_px_dim } ,~ \@@_pt:n {
+              \l_@@_py_dim } )
+          }
+        \dim_set:Nn \l_tmpa_dim { 0.6 \l_@@_dist_dim }
+        \tl_gput_right:Ne \g_@@_route_marks_tl
+          {
+            \@@_mark_curve:nnnnnnnn
+              { \dim_use:N \l_@@_qx_dim } { \dim_use:N
+                \l_@@_qy_dim }
+              {
+                \dim_eval:n
+                  { \l_@@_qx_dim + \@@_dir_dx:V \l_tmpb_tl
+                    \l_tmpa_dim }
+              }
+              {
+                \dim_eval:n
+                  { \l_@@_qy_dim + \@@_dir_dy:V \l_tmpb_tl
+                    \l_tmpa_dim }
+              }
+              {
+                \dim_eval:n
+                  { \l_@@_px_dim - \@@_dir_dx:V \l_tmpb_tl
+                    \l_tmpa_dim }
+              }
+              {
+                \dim_eval:n
+                  { \l_@@_py_dim - \@@_dir_dy:V \l_tmpb_tl
+                    \l_tmpa_dim }
+              }
+              { \dim_use:N \l_@@_px_dim } { \dim_use:N
+                \l_@@_py_dim }
+          }
+      }
+      {
+        \dim_set_eq:NN \l_@@_px_dim \l_@@_qx_dim
+        \dim_set_eq:NN \l_@@_py_dim \l_@@_qy_dim
+      }
+    \@@_route_node:nnnNn
+      { \l_@@_px_dim + \@@_dir_dx:V \l_tmpb_tl
+        \l_@@_sep_dim }
+      { \l_@@_py_dim + \@@_dir_dy:V \l_tmpb_tl
+        \l_@@_sep_dim }
+      { \@@_out_anchor:V \l_tmpb_tl }
+      { \l_@@_route_label_tl } { }
+  }
+\cs_new_protected:Npn \@@_mark_curve:nnnnnnnn #1#2#3#4#5#6#7#8
+  {
+    \pgfpathmoveto { \pgfqpoint {#1} {#2} }
+    \pgfpathcurveto
+      { \pgfqpoint {#3} {#4} } { \pgfqpoint {#5} {#6} }
+      { \pgfqpoint {#7} {#8} }
+  }
+%    \end{macrocode}
+% A tunnel (rules R080--R082): two short, flat arcs like parentheses
+% across the arrow, around its head or its tail. At an end attached to a
+% box they stand just off the side of the box: 0.1em from it at a head,
+% so that the arrowhead lies between them, 0.3em at a tail. At a free end
+% they surround the end, and the ICOM code goes beyond them. Each arc is a quadratic curve whose middle
+% is \texttt{tunnel depth} away from the line of its ends.
+%    \begin{macrocode}
+\dim_new:N \l_@@_th_dim
+\dim_new:N \l_@@_td_dim
+\dim_new:N \l_@@_tg_dim
+\cs_new_protected:Npn \@@_route_tunnel:
+  {
+    \dim_zero:N \l_@@_ext_in_dim
+    \dim_zero:N \l_@@_ext_out_dim
+    \str_case:VnF \l_@@_route_tunnel_tl
+      {
+        { } { }
+        { none } { }
+        { head } { \@@_route_tunnel:nn { end } { -2 } }
+        { tail } { \@@_route_tunnel:nn { start } { 2 } }
+      }
+      {
+        \msg_error:nnV { tikz-idef0 } { tunnel-value }
+          \l_@@_route_tunnel_tl
+      }
+  }
+\cs_new_protected:Npn \@@_route_tunnel:nn #1#2
+  {
+    \str_if_eq:eeTF { \use:c { l_@@_ #1 _side_tl } } { junction }
+      { \msg_warning:nn { tikz-idef0 } { tunnel-junction } }
+      {
+        \@@_set_page_length:Nn \l_@@_th_dim {
+          \l_@@_tunnel_height_tl }
+        \@@_set_page_length:Nn \l_@@_td_dim {
+          \l_@@_tunnel_depth_tl }
+        \@@_set_page_length:Nn \l_@@_tg_dim {
+          \l_@@_tunnel_gap_tl }
+        \@@_set_page_length:Nn \l_tmpb_dim { 0.1em }
+        \str_if_eq:nnTF {#1} { start }
+          { \@@_route_end_point:nn {#2} { 1 } }
+          { \@@_route_end_point:nn {#2} { -1 } }
+        \str_if_eq:eeTF { \use:c { l_@@_ #1 _side_tl } } { free }
+          {
+            \dim_set:Nn \l_tmpa_dim { 2 \l_tmpb_dim }
+            \str_if_eq:VnT \l_@@_bend_tl {#1}
+              {
+                \dim_set:Nn \l_@@_ext_out_dim
+                  {
+                    \dim_max:nn { 0pt }
+                      {
+                        \l_@@_tg_dim / 2 - 2 \l_tmpb_dim
+                        + \l_@@_td_dim
+                      }
+                  }
+                \dim_set:Nn \l_@@_ext_in_dim
+                  {
+                    \l_@@_tg_dim / 2 + 2 \l_tmpb_dim +
+                      \l_@@_td_dim
+                  }
+              }
+          }
+          {
+            \str_if_eq:nnT {#1} { start }
+              { \@@_set_page_length:Nn \l_tmpb_dim { 0.3em } }
+            \dim_set:Nn \l_tmpa_dim
+              { \l_@@_tg_dim / 2 + \l_@@_td_dim + \l_tmpb_dim }
+          }
+        \dim_set:Nn \l_@@_qx_dim
+          { \l_@@_px_dim - \l_tmpa_dim * \@@_dir_dx:V
+            \l_@@_out_tl }
+        \dim_set:Nn \l_@@_qy_dim
+          { \l_@@_py_dim - \l_tmpa_dim * \@@_dir_dy:V
+            \l_@@_out_tl }
+        \@@_trace:e
+          {
+            tunnel~at~the~#1:~centre~
+            ( \@@_pt:n { \l_@@_qx_dim } ,~ \@@_pt:n {
+              \l_@@_qy_dim } ) ,~
+            pointing~\l_@@_out_tl
+          }
+        \@@_tunnel_arc:n { 1 }
+        \@@_tunnel_arc:n { -1 }
+        \str_if_eq:VnF \l_@@_bend_tl {#1}
+          { \@@_route_boundary_end: }
+      }
+  }
+%    \end{macrocode}
+% One arc, on the side |#1| (1 out of the arrow, $-1$ into it) of the
+% centre $(q_x, q_y)$.
+%    \begin{macrocode}
+\int_new:N \l_@@_ox_int
+\int_new:N \l_@@_oy_int
+\cs_new_protected:Npn \@@_tunnel_arc:n #1
+  {
+    \int_set:Nn \l_@@_ox_int { \@@_dir_dx:V \l_@@_out_tl }
+    \int_set:Nn \l_@@_oy_int { \@@_dir_dy:V \l_@@_out_tl }
+    \tl_gput_right:Ne \g_@@_route_marks_tl
+      {
+        \@@_mark_arc:nnnnnn
+          { \@@_tunnel_point:nnnn {#1} { 0.5 } { -1 } { x } }
+          { \@@_tunnel_point:nnnn {#1} { 0.5 } { -1 } { y } }
+          { \@@_tunnel_point:nnnn {#1} { 1 } { 0 } { x } }
+          { \@@_tunnel_point:nnnn {#1} { 1 } { 0 } { y } }
+          { \@@_tunnel_point:nnnn {#1} { 0.5 } { 1 } { x } }
+          { \@@_tunnel_point:nnnn {#1} { 0.5 } { 1 } { y } }
+      }
+  }
+%    \end{macrocode}
+% A point of an arc: |#1| the side, |#2| selects the line of the ends
+% (0.5) or the control point (1), |#3| the end across the arrow ($-1$,
+% 0 or 1), |#4| the coordinate.
+%    \begin{macrocode}
+\cs_new:Npn \@@_tunnel_point:nnnn #1#2#3#4
+  {
+    \fp_to_dim:n
+      {
+        \str_if_eq:nnTF {#4} { x }
+          {
+            \l_@@_qx_dim
+            + #1 * \l_@@_ox_int
+              * ( \l_@@_tg_dim / 2 + ( #2 - 0.5 ) * 4 *
+                \l_@@_td_dim )
+            - #3 * \l_@@_oy_int * \l_@@_th_dim / 2
+          }
+          {
+            \l_@@_qy_dim
+            + #1 * \l_@@_oy_int
+              * ( \l_@@_tg_dim / 2 + ( #2 - 0.5 ) * 4 *
+                \l_@@_td_dim )
+            + #3 * \l_@@_ox_int * \l_@@_th_dim / 2
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_mark_arc:nnnnnn #1#2#3#4#5#6
+  {
+    \pgfpathmoveto { \pgfqpoint {#1} {#2} }
+    \pgfpathquadraticcurveto
+      { \pgfqpoint {#3} {#4} } { \pgfqpoint {#5} {#6} }
+  }
+%    \end{macrocode}
+% The postaction of \texttt{idef0 arrow}: draws the squiggle and the
+% tunnel of the route, solid and without arrowheads.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_draw_marks:
+  {
+    \tl_if_empty:NF \g_@@_route_marks_tl
+      {
+        \pgfsetarrowsstart { }
+        \pgfsetarrowsend { }
+        \pgfsetdash { } { 0pt }
+        \g_@@_route_marks_tl
+        \pgfusepath { stroke }
+        \tl_gclear:N \g_@@_route_marks_tl
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{Crossings and collisions}
+%
+% \begin{macro}{\@@_record_segment:, \@@_gap_lineto:}
+%   Every straight segment of an \texttt{idef0 arrow} is recorded, with
+%   the number of its arrow, when the arrow is checked; the record of a
+%   picture is cleared at its end. A new segment that crosses a segment
+%   of another arrow, away from their ends, gives a warning (rule R152,
+%   FIPS 183 \S B.2.4.3: crossings are kept few), once for each pair of
+%   arrows; the key \texttt{crossing warnings} turns it off. With
+%   \texttt{crossings=gap}, a preaction of every arrow draws, in the
+%   colour of the page, a short piece of the new arrow at each crossing,
+%   wider than the arrow: the arrow below is interrupted on both sides of
+%   the one drawn later. A design choice, not normative: neither standard
+%   says how to draw a crossing, and their figures draw them plainly.
+%   Jumps in half circles are not offered: they look like the parentheses
+%   of a tunnel or a squiggle.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_mid_tip_trace:
+  {
+    \@@_trace:e
+      {
+        mid~tip~at~
+        \@@_pt:n
+          {
+            \pgfkeysvalueof
+              { /pgf/decoration/mark~info/distance~from~start }
+          }
+        \c_space_tl of~ \@@_pt:n { \pgfdecoratedpathlength }
+      }
+  }
+\int_new:N \g_@@_arrow_int
+\tl_new:N \g_@@_arrow_desc_tl
+\prop_new:N \g_@@_arrow_descs_prop
+\seq_new:N \g_@@_segments_seq
+\seq_new:N \g_@@_crossings_seq
+\bool_new:N \l_@@_crossing_warn_bool
+\bool_set_true:N \l_@@_crossing_warn_bool
+\bool_new:N \l_@@_crossing_gap_bool
+\tl_new:N \l_@@_crossing_gap_tl
+\tl_set:Nn \l_@@_crossing_gap_tl { 0.15em }
+\tl_new:N \l_@@_crossing_color_tl
+\tl_set:Nn \l_@@_crossing_color_tl { white }
+\dim_new:N \l_@@_gap_width_dim
+\bool_new:N \l_@@_cross_bool
+\dim_new:N \l_@@_cx_dim
+\dim_new:N \l_@@_cy_dim
+%    \end{macrocode}
+% The description of an arrow in the messages: its ends, as boxes and
+% anchors or as points.
+%    \begin{macrocode}
+\cs_new:Npn \@@_end_desc:nnnNN #1#2#3#4#5
+  {
+    \str_case:nnF {#2}
+      {
+        { free } { ( \@@_pt:n {#4} ,~ \@@_pt:n {#5} ) }
+        { junction } { junction~'#1' }
+      }
+      { '#1'~\@@_anchor_name:nn {#2} {#3} }
+  }
+\cs_new_protected:Npn \@@_route_desc:
+  {
+    \tl_gset:Ne \g_@@_arrow_desc_tl
+      {
+        from~
+        \@@_end_desc:VVVNN \l_@@_start_box_tl
+          \l_@@_start_side_tl
+          \l_@@_start_index_tl \l_@@_xs_dim \l_@@_ys_dim
+        \c_space_tl to~
+        \@@_end_desc:VVVNN \l_@@_end_box_tl
+          \l_@@_end_side_tl
+          \l_@@_end_index_tl \l_@@_xe_dim \l_@@_ye_dim
+      }
+  }
+\cs_generate_variant:Nn \@@_end_desc:nnnNN { VVV }
+\cs_new_protected:Npn \@@_record_segment:
+  {
+    \prop_if_in:NVF \g_@@_arrow_descs_prop \g_@@_arrow_int
+      {
+        \tl_if_empty:NT \g_@@_arrow_desc_tl
+          {
+            \tl_gset:Ne \g_@@_arrow_desc_tl
+              {
+                drawn~by~hand~from~
+                ( \@@_pt:n { \l_@@_xs_dim } ,~
+                  \@@_pt:n { \l_@@_ys_dim } )
+              }
+          }
+        \prop_gput:NVV \g_@@_arrow_descs_prop
+          \g_@@_arrow_int \g_@@_arrow_desc_tl
+      }
+    \bool_if:NT \l_@@_crossing_warn_bool
+      {
+        \seq_map_inline:Nn \g_@@_segments_seq
+          { \@@_cross_warn:nnnnn ##1 }
+      }
+    \seq_gput_right:Ne \g_@@_segments_seq
+      {
+        { \int_use:N \g_@@_arrow_int }
+        { \dim_use:N \l_@@_xs_dim } { \dim_use:N \l_@@_ys_dim }
+        { \dim_use:N \l_@@_xe_dim } { \dim_use:N \l_@@_ye_dim }
+      }
+  }
+\cs_generate_variant:Nn \prop_if_in:NnF { NV }
+\cs_generate_variant:Nn \prop_gput:Nnn { NVV }
+\cs_new_protected:Npn \@@_cross_warn:nnnnn #1#2#3#4#5
+  {
+    \int_compare:nNnF {#1} = { \g_@@_arrow_int }
+      {
+        \@@_cross:nnnnnnnn
+          { \l_@@_xs_dim } { \l_@@_ys_dim }
+          { \l_@@_xe_dim } { \l_@@_ye_dim } {#2} {#3} {#4} {#5}
+        \bool_if:NT \l_@@_cross_bool
+          {
+            \seq_if_in:NeF \g_@@_crossings_seq
+              { #1 / \int_use:N \g_@@_arrow_int }
+              {
+                \seq_gput_right:Ne \g_@@_crossings_seq
+                  { #1 / \int_use:N \g_@@_arrow_int }
+                \msg_warning:nneee { tikz-idef0 } { arrows-cross }
+                  { \prop_item:Nn \g_@@_arrow_descs_prop {#1} }
+                  { \g_@@_arrow_desc_tl }
+                  {
+                    ( \@@_pt:n { \l_@@_cx_dim } ,~
+                      \@@_pt:n { \l_@@_cy_dim } )
+                  }
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \seq_if_in:NnF { Ne }
+%    \end{macrocode}
+% Two segments cross when one is horizontal, the other vertical, and the
+% point where their lines meet lies inside both, at least 0.5pt from
+% their ends. Sets \cs{l_@@_cross_bool} and the point.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_cross:nnnnnnnn #1#2#3#4#5#6#7#8
+  {
+    \bool_set_false:N \l_@@_cross_bool
+    \bool_lazy_and:nnTF
+      { \dim_compare_p:n { \dim_abs:n { #2 - #4 } < 0.01pt } }
+      { \dim_compare_p:n { \dim_abs:n { #5 - #7 } < 0.01pt } }
+      { \@@_cross_hv:nnnnnn {#1} {#3} {#2} {#6} {#8} {#5} }
+      {
+        \bool_lazy_and:nnT
+          { \dim_compare_p:n { \dim_abs:n { #1 - #3 } < 0.01pt } }
+          { \dim_compare_p:n { \dim_abs:n { #6 - #8 } < 0.01pt } }
+          { \@@_cross_hv:nnnnnn {#5} {#7} {#6} {#2} {#4} {#1} }
+      }
+  }
+%    \end{macrocode}
+% A horizontal segment from |#1| to |#2| at height |#3|, a vertical one
+% from |#4| to |#5| at |#6|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_cross_hv:nnnnnn #1#2#3#4#5#6
+  {
+    \bool_lazy_and:nnT
+      {
+        \dim_compare_p:n { \dim_min:nn {#1} {#2} + 0.5pt < #6 }
+        && \dim_compare_p:n { #6 < \dim_max:nn {#1} {#2} - 0.5pt }
+      }
+      {
+        \dim_compare_p:n { \dim_min:nn {#4} {#5} + 0.5pt < #3 }
+        && \dim_compare_p:n { #3 < \dim_max:nn {#4} {#5} - 0.5pt }
+      }
+      {
+        \bool_set_true:N \l_@@_cross_bool
+        \dim_set:Nn \l_@@_cx_dim {#6}
+        \dim_set:Nn \l_@@_cy_dim {#3}
+      }
+  }
+%    \end{macrocode}
+% The lineto code of the preaction: a piece of the new segment, centred on
+% each crossing.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_gap_lineto:
+  {
+    \pgfpointdecoratedinputsegmentfirst \scan_stop:
+    \dim_set_eq:NN \l_@@_xs_dim \pgf@x
+    \dim_set_eq:NN \l_@@_ys_dim \pgf@y
+    \pgfpointdecoratedinputsegmentlast \scan_stop:
+    \dim_set_eq:NN \l_@@_xe_dim \pgf@x
+    \dim_set_eq:NN \l_@@_ye_dim \pgf@y
+    \tl_set:Ne \l_@@_seg_dir_tl
+      {
+        \@@_seg_dir:nnnn { \l_@@_xs_dim } { \l_@@_ys_dim }
+          { \l_@@_xe_dim } { \l_@@_ye_dim }
+      }
+    \dim_set:Nn \l_tmpb_dim { \l_@@_arrow_line_width_dim + 0.5pt }
+    \seq_map_inline:Nn \g_@@_segments_seq
+      {
+        \@@_gap_piece:nnnnn ##1
+      }
+  }
+\cs_new_protected:Npn \@@_gap_piece:nnnnn #1#2#3#4#5
+  {
+    \@@_cross:nnnnnnnn
+      { \l_@@_xs_dim } { \l_@@_ys_dim }
+      { \l_@@_xe_dim } { \l_@@_ye_dim } {#2} {#3} {#4} {#5}
+    \bool_if:NT \l_@@_cross_bool
+      {
+        \@@_trace:e
+          {
+            crossing~gap~at~
+            ( \@@_pt:n { \l_@@_cx_dim } ,~ \@@_pt:n {
+              \l_@@_cy_dim } )
+          }
+        \pgfpathmoveto
+          {
+            \pgfqpoint
+              {
+                \dim_eval:n
+                  {
+                    \l_@@_cx_dim
+                    - \@@_dir_dx:V \l_@@_seg_dir_tl \l_tmpb_dim
+                  }
+              }
+              {
+                \dim_eval:n
+                  {
+                    \l_@@_cy_dim
+                    - \@@_dir_dy:V \l_@@_seg_dir_tl \l_tmpb_dim
+                  }
+              }
+          }
+        \pgfpathlineto
+          {
+            \pgfqpoint
+              {
+                \dim_eval:n
+                  {
+                    \l_@@_cx_dim
+                    + \@@_dir_dx:V \l_@@_seg_dir_tl \l_tmpb_dim
+                  }
+              }
+              {
+                \dim_eval:n
+                  {
+                    \l_@@_cy_dim
+                    + \@@_dir_dy:V \l_@@_seg_dir_tl \l_tmpb_dim
+                  }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_check_labels:}
+%   At the end of the picture, every label and ICOM code of a route is
+%   compared with the boxes of the picture and with the other labels: an
+%   overlap gives a warning (rule R150, FIPS 183 \S B.2.4.2). Labels are not
+%   compared with arrows.
+%    \begin{macrocode}
+\dim_new:N \l_@@_ax_dim
+\dim_new:N \l_@@_ay_dim
+\seq_new:N \l_@@_label_rects_seq
+\tl_new:N \l_@@_rect_tl
+\tl_new:N \l_@@_rect_b_tl
+\cs_new_protected:Npn \@@_check_labels:
+  {
+    \seq_clear:N \l_@@_label_rects_seq
+    \seq_map_inline:Nn \g_@@_labels_seq {
+      \@@_check_label:nn ##1 }
+    \seq_gclear:N \g_@@_labels_seq
+  }
+\cs_new_protected:Npn \@@_check_label:nn #1#2
+  {
+    \@@_rect:nN {#1} \l_@@_rect_tl
+    \seq_map_inline:Nn \l_@@_label_rects_seq
+      { \@@_label_pair:nnnnnn {#2} ##1 }
+    \prop_map_inline:Nn \g_@@_boxes_prop
+      {
+        \cs_if_exist:cT { pgf@sh@pi@ ##1 }
+          {
+            \str_if_eq:eeT { \use:c { pgf@sh@pi@ ##1 } } { \pgfpictureid }
+              {
+                \@@_rect:nN {##1} \l_@@_rect_b_tl
+                \@@_if_overlap:VVT \l_@@_rect_tl
+                  \l_@@_rect_b_tl
+                  {
+                    \msg_warning:nnnn { tikz-idef0 } { label-box }
+                      {#2} {##1}
+                  }
+              }
+          }
+      }
+    \seq_put_right:Ne \l_@@_label_rects_seq
+      { \exp_not:V \l_@@_rect_tl { \exp_not:n {#2} } }
+  }
+\cs_new_protected:Npn \@@_label_pair:nnnnnn #1#2#3#4#5#6
+  {
+    \@@_if_overlap:VnT \l_@@_rect_tl { {#2} {#3} {#4} {#5} }
+      { \msg_warning:nnnn { tikz-idef0 } { label-label } {#1} {#6} }
+  }
+%    \end{macrocode}
+% The rectangle of a node, |{x1}{y1}{x2}{y2}| (south west, north east),
+% and the overlap of two rectangles by more than 0.1pt in both
+% directions.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_rect:nN #1#2
+  {
+    \pgfpointanchor {#1} { south~west }
+    \dim_set_eq:NN \l_@@_ax_dim \pgf@x
+    \dim_set_eq:NN \l_@@_ay_dim \pgf@y
+    \pgfpointanchor {#1} { north~east }
+    \tl_set:Ne #2
+      {
+        { \dim_use:N \l_@@_ax_dim } { \dim_use:N \l_@@_ay_dim }
+        { \dim_use:N \pgf@x } { \dim_use:N \pgf@y }
+      }
+  }
+\cs_new_protected:Npn \@@_if_overlap:nnT #1#2#3
+  { \@@_overlap:nnnnnnnnn #1 #2 {#3} }
+\cs_generate_variant:Nn \@@_if_overlap:nnT { VV , Vn }
+\cs_new_protected:Npn \@@_overlap:nnnnnnnnn #1#2#3#4#5#6#7#8#9
+  {
+    \bool_lazy_and:nnT
+      {
+        \dim_compare_p:n
+          { \dim_min:nn {#3} {#7} - \dim_max:nn {#1} {#5} > 0.1pt }
+      }
+      {
+        \dim_compare_p:n
+          { \dim_min:nn {#4} {#8} - \dim_max:nn {#2} {#6} > 0.1pt }
+      }
+      {#9}
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_end_picture:}
+%   The checks at the end of a picture.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_end_picture:
+  {
+    \@@_check_junctions:
+    \@@_check_labels:
+    \seq_gclear:N \g_@@_segments_seq
+    \seq_gclear:N \g_@@_crossings_seq
+    \prop_gclear:N \g_@@_arrow_descs_prop
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsection{Keys and styles}
 %
 %    \begin{macrocode}
@@ -2907,6 +4066,50 @@
     /idef0/route/y/.code = { \tl_set:Nn \l_@@_route_y_tl {#1} } ,
     /idef0/route/loop~clearance/.code =
       { \tl_set:Nn \l_@@_route_clearance_tl {#1} } ,
+    /idef0/route/label/.code = { \tl_set:Nn \l_@@_route_label_tl
+      {#1} } ,
+    /idef0/route/label~pos/.code =
+      { \tl_set:Nn \l_@@_route_label_pos_tl {#1} } ,
+    /idef0/route/label~segment/.code =
+      { \tl_set:Nn \l_@@_route_label_segment_tl {#1} } ,
+    /idef0/route/label~side/.code =
+      { \tl_set:Nn \l_@@_route_label_side_tl {#1} } ,
+    /idef0/route/squiggle/.code =
+      { \@@_set_bool:nNn { squiggle } \l_@@_route_squiggle_bool
+        {#1} } ,
+    /idef0/route/squiggle/.default = true ,
+    /idef0/route/icom/.code = { \tl_set:Nn \l_@@_route_icom_tl
+      {#1} } ,
+    /idef0/route/tunnel/.code = { \tl_set:Nn \l_@@_route_tunnel_tl
+      {#1} } ,
+    /idef0/label~sep/.code = { \tl_set:Nn \l_@@_label_sep_tl {#1} } ,
+    /idef0/label~distance/.code =
+      { \tl_set:Nn \l_@@_label_distance_tl {#1} } ,
+    /idef0/tunnel~height/.code =
+      { \tl_set:Nn \l_@@_tunnel_height_tl {#1} } ,
+    /idef0/tunnel~depth/.code = { \tl_set:Nn \l_@@_tunnel_depth_tl
+      {#1} } ,
+    /idef0/tunnel~gap/.code = { \tl_set:Nn \l_@@_tunnel_gap_tl
+      {#1} } ,
+    /idef0/crossings/.code =
+      {
+        \str_case:nnF {#1}
+          {
+            { gap } { \bool_set_true:N \l_@@_crossing_gap_bool }
+            { none } { \bool_set_false:N \l_@@_crossing_gap_bool }
+          }
+          { \msg_error:nnn { tikz-idef0 } { crossings-value } {#1} }
+      } ,
+    /idef0/crossing~gap/.code = { \tl_set:Nn \l_@@_crossing_gap_tl
+      {#1} } ,
+    /idef0/crossing~gap~color/.code =
+      { \tl_set:Nn \l_@@_crossing_color_tl {#1} } ,
+    /idef0/crossing~warnings/.code =
+      {
+        \@@_set_bool:nNn { crossing~warnings }
+          \l_@@_crossing_warn_bool {#1}
+      } ,
+    /idef0/crossing~warnings/.default = true ,
     /idef0/trace/.code =
       { \@@_set_bool:nNn { trace } \l_@@_trace_bool {#1} } ,
     /idef0/trace/.default = true
@@ -2926,8 +4129,52 @@
         line~width = \l_@@_arrow_line_width_dim ,
         idef0~arrow~lock ,
         -{ Triangle [ length = 0pt~8 , width = 0pt~6 ] } ,
-        postaction = { idef0~arrow~check }
+        idef0~arrow~gaps ,
+        postaction = { idef0~arrow~check } ,
+        postaction = { /utils/exec = { \@@_draw_marks: } }
       } ,
+    idef0~arrow~gaps/.code =
+      {
+        \bool_if:NT \l_@@_crossing_gap_bool
+          {
+            \@@_set_length:Nn \l_@@_gap_width_dim
+              { \l_@@_crossing_gap_tl }
+            \dim_set:Nn \l_@@_gap_width_dim
+              { \l_@@_arrow_line_width_dim + 2
+                \l_@@_gap_width_dim }
+            \pgfkeysalso { preaction = { idef0~arrow~gap~path } }
+          }
+      } ,
+    idef0~arrow~gap~path/.style =
+      {
+        draw = \l_@@_crossing_color_tl ,
+        line~width = \l_@@_gap_width_dim ,
+        line~cap = butt ,
+        arrows = - ,
+        decorate ,
+        decoration =
+          {
+            show~path~construction ,
+            lineto~code = { \@@_gap_lineto: }
+          }
+      } ,
+    idef0~mid~tip/.style =
+      {
+        postaction =
+          {
+            decorate ,
+            decoration =
+              {
+                markings ,
+                mark = at~position~#1~with
+                  {
+                    \@@_mid_tip_trace:
+                    \arrow { Triangle [ length = 0pt~8 , width = 0pt~6 ] }
+                  }
+              }
+          }
+      } ,
+    idef0~mid~tip/.default = 0.5 ,
 %    \end{macrocode}
 % \texttt{idef0 arrow lock} (internal) draws the arrow solid (rule R022)
 % with its bends rounded (rule R021), and turns the TikZ keys that would
@@ -2942,6 +4189,9 @@
       {
         \tikz@addoption { \pgfsetdash { } { 0pt } }
         \bool_gset_false:N \g_@@_route_no_tip_bool
+        \int_gincr:N \g_@@_arrow_int
+        \tl_gclear:N \g_@@_arrow_desc_tl
+        \tl_gclear:N \g_@@_route_marks_tl
         \tikz@addoption
           {
             \bool_if:NT \g_@@_route_no_tip_bool
@@ -2987,6 +4237,7 @@
                   \l_@@_loop_clearance_tl
                 \bool_set_false:N \l_@@_route_x_used_bool
                 \bool_set_false:N \l_@@_route_y_used_bool
+                \@@_route_reset_marks:
                 \pgfqkeys { /idef0/route } {#1}
                 \@@_route:
               }
@@ -3009,8 +4260,9 @@
       } ,
     idef0~join/.default = { east } ,
     every~picture/.append~style =
-      { execute~at~end~picture = { \@@_check_junctions: } } ,
-    idef0~label/.style = { align = center , inner~sep = 0.2em } ,
+      { execute~at~end~picture = { \@@_end_picture: } } ,
+    idef0~label/.style =
+      { align = center , inner~sep = 0pt , outer~sep = 0pt } ,
     idef0~call~reference/.style =
       {
         anchor = south~west , align = left ,

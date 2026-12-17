@@ -1,0 +1,53 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Input, control, mechanism and output
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-123.76, 0) anchor east
+idef0 trace: label 'Flour': (-117.76, 3) anchor south west
+idef0 trace: route straight: (-120.76, 0) (-35.4, 0) 
+idef0 trace: label 'C1': (0, 80.31) anchor south
+idef0 trace: label 'Recipe': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 77.31) (0, 20.4) 
+idef0 trace: label 'M1': (0, -80.31) anchor north
+idef0 trace: label 'Baker': after the ICOM code anchor base west
+idef0 trace: route straight: (0, -77.31) (0, -20.4) 
+idef0 trace: label 'O1': (123.76, 0) anchor west
+idef0 trace: label 'Dough': (117.76, 3) anchor south east
+idef0 trace: route straight: (35.4, 0) (120.76, 0) 
+============================================================
+============================================================
+TEST 2: Control without a code; both ends free
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Recipe': (0, 80.31) anchor south
+idef0 trace: route straight: (0, 77.31) (0, 20.4) 
+idef0 trace: label 'O2': (88.36, -85.36) anchor west
+idef0 trace: label 'Dough': (82.36, -82.36) anchor south east
+idef0 trace: route straight: (0, -85.36) (85.36, -85.36) 
+idef0 trace: label 'I2': (-3, -113.81) anchor east
+idef0 trace: label 'Flour': (3, -110.81) anchor south west
+idef0 trace: route straight: (0, -113.81) (85.36, -113.81) 
+============================================================
+============================================================
+TEST 3: A label away from the free end goes on a segment
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Flour': (-78.08, 3) anchor south
+idef0 trace: route straight: (-120.76, 0) (-35.4, 0) 
+============================================================
+============================================================
+TEST 4: Wrong code, no free end, squiggle
+============================================================
+! Package tikz-idef0 Error: 'X1' is not an ICOM code.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A boundary ICOM code is a letter I, C, O or M followed by a positive integer, such as C2 (rule R067, IEEE 1320.1 section 9.3.2). A full box code such as A42.3C3 goes with a tunnel at that end.
+Package tikz-idef0 Warning: ICOM code 'C3' is ignored: it goes at the free end of a boundary arrow, and this arrow has none (rule R157).
+Package tikz-idef0 Warning: The label of a boundary arrow is never joined by a squiggle (rule R042, IEEE 1320.1 section 5.2): 'squiggle' is ignored.
+============================================================
