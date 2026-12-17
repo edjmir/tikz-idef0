@@ -59,15 +59,17 @@ the package warns that they overlap.
 \end{gallerysection}
 
 \begin{gallerysection}{3. Loopbacks down and under}
-Back to an input and to a mechanism: down and under (rule R064).
+Back to an input and to a mechanism: down and under (rule R064). To nest
+the loopbacks without crossings, the higher output takes the larger
+clearance and goes to the target farther out (here the input).
 \begin{center}
 \begin{tikzpicture}
   \node [idef0 box={number=1, inputs=2}] (mix) {Mix Dough};
   \node [idef0 box={number=2, outputs=2}] (bake) at (4.5,-2.2) {Bake Loaves};
   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
-  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (mix.input 2);
-  \draw [idef0 arrow] (bake.output 2)
-    to [idef0 route={loop clearance=3em}] (mix.mechanism 1);
+  \draw [idef0 arrow] (bake.output 1)
+    to [idef0 route={loop clearance=3em}] (mix.input 2);
+  \draw [idef0 arrow] (bake.output 2) to [idef0 route] (mix.mechanism 1);
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -87,8 +89,9 @@ over the target; when its mechanism is lower, under it.
 \end{gallerysection}
 
 \begin{gallerysection}{5. Short segments: smaller bends}
-The boxes are close, so the radius of the bends is reduced (a note goes to
-the log file).
+The boxes are close, so the radius of the bends is reduced until half of
+every segment is straight (a note goes to the log file). Aligning the two
+anchors would give a straight arrow.
 \begin{center}
 \begin{tikzpicture}
   \node [idef0 box={number=1}] (a) {Knead Dough};
