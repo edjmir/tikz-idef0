@@ -21,10 +21,15 @@
     {\draw[idef0 arrow] ([yshift=-1cm] #1.mechanism \k) -- (#1.mechanism \k);}\fi
 }
 
+% Each section of the gallery is kept on one page: its title together with
+% its boxes.
+\newenvironment{gallerysection}[1]
+  {\par\noindent\begin{minipage}{\linewidth}\section*{#1}}
+  {\end{minipage}\par\bigskip}
+
 \begin{document}
 
-\section*{1. One box with all ICOM arrows and a call arrow}
-
+\begin{gallerysection}{1. One box with all ICOM arrows and a call arrow}
 \begin{center}
 \begin{tikzpicture}
   % Wider than the default so that the labels of the arrows do not touch.
@@ -42,9 +47,9 @@
   \node [idef0 label, anchor=north west] at ([yshift=-1cm] b.mechanism 2) {Machine};
 \end{tikzpicture}
 \end{center}
+\end{gallerysection}
 
-\section*{2. Decomposed box: the three detail markers}
-
+\begin{gallerysection}{2. Decomposed box: the three detail markers}
 \begin{center}
 \begin{tikzpicture}
   \node [idef0 box={number=3}] at (0,0) {Serve Cup};
@@ -59,9 +64,9 @@
   \node [font=\small] at (10.5,-1.4) {both};
 \end{tikzpicture}
 \end{center}
+\end{gallerysection}
 
-\section*{3. Call arrow with one and with three references}
-
+\begin{gallerysection}{3. Call arrow with one and with three references}
 \begin{center}
 \begin{tikzpicture}
   \node [idef0 box={number=4, mechanisms=1, call={A5332}}] (c1) at (0,0)
@@ -72,9 +77,9 @@
   \stubs{c2}{1}{1}{1}{2}
 \end{tikzpicture}
 \end{center}
+\end{gallerysection}
 
-\section*{4. Many arrows on each side: the box grows}
-
+\begin{gallerysection}{4. Many arrows on each side: the box grows}
 \begin{center}
 \begin{tikzpicture}
   \node [idef0 box={number=5, inputs=5, controls=4, outputs=3,
@@ -82,9 +87,9 @@
   \stubs{m}{5}{4}{3}{3}
 \end{tikzpicture}
 \end{center}
+\end{gallerysection}
 
-\section*{5. The same box in small, normal and large type}
-
+\begin{gallerysection}{5. The same box in small, normal and large type}
 The box number is one size step below the text and its corner grows with it.
 
 \begin{center}
@@ -98,9 +103,9 @@ The box number is one size step below the text and its corner grows with it.
 \sizedbox{\normalsize}{normal}\qquad
 \sizedbox{\large}{large}
 \end{center}
+\end{gallerysection}
 
-\section*{6. Style options cannot break the shape}
-
+\begin{gallerysection}{6. Style options cannot break the shape}
 With \texttt{dashed, rounded corners, draw=blue, text=blue}: the border stays
 solid with square corners; colours are allowed.
 
@@ -111,5 +116,6 @@ solid with square corners; colours are allowed.
   \stubs{d}{1}{1}{1}{1}
 \end{tikzpicture}
 \end{center}
+\end{gallerysection}
 
 \end{document}
