@@ -34,3 +34,13 @@ TEST 4: Two loopbacks with their own clearance: no warning
 TEST 5: The same loopbacks in another picture: no warning
 ============================================================
 ============================================================
+============================================================
+TEST 6: Nested loopbacks down and under: no crossing
+============================================================
+idef0 trace: box 1: I=2, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route loop-under: (149.21, -49.27) (179.21, -49.27) (179.21, -109.81) (-65.4, -109.81) (-65.4, -7.63) (-35.4, -7.63) 
+idef0 trace: route loop-under: (149.21, -64.54) (164.21, -64.54) (164.21, -94.81) (0, -94.81) (0, -22.9) 
+============================================================

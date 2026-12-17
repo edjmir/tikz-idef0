@@ -37,13 +37,24 @@
 \TEST{Two loopbacks with their own clearance: no warning}{
   \PICTURE{\node [idef0 box={number=1, controls=2}] (a) {};
     \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};
-    \draw [idef0 arrow] (b.output 1) to [idef0 route] (a.control 1);
+    \draw [idef0 arrow] (b.output 1) to [idef0 route] (a.control 2);
     \draw [idef0 arrow] (b.output 2) to [idef0 route={loop clearance=3em}]
-      (a.control 2);}
+      (a.control 1);}
 }
 \TEST{The same loopbacks in another picture: no warning}{
   \PICTURE{\node [idef0 box={number=1, controls=2}] (a) {};
     \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};
     \draw [idef0 arrow] (b.output 1) to [idef0 route] (a.control 1);}
+}
+% Visual review of 3a: nested loopbacks down and under. The higher output
+% takes the larger clearance and goes to the input; the lower output goes
+% to the mechanism inside it, so that no segment of one crosses the other.
+\TEST{Nested loopbacks down and under: no crossing}{
+  \PICTURE{\tikzset{idef0={trace}}
+    \node [idef0 box={number=1, inputs=2}] (a) {};
+    \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};
+    \draw [idef0 arrow] (b.output 1) to [idef0 route={loop clearance=3em}]
+      (a.input 2);
+    \draw [idef0 arrow] (b.output 2) to [idef0 route] (a.mechanism 1);}
 }
 \END
