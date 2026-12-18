@@ -265,8 +265,8 @@
 %   output or free & input or free & straight or \texttt{z} \\
 %   free & control or mechanism & straight or \texttt{vertical-z} \\
 %   junction, or to a junction & any & straight, \texttt{z},
-%     \texttt{vertical-z}, \texttt{bend} or \texttt{u-turn}
-%     (section~\ref{sec:junctions}) \\
+%     \texttt{vertical-z}, \texttt{bend}, \texttt{detour} or
+%     \texttt{u-turn} (section~\ref{sec:junctions}) \\
 % \end{tabular}
 % \end{center}
 %
@@ -280,15 +280,24 @@
 %   \item[\texttt{x=}\meta{length or (coordinate)}] (A coordinate that
 %     contains a comma goes in braces: \texttt{x=\{(2,0)\}}.) Where the vertical
 %     segment of a \texttt{z} route goes (default: halfway), or the first
-%     vertical segment of an \texttt{over} or \texttt{under} route.
+%     vertical segment of an \texttt{over}, \texttt{under} or
+%     \texttt{detour} route.
 %   \item[\texttt{y=}\meta{length or (coordinate)}] Where the horizontal
-%     segment of a \texttt{vertical-z}, \texttt{over}, \texttt{under} or
-%     loopback route goes.
+%     segment of a \texttt{vertical-z}, \texttt{over}, \texttt{under},
+%     \texttt{detour} or loopback route goes.
 %   \item[\texttt{loop clearance=}\meta{length}] Distance between the boxes
 %     and the legs of a loopback, or the segments that go over or under a
 %     box. The default is the global key \texttt{loop clearance} (1.5em).
 % \end{description}
-% A key that has no effect on the chosen route gives a warning.
+% A route of one bend has no segment to move: with \texttt{x} or
+% \texttt{y} it becomes a route of four segments, whose middle ones are
+% where the keys say. Towards a control it becomes an \texttt{over}
+% route, towards a mechanism an \texttt{under} route, and to or from a
+% junction a \texttt{detour}. So every route with a bend can be moved off
+% a box that it crosses (rule R025). A \texttt{y} that would make the
+% arrow enter its box from the wrong side gives a warning. A key that has
+% no effect on the chosen route (on a straight one, for example) gives a
+% warning.
 %
 % \textbf{Several loopbacks.} Loopbacks around the same boxes with the same
 % \texttt{loop clearance} are drawn on top of each other. Give each one its
@@ -675,9 +684,12 @@
 % Without the optional argument the box is looked for in the current
 % diagram, or, outside a diagram, by its name alone; the optional argument
 % gives a diagram number (|A0|) or a page reference (|BK/A0|), needed when
-% boxes with the same name have different node numbers. Node numbers are saved in the \texttt{.aux} file, so
-% a box can be cited before it is drawn, as with \cs{ref}: an unknown
-% box prints \textbf{??} and a warning.
+% boxes with the same name have different node numbers. Node numbers
+% are saved in the \texttt{.aux} file, so a box can be cited before it is
+% drawn, as with \cs{ref}: an unknown box prints \textbf{??} and a
+% warning. Two runs are enough, also for a box off the diagonal: its
+% number is known only at the end of its diagram, and is saved from
+% there.
 %
 % \emph{Page reference.} With \texttt{model=BK}, the reference of the
 % page of diagram A42 is |BK/A42| (rule R104). A FEO
@@ -691,9 +703,11 @@
 % \emph{The context diagram A-0.} The diagram |A-0| has a single box,
 % numbered 0 and placed at the origin (rule R110); a second box, or a
 % box with another number, gives a warning. Its context is TOP (rule
-% R113) and its title is ``Context of'' followed by the \texttt{title} of
-% the diagram, which should be the noun form of the name of the box, as
-% in ``Context of Bakery Operation'' (rule R112). Under the drawing it
+% R113) and its title is ``Context of'' (the key \texttt{context
+% prefix}) followed by the \texttt{title} of the diagram, which should be
+% the noun form of the name of the box, as in ``Context of Bakery
+% Operation'' (rule R112). A title that already starts with the prefix
+% gives a warning. Under the drawing it
 % shows the name of the model with its abbreviation, the viewpoint and
 % the purpose (rule R111); the abbreviation should be 2 or 3 capital
 % letters or digits. The free ends of its boundary arrows have no ICOM
@@ -746,23 +760,25 @@
 %
 % \begin{verbatim}
 % \begin{idef0diagram}[number=A1, step y=0.75cm]
-%   \node [idef0 box={outputs=2, output 1 at=0.25, output 2 at=0.7}]
-%     (mix) {Mix Dough by Hand};
+%   \node [idef0 box={outputs=2, output 2 at=0.7}] (mix)
+%     {Mix Dough by Hand};
 %   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
 %   \node [idef0 box] (proof) {Proof Loaves};
 %   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
-%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (proof.control 1);
+%   \draw [idef0 arrow] (mix.output 1)
+%     to [idef0 route={y={([yshift=1em]mix.north)}}] (proof.control 1);
 %   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (proof.input 1);
 % \end{idef0diagram}
 % \end{verbatim}
 % \begin{center}
 % \begin{idef0diagram}[number=A1, step y=0.75cm]
-%   \node [idef0 box={outputs=2, output 1 at=0.25, output 2 at=0.7}]
-%     (mix) {Mix Dough by Hand};
+%   \node [idef0 box={outputs=2, output 2 at=0.7}] (mix)
+%     {Mix Dough by Hand};
 %   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
 %   \node [idef0 box] (proof) {Proof Loaves};
 %   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
-%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (proof.control 1);
+%   \draw [idef0 arrow] (mix.output 1)
+%     to [idef0 route={y={([yshift=1em]mix.north)}}] (proof.control 1);
 %   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (proof.input 1);
 % \end{idef0diagram}
 % \end{center}
@@ -1037,6 +1053,11 @@
     'at'.~Use~'nudge'~to~move~it~a~little,~or~'place=free'~for~a~box~
     off~the~diagonal.
   }
+\msg_new:nnn { tikz-idef0 } { route-wrong-side }
+  {
+    With~its~key~'y',~the~'#1'~route~enters~box~'#2'~from~the~wrong~
+    side~(rule~R030).~Give~a~'y'~beyond~the~end~of~the~arrow.
+  }
 \msg_new:nnn { tikz-idef0 } { route-key-unused }
   { Route~key~'#1'~has~no~effect~on~a~'#2'~route. }
 \msg_new:nnn { tikz-idef0 } { loops-overlap }
@@ -1212,10 +1233,10 @@
 %   Every box starts with one arrow on each of its four ICOM sides, no call
 %   arrow, no number and no decomposition.
 %    \begin{macrocode}
-\bool_new:N \l_@@_number_provisional_bool
+\bool_new:N \l_@@_number_ordered_bool
 \cs_new_protected:Npn \@@_box_reset:
   {
-    \bool_set_false:N \l_@@_number_provisional_bool
+    \bool_set_false:N \l_@@_number_ordered_bool
     \int_set:Nn \l_@@_inputs_int { 1 }
     \int_set:Nn \l_@@_controls_int { 1 }
     \int_set:Nn \l_@@_outputs_int { 1 }
@@ -2442,6 +2463,7 @@
     \dim_gzero:N \g_@@_dg_sh_dim
     \seq_gclear:N \g_@@_dg_free_seq
     \seq_gclear:N \g_@@_dg_stair_seq
+    \seq_gclear:N \g_@@_dg_pending_seq
   }
 \cs_generate_variant:Nn \seq_if_in:NnTF { NV }
 \cs_generate_variant:Nn \tl_trim_spaces:n { V }
@@ -2457,6 +2479,7 @@
   {
     \bool_if:NT \l_@@_dg_top_bool { \@@_model_text: }
     \@@_free_order:
+    \@@_free_nodes:
     \tl_set:Ne \l_@@_dg_new_tl
       {
         {
@@ -2540,6 +2563,36 @@
           }
         \seq_set_map_e:NNn \l_@@_free_order_seq \l_tmpa_seq
           { \use_ii:nn ##1 }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_free_nodes:}
+%   The boxes off the diagonal without a number of their own record their
+%   node numbers here, from their place in the order just found: in the
+%   first run already, a box can be cited before its diagram, and two
+%   runs are enough.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_free_nodes:
+  {
+    \seq_map_inline:Nn \g_@@_dg_pending_seq
+      { \@@_free_node:nn ##1 }
+  }
+\cs_new_protected:Npn \@@_free_node:nn #1#2
+  {
+    \int_zero:N \l_tmpa_int
+    \int_zero:N \l_tmpb_int
+    \seq_map_inline:Nn \l_@@_free_order_seq
+      {
+        \int_incr:N \l_tmpb_int
+        \str_if_eq:nnT {##1} {#1}
+          { \int_set_eq:NN \l_tmpa_int \l_tmpb_int }
+      }
+    \@@_node_record:ee {#2}
+      {
+        \@@_node:Ve \l_@@_dg_id_tl
+          { \int_eval:n { \g_@@_dg_stair_int + \l_tmpa_int } }
       }
   }
 \cs_new:Npn \@@_free_angle:nnn #1#2#3
@@ -2832,8 +2885,7 @@
             \str_if_eq:nVT {##1} \l_@@_dg_key_tl
               { \int_set_eq:NN \l_tmpa_int \l_tmpb_int }
           }
-        \int_compare:nNnT { \l_tmpa_int } = { 0 }
-          { \bool_set_true:N \l_@@_number_provisional_bool }
+        \bool_set_true:N \l_@@_number_ordered_bool
         \tl_set:Ne \l_@@_number_tl
           {
             \int_compare:nNnTF { \l_tmpa_int } = { 0 }
@@ -3059,7 +3111,10 @@
       { \str_if_eq_p:NN \l_tmpa_str \l_tmpb_str }
       {
         \msg_warning:nnee { tikz-idef0 } { context-title-prefix }
-          { \l_@@_dg_id_tl }
+          {
+            \tl_if_blank:VTF \l_@@_dg_reference_tl
+              { \l_@@_dg_id_tl } { \l_@@_dg_reference_tl }
+          }
           { \tl_trim_spaces:V \l_@@_context_prefix_tl }
       }
   }
@@ -3113,7 +3168,7 @@
           }
       }
   }
-\cs_generate_variant:Nn \@@_node:nn { VV }
+\cs_generate_variant:Nn \@@_node:nn { VV , Ve }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -3305,9 +3360,10 @@
 %   Called with \cs{@@_register_box:}, for a named box with a number in a
 %   diagram with a valid number. Writes the node number to the
 %   \texttt{.aux} file and asks for a rerun if it changed since the last
-%   run. The provisional number of a box off the diagonal, given before
-%   its place in the order is known, is not written: it would only ask
-%   for one more run.
+%   run. A box off the diagonal without a number of its own waits for the
+%   end of the diagram, when its place in the order is known (see
+%   \cs{@@_free_nodes:}): the number it shows in the first run is only
+%   provisional, and writing it would need one more run.
 %    \begin{macrocode}
 \tl_new:N \l_@@_node_tl
 \cs_new_protected:Npn \@@_register_node:
@@ -3319,38 +3375,44 @@
         { ! \tl_if_blank_p:V \l_@@_sv_number_tl }
       }
       {
-        \tl_set:Ne \l_@@_node_tl
-          { \@@_node:VV \l_@@_dg_id_tl \l_@@_sv_number_tl }
-        \@@_trace:e
+        \bool_if:NTF \l_@@_number_ordered_bool
           {
-            diagram~\l_@@_dg_page_tl ,~box~\pgf@node@name :~
-            node~\l_@@_node_tl
+            \seq_gput_right:Ne \g_@@_dg_pending_seq
+              { { \l_@@_dg_key_tl } { \pgf@node@name } }
           }
-        \@@_node_store:NVVeV \g_@@_nodes_prop
-          \l_@@_dg_page_tl \l_@@_dg_id_tl { \pgf@node@name }
-          \l_@@_node_tl
-        \prop_get:NeNT \g_@@_aux_nodes_prop
-          { \l_@@_dg_page_tl | \pgf@node@name } \l_tmpa_tl
           {
-            \str_if_eq:VVF \l_tmpa_tl \l_@@_node_tl
-              {
-                \msg_warning:nnee { tikz-idef0 } { node-rerun }
-                  { \pgf@node@name } { \l_@@_dg_page_tl }
-              }
-          }
-        \bool_lazy_and:nnT
-          { \legacy_if_p:n { @filesw } }
-          { ! \l_@@_number_provisional_bool }
-          {
-            \iow_now:Ne \@auxout
-              {
-                \c_backslash_str idefz@node
-                { \l_@@_dg_page_tl } { \l_@@_dg_id_tl }
-                { \pgf@node@name } { \l_@@_node_tl }
-              }
+            \@@_node_record:ee { \pgf@node@name }
+              { \@@_node:VV \l_@@_dg_id_tl \l_@@_sv_number_tl }
           }
       }
   }
+\seq_new:N \g_@@_dg_pending_seq
+\cs_new_protected:Npn \@@_node_record:nn #1#2
+  {
+    \@@_trace:e
+      { diagram~\l_@@_dg_page_tl ,~box~#1 :~node~#2 }
+    \@@_node_store:NVVnn \g_@@_nodes_prop
+      \l_@@_dg_page_tl \l_@@_dg_id_tl {#1} {#2}
+    \prop_get:NeNT \g_@@_aux_nodes_prop
+      { \l_@@_dg_page_tl | #1 } \l_tmpa_tl
+      {
+        \str_if_eq:VnF \l_tmpa_tl {#2}
+          {
+            \msg_warning:nnee { tikz-idef0 } { node-rerun }
+              {#1} { \l_@@_dg_page_tl }
+          }
+      }
+    \legacy_if:nT { @filesw }
+      {
+        \iow_now:Ne \@auxout
+          {
+            \c_backslash_str idefz@node
+            { \l_@@_dg_page_tl } { \l_@@_dg_id_tl } {#1} {#2}
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_node_record:nn { ee }
+\cs_generate_variant:Nn \@@_node_store:Nnnnn { NVVnn }
 \cs_generate_variant:Nn \prop_gput:Nnn { Nee }
 \cs_generate_variant:Nn \prop_get:NnNT { Ne }
 %    \end{macrocode}
@@ -3941,8 +4003,12 @@
     \dim_compare:nNnTF
       { \l_@@_xe_dim } > { \l_@@_xs_dim + 0.01pt }
       {
-        \dim_compare:nNnTF
-          { \l_@@_ys_dim } > { \l_@@_ye_dim + 0.01pt }
+        \bool_lazy_and:nnTF
+          {
+            \dim_compare_p:nNn
+              { \l_@@_ys_dim } > { \l_@@_ye_dim + 0.01pt }
+          }
+          { \@@_route_keys_blank_p: }
           {
             \tl_set:Nn \l_@@_route_kind_tl { bend }
             \@@_route_add:nn
@@ -3958,6 +4024,9 @@
               \l_@@_route_x_tl { x }
             \@@_route_get:NVn \l_@@_ym_dim
               \l_@@_route_y_tl { y }
+            \dim_compare:nNnF
+              { \l_@@_ym_dim } > { \l_@@_ye_dim + 0.01pt }
+              { \@@_route_wrong_side: }
             \@@_route_add:nn
               { \l_@@_xm_dim } { \l_@@_ys_dim }
             \@@_route_add:nn
@@ -3991,8 +4060,12 @@
     \dim_compare:nNnTF
       { \l_@@_xe_dim } > { \l_@@_xs_dim + 0.01pt }
       {
-        \dim_compare:nNnTF
-          { \l_@@_ys_dim } < { \l_@@_ye_dim - 0.01pt }
+        \bool_lazy_and:nnTF
+          {
+            \dim_compare_p:nNn
+              { \l_@@_ys_dim } < { \l_@@_ye_dim - 0.01pt }
+          }
+          { \@@_route_keys_blank_p: }
           {
             \tl_set:Nn \l_@@_route_kind_tl { bend }
             \@@_route_add:nn
@@ -4008,6 +4081,9 @@
               \l_@@_route_x_tl { x }
             \@@_route_get:NVn \l_@@_ym_dim
               \l_@@_route_y_tl { y }
+            \dim_compare:nNnF
+              { \l_@@_ym_dim } < { \l_@@_ye_dim - 0.01pt }
+              { \@@_route_wrong_side: }
             \@@_route_add:nn
               { \l_@@_xm_dim } { \l_@@_ys_dim }
             \@@_route_add:nn
@@ -4035,6 +4111,19 @@
           { \l_@@_ym_dim }
         \@@_route_add:nn { \l_@@_xe_dim } { \l_@@_ym_dim }
       }
+  }
+\prg_new_conditional:Npnn \@@_route_keys_blank: { p , TF }
+  {
+    \bool_lazy_and:nnTF
+      { \tl_if_blank_p:V \l_@@_route_x_tl }
+      { \tl_if_blank_p:V \l_@@_route_y_tl }
+      { \prg_return_true: }
+      { \prg_return_false: }
+  }
+\cs_new_protected:Npn \@@_route_wrong_side:
+  {
+    \msg_warning:nnee { tikz-idef0 } { route-wrong-side }
+      { \l_@@_route_kind_tl } { \l_@@_end_box_tl }
   }
 \cs_new_protected:Npn \@@_route_horizontal_z:
   {
@@ -4131,18 +4220,68 @@
           = { \@@_dir_h:V \l_@@_dir_e_tl }
           { \@@_route_u_turn: }
           {
-            \tl_set:Nn \l_@@_route_kind_tl { bend }
-            \int_compare:nNnTF
-              { \@@_dir_h:V \l_@@_dir_a_tl } = { 1 }
+            \@@_route_keys_blank:TF
               {
-                \@@_route_add:nn
-                  { \l_@@_xe_dim } { \l_@@_ys_dim }
+                \tl_set:Nn \l_@@_route_kind_tl { bend }
+                \int_compare:nNnTF
+                  { \@@_dir_h:V \l_@@_dir_a_tl } = { 1 }
+                  {
+                    \@@_route_add:nn
+                      { \l_@@_xe_dim } { \l_@@_ys_dim }
+                  }
+                  {
+                    \@@_route_add:nn
+                      { \l_@@_xs_dim } { \l_@@_ye_dim }
+                  }
               }
-              {
-                \@@_route_add:nn
-                  { \l_@@_xs_dim } { \l_@@_ye_dim }
-              }
+              { \@@_route_detour: }
           }
+      }
+  }
+%    \end{macrocode}
+% Perpendicular directions with \texttt{x} or \texttt{y}: instead of one
+% bend, a \texttt{detour} of four segments, whose two middle segments are
+% where the keys say. By default the first middle segment is at the
+% clearance after the start, and the second at the clearance before the
+% end.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_detour:
+  {
+    \tl_set:Nn \l_@@_route_kind_tl { detour }
+    \int_compare:nNnTF { \@@_dir_h:V \l_@@_dir_a_tl } = { 1 }
+      {
+        \dim_set:Nn \l_@@_xm_dim
+          {
+            \l_@@_xs_dim
+            + \@@_dir_dx:V \l_@@_dir_a_tl \l_@@_clearance_dim
+          }
+        \dim_set:Nn \l_@@_ym_dim
+          {
+            \l_@@_ye_dim
+            - \@@_dir_dy:V \l_@@_dir_e_tl \l_@@_clearance_dim
+          }
+        \@@_route_get:NVn \l_@@_xm_dim \l_@@_route_x_tl { x }
+        \@@_route_get:NVn \l_@@_ym_dim \l_@@_route_y_tl { y }
+        \@@_route_add:nn { \l_@@_xm_dim } { \l_@@_ys_dim }
+        \@@_route_add:nn { \l_@@_xm_dim } { \l_@@_ym_dim }
+        \@@_route_add:nn { \l_@@_xe_dim } { \l_@@_ym_dim }
+      }
+      {
+        \dim_set:Nn \l_@@_ym_dim
+          {
+            \l_@@_ys_dim
+            + \@@_dir_dy:V \l_@@_dir_a_tl \l_@@_clearance_dim
+          }
+        \dim_set:Nn \l_@@_xm_dim
+          {
+            \l_@@_xe_dim
+            - \@@_dir_dx:V \l_@@_dir_e_tl \l_@@_clearance_dim
+          }
+        \@@_route_get:NVn \l_@@_xm_dim \l_@@_route_x_tl { x }
+        \@@_route_get:NVn \l_@@_ym_dim \l_@@_route_y_tl { y }
+        \@@_route_add:nn { \l_@@_xs_dim } { \l_@@_ym_dim }
+        \@@_route_add:nn { \l_@@_xm_dim } { \l_@@_ym_dim }
+        \@@_route_add:nn { \l_@@_xm_dim } { \l_@@_ye_dim }
       }
   }
 %    \end{macrocode}

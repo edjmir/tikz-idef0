@@ -17,6 +17,7 @@
 \input{idefz-test}
 \makeatletter
 \newcommand\SAVEDNODE[4]{\csname idefz@node\endcsname{#1}{#2}{#3}{#4}}
+\newcommand\DG[7]{\csname idefz@diagram\endcsname{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
 \makeatother
 \ExplSyntaxOn
 \cs_new_protected:Npn \NODE #1
@@ -91,11 +92,30 @@
   \NODE{\idefnode{tray}}
   \NODE{\idefnode[A6]{tray}}
 }
-\TEST{A provisional number is not written to the .aux file}{
+\TEST{A box off the diagonal cited before its diagram: two runs}{
+  % First run, no .aux file: the box shows a provisional number (3), but
+  % its final one (2) is written at the end of the diagram.
+  \NODE{\idefnode[A8]{bake}}
   \setbox0\hbox{\begin{idef0diagram}[number=A8]
-    \node [idef0 box] (a) {};
-    \node [idef0 box={place=free}] (b) at (4cm,-3cm) {};
-    \node [idef0 box={place=free, number=7}] (c) at (-2cm,-3cm) {};
+    \node [idef0 box] (mix) {};
+    \node [idef0 box={place=free}] (cool) at (-2cm,-3cm) {};
+    \node [idef0 box={place=free}] (bake) at (4cm,-3cm) {};
+    \node [idef0 box={place=free, number=7}] (c) at (-2cm,3cm) {};
+  \end{idef0diagram}}
+  \NODE{\idefnode[A8]{bake}}
+  % Second run, with what the first one wrote: the citation is right and
+  % nothing asks for a third run.
+  \DG{A9}{70pt}{40pt}{70pt}{40pt}{1}{free 2,free 3,free 1}
+  \SAVEDNODE{A9}{A9}{mix}{A91}
+  \SAVEDNODE{A9}{A9}{c}{A97}
+  \SAVEDNODE{A9}{A9}{bake}{A92}
+  \SAVEDNODE{A9}{A9}{cool}{A94}
+  \NODE{\idefnode[A9]{bake}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A9]
+    \node [idef0 box] (mix) {};
+    \node [idef0 box={place=free}] (cool) at (-2cm,-3cm) {};
+    \node [idef0 box={place=free}] (bake) at (4cm,-3cm) {};
+    \node [idef0 box={place=free, number=7}] (c) at (-2cm,3cm) {};
   \end{idef0diagram}}
 }
 \TEST{Invalid diagram numbers: no node numbers}{

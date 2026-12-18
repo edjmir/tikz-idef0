@@ -1,0 +1,56 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R025 (IEEE 1320.1 §5.2): an arrow should not run through a box; the
+% routes never avoid boxes on their own, so the keys 'x' and 'y' of every
+% route with a bend must be able to move it. Review of delivery 4b: a route
+% of one bend that gets 'x' or 'y' becomes an 'over' or 'under' route (to a
+% control or a mechanism) or a 'detour' (to or from a junction), with its
+% middle segments where the keys say. A 'y' that would make the arrow enter
+% the box from the wrong side gives a warning.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Output to control: one bend, then 'y' or 'x'}{
+  \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,-3cm) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.control 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={y=-1cm}] (b.control 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={x=2cm}] (b.control 1);
+    \draw [idef0 arrow] (a.output 1)
+      to [idef0 route={x=1.5cm, y={(0,-1.2cm)}}] (b.control 1);}
+}
+\TEST{Output to mechanism: one bend, then 'y' or 'x'}{
+  \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,3cm) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.mechanism 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={y=1cm}] (b.mechanism 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={x=2cm}] (b.mechanism 1);}
+}
+\TEST{A 'y' on the wrong side of the end}{
+  \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,-3cm) {};
+    \node [idef0 box={number=3}] (c) at (5cm,3cm) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={y=-4cm}] (b.control 1);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={y=4cm}] (c.mechanism 1);}
+}
+\TEST{Junction with perpendicular directions: bend, then detour}{
+  \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (6cm,-4cm) {};
+    \coordinate [idef0 fork=east] (f) at (2cm,0);
+    \draw [idef0 arrow] (a.output 1) to [idef0 route] (f);
+    \draw [idef0 arrow] (f) to [idef0 route] (b.control 1);
+    \draw [idef0 arrow] (f) to [idef0 route={y=-2cm}] (b.control 1);
+    \draw [idef0 arrow] (f) to [idef0 route={x=4cm, y=-1cm}] (b.control 1);
+    \coordinate [idef0 fork=south] (g) at (2cm,-2cm);
+    \draw [idef0 arrow] (2cm,-1cm) to [idef0 route] (g);
+    \draw [idef0 arrow] (g) to [idef0 route] (b.input 1);
+    \draw [idef0 arrow] (g) to [idef0 route={x=3cm}] (b.input 1);}
+}
+\END

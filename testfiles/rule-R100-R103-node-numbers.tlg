@@ -123,12 +123,23 @@ Package tikz-idef0 Warning: Boxes named 'tray' in different diagrams have differ
 \idefnode [A6]{tray} = A61
 ============================================================
 ============================================================
-TEST 7: A provisional number is not written to the .aux file
+TEST 7: A box off the diagonal cited before its diagram: two runs
 ============================================================
-\idefz@node{A8}{A8}{a}{A81}
+Package tikz-idef0 Warning: Unknown box 'bake in A8' for \idefnode. If the box is drawn later, rerun.
+\idefnode [A8]{bake} = ??
+\idefz@node{A8}{A8}{mix}{A81}
 \idefz@node{A8}{A8}{c}{A87}
+\idefz@node{A8}{A8}{cool}{A84}
+\idefz@node{A8}{A8}{bake}{A82}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A8' have changed. Rerun to get them right.
-\idefz@diagram{A8}{70pt}{40pt}{70pt}{40pt}{1}{free 1,free 2}
+\idefz@diagram{A8}{70pt}{40pt}{70pt}{40pt}{1}{free 2,free 3,free 1}
+\idefnode [A8]{bake} = A82
+\idefnode [A9]{bake} = A92
+\idefz@node{A9}{A9}{mix}{A91}
+\idefz@node{A9}{A9}{c}{A97}
+\idefz@node{A9}{A9}{cool}{A94}
+\idefz@node{A9}{A9}{bake}{A92}
+\idefz@diagram{A9}{70pt}{40pt}{70pt}{40pt}{1}{free 2,free 3,free 1}
 ============================================================
 ============================================================
 TEST 8: Invalid diagram numbers: no node numbers

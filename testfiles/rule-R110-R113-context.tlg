@@ -31,6 +31,15 @@ idef0 trace: model text: Punto de vista: Dueno
 idef0 trace: diagram A-0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'PN/A-0' have changed. Rerun to get them right.
 \idefz@diagram{PN/A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+Package tikz-idef0 Warning: The title of diagram 'PQ/A-0' already starts with 'Contexto de', which the package adds to the title of a context diagram (rule R112). Give only the noun form of the name of its box.
+idef0 trace: diagram A-0: reference PQ/A-0, context TOP, title 'Contexto de Contexto de la Panaderia'
+idef0 trace: model text: Model: PQ
+idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{PQ/A-0}{}{}{}{}{0}{}
+idef0 trace: diagram A-0: reference PR/A-0, context TOP, title 'Contexto de Context of the Bakery'
+idef0 trace: model text: Model: PR
+idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{PR/A-0}{}{}{}{}{0}{}
 ============================================================
 ============================================================
 TEST 3: Without prefix; no title; prefix written twice
@@ -72,6 +81,7 @@ Package tikz-idef0 Warning: Two diagrams have the reference 'A-0': the values sa
 Package tikz-idef0 Warning: The context diagram 'A-0' has more than one box (rule R110).
 \idefz@node{A-0}{A-0}{b}{A0}
 Package tikz-idef0 Warning: The box of the context diagram 'A-0' is numbered 3: it should be 0 (rule R110).
+\idefz@node{A-0}{A-0}{c}{A-03}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
 \idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{2}{free 1}
 Package tikz-idef0 Warning: Two diagrams have the reference 'A-0': the values saved for one of them in the .aux file are used for both.

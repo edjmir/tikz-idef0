@@ -1,0 +1,55 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Output to control: one bend, then 'y' or 'x'
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route bend: (35.4, 0) (142.26, 0) (142.26, -64.96) 
+idef0 trace: route over: (35.4, 0) (50.4, 0) (50.4, -28.45) (142.26, -28.45) (142.26, -64.96) 
+idef0 trace: route over: (35.4, 0) (56.91, 0) (56.91, -49.96) (142.26, -49.96) (142.26, -64.96) 
+Package tikz-idef0 Info: The bends of a route were drawn with radius 3.64pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+idef0 trace: route over: (35.4, 0) (42.68, 0) (42.68, -34.14) (142.26, -34.14) (142.26, -64.96) 
+============================================================
+============================================================
+TEST 2: Output to mechanism: one bend, then 'y' or 'x'
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route bend: (35.4, 0) (142.26, 0) (142.26, 64.96) 
+idef0 trace: route under: (35.4, 0) (50.4, 0) (50.4, 28.45) (142.26, 28.45) (142.26, 64.96) 
+idef0 trace: route under: (35.4, 0) (56.91, 0) (56.91, 49.96) (142.26, 49.96) (142.26, 64.96) 
+============================================================
+============================================================
+TEST 3: A 'y' on the wrong side of the end
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+Package tikz-idef0 Warning: With its key 'y', the 'over' route enters box 'b' from the wrong side (rule R030). Give a 'y' beyond the end of the arrow.
+idef0 trace: route over: (35.4, 0) (50.4, 0) (50.4, -113.81) (142.26, -113.81) (142.26, -64.96) 
+Package tikz-idef0 Warning: With its key 'y', the 'under' route enters box 'c' from the wrong side (rule R030). Give a 'y' beyond the end of the arrow.
+idef0 trace: route under: (35.4, 0) (50.4, 0) (50.4, 113.81) (142.26, 113.81) (142.26, 64.96) 
+============================================================
+============================================================
+TEST 4: Junction with perpendicular directions: bend, then detour
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route straight: (35.4, 0) (51.91, 0) 
+idef0 trace: route bend: (51.91, 0) (170.72, 0) (170.72, -93.41) 
+idef0 trace: route detour: (51.91, 0) (71.91, 0) (71.91, -56.91) (170.72, -56.91) (170.72, -93.41) 
+idef0 trace: route detour: (51.91, 0) (113.81, 0) (113.81, -28.45) (170.72, -28.45) (170.72, -93.41) 
+idef0 trace: route straight: (56.91, -28.45) (56.91, -51.91) 
+idef0 trace: route bend: (56.91, -51.91) (56.91, -113.81) (135.32, -113.81) 
+idef0 trace: route detour: (56.91, -51.91) (56.91, -71.91) (85.36, -71.91) (85.36, -113.81) (135.32, -113.81) 
+============================================================

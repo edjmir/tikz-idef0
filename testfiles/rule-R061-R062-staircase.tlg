@@ -66,19 +66,19 @@ idef0 trace: diagram A2, box c: node A23
 idef0 trace: text colour: default
 idef0 trace: diagram A2, box 6: off the diagonal (free 1)
 idef0 trace: box 6: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A2, box d: node A26
-\idefz@node{A2}{A2}{d}{A26}
 idef0 trace: text colour: default
 idef0 trace: diagram A2, box 4: off the diagonal (free 2)
 idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A2, box e: node A24
-\idefz@node{A2}{A2}{e}{A24}
 idef0 trace: text colour: default
 idef0 trace: diagram A2, box 5: off the diagonal (free 3)
 idef0 trace: box 5: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A2, box d: node A26
+\idefz@node{A2}{A2}{d}{A26}
+idef0 trace: diagram A2, box e: node A24
+\idefz@node{A2}{A2}{e}{A24}
 idef0 trace: diagram A2, box f: node A25
 \idefz@node{A2}{A2}{f}{A25}
-idef0 trace: text colour: default
 idef0 trace: diagram A2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: free 2,free 3,free 1
 \idefz@diagram{A2}{70pt}{40pt}{70pt}{40pt}{3}{free 2,free 3,free 1}
 ============================================================
@@ -103,16 +103,19 @@ idef0 trace: diagram A3, box c: node A33
 idef0 trace: text colour: default
 idef0 trace: diagram A3, box 4: off the diagonal (free 1)
 idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A3, box d: node A34
 idef0 trace: text colour: default
 idef0 trace: diagram A3, box 5: off the diagonal (free 2)
 idef0 trace: box 5: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A3, box e: node A35
 idef0 trace: text colour: default
 idef0 trace: diagram A3, box 6: off the diagonal (free 3)
 idef0 trace: box 6: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A3, box f: node A36
 idef0 trace: text colour: default
+idef0 trace: diagram A3, box d: node A36
+\idefz@node{A3}{A3}{d}{A36}
+idef0 trace: diagram A3, box e: node A34
+\idefz@node{A3}{A3}{e}{A34}
+idef0 trace: diagram A3, box f: node A35
+\idefz@node{A3}{A3}{f}{A35}
 idef0 trace: diagram A3: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: free 2,free 3,free 1
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
 \idefz@diagram{A3}{70pt}{40pt}{70pt}{40pt}{3}{free 2,free 3,free 1}
@@ -133,18 +136,19 @@ idef0 trace: diagram A7, box b: node A72
 idef0 trace: text colour: default
 idef0 trace: diagram A7, box 4: off the diagonal (free 1)
 idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A7, box clean: node A74
-\idefz@node{A7}{A7}{clean}{A74}
 idef0 trace: text colour: default
 idef0 trace: diagram A7, box 3: off the diagonal (free 2)
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A7, box weigh: node A73
-\idefz@node{A7}{A7}{weigh}{A73}
 idef0 trace: text colour: default
 idef0 trace: diagram A7, box 5: off the diagonal (free 3)
 idef0 trace: box 5: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A7, box order: node A75
 idef0 trace: text colour: default
+idef0 trace: diagram A7, box clean: node A75
+\idefz@node{A7}{A7}{clean}{A75}
+idef0 trace: diagram A7, box weigh: node A73
+\idefz@node{A7}{A7}{weigh}{A73}
+idef0 trace: diagram A7, box order: node A74
+\idefz@node{A7}{A7}{order}{A74}
 idef0 trace: diagram A7: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: free 2,free 3,free 1
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A7' have changed. Rerun to get them right.
 \idefz@diagram{A7}{70pt}{40pt}{70pt}{40pt}{2}{free 2,free 3,free 1}
@@ -161,19 +165,19 @@ idef0 trace: diagram A8, box b: node A82
 idef0 trace: text colour: default
 idef0 trace: diagram A8, box 5: off the diagonal (free 1)
 idef0 trace: box 5: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A8, box clean: node A85
-\idefz@node{A8}{A8}{clean}{A85}
 idef0 trace: text colour: default
 idef0 trace: diagram A8, box 3: off the diagonal (free 2)
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A8, box weigh: node A83
-\idefz@node{A8}{A8}{weigh}{A83}
 idef0 trace: text colour: default
 idef0 trace: diagram A8, box 4: off the diagonal (free 3)
 idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A8, box clean: node A85
+\idefz@node{A8}{A8}{clean}{A85}
+idef0 trace: diagram A8, box weigh: node A83
+\idefz@node{A8}{A8}{weigh}{A83}
 idef0 trace: diagram A8, box order: node A84
 \idefz@node{A8}{A8}{order}{A84}
-idef0 trace: text colour: default
 idef0 trace: diagram A8: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: free 2,free 3,free 1
 \idefz@diagram{A8}{70pt}{40pt}{70pt}{40pt}{2}{free 2,free 3,free 1}
 ============================================================

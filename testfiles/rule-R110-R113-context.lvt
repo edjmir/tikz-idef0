@@ -35,6 +35,16 @@
         labels/viewpoint=Punto de vista:}]
     \node [idef0 box] (run) {};
   \end{idef0diagram}}
+  % The check for a prefix written twice looks for the configured prefix:
+  % a warning for the first title, none for the second.
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0, model=PQ,
+      title=Contexto de la Panaderia]
+      [idef0={trace, context prefix={Contexto de}}]
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0, model=PR,
+      title=Context of the Bakery]
+      [idef0={trace, context prefix={Contexto de}}]
+  \end{idef0diagram}}
 }
 \TEST{Without prefix; no title; prefix written twice}{
   \setbox0\hbox{\begin{idef0diagram}[number=A-0, title=Bakery]
