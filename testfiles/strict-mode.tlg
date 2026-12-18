@@ -1,0 +1,155 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Mandatory rules (R060, R020) and style (R152)
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+Package tikz-idef0 Warning: Diagram 'A1': An idef0 arrow has a diagonal segment from (113.81, 0) to (142.26, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Package tikz-idef0 Warning: Diagram 'A1': The arrows drawn by hand from (113.81, -56.91) and drawn by hand from (142.26, -28.45) cross at (142.26, -56.91). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+! Package tikz-idef0 Error: Diagram 'A1': An idef0 arrow has a diagonal segment from (113.81, 0) to (142.26, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Type <return> to continue.
+ ...                                              
+l. ......, R020) and style (R152)}{ \BOTH{\BAD{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: Diagram 'A1': The arrows drawn by hand from (113.81, -56.91) and drawn by hand from (142.26, -28.45) cross at (142.26, -56.91). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Type <return> to continue.
+ ...                                              
+l. ......, R020) and style (R152)}{ \BOTH{\BAD{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 2: Only one diagram is strict
+============================================================
+\idefz@node{A1}{A1}{a}{A11}
+! Package tikz-idef0 Error: Diagram 'A1': An idef0 arrow has a diagonal segment from (113.81, 0) to (142.26, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: Diagram 'A1': The arrows drawn by hand from (113.81, -56.91) and drawn by hand from (142.26, -28.45) cross at (142.26, -56.91). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
+\idefz@node{A1}{A1}{a}{A11}
+Package tikz-idef0 Warning: Diagram 'A1': An idef0 arrow has a diagonal segment from (113.81, 0) to (142.26, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Package tikz-idef0 Warning: Diagram 'A1': The arrows drawn by hand from (113.81, -56.91) and drawn by hand from (142.26, -28.45) cross at (142.26, -56.91). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 3: Not strict inside a strict document
+============================================================
+\idefz@node{A1}{A1}{a}{A11}
+Package tikz-idef0 Warning: Diagram 'A1': An idef0 arrow has a diagonal segment from (113.81, 0) to (142.26, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Package tikz-idef0 Warning: Diagram 'A1': The arrows drawn by hand from (113.81, -56.91) and drawn by hand from (142.26, -28.45) cross at (142.26, -56.91). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 4: No validation: validate=false and a FEO
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
+\idefz@node{A1F1}{A1}{a}{A11}
+\idefz@boxes{A1F1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1F1' have changed. Rerun to get them right.
+\idefz@diagram{A1F1}{70pt}{40pt}{70pt}{40pt}{1}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
+\idefz@node{A1F1}{A1}{a}{A11}
+\idefz@boxes{A1F1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1F1' have changed. Rerun to get them right.
+\idefz@diagram{A1F1}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 5: Rules to ignore
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+Package tikz-idef0 Warning: Diagram 'A1': An idef0 arrow has a diagonal segment from (113.81, 0) to (142.26, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+! Package tikz-idef0 Error: Diagram 'A1': An idef0 arrow has a diagonal segment from (113.81, 0) to (142.26, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 6: An ignored key always has its message (R085)
+============================================================
+---normal
+\idefz@node{A-0}{A-0}{a}{A0}
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'icom' is ignored.
+\idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
+\idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+---strict
+\idefz@node{A-0}{A-0}{a}{A0}
+! Package tikz-idef0 Error: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'icom' is ignored.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+\idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
+\idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 7: A picture that is not a diagram
+============================================================
+---normal
+Package tikz-idef0 Warning: An idef0 arrow has a diagonal segment from (113.81, 0) to (142.26, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+---strict
+! Package tikz-idef0 Error: An idef0 arrow has a diagonal segment from (113.81, 0) to (142.26, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================

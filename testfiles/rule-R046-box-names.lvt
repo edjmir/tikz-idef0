@@ -1,0 +1,34 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R046 (IEEE 1320.1 §5.3): different boxes of a model have different
+% names. A box with a call arrow can repeat one (§5.5b).
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\DIAGRAM[2]{\begin{idef0diagram}[#1]#2\end{idef0diagram}}
+\newcommand\B[2][]{\node [idef0 box={#1}] {#2};}
+\START
+\TEST{Different names, other models, calls, second pages}{
+  \BOTH{%
+    \DIAGRAM{number=A1, model=BK}{\B{Mix Dough}\B{Bake Loaves}}%
+    \DIAGRAM{number=A1, model=QA}{\B{Mix Dough}\B{Bake Loaves}}%
+    \DIAGRAM{number=A2, model=BK}{\B[call=A11]{Mix Dough}\B{Cool Loaves}}%
+    \DIAGRAM{number=A1, model=BK, page sequence=2}{\B{Mix Dough}\B{Bake Loaves}}%
+    \DIAGRAM{number=A1, model=BK, page type=feo}{\B{Mix Dough}\B{Bake Loaves}}%
+    \DIAGRAM{}{\B{Mix Dough}\B{Bake Loaves}}%
+    \DIAGRAM{}{\B{Mix Dough}\B{Bake Loaves}}}
+}
+\TEST{The same name in one diagram, also with a line break}{
+  \BOTH{\DIAGRAM{number=A1}{\B{Mix Dough}\B{Mix\\Dough}}}
+}
+\TEST{The same name in two diagrams of a model}{
+  \BOTH{%
+    \DIAGRAM{number=A1, model=BK}{\B{Mix Dough}\B{Bake Loaves}}%
+    \DIAGRAM{number=A2, model=BK}{\B{\textbf{Bake} Loaves}\B{Cool Loaves}}}
+}
+\TEST{Accents}{
+  \BOTH{\DIAGRAM{number=A1}{\B{Operar Panadería}\B{Operar Panaderia}}}
+}
+\END

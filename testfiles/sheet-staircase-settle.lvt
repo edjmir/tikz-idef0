@@ -17,9 +17,6 @@
 \newcount\RUNS
 \makeatletter
 \newwrite\SIMAUX
-\ExplSyntaxOn
-\cs_new_protected:Npn \FORGET { \seq_gclear:N \g__idefz_dg_ids_seq }
-\ExplSyntaxOff
 \newcommand\RUN[1]{%
   \advance\RUNS by 1
   \TYPE{--- run \the\RUNS}%

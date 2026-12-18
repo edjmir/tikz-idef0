@@ -1,0 +1,15 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The package option 'strict'.
+\documentclass{article}
+\input{regression-test}
+\usepackage[strict]{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{An error for a mandatory rule}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A1]
+    \node [idef0 box] {};
+  \end{idef0diagram}}
+}
+\END

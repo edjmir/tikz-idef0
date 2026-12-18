@@ -1,0 +1,47 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The option 'strict' and the keys that silence the checks: mandatory
+% rules give errors with 'strict', the others are always warnings; a FEO
+% (rule R006), 'validate=false' and 'ignore rules' give no message, except
+% when the package ignores a key.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\BAD[1]{\begin{idef0diagram}[number=A1, #1]
+    \node [idef0 box] (a) {};
+    \draw [idef0 arrow] (4,0) -- (5,1);
+    \draw [idef0 arrow] (4,-2) -- (6,-2);
+    \draw [idef0 arrow] (5,-1) -- (5,-3);
+  \end{idef0diagram}}
+\newcommand\KEY[1]{\begin{idef0diagram}[number=A-0, #1]
+    \node [idef0 box] (a) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={icom=O1}] ++(1,0);
+  \end{idef0diagram}}
+\START
+\TEST{Mandatory rules (R060, R020) and style (R152)}{ \BOTH{\BAD{}} }
+\TEST{Only one diagram is strict}{
+  \FORGET \setbox0\hbox{\BAD{strict}}
+  \FORGET \setbox0\hbox{\BAD{}}
+}
+\TEST{Not strict inside a strict document}{
+  \FORGET
+  \begingroup\tikzset{idef0={strict}}\setbox0\hbox{\BAD{strict=false}}\endgroup
+}
+\TEST{No validation: validate=false and a FEO}{
+  \BOTH{\BAD{validate=false}\BAD{page type=feo}}
+}
+\TEST{Rules to ignore}{
+  \BOTH{\BAD{ignore rules={R060, R152}}}
+}
+\TEST{An ignored key always has its message (R085)}{
+  \BOTH{\KEY{validate=false}}
+}
+\TEST{A picture that is not a diagram}{
+  \BOTH{\begin{tikzpicture}
+    \node [idef0 box={number=1, call=A-0, detailed}] (a) {};
+    \draw [idef0 arrow] (4,0) -- (5,1);
+  \end{tikzpicture}}
+}
+\END

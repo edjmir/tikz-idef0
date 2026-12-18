@@ -7,6 +7,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 345pt x 550pt, working zone 47.5pt, identification 32.3pt, message field 345pt x 470.2pt
 idef0 trace: diagram A1: reference A1, context unknown, title ''
 \idefz@boxes{A1}{}
+Package tikz-idef0 Warning: Diagram 'A1': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A1}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A1', title '', c-number '', status working, notes used none
@@ -19,6 +20,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 738.06pt x 557.39pt, working zone 47.5pt, identification 32.3pt, message field 738.06pt x 477.59pt, print margin 28.45pt
 idef0 trace: diagram A2: reference A2, context unknown, title ''
 \idefz@boxes{A2}{}
+Package tikz-idef0 Warning: Diagram 'A2': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A2: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A2}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A2', title '', c-number '', status working, notes used none
@@ -31,6 +33,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 788.14pt x 540.6pt, working zone 47.5pt, identification 32.3pt, message field 788.14pt x 460.8pt, print margin 28.45pt
 idef0 trace: diagram A3: reference A3, context unknown, title ''
 \idefz@boxes{A3}{}
+Package tikz-idef0 Warning: Diagram 'A3': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A3: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A3}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A3', title '', c-number '', status working, notes used none
@@ -42,6 +45,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A4: reference A4, context unknown, title ''
 \idefz@boxes{A4}{}
+Package tikz-idef0 Warning: Diagram 'A4': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A4: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A4}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A4', title '', c-number '', status working, notes used none
@@ -61,6 +65,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 345pt x 550pt, working zone 47.5pt, identification 32.3pt, message field 345pt x 470.2pt
 idef0 trace: diagram A5: reference A5, context unknown, title ''
 \idefz@boxes{A5}{}
+Package tikz-idef0 Warning: Diagram 'A5': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A5: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A5}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A5', title '', c-number '', status working, notes used none
@@ -81,6 +86,7 @@ idef0 trace: diagram BK/A11, box m: node A111
 \idefz@node{BK/A11}{A11}{m}{A111}
 idef0 trace: text colour: default
 \idefz@boxes{BK/A11}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'BK/A11': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A11: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A11' have changed. Rerun to get them right.
 \idefz@diagram{BK/A11}{70pt}{40pt}{70pt}{40pt}{1}{}
@@ -101,6 +107,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A12: reference A12, context unknown, title ''
 \idefz@boxes{A12}{}
+Package tikz-idef0 Warning: Diagram 'A12': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A12: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A12}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A12', title '', c-number '', status working, notes used 3,12
@@ -118,6 +125,8 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A-0: reference A-0, context TOP, title 'Contexto de Panaderia'
 \idefz@boxes{A-0}{}
+Package tikz-idef0 Warning: Diagram 'A-0': no box. The context diagram has one box, numbered 0 (rule R110, IEEE 1320.1 section 7.2).
+Package tikz-idef0 Warning: Diagram 'A-0': the context diagram lacks 'model name', 'model' (the abbreviation), 'viewpoint' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).
 idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A-0}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A-0', title 'Contexto de Panaderia', c-number '', status working, notes used none
@@ -134,6 +143,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 0pt, identification 32.3pt, message field 284.53pt x 124.17pt
 idef0 trace: diagram A21: reference A21, context unknown, title ''
 \idefz@boxes{A21}{}
+Package tikz-idef0 Warning: Diagram 'A21': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A21: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A21}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A21', title '', c-number '', status working, notes used none
@@ -145,6 +155,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 0pt, identification 32.3pt, message field 284.53pt x 138.42pt
 idef0 trace: diagram A22: reference A22, context unknown, title ''
 \idefz@boxes{A22}{}
+Package tikz-idef0 Warning: Diagram 'A22': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A22: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A22}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A22', title '', c-number '', status working, notes used none
@@ -198,6 +209,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 788.14pt x 540.6pt, working zone 47.5pt, identification 32.3pt, message field 788.14pt x 460.8pt, print margin 28.45pt
 idef0 trace: diagram A61: reference A61, context unknown, title ''
 \idefz@boxes{A61}{}
+Package tikz-idef0 Warning: Diagram 'A61': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A61: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A61}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A61', title '', c-number '', status working, notes used none
@@ -211,6 +223,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 845.05pt x 597.51pt, working zone 47.5pt, identification 32.3pt, message field 845.05pt x 517.71pt
 idef0 trace: diagram A62: reference A62, context unknown, title ''
 \idefz@boxes{A62}{}
+Package tikz-idef0 Warning: Diagram 'A62': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A62: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A62}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A62', title '', c-number '', status working, notes used none
@@ -223,6 +236,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A63: reference A63, context unknown, title ''
 \idefz@boxes{A63}{}
+Package tikz-idef0 Warning: Diagram 'A63': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A63: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A63}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A63', title '', c-number '', status working, notes used none
@@ -243,6 +257,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 788.14pt x 540.6pt, working zone 47.5pt, identification 32.3pt, message field 788.14pt x 460.8pt, print margin 28.45pt
 idef0 trace: diagram A64: reference A64, context unknown, title ''
 \idefz@boxes{A64}{}
+Package tikz-idef0 Warning: Diagram 'A64': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A64: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A64}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A64', title '', c-number '', status working, notes used none
@@ -486,6 +501,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 345pt x 256.07pt, working zone 47.5pt, identification 32.3pt, message field 345pt x 176.27pt
 idef0 trace: diagram A81: reference A81, context unknown, title ''
 \idefz@boxes{A81}{}
+Package tikz-idef0 Warning: Diagram 'A81': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A81: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A81}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A81', title '', c-number '', status working, notes used none
@@ -497,6 +513,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 227.62pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 227.62pt x 90.92pt
 idef0 trace: diagram A82: reference A82, context unknown, title ''
 \idefz@boxes{A82}{}
+Package tikz-idef0 Warning: Diagram 'A82': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A82: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A82}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'A82', title '', c-number '', status working, notes used none

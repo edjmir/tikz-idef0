@@ -1,0 +1,30 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R060 (IEEE 1320.1 §9.1; FIPS 183 §3.3.2.6): a diagram has from 2 to
+% 9 boxes, or from 3 to 6 with 'box count=fips'. A-0 is not counted here.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\BOXES[1]{\foreach \i in {1,...,#1} {\node [idef0 box] {};}}
+\START
+\TEST{From 2 to 9 boxes}{
+  \BOTH{%
+    \begin{idef0diagram}[number=A1]\end{idef0diagram}%
+    \begin{idef0diagram}[number=A2]\BOXES{1}\end{idef0diagram}%
+    \begin{idef0diagram}[number=A3]\BOXES{2}\end{idef0diagram}%
+    \begin{idef0diagram}[number=A4]\BOXES{9}\end{idef0diagram}%
+    \begin{idef0diagram}\BOXES{1}\end{idef0diagram}}
+}
+\TEST{From 3 to 6 boxes with FIPS 183}{
+  \BOTH{%
+    \begin{idef0diagram}[number=A3, box count=fips]\BOXES{2}\end{idef0diagram}%
+    \begin{idef0diagram}[number=A4, box count=fips]\BOXES{3}\end{idef0diagram}%
+    \begin{idef0diagram}[number=A5, box count=fips]\BOXES{6}\end{idef0diagram}%
+    \begin{idef0diagram}[number=A6, box count=fips]\BOXES{7}\end{idef0diagram}}
+}
+\TEST{An unknown value}{
+  \PICTURE{\tikzset{idef0={box count=nasa}}}
+}
+\END

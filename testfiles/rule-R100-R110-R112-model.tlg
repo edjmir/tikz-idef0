@@ -1,0 +1,122 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: A complete context diagram
+============================================================
+---normal
+\idefz@boxes{BK/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+---strict
+\idefz@boxes{BK/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 2: Nothing given
+============================================================
+---normal
+\idefz@boxes{A-0}{}
+Package tikz-idef0 Warning: Diagram 'A-0': no box. The context diagram has one box, numbered 0 (rule R110, IEEE 1320.1 section 7.2).
+Package tikz-idef0 Warning: Diagram 'A-0': the context diagram lacks 'model name', 'model' (the abbreviation), 'viewpoint' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).
+Package tikz-idef0 Warning: Diagram 'A-0': the context diagram has no 'title'. Give the noun form of the name of its box (rule R112, IEEE 1320.1 section 7.1).
+\idefz@diagram{A-0}{}{}{}{}{0}{}
+---strict
+\idefz@boxes{A-0}{}
+! Package tikz-idef0 Error: Diagram 'A-0': no box. The context diagram has one box, numbered 0 (rule R110, IEEE 1320.1 section 7.2).
+Type <return> to continue.
+ ...                                              
+l. ......ng given}{ \BOTH{\DIAGRAM{number=A-0}{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A-0': the context diagram lacks 'model name', 'model' (the abbreviation), 'viewpoint' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).
+Type <return> to continue.
+ ...                                              
+l. ......ng given}{ \BOTH{\DIAGRAM{number=A-0}{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A-0': the context diagram has no 'title'. Give the noun form of the name of its box (rule R112, IEEE 1320.1 section 7.1).
+Type <return> to continue.
+ ...                                              
+l. ......ng given}{ \BOTH{\DIAGRAM{number=A-0}{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+\idefz@diagram{A-0}{}{}{}{}{0}{}
+============================================================
+============================================================
+TEST 3: Two texts missing, two boxes, a wrong abbreviation
+============================================================
+---normal
+Package tikz-idef0 Warning: Diagram 'bakery/A-0': The model abbreviation 'bakery' should be 2 or 3 capital letters or digits (rule R111).
+Package tikz-idef0 Warning: The context diagram 'bakery/A-0' has more than one box (rule R110, IEEE 1320.1 section 7.2).
+\idefz@boxes{bakery/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}{{0}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: Diagram 'bakery/A-0': the context diagram lacks 'model name' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'bakery/A-0' have changed. Rerun to get them right.
+\idefz@diagram{bakery/A-0}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+! Package tikz-idef0 Error: Diagram 'bakery/A-0': The model abbreviation 'bakery' should be 2 or 3 capital letters or digits (rule R111).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: The context diagram 'bakery/A-0' has more than one box (rule R110, IEEE 1320.1 section 7.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+\idefz@boxes{bakery/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}{{0}{64.6}{-85.4}{135.4}{-44.6}{}}}
+! Package tikz-idef0 Error: Diagram 'bakery/A-0': the context diagram lacks 'model name' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'bakery/A-0' have changed. Rerun to get them right.
+\idefz@diagram{bakery/A-0}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 4: The node letter of a model
+============================================================
+---normal
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@boxes{QA/B0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'QA/B0' have changed. Rerun to get them right.
+\idefz@diagram{QA/B0}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@boxes{BK/B2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: Diagram 'BK/B2': the node letter 'B' differs from the 'A' of diagram 'BK/A0'. A model uses one node letter (rule R100, IEEE 1320.1 section 10.2). If they are different models, give each its 'model'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/B2' have changed. Rerun to get them right.
+\idefz@diagram{BK/B2}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@boxes{QA/B0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'QA/B0' have changed. Rerun to get them right.
+\idefz@diagram{QA/B0}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@boxes{BK/B2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+! Package tikz-idef0 Error: Diagram 'BK/B2': the node letter 'B' differs from the 'A' of diagram 'BK/A0'. A model uses one node letter (rule R100, IEEE 1320.1 section 10.2). If they are different models, give each its 'model'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/B2' have changed. Rerun to get them right.
+\idefz@diagram{BK/B2}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================

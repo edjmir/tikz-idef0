@@ -36,4 +36,25 @@
     \clist_map_inline:Nn \g__idefz_box_sizes_tl
       { \TYPE { \tl_trim_spaces:n {##1} } }
   }
+% \FORGET: forgets the diagrams drawn so far, so the next ones can have the
+% same numbers and names.
+\cs_new_protected:Npn \FORGET
+  {
+    \seq_gclear:N \g__idefz_dg_ids_seq
+    \prop_gclear:N \g__idefz_letters_prop
+    \prop_gclear:N \g__idefz_names_prop
+  }
+% \BOTH{<code>}: the code in normal and in strict mode, in a box.
+\cs_new_protected:Npn \BOTH #1
+  {
+    \FORGET
+    \TYPE { --- normal }
+    \group_begin: \hbox_set:Nn \l_tmpa_box {#1} \group_end:
+    \FORGET
+    \TYPE { --- strict }
+    \group_begin:
+      \tikzset { idef0 = { strict } }
+      \hbox_set:Nn \l_tmpa_box {#1}
+    \group_end:
+  }
 \ExplSyntaxOff

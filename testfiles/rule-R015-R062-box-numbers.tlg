@@ -1,0 +1,126 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Good numbers: none, given, off the diagonal, context diagrams
+============================================================
+---normal
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+\idefz@boxes{A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have changed. Rerun to get them right.
+\idefz@diagram{A2}{70pt}{40pt}{70pt}{40pt}{3}{}
+\idefz@boxes{A3}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{106.86}{121.86}{177.66}{162.66}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
+\idefz@diagram{A3}{70pt}{40pt}{70pt}{40pt}{2}{free 1}
+\idefz@boxes{A-1}{{{-1}{-35.4}{-20.4}{35.4}{20.4}{}}{{0}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-1' have changed. Rerun to get them right.
+\idefz@diagram{A-1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+\idefz@boxes{A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have changed. Rerun to get them right.
+\idefz@diagram{A2}{70pt}{40pt}{70pt}{40pt}{3}{}
+\idefz@boxes{A3}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{106.86}{121.86}{177.66}{162.66}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
+\idefz@diagram{A3}{70pt}{40pt}{70pt}{40pt}{2}{free 1}
+\idefz@boxes{A-1}{{{-1}{-35.4}{-20.4}{35.4}{20.4}{}}{{0}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-1' have changed. Rerun to get them right.
+\idefz@diagram{A-1}{70pt}{40pt}{70pt}{40pt}{3}{}
+============================================================
+============================================================
+TEST 2: Box 0 or a negative box in a decomposition diagram
+============================================================
+---normal
+\idefz@boxes{A1}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': the number of box 0 is only for the boxes of context diagrams. Boxes are numbered from 1 to 9 (rule R015, IEEE 1320.1 section 10.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@boxes{A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{-2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: Diagram 'A2': the number of box -2 is only for the boxes of context diagrams. Boxes are numbered from 1 to 9 (rule R015, IEEE 1320.1 section 10.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have changed. Rerun to get them right.
+\idefz@diagram{A2}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@boxes{A1}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': the number of box 0 is only for the boxes of context diagrams. Boxes are numbered from 1 to 9 (rule R015, IEEE 1320.1 section 10.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@boxes{A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{-2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+! Package tikz-idef0 Error: Diagram 'A2': the number of box -2 is only for the boxes of context diagrams. Boxes are numbered from 1 to 9 (rule R015, IEEE 1320.1 section 10.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have changed. Rerun to get them right.
+\idefz@diagram{A2}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 3: A number twice
+============================================================
+---normal
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{1}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': two boxes have the number 1. Boxes are numbered 1, 2, 3 and so on (rule R062, IEEE 1320.1 section 10.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{1}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': two boxes have the number 1. Boxes are numbered 1, 2, 3 and so on (rule R062, IEEE 1320.1 section 10.1).
+Type <return> to continue.
+ ...                                              
+l. ......BOTH{\DIAGRAM{A1}{\B{}\B{number=1}\B{}}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+============================================================
+============================================================
+TEST 4: A gap
+============================================================
+---normal
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{5}{164.6}{-150.4}{235.4}{-109.6}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': its box numbers are 1, 2, 5. They go from 1 to 3, without gaps (rule R062, IEEE 1320.1 section 10.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{5}{164.6}{-150.4}{235.4}{-109.6}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': its box numbers are 1, 2, 5. They go from 1 to 3, without gaps (rule R062, IEEE 1320.1 section 10.1).
+Type <return> to continue.
+ ...                                              
+l. ......BOTH{\DIAGRAM{A1}{\B{}\B{}\B{number=5}}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+============================================================
+============================================================
+TEST 5: Out of order on the staircase
+============================================================
+---normal
+\idefz@boxes{A1}{{{2}{-35.4}{-20.4}{35.4}{20.4}{}}{{1}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': box 2 is in place 1 of the staircase. Boxes are numbered from the upper left down the diagonal, and then those off it (rule R062, IEEE 1320.1 section 10.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@boxes{A1}{{{2}{-35.4}{-20.4}{35.4}{20.4}{}}{{1}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': box 2 is in place 1 of the staircase. Boxes are numbered from the upper left down the diagonal, and then those off it (rule R062, IEEE 1320.1 section 10.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+============================================================

@@ -4,7 +4,8 @@
 % Gallery of diagrams (Phase 4): staircase, uniform box size, anchors
 % moved with 'at' (4a); node numbers and the A-0 diagram (4b); diagram
 % sheets (4c). The model (a bakery) is our own example. Run LaTeX twice:
-% box sizes and the staircase use the .aux file.
+% box sizes and the staircase use the .aux file. Sections 1 to 4 repeat the
+% same boxes in separate examples, so they ignore rule R046.
 \documentclass{article}
 \usepackage[T1]{fontenc}
 \usepackage[a4paper, margin=2cm]{geometry}
@@ -70,7 +71,7 @@ Boxes 4 and 5 are off the diagonal (\verb|place=free|, placed with
 counterclockwise (rule R062). Box~2 is moved down a little with
 \verb|nudge|.
 \begin{center}
-\begin{idef0diagram}[number=A2]
+\begin{idef0diagram}[number=A2, ignore rules={R046}]
   \node [idef0 box] (mix) {Mix Dough};
   \node [idef0 box={nudge={0pt}{-0.5cm}}] (bake) {Bake Loaves};
   \node [idef0 box] (pack) {Pack Bread};
@@ -86,11 +87,11 @@ counterclockwise (rule R062). Box~2 is moved down a little with
 Left: \verb|box size=natural|, each box with its own size. Right: one
 box with a fixed size, \verb|size={9em}{6em}|; the others are uniform.
 \begin{center}
-\begin{idef0diagram}[number=A3, box size=natural]
+\begin{idef0diagram}[number=A3, box size=natural, ignore rules={R046}]
   \node [idef0 box] (a) {Weigh};
   \node [idef0 box] (b) {Bake Loaves in the Stone Oven};
 \end{idef0diagram}\qquad
-\begin{idef0diagram}[number=A4]
+\begin{idef0diagram}[number=A4, ignore rules={R046}]
   \node [idef0 box={size={9em}{6em}}] (a) {Weigh};
   \node [idef0 box] (b) {Bake Loaves in the Stone Oven};
 \end{idef0diagram}
@@ -138,7 +139,9 @@ also a box \texttt{shape} in A1, so \verb|\idefnode{shape}| alone would be
 ambiguous: it prints \textbf{??} and a warning.
 \begin{center}
 \begin{idef0diagram}[number=A42]
-  \node [idef0 box={number=3}] (shape) {Shape Loaves};
+  \node [idef0 box] {Divide Dough};
+  \node [idef0 box] {Weigh Pieces};
+  \node [idef0 box] (shape) {Shape Rolls};
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}

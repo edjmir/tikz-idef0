@@ -25,6 +25,8 @@ idef0 trace: diagram A42, box shape: node A423
 \idefz@node{A42}{A42}{shape}{A423}
 idef0 trace: text colour: default
 \idefz@boxes{A42}{{{3}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'A42': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A42': its box numbers are 3. They go from 1 to 1, without gaps (rule R062, IEEE 1320.1 section 10.1).
 idef0 trace: diagram A42: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
 \idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{1}{}
@@ -35,6 +37,8 @@ idef0 trace: diagram A-0, box run: node A0
 \idefz@node{A-0}{A-0}{run}{A0}
 idef0 trace: text colour: default
 \idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'A-0': the context diagram lacks 'model name', 'model' (the abbreviation), 'viewpoint' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).
+Package tikz-idef0 Warning: Diagram 'A-0': the context diagram has no 'title'. Give the noun form of the name of its box (rule R112, IEEE 1320.1 section 7.1).
 idef0 trace: diagram A-0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
 \idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
@@ -60,6 +64,8 @@ idef0 trace: diagram B-2, box minus: node B-1
 \idefz@node{B-2}{B-2}{minus}{B-1}
 idef0 trace: text colour: default
 \idefz@boxes{B-2}{{{-1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'B-2': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'B-2': the node letter 'B' differs from the 'A' of diagram 'A0'. A model uses one node letter (rule R100, IEEE 1320.1 section 10.2). If they are different models, give each its 'model'.
 idef0 trace: diagram B-2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'B-2' have changed. Rerun to get them right.
 \idefz@diagram{B-2}{70pt}{40pt}{70pt}{40pt}{1}{}
@@ -126,6 +132,7 @@ Package tikz-idef0 Warning: Boxes named 'oven' in different diagrams have differ
 \idefnode {oven} = ??
 \idefz@node{A5}{A5}{tray}{A51}
 \idefz@boxes{A5}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'A5': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A5' have changed. Rerun to get them right.
 \idefz@diagram{A5}{70pt}{40pt}{70pt}{40pt}{1}{}
 Package tikz-idef0 Warning: Boxes named 'tray' in different diagrams have different node numbers: give the diagram, as in \idefnode[A0]{tray}, or the page reference, as in \idefnode[BK/A0]{tray}.
@@ -142,6 +149,7 @@ Package tikz-idef0 Warning: Unknown box 'bake in A8' for \idefnode. If the box i
 \idefz@node{A8}{A8}{cool}{A84}
 \idefz@node{A8}{A8}{bake}{A82}
 \idefz@boxes{A8}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{4}{-92.31}{-105.76}{-21.51}{-64.96}{}}{{2}{78.41}{-105.76}{149.21}{-64.96}{}}{{7}{-92.31}{64.96}{-21.51}{105.76}{}}}
+Package tikz-idef0 Warning: Diagram 'A8': its box numbers are 1, 2, 4, 7. They go from 1 to 4, without gaps (rule R062, IEEE 1320.1 section 10.1).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A8' have changed. Rerun to get them right.
 \idefz@diagram{A8}{70pt}{40pt}{70pt}{40pt}{1}{free 2,free 3,free 1}
 \idefnode [A8]{bake} = A82
@@ -151,6 +159,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A8' have 
 \idefz@node{A9}{A9}{cool}{A94}
 \idefz@node{A9}{A9}{bake}{A92}
 \idefz@boxes{A9}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{4}{-92.31}{-105.76}{-21.51}{-64.96}{}}{{2}{78.41}{-105.76}{149.21}{-64.96}{}}{{7}{-92.31}{64.96}{-21.51}{105.76}{}}}
+Package tikz-idef0 Warning: Diagram 'A9': its box numbers are 1, 2, 4, 7. They go from 1 to 4, without gaps (rule R062, IEEE 1320.1 section 10.1).
 \idefz@diagram{A9}{70pt}{40pt}{70pt}{40pt}{1}{free 2,free 3,free 1}
 ============================================================
 ============================================================
@@ -161,6 +170,7 @@ For immediate help type H <return>.
  ...                                              
 l. ...}
 A diagram number is a capital letter followed by 0, by digits from 1 to 9, or by a hyphen and such digits, as in A0, A42, A-0 or A-12 (rules R100 to R102). No node numbers are given to its boxes.
+Package tikz-idef0 Warning: Diagram 'A01': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A01' have changed. Rerun to get them right.
 \idefz@diagram{A01}{70pt}{40pt}{70pt}{40pt}{1}{}
 ! Package tikz-idef0 Error: Invalid diagram number 'a1'.
@@ -168,6 +178,7 @@ For immediate help type H <return>.
  ...                                              
 l. ...}
 A diagram number is a capital letter followed by 0, by digits from 1 to 9, or by a hyphen and such digits, as in A0, A42, A-0 or A-12 (rules R100 to R102). No node numbers are given to its boxes.
+Package tikz-idef0 Warning: Diagram 'a1': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'a1' have changed. Rerun to get them right.
 \idefz@diagram{a1}{70pt}{40pt}{70pt}{40pt}{1}{}
 ! Package tikz-idef0 Error: Invalid diagram number 'A-'.
@@ -175,18 +186,21 @@ For immediate help type H <return>.
  ...                                              
 l. ...}
 A diagram number is a capital letter followed by 0, by digits from 1 to 9, or by a hyphen and such digits, as in A0, A42, A-0 or A-12 (rules R100 to R102). No node numbers are given to its boxes.
+Package tikz-idef0 Warning: Diagram 'A-': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 \idefz@diagram{A-}{}{}{}{}{0}{}
 ! Package tikz-idef0 Error: Invalid diagram number 'AB1'.
 For immediate help type H <return>.
  ...                                              
 l. ...}
 A diagram number is a capital letter followed by 0, by digits from 1 to 9, or by a hyphen and such digits, as in A0, A42, A-0 or A-12 (rules R100 to R102). No node numbers are given to its boxes.
+Package tikz-idef0 Warning: Diagram 'AB1': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 \idefz@diagram{AB1}{}{}{}{}{0}{}
 ! Package tikz-idef0 Error: Invalid diagram number 'A4-2'.
 For immediate help type H <return>.
  ...                                              
 l. ...}
 A diagram number is a capital letter followed by 0, by digits from 1 to 9, or by a hyphen and such digits, as in A0, A42, A-0 or A-12 (rules R100 to R102). No node numbers are given to its boxes.
+Package tikz-idef0 Warning: Diagram 'A4-2': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 \idefz@diagram{A4-2}{}{}{}{}{0}{}
 Package tikz-idef0 Warning: Unknown box 'p' for \idefnode. If the box is drawn later, rerun.
 \idefnode {p} = ??

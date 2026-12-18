@@ -1,0 +1,30 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R100 (IEEE 1320.1 §10.2), R110, R111 (§7.2) and R112 (§7.1): one
+% node letter in a model; the context diagram A-0 has one box, the texts
+% of its model and a title. Boxes have no text.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\DIAGRAM[2]{\begin{idef0diagram}[#1]#2\end{idef0diagram}}
+\newcommand\B{\node [idef0 box] {};}
+\START
+\TEST{A complete context diagram}{
+  \BOTH{\DIAGRAM{number=A-0, model=BK, model name=Bakery, viewpoint=Owner,
+    purpose=Plan, title=Operation}{\B}}
+}
+\TEST{Nothing given}{ \BOTH{\DIAGRAM{number=A-0}{}} }
+\TEST{Two texts missing, two boxes, a wrong abbreviation}{
+  \BOTH{\DIAGRAM{number=A-0, model=bakery, viewpoint=Owner,
+    title=Operation}{\B\B}}
+}
+\TEST{The node letter of a model}{
+  \BOTH{%
+    \DIAGRAM{number=A0, model=BK}{\B\B}%
+    \DIAGRAM{number=B0, model=QA}{\B\B}%
+    \DIAGRAM{number=A1, model=BK}{\B\B}%
+    \DIAGRAM{number=B2, model=BK}{\B\B}}
+}
+\END

@@ -1,0 +1,29 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R018 and R036 (IEEE 1320.1 §5.5): a box with a call arrow has no
+% detail reference, and it calls a decomposition diagram.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{Good calls}{
+  \BOTH{\begin{idef0diagram}[number=A1]
+    \node [idef0 box={call={A42,QA/A0,A-12}}] {Mix Dough};
+    \node [idef0 box={detailed}] {Bake Loaves};
+  \end{idef0diagram}}
+}
+\TEST{A call arrow and a detail reference}{
+  \BOTH{\begin{idef0diagram}[number=A1]
+    \node [idef0 box={call=A42, detailed}] {Mix\\Dough};
+    \node [idef0 box={call=A43, detail ref=A12}] {};
+  \end{idef0diagram}}
+}
+\TEST{Calls of context diagrams}{
+  \BOTH{\begin{idef0diagram}[number=A1]
+    \node [idef0 box={call={A-0,A3}}] {Mix Dough};
+    \node [idef0 box={call=QA/A-1}] {Bake Loaves};
+  \end{idef0diagram}}
+}
+\END

@@ -1,0 +1,43 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R043, R044, R047 and R048 (IEEE 1320.1 §5.3): optional checks of
+% names and labels. Off by default, and warnings also with 'strict'.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\DIAGRAM[2]{\begin{idef0diagram}[number=A1, #1]#2\end{idef0diagram}}
+\newcommand\BAD{%
+  \node [idef0 box] (a) {Mix \& Bake};
+  \node [idef0 box] (b) {Control the Process};
+  \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Data}] (b.input 1);
+  \draw [idef0 arrow] (a.control 1) ++(0,1)
+    to [idef0 route={label=Control Data}] (a.control 1);
+  \draw [idef0 arrow] (b.output 1)
+    to [idef0 route={label=Bread 2.0}] ++(3,0);}
+\START
+\TEST{Off by default}{ \BOTH{\DIAGRAM{}{\BAD}} }
+\TEST{Words and characters}{ \BOTH{\DIAGRAM{lexical checks}{\BAD}} }
+\TEST{Good names}{
+  \BOTH{\DIAGRAM{lexical checks}{
+    \node [idef0 box] (a) {Mix Well-defined\\Dough 2};
+    \node [idef0 box] (b) {Operar Panadería};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Input Data Sheet}]
+      (b.input 1);}}
+}
+\TEST{Lists in another language}{
+  \BOTH{\DIAGRAM{lexical checks, forbidden box words={función,proceso},
+      forbidden labels={datos}}{
+    \node [idef0 box] (a) {Definir Función};
+    \node [idef0 box] (b) {Seguir Proceso};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Datos}]
+      (b.input 1);}}
+}
+\TEST{The name of the model}{
+  \BOTH{\begin{idef0diagram}[number=A-0, lexical checks, model=BK,
+      model name=Bakery model!, viewpoint=x, purpose=x, title=x]
+    \node [idef0 box] {};
+  \end{idef0diagram}}
+}
+\END

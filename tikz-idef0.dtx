@@ -76,8 +76,9 @@
 % \begin{verbatim}
 %   \usepackage{tikz-idef0}
 % \end{verbatim}
-% The package loads TikZ and its \texttt{arrows.meta} library itself. It
-% does not accept any options yet.
+% The package loads TikZ and the TikZ libraries it needs. Its only option,
+% \texttt{strict}, turns the warnings about mandatory rules of the standard
+% into errors (section~\ref{sec:rules}).
 %
 % \section{Activity boxes (provisional interface)}
 %
@@ -217,6 +218,8 @@
 %     diagram sheet (section~\ref{sec:sheet}).
 %   \item[\texttt{sheet/}\meta{key}] A default for a key of the diagram
 %     sheet, such as \texttt{sheet/author=EJ}.
+%   \item[\texttt{strict}, \texttt{validate}, \ldots] The checks of the
+%     rules: see section~\ref{sec:rules}.
 %   \item[\texttt{trace}] Writes to the log file what is drawn for each box
 %     and the points of each route (for debugging and for the regression
 %     tests).
@@ -943,6 +946,102 @@
 %   \draw [idef0 arrow] (cool.output 1) to [idef0 route] (pack.input 1);
 % \end{idef0sheet}
 %
+% \section{Checking the rules}\label{sec:rules}
+%
+% The package checks the rules of the standard that can be read from the
+% drawing. Each message gives the diagram, the rule (its identifier in
+% this manual) and the section of the standard. Most checks run at the end
+% of the diagram, so the line number of those messages is that of
+% |\end{idef0diagram}| or |\end{idef0sheet}|.
+%
+% The number and the names of the boxes and the texts of the model are
+% only checked in \texttt{idef0diagram} and \texttt{idef0sheet}: an
+% ordinary \texttt{tikzpicture} may show a single box. A FEO page
+% (\texttt{page type=feo}) is not checked at all, because it does not have
+% to follow the syntax (rule R006).
+%
+% \emph{Warnings and errors.} By default a broken rule gives a warning.
+% With \texttt{strict}, a broken mandatory rule gives an error; the
+% drawing is still made. Recommendations, such as few crossings (rule
+% R152), are always warnings. \texttt{strict} is an option of the package,
+% a global key, and a key of one diagram:
+% \begin{verbatim}
+%   \usepackage[strict]{tikz-idef0}
+%   \tikzset{idef0={strict}}
+%   \begin{idef0diagram}[number=A3, strict=false]
+% \end{verbatim}
+%
+% The keys of the checks, global or for one diagram:
+% \begin{description}
+%   \item[\texttt{strict}] Errors instead of warnings for the mandatory
+%     rules (\texttt{false}).
+%   \item[\texttt{validate}] \texttt{validate=false} turns off all the
+%     checks of rules, for an unfinished diagram (\texttt{true}).
+%   \item[\texttt{ignore rules=}\marg{list}] Rules that give no message, as
+%     in \texttt{ignore rules=\{R060, R111\}}.
+%   \item[\texttt{box count=ieee\textbar fips}] From 2 to 9 boxes, as in
+%     IEEE~1320.1 (\texttt{ieee}, the default), or from 3 to 6, as in
+%     FIPS~183.
+%   \item[\texttt{lexical checks}] Checks the words of names and labels
+%     (\texttt{false}).
+%   \item[\texttt{forbidden box words=}\marg{list}] Words that the name of
+%     a box does not use (\texttt{function, activity, process}).
+%   \item[\texttt{forbidden labels=}\marg{list}] Words that are not a label
+%     by themselves: \texttt{input}, \texttt{control}, \texttt{output},
+%     \texttt{mechanism}, \texttt{call}, \texttt{object}, \texttt{data}.
+% \end{description}
+% When the package ignores a key because of a rule, such as an ICOM code in
+% the context diagram, the message cannot be turned off.
+%
+% \emph{Boxes and diagrams.} These rules are checked:
+% \begin{description}
+%   \item[R014, R015] Every box has a number, from 1 to 9; 0 and the
+%     negative numbers are only for context diagrams.
+%   \item[R018] A box with a call arrow has no detail reference.
+%   \item[R036] A call reference does not point to a context diagram.
+%   \item[R046] Two boxes of a model have different names. A box with a
+%     call arrow may repeat the name of another: the same function can
+%     appear in several places. Line breaks and font commands do not
+%     count.
+%   \item[R060] The number of boxes, in every diagram except A-0.
+%   \item[R062] The boxes are numbered 1, 2, 3\ldots{} without gaps or
+%     repetitions, in the order of the staircase.
+%   \item[R085, R110 to R112] The context diagram A-0 has one box,
+%     numbered 0, no ICOM codes and no tunnels; it shows the name of the
+%     model, its abbreviation, the viewpoint and the purpose, and has a
+%     title.
+%   \item[R100] The diagrams of a model have the same node letter. Models
+%     are told apart by the key \texttt{model}: a document with several
+%     models gives each its own.
+% \end{description}
+% For example, this diagram
+% \begin{verbatim}
+% \begin{idef0diagram}[number=A5, model=MN]
+%   \node [idef0 box] {Weigh Flour};
+% \end{idef0diagram}
+% \end{verbatim}
+% gives the warning
+% \begin{verbatim}
+% Package tikz-idef0 Warning: Diagram 'MN/A5': 1 box(es). A diagram
+% other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1
+% section 9.1).
+% \end{verbatim}
+%
+% \emph{Names and labels.} \texttt{lexical checks} looks at the name of the
+% model, the names of the boxes and the labels of the routes: their
+% characters (rule R043), a capital in every word (rule R044), the words
+% that the name of a box does not use (rule R047) and labels that say
+% nothing (rule R048). Letters with accents are accepted. These checks
+% depend on the language and do not know proper names, so they are off by
+% default and only give warnings, also with \texttt{strict}. For a model in
+% Spanish:
+% \begin{verbatim}
+% \tikzset{idef0={lexical checks,
+%   forbidden box words={función, actividad, proceso},
+%   forbidden labels={entrada, control, salida, mecanismo, llamada,
+%     objeto, datos}}}
+% \end{verbatim}
+%
 % \section{License}
 %
 % This work may be distributed and/or modified under the conditions of the
@@ -966,7 +1065,7 @@
 % \subsection{Identification}
 %
 % The package declares the minimum kernel it needs: key-value package
-% options (used in later versions) are processed with the kernel
+% options are processed with the kernel
 % mechanism available since 2022-06-01.
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}[2022-06-01]
@@ -989,12 +1088,21 @@
 %
 % \subsection{Package options}
 %
-% No options are defined yet. Processing the (empty) set of keys means that
-% an unknown option raises the standard kernel error.
+% An unknown option raises the standard kernel error.
+%
+% \begin{variable}{\l_@@_strict_bool}
+%   The package option \texttt{strict}, also a key: the checks of
+%   mandatory rules give errors instead of warnings.
 %    \begin{macrocode}
-\keys_define:nn { tikz-idef0 } { }
+\keys_define:nn { tikz-idef0 }
+  {
+    strict .bool_set:N = \l_@@_strict_bool ,
+    strict .initial:n = false ,
+    strict .default:n = true
+  }
 \ProcessKeyOptions [ tikz-idef0 ]
 %    \end{macrocode}
+% \end{variable}
 %
 % \subsection{Messages}
 %
@@ -1020,6 +1128,7 @@
   }
 \msg_new:nnn { tikz-idef0 } { missing-box-number }
   {
+    \@@_where: 
     An~IDEF0~box~has~no~number~(rule~R014).~
     Give~it~one~with~'number=<digit>'.
   }
@@ -1057,6 +1166,7 @@
   }
 \msg_new:nnn { tikz-idef0 } { junction-segments }
   {
+    \@@_where: 
     Junction~'#1'~joins~#2~segment(s).~A~branch~or~a~join~has~at~least~
     three:~the~trunk~and~two~branches~(rule~R027,~IEEE~1320.1~
     section~5.2).~Only~arrows~drawn~with~'idef0~route'~are~counted.
@@ -1068,6 +1178,7 @@
   }
 \msg_new:nnn { tikz-idef0 } { squiggle-boundary }
   {
+    \@@_where: 
     The~label~of~a~boundary~arrow~is~never~joined~by~a~squiggle~
     (rule~R042,~IEEE~1320.1~section~5.2):~'squiggle'~is~ignored.
   }
@@ -1094,17 +1205,19 @@
   }
 \msg_new:nnn { tikz-idef0 } { arrows-cross }
   {
+    \@@_where: 
     The~arrows~#1~and~#2~cross~at~#3.~Crossings~are~kept~few~(rule~
     R152,~FIPS~183~section~B.2.4.3).~This~warning~can~be~turned~off~
     with~'crossing~warnings=false'.
   }
 \msg_new:nnn { tikz-idef0 } { label-box }
   {
+    \@@_where: 
     Label~'#1'~overlaps~box~'#2'.~Labels~keep~a~reasonable~distance~
     from~boxes~(rule~R150,~FIPS~183~section~B.2.4.2).
   }
 \msg_new:nnn { tikz-idef0 } { label-label }
-  { Label~'#1'~overlaps~label~'#2'~(rule~R150). }
+  { \@@_where: Label~'#1'~overlaps~label~'#2'~(rule~R150). }
 \msg_new:nnnn { tikz-idef0 } { crossings-value }
   { Unknown~value~'#1'~for~'crossings'. }
   { Use~'crossings=gap'~or~'crossings=none'. }
@@ -1124,12 +1237,14 @@
   }
 \msg_new:nnn { tikz-idef0 } { at-order }
   {
+    \@@_where: 
     Anchors~'#2'~and~'#3'~of~box~#1~are~in~the~wrong~order.~Inputs~and~
     outputs~are~numbered~from~top~to~bottom,~controls~and~mechanisms~
     from~left~to~right~(rule~R038,~IEEE~1320.1~section~9.3.2).
   }
 \msg_new:nnn { tikz-idef0 } { at-close }
   {
+    \@@_where: 
     '#2'~and~'#3'~of~box~#1~are~less~than~1em~apart,~so~the~arrows~
     are~hard~to~tell~apart~(rule~R151).
   }
@@ -1147,6 +1262,7 @@
   }
 \msg_new:nnn { tikz-idef0 } { model-abbreviation }
   {
+    \@@_where: 
     The~model~abbreviation~'#1'~should~be~2~or~3~capital~letters~or~
     digits~(rule~R111).
   }
@@ -1157,16 +1273,19 @@
     only~the~noun~form~of~the~name~of~its~box.
   }
 \msg_new:nnn { tikz-idef0 } { context-boxes }
-  { The~context~diagram~'#1'~has~more~than~one~box~(rule~R110). }
+  {
+    The~context~diagram~'#1'~has~more~than~one~box~(rule~R110,~IEEE~
+    1320.1~section~7.2).
+  }
 \msg_new:nnn { tikz-idef0 } { context-box-number }
   {
     The~box~of~the~context~diagram~'#1'~is~numbered~#2:~it~should~be~0~
-    (rule~R110).
+    (rule~R110,~IEEE~1320.1~section~7.2).
   }
 \msg_new:nnn { tikz-idef0 } { context-boundary }
   {
     The~boundary~arrows~of~the~context~diagram~'#1'~have~no~ICOM~codes~
-    and~no~tunnels~(rule~R085):~the~key~'#2'~is~ignored.
+    and~no~tunnels~(rule~R085,~IEEE~1320.1~section~7.2):~the~key~'#2'~is~ignored.
   }
 \msg_new:nnnn { tikz-idef0 } { page-type-value }
   { Unknown~page~type~'#1'. }
@@ -1258,6 +1377,7 @@
   }
 \msg_new:nnn { tikz-idef0 } { route-wrong-side }
   {
+    \@@_where: 
     With~its~key~'y',~the~'#1'~route~enters~box~'#2'~from~the~wrong~
     side~(rule~R030).~Give~a~'y'~beyond~the~end~of~the~arrow.
   }
@@ -1265,6 +1385,7 @@
   { Route~key~'#1'~has~no~effect~on~a~'#2'~route. }
 \msg_new:nnn { tikz-idef0 } { loops-overlap }
   {
+    \@@_where: 
     A~loopback~from~box~'#1'~runs~on~top~of~a~loopback~from~box~'#2'.~
     Give~one~of~them~its~own~'loop~clearance'~(rule~R064).
   }
@@ -1284,20 +1405,181 @@
   }
 \msg_new:nnn { tikz-idef0 } { diagonal-segment }
   {
+    \@@_where: 
     An~idef0~arrow~has~a~diagonal~segment~from~#1~to~#2.~Arrows~are~
     made~of~horizontal~and~vertical~segments~only~(rule~R020,~IEEE~
     1320.1~section~5.2).
   }
 \msg_new:nnn { tikz-idef0 } { curved-segment }
   {
+    \@@_where: 
     An~idef0~arrow~has~a~curve~from~#1~to~#2~that~is~not~a~90-degree~
     bend.~Arrows~are~made~of~horizontal~and~vertical~segments~joined~
     by~90-degree~arcs~(rules~R020~and~R021,~IEEE~1320.1~section~5.2).
   }
+\msg_new:nnn { tikz-idef0 } { box-count }
+  {
+    \@@_where: #1~box(es).~A~diagram~other~than~A-0~has~from~2~to~9~
+    boxes~(rule~R060,~IEEE~1320.1~section~9.1).
+  }
+\msg_new:nnn { tikz-idef0 } { box-count-fips }
+  {
+    \@@_where: #1~box(es).~With~'box~count=fips',~a~diagram~other~than~
+    A-0~has~from~3~to~6~boxes~(rule~R060,~FIPS~183~section~3.3.2.6).
+  }
+\msg_new:nnn { tikz-idef0 } { box-number-context }
+  {
+    \@@_where: the~number~of~#1~is~only~for~the~boxes~of~context~
+    diagrams.~Boxes~are~numbered~from~1~to~9~(rule~R015,~IEEE~1320.1~
+    section~10.1).
+  }
+\msg_new:nnn { tikz-idef0 } { box-number-twice }
+  {
+    \@@_where: two~boxes~have~the~number~#1.~Boxes~are~numbered~1,~2,~3~
+    and~so~on~(rule~R062,~IEEE~1320.1~section~10.1).
+  }
+\msg_new:nnn { tikz-idef0 } { box-number-gap }
+  {
+    \@@_where: its~box~numbers~are~#1.~They~go~from~1~to~#2,~without~
+    gaps~(rule~R062,~IEEE~1320.1~section~10.1).
+  }
+\msg_new:nnn { tikz-idef0 } { box-number-order }
+  {
+    \@@_where: #1~is~in~place~#2~of~the~staircase.~Boxes~are~numbered~
+    from~the~upper~left~down~the~diagonal,~and~then~those~off~it~(rule~
+    R062,~IEEE~1320.1~section~10.1).
+  }
+\msg_new:nnn { tikz-idef0 } { call-detailed }
+  {
+    \@@_where: #1~has~a~call~arrow~and~a~detail~reference~(key~
+    'detailed'~or~'detail~ref').~A~box~with~a~call~arrow~is~detailed~by~
+    the~diagram~it~calls~(rule~R018,~IEEE~1320.1~section~5.5).
+  }
+\msg_new:nnn { tikz-idef0 } { call-context }
+  {
+    \@@_where: #1~calls~'#2',~a~context~diagram.~A~call~reference~
+    points~to~a~decomposition~diagram~(rule~R036,~IEEE~1320.1~section~
+    5.5).
+  }
+\msg_new:nnn { tikz-idef0 } { box-name-twice }
+  {
+    \@@_where: #1~has~the~same~name~as~#2.~Different~boxes~have~
+    different~names~(rule~R046,~IEEE~1320.1~section~5.3).
+  }
+\msg_new:nnn { tikz-idef0 } { context-no-box }
+  {
+    \@@_where: no~box.~The~context~diagram~has~one~box,~numbered~0~
+    (rule~R110,~IEEE~1320.1~section~7.2).
+  }
+\msg_new:nnn { tikz-idef0 } { context-missing }
+  {
+    \@@_where: the~context~diagram~lacks~#1.~It~shows~the~name~of~the~
+    model~with~its~abbreviation,~the~viewpoint~and~the~purpose~(rule~
+    R111,~IEEE~1320.1~section~7.2).
+  }
+\msg_new:nnn { tikz-idef0 } { context-no-title }
+  {
+    \@@_where: the~context~diagram~has~no~'title'.~Give~the~noun~form~
+    of~the~name~of~its~box~(rule~R112,~IEEE~1320.1~section~7.1).
+  }
+\msg_new:nnn { tikz-idef0 } { node-letter }
+  {
+    \@@_where: the~node~letter~'#1'~differs~from~the~'#2'~of~diagram~
+    '#3'.~A~model~uses~one~node~letter~(rule~R100,~IEEE~1320.1~section~
+    10.2).~If~they~are~different~models,~give~each~its~'model'.
+  }
+\msg_new:nnn { tikz-idef0 } { lexical-character }
+  {
+    \@@_where: character~'#2'~in~the~#1.~Names~and~labels~have~only~
+    letters,~digits,~spaces~and~hyphens,~except~in~proper~names~(rule~
+    R043,~IEEE~1320.1~section~5.3).
+  }
+\msg_new:nnn { tikz-idef0 } { lexical-case }
+  {
+    \@@_where: word~'#2'~in~the~#1~has~no~capital.~Every~word~of~a~name~
+    or~a~label~starts~with~a~capital~(rule~R044,~IEEE~1320.1~section~
+    5.3).
+  }
+\msg_new:nnn { tikz-idef0 } { lexical-box-word }
+  {
+    \@@_where: word~'#2'~in~the~#1.~The~name~of~a~box~does~not~use~it~
+    (rule~R047,~IEEE~1320.1~section~5.3a).
+  }
+\msg_new:nnn { tikz-idef0 } { lexical-label-word }
+  {
+    \@@_where: the~#1~only~names~a~kind~of~arrow~or~object.~Say~what~
+    the~arrow~carries~(rule~R048,~IEEE~1320.1~section~5.3b).
+  }
+\msg_new:nnnn { tikz-idef0 } { box-count-value }
+  { Unknown~value~'#1'~for~'box~count'. }
+  { Use~'box~count=ieee'~(2~to~9)~or~'box~count=fips'~(3~to~6). }
 \msg_new:nnnn { tikz-idef0 } { invalid-boolean }
   { Key~'#1'~only~accepts~'true'~or~'false',~not~'#2'. }
   { The~value~is~ignored. }
 %    \end{macrocode}
+%
+% \subsection{Reporting a broken rule}
+%
+% \begin{macro}{\@@_report:nnnnnnn, \@@_where:}
+%   Every message about a rule of the standard goes through here. |#1| is
+%   the class of the rule: |O|, mandatory, an error with the option
+%   \texttt{strict} and a warning without it; |E|, recommended or style,
+%   always a warning; |K|, mandatory, when the package ignores a key
+%   because of the rule. |#2| is a list of the identifiers of the rules,
+%   |#3| the message and |#4| to |#7| its arguments.
+%
+%   Nothing is reported in a FEO (rule R006), in a diagram with
+%   \texttt{validate=false}, or for a rule in \texttt{ignore rules},
+%   except for |K|: an ignored key always has its message.
+%    \begin{macrocode}
+\bool_new:N \l_@@_validate_bool
+\bool_set_true:N \l_@@_validate_bool
+\clist_new:N \l_@@_ignore_rules_clist
+\bool_new:N \l_@@_report_bool
+\cs_new_protected:Npn \@@_report:nnnnnnn #1#2#3#4#5#6#7
+  {
+    \bool_set_eq:NN \l_@@_report_bool \l_@@_validate_bool
+    \bool_if:NT \l_@@_dg_feo_bool
+      { \bool_set_false:N \l_@@_report_bool }
+    \clist_map_inline:nn {#2}
+      {
+        \clist_if_in:NnT \l_@@_ignore_rules_clist {##1}
+          { \bool_set_false:N \l_@@_report_bool }
+      }
+    \str_if_eq:nnT {#1} { K }
+      { \bool_set_true:N \l_@@_report_bool }
+    \bool_if:NT \l_@@_report_bool
+      {
+        \bool_lazy_and:nnTF
+          { \l_@@_strict_bool }
+          { ! \str_if_eq_p:nn {#1} { E } }
+          {
+            \msg_error:nnnnnn { tikz-idef0 }
+              {#3} {#4} {#5} {#6} {#7}
+          }
+          {
+            \msg_warning:nnnnnn { tikz-idef0 }
+              {#3} {#4} {#5} {#6} {#7}
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_report:nnnnnnn { nnneeee }
+%    \end{macrocode}
+% The messages start with the diagram, if there is one: a line number is
+% of little help, because most checks run when the diagram ends.
+%    \begin{macrocode}
+\cs_new:Npn \@@_where:
+  {
+    \bool_if:NT \l_@@_in_diagram_bool
+      {
+        Diagram~'
+        \tl_if_blank:VTF \l_@@_dg_reference_tl
+          { \l_@@_dg_id_tl } { \l_@@_dg_reference_tl }
+        ':~
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
 %
 % \subsection{Variables}
 %
@@ -1501,7 +1783,10 @@
 \cs_new_protected:Npn \@@_check_number:
   {
     \tl_if_blank:VTF \l_@@_number_tl
-      { \msg_warning:nn { tikz-idef0 } { missing-box-number } }
+      {
+        \@@_report:nnnnnnn { O } { R014 } { missing-box-number }
+          { } { } { } { }
+      }
       {
         \exp_args:NnV \regex_match:nnF
           { \A (?: [0-9] | -[1-8] ) \Z } \l_@@_number_tl
@@ -2559,17 +2844,17 @@
       {
         \dim_compare:nNnTF { #2 - \l_@@_at_prev_dim } < { -0.01pt }
           {
-            \msg_warning:nneee { tikz-idef0 } { at-order }
-              { \l_@@_at_box_tl } { \l_@@_at_prev_name_tl } {#1}
+            \@@_report:nnneeee { O } { R038 } { at-order }
+              { \l_@@_at_box_tl } { \l_@@_at_prev_name_tl } {#1} { }
           }
           {
             \dim_compare:nNnT
               { #2 - \l_@@_at_prev_dim }
               < { \l_@@_sv_at_min_tl - 0.01pt }
               {
-                \msg_warning:nneee { tikz-idef0 } { at-close }
+                \@@_report:nnneeee { E } { R151 } { at-close }
                   { \l_@@_at_box_tl } { \l_@@_at_prev_name_tl }
-                    {#1}
+                  {#1} { }
               }
           }
       }
@@ -2652,6 +2937,7 @@
       { \tl_set_eq:NN \l_@@_dg_page_tl \l_@@_dg_reference_tl }
     \seq_if_in:NVTF \g_@@_dg_ids_seq \l_@@_dg_page_tl
       {
+        \bool_set_true:N \l_@@_dg_again_bool
         \msg_warning:nnV { tikz-idef0 } { diagram-duplicate }
           \l_@@_dg_page_tl
       }
@@ -2674,6 +2960,7 @@
     \seq_gclear:N \g_@@_dg_stair_seq
     \seq_gclear:N \g_@@_dg_pending_seq
     \seq_gclear:N \g_@@_dg_boxes_seq
+    \seq_gclear:N \g_@@_dg_checks_seq
   }
 \cs_generate_variant:Nn \seq_if_in:NnTF { NV }
 \cs_generate_variant:Nn \tl_trim_spaces:n { V }
@@ -2691,6 +2978,7 @@
     \@@_free_order:
     \@@_free_nodes:
     \@@_boxes_write:
+    \@@_check_diagram:
     \bool_if:NT \l_@@_in_sheet_bool
       {
         \@@_sheet_extent:
@@ -3695,8 +3983,8 @@
       {
         \regex_match:nVF { \A [A-Z0-9]{2,3} \Z } \l_@@_dg_model_tl
           {
-            \msg_warning:nnV { tikz-idef0 } { model-abbreviation }
-              \l_@@_dg_model_tl
+            \@@_report:nnneeee { O } { R111 } { model-abbreviation }
+              { \tl_to_str:N \l_@@_dg_model_tl } { } { } { }
           }
       }
     \tl_set_eq:NN \l_@@_dg_full_title_tl \l_@@_dg_title_tl
@@ -3729,6 +4017,7 @@
   }
 \cs_generate_variant:Nn \regex_match:nnTF { nV }
 \cs_generate_variant:Nn \regex_match:nnF { nV }
+\cs_generate_variant:Nn \regex_match:nnT { nV }
 \cs_generate_variant:Nn \tl_tail:n { V }
 \cs_generate_variant:Nn \tl_put_left:Nn { NV }
 %    \end{macrocode}
@@ -3748,12 +4037,12 @@
       { ! \str_if_empty_p:N \l_tmpa_str }
       { \str_if_eq_p:NN \l_tmpa_str \l_tmpb_str }
       {
-        \msg_warning:nnee { tikz-idef0 } { context-title-prefix }
+        \@@_report:nnneeee { O } { R112 } { context-title-prefix }
           {
             \tl_if_blank:VTF \l_@@_dg_reference_tl
               { \l_@@_dg_id_tl } { \l_@@_dg_reference_tl }
           }
-          { \tl_trim_spaces:V \l_@@_context_prefix_tl }
+          { \tl_trim_spaces:V \l_@@_context_prefix_tl } { } { }
       }
   }
 %    \end{macrocode}
@@ -3910,9 +4199,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_box_context_check:}
-%   The context diagram has a single box, numbered 0 (rule R110). Both
-%   are only warnings here; the phase that validates the rules makes them
-%   errors with the option \texttt{strict}.
+%   The context diagram has a single box, numbered 0 (rule R110).
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_box_context_check:
   {
@@ -3924,16 +4211,15 @@
       { ! \g_@@_dg_boxes_warned_bool }
       {
         \bool_gset_true:N \g_@@_dg_boxes_warned_bool
-        \msg_warning:nnV { tikz-idef0 } { context-boxes }
-          \l_@@_dg_id_tl
+        \@@_report:nnneeee { O } { R110 } { context-boxes }
+          { \l_@@_dg_page_tl } { } { } { }
       }
     \str_if_eq:VnF \l_@@_number_tl { 0 }
       {
-        \msg_warning:nnVV { tikz-idef0 } { context-box-number }
-          \l_@@_dg_id_tl \l_@@_number_tl
+        \@@_report:nnneeee { O } { R110 } { context-box-number }
+          { \l_@@_dg_page_tl } { \l_@@_number_tl } { } { }
       }
   }
-\cs_generate_variant:Nn \msg_warning:nnnn { nnVV }
 \cs_generate_variant:Nn \str_if_eq:nnF { Vn }
 %    \end{macrocode}
 % \end{macro}
@@ -3946,18 +4232,17 @@
   {
     \tl_if_blank:VF \l_@@_route_icom_tl
       {
-        \msg_warning:nnVn { tikz-idef0 } { context-boundary }
-          \l_@@_dg_id_tl { icom }
+        \@@_report:nnneeee { K } { R085 } { context-boundary }
+          { \l_@@_dg_page_tl } { icom } { } { }
         \tl_clear:N \l_@@_route_icom_tl
       }
     \tl_if_blank:VF \l_@@_route_tunnel_tl
       {
-        \msg_warning:nnVn { tikz-idef0 } { context-boundary }
-          \l_@@_dg_id_tl { tunnel }
+        \@@_report:nnneeee { K } { R085 } { context-boundary }
+          { \l_@@_dg_page_tl } { tunnel } { } { }
         \tl_clear:N \l_@@_route_tunnel_tl
       }
   }
-\cs_generate_variant:Nn \msg_warning:nnnn { nnVn }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -4226,6 +4511,464 @@
 \tl_new:N \l_@@_ref_key_tl
 \cs_generate_variant:Nn \prop_get:NnNF { Ne }
 \cs_generate_variant:Nn \str_if_eq:nnTF { Vn }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{Checking the boxes of a diagram}
+%
+% \begin{macro}{\@@_check_diagram:}
+%   Called at the end of a diagram, when all its boxes and their final
+%   numbers are known. A picture outside \texttt{idef0diagram} and
+%   \texttt{idef0sheet} is not a diagram, and has no such checks; neither
+%   has a FEO (rule R006). Each box is kept as: its number (empty for a box off the
+%   diagonal that takes its place in the order), its key, its call
+%   references, whether it has a detail reference, and its name.
+%    \begin{macrocode}
+\seq_new:N \g_@@_dg_checks_seq
+\bool_new:N \l_@@_dg_again_bool
+\cs_new_protected:Npn \@@_register_check:
+  {
+    \seq_gput_right:Ne \g_@@_dg_checks_seq
+      {
+        {
+          \bool_if:NF \l_@@_number_ordered_bool
+            { \l_@@_sv_number_tl }
+        }
+        { \l_@@_dg_key_tl }
+        { \exp_not:V \l_@@_call_clist }
+        { \bool_if:NTF \l_@@_detailed_bool { 1 } { 0 } }
+        { \exp_not:V \l_@@_box_text_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_check_diagram:
+  {
+    \bool_lazy_and:nnT
+      { \l_@@_validate_bool } { ! \l_@@_dg_feo_bool }
+      {
+        \bool_if:NTF \l_@@_dg_top_bool
+          { \@@_check_context: } { \@@_check_count: }
+        \@@_check_letter:
+        \@@_check_boxes:
+        \bool_if:NT \l_@@_lexical_bool { \@@_lexical_diagram: }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_check_count:, \@@_check_context:, \@@_check_letter:}
+%   The number of boxes (rule R060): from 2 to 9 in the IEEE standard,
+%   from 3 to 6 in FIPS 183 with \texttt{box count=fips}. The context
+%   diagram A-0 has one box (rule R110), the texts of its model (rule
+%   R111) and a title (rule R112). One node letter in the diagrams of a
+%   model (rule R100).
+%    \begin{macrocode}
+\tl_new:N \l_@@_box_count_tl
+\tl_set:Nn \l_@@_box_count_tl { ieee }
+\cs_new_protected:Npn \@@_check_count:
+  {
+    \int_set:Nn \l_tmpa_int
+      { \g_@@_dg_stair_int + \g_@@_dg_free_int }
+    \str_if_eq:VnTF \l_@@_box_count_tl { fips }
+      {
+        \bool_lazy_or:nnT
+          { \int_compare_p:nNn { \l_tmpa_int } < { 3 } }
+          { \int_compare_p:nNn { \l_tmpa_int } > { 6 } }
+          {
+            \@@_report:nnneeee { O } { R060 } { box-count-fips }
+              { \int_use:N \l_tmpa_int } { } { } { }
+          }
+      }
+      {
+        \bool_lazy_or:nnT
+          { \int_compare_p:nNn { \l_tmpa_int } < { 2 } }
+          { \int_compare_p:nNn { \l_tmpa_int } > { 9 } }
+          {
+            \@@_report:nnneeee { O } { R060 } { box-count }
+              { \int_use:N \l_tmpa_int } { } { } { }
+          }
+      }
+  }
+\clist_new:N \l_@@_missing_clist
+\cs_new_protected:Npn \@@_check_context:
+  {
+    \int_compare:nNnT
+      { \g_@@_dg_stair_int + \g_@@_dg_free_int } = { 0 }
+      {
+        \@@_report:nnnnnnn { O } { R110 } { context-no-box }
+          { } { } { } { }
+      }
+    \clist_clear:N \l_@@_missing_clist
+    \@@_check_missing:Nn \l_@@_dg_model_name_tl { 'model~name' }
+    \@@_check_missing:Nn \l_@@_dg_model_tl
+      { 'model'~(the~abbreviation) }
+    \@@_check_missing:Nn \l_@@_dg_viewpoint_tl { 'viewpoint' }
+    \@@_check_missing:Nn \l_@@_dg_purpose_tl { 'purpose' }
+    \clist_if_empty:NF \l_@@_missing_clist
+      {
+        \@@_report:nnneeee { O } { R111 } { context-missing }
+          {
+            \clist_use:Nnnn \l_@@_missing_clist
+              { ~and~ } { ,~ } { ~and~ }
+          }
+          { } { } { }
+      }
+    \tl_if_blank:VT \l_@@_dg_title_tl
+      {
+        \@@_report:nnnnnnn { O } { R112 } { context-no-title }
+          { } { } { } { }
+      }
+  }
+\cs_new_protected:Npn \@@_check_missing:Nn #1#2
+  {
+    \tl_if_blank:VT #1
+      { \clist_put_right:Nn \l_@@_missing_clist {#2} }
+  }
+\prop_new:N \g_@@_letters_prop
+\cs_new_protected:Npn \@@_check_letter:
+  {
+    \bool_if:NT \l_@@_dg_valid_bool
+      {
+        \tl_set:Ne \l_tmpa_tl { \tl_head:V \l_@@_dg_id_tl }
+        \prop_get:NeNTF \g_@@_letters_prop
+          { | \tl_trim_spaces:V \l_@@_dg_model_tl } \l_tmpb_tl
+          {
+            \str_if_eq:eeF
+              { \tl_item:Nn \l_tmpb_tl { 1 } } { \l_tmpa_tl }
+              {
+                \@@_report:nnneeee { O } { R100 } { node-letter }
+                  { \l_tmpa_tl } { \tl_item:Nn \l_tmpb_tl { 1 } }
+                  { \tl_item:Nn \l_tmpb_tl { 2 } } { }
+              }
+          }
+          {
+            \prop_gput:Nee \g_@@_letters_prop
+              { | \tl_trim_spaces:V \l_@@_dg_model_tl }
+              { { \l_tmpa_tl } { \l_@@_dg_page_tl } }
+          }
+      }
+  }
+\cs_generate_variant:Nn \prop_get:NnNTF { Ne }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_check_boxes:}
+%   For each box: a number from 1 to 9 outside the context diagrams (rule
+%   R015), no detail reference with a call arrow (rule R018), no call of a
+%   context diagram (rule R036), a name of its own (rule R046). Then the
+%   numbers: 1, 2, 3 and so on (rule R062), in the order of the staircase.
+%   Only the first problem found with the numbers is reported, because it
+%   causes the others. The diagrams A-1 to A-9 have boxes 0 and negative
+%   numbers: their numbers are not checked yet.
+%    \begin{macrocode}
+\seq_new:N \l_@@_ck_numbers_seq
+\tl_new:N \l_@@_ck_number_tl
+\tl_new:N \l_@@_ck_order_tl
+\str_new:N \l_@@_ck_name_str
+\bool_new:N \l_@@_ck_numbers_bool
+\cs_new_protected:Npn \@@_check_boxes:
+  {
+    \seq_clear:N \l_@@_ck_numbers_seq
+    \tl_clear:N \l_@@_ck_order_tl
+    \bool_set:Nn \l_@@_ck_numbers_bool { ! \l_@@_dg_top_bool }
+    \regex_match:nVT { \A [A-Z] - [1-9] \Z } \l_@@_dg_id_tl
+      { \bool_set_false:N \l_@@_ck_numbers_bool }
+    \seq_map_inline:Nn \g_@@_dg_checks_seq
+      { \@@_check_box:nnnnn ##1 }
+    \bool_if:NT \l_@@_ck_numbers_bool { \@@_check_numbers: }
+  }
+\cs_new_protected:Npn \@@_check_box:nnnnn #1#2#3#4#5
+  {
+    \tl_if_blank:nTF {#1}
+      {
+        \@@_free_number:n {#2}
+        \tl_set:Ne \l_@@_ck_number_tl
+          { \int_use:N \l_@@_free_number_int }
+      }
+      { \tl_set:Nn \l_@@_ck_number_tl {#1} }
+    \@@_identifier:Nn \l_@@_ck_name_str {#5}
+    \bool_if:NT \l_@@_ck_numbers_bool
+      {
+        \int_compare:nNnTF { \l_@@_ck_number_tl } < { 1 }
+          {
+            \@@_report:nnneeee { O } { R015 } { box-number-context }
+              { \@@_check_box_desc: } { } { } { }
+            \bool_set_false:N \l_@@_ck_numbers_bool
+          }
+          { \@@_check_order:n {#2} }
+      }
+    \bool_lazy_and:nnT
+      { ! \tl_if_blank_p:n {#3} }
+      { \str_if_eq_p:nn {#4} { 1 } }
+      {
+        \@@_report:nnneeee { O } { R018 } { call-detailed }
+          { \@@_check_box_desc: } { } { } { }
+      }
+    \clist_map_inline:nn {#3}
+      {
+        \regex_match:nnT
+          { (?: \A | / ) [A-Z] - [0-9] (?: D [0-9]* )? \Z } {##1}
+          {
+            \@@_report:nnneeee { O } { R036 } { call-context }
+              { \@@_check_box_desc: } { \tl_to_str:n {##1} } { } { }
+          }
+      }
+    \tl_if_blank:nT {#3} { \@@_check_name: }
+  }
+\cs_new:Npn \@@_check_box_desc:
+  {
+    box~\l_@@_ck_number_tl
+    \str_if_empty:NF \l_@@_ck_name_str
+      { \c_space_tl '\l_@@_ck_name_str' }
+  }
+\cs_new_protected:Npn \@@_check_order:n #1
+  {
+    \seq_put_right:NV \l_@@_ck_numbers_seq \l_@@_ck_number_tl
+    \bool_lazy_all:nT
+      {
+        { \tl_if_empty_p:N \l_@@_ck_order_tl }
+        { ! \str_if_eq_p:ee { \str_head:n {#1} } { f } }
+        { ! \str_if_eq_p:Vn \l_@@_ck_number_tl {#1} }
+      }
+      {
+        \tl_set:Ne \l_@@_ck_order_tl
+          { { \@@_check_box_desc: } {#1} }
+      }
+  }
+\cs_generate_variant:Nn \seq_put_right:Nn { NV }
+\cs_new_protected:Npn \@@_check_numbers:
+  {
+    \seq_sort:Nn \l_@@_ck_numbers_seq
+      {
+        \int_compare:nNnTF {##1} > {##2}
+          { \sort_return_swapped: } { \sort_return_same: }
+      }
+    \int_zero:N \l_tmpa_int
+    \tl_clear:N \l_tmpa_tl
+    \seq_map_inline:Nn \l_@@_ck_numbers_seq
+      {
+        \int_compare:nNnTF {##1} = { \l_tmpa_int }
+          {
+            \tl_set:Nn \l_tmpa_tl {##1}
+            \seq_map_break:
+          }
+          { \int_set:Nn \l_tmpa_int {##1} }
+      }
+    \tl_if_empty:NTF \l_tmpa_tl
+      {
+        \int_compare:nNnTF
+          { \l_tmpa_int } = { \seq_count:N \l_@@_ck_numbers_seq }
+          {
+            \tl_if_empty:NF \l_@@_ck_order_tl
+              {
+                \@@_report:nnneeee { O } { R062 } { box-number-order }
+                  { \tl_item:Nn \l_@@_ck_order_tl { 1 } }
+                  { \tl_item:Nn \l_@@_ck_order_tl { 2 } } { } { }
+              }
+          }
+          {
+            \@@_report:nnneeee { O } { R062 } { box-number-gap }
+              { \seq_use:Nn \l_@@_ck_numbers_seq { ,~ } }
+              { \seq_count:N \l_@@_ck_numbers_seq } { } { }
+          }
+      }
+      {
+        \@@_report:nnneeee { O } { R062 } { box-number-twice }
+          { \l_tmpa_tl } { } { } { }
+      }
+  }
+%    \end{macrocode}
+% The names of the boxes of a model, with the place of each. A box with a
+% call arrow is not checked: the same function can appear in several
+% places, detailed in only one (IEEE 1320.1 \S 5.5b). Box 0 stands for the
+% same function wherever it appears. A second page of the same diagram,
+% or a diagram drawn twice (as with the overlays of \cls{beamer}), repeats
+% its names. A diagram without a number only compares its own boxes.
+%    \begin{macrocode}
+\prop_new:N \g_@@_names_prop
+\tl_new:N \l_@@_ck_key_tl
+\cs_new_protected:Npn \@@_check_name:
+  {
+    \bool_lazy_any:nF
+      {
+        { \str_if_empty_p:N \l_@@_ck_name_str }
+        { \str_if_eq_p:Vn \l_@@_ck_number_tl { 0 } }
+        { \l_@@_dg_again_bool }
+        { \int_compare_p:nNn { \l_@@_dg_page_seq_tl } > { 1 } }
+      }
+      {
+        \tl_set:Ne \l_@@_ck_key_tl
+          {
+            \bool_if:NTF \l_@@_dg_valid_bool
+              { \tl_trim_spaces:V \l_@@_dg_model_tl }
+              { : \l_@@_dg_page_tl }
+            | \l_@@_ck_name_str
+          }
+        \prop_get:NVNTF \g_@@_names_prop \l_@@_ck_key_tl \l_tmpa_tl
+          {
+            \@@_report:nnneeee { O } { R046 } { box-name-twice }
+              { \@@_check_box_desc: } { \l_tmpa_tl } { } { }
+          }
+          {
+            \prop_gput:NVe \g_@@_names_prop \l_@@_ck_key_tl
+              {
+                box~\l_@@_ck_number_tl \c_space_tl
+                of~diagram~'\l_@@_dg_page_tl'
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \prop_gput:Nnn { NVe }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_identifier:Nn}
+%   A name or a label as a string, to compare it and to show it in a
+%   message: without formatting commands, and with one space for a line
+%   break or for several spaces.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_identifier:Nn #1#2
+  {
+    \tl_set:Nn \l_tmpa_tl {#2}
+    \tl_replace_all:Nnn \l_tmpa_tl { \\ } { ~ }
+    \tl_replace_all:Nnn \l_tmpa_tl { \newline } { ~ }
+    \tl_set:Ne \l_tmpa_tl { \text_purify:V \l_tmpa_tl }
+    \regex_replace_all:nnN { \s+ } { \  } \l_tmpa_tl
+    \str_set:Ne #1 { \tl_trim_spaces:V \l_tmpa_tl }
+  }
+\cs_generate_variant:Nn \@@_identifier:Nn { NV }
+\cs_generate_variant:Nn \text_purify:n { V }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{Checking the words of names and labels}
+%
+% \begin{macro}{\@@_lexical_diagram:, \@@_lexical_label:}
+%   Off by default (key \texttt{lexical checks}), and only warnings, also
+%   with \texttt{strict}: they depend on the language of the model. They
+%   look at the name of the model, the names of the boxes and the labels
+%   given with the route key \texttt{label}.
+%
+%   The characters (rule R043): any ASCII character other than a letter, a
+%   digit, a space or a hyphen gives a warning. The standard only names
+%   the letters of English; letters with accents and other alphabets are
+%   accepted here (a design choice, not normative). A capital in every
+%   word (rule R044): only a lower case ASCII letter is detected. The words that a box
+%   does not use (rule R047) and those that are not a label by themselves
+%   (rule R048) are lists that the user can replace.
+%    \begin{macrocode}
+\bool_new:N \l_@@_lexical_bool
+\clist_new:N \l_@@_box_words_clist
+\clist_set:Nn \l_@@_box_words_clist { function , activity , process }
+\clist_new:N \l_@@_label_words_clist
+\clist_set:Nn \l_@@_label_words_clist
+  { input , control , output , mechanism , call , object , data }
+\str_new:N \l_@@_lx_str
+\str_new:N \l_@@_lx_word_str
+\seq_new:N \l_@@_lx_seq
+\seq_new:N \l_@@_lx_words_seq
+\bool_new:N \l_@@_lx_bool
+\cs_new_protected:Npn \@@_lexical_diagram:
+  {
+    \bool_if:NT \l_@@_dg_top_bool
+      {
+        \@@_identifier:NV \l_@@_lx_str \l_@@_dg_model_name_tl
+        \@@_lexical_common:n { model~name }
+      }
+    \seq_map_inline:Nn \g_@@_dg_checks_seq
+      { \@@_lexical_box:nnnnn ##1 }
+  }
+\cs_new_protected:Npn \@@_lexical_box:nnnnn #1#2#3#4#5
+  {
+    \@@_identifier:Nn \l_@@_lx_str {#5}
+    \@@_lexical_common:n { box~name }
+    \@@_lexical_words:N \l_@@_box_words_clist
+    \seq_map_inline:Nn \l_@@_lx_seq
+      {
+        \@@_lexical_if_word:nT {##1}
+          {
+            \@@_report:nnneeee { E } { R047 } { lexical-box-word }
+              { box~name~'\l_@@_lx_str' } {##1} { } { }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_lexical_label:
+  {
+    \bool_lazy_all:nT
+      {
+        { \l_@@_lexical_bool }
+        { \l_@@_in_diagram_bool }
+        { ! \tl_if_blank_p:V \l_@@_route_label_tl }
+      }
+      {
+        \@@_identifier:NV \l_@@_lx_str \l_@@_route_label_tl
+        \@@_lexical_common:n { label }
+        \@@_lexical_words:N \l_@@_label_words_clist
+        \bool_set_true:N \l_@@_lx_bool
+        \seq_map_inline:Nn \l_@@_lx_seq
+          {
+            \@@_lexical_if_word:nF {##1}
+              { \bool_set_false:N \l_@@_lx_bool }
+          }
+        \bool_if:NT \l_@@_lx_bool
+          {
+            \@@_report:nnneeee { E } { R048 } { lexical-label-word }
+              { label~'\l_@@_lx_str' } { } { } { }
+          }
+      }
+  }
+%    \end{macrocode}
+% The checks common to names and labels; |#1| says what is checked. The
+% words go to \cs{l_@@_lx_seq}.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_lexical_common:n #1
+  {
+    \seq_set_split:NnV \l_@@_lx_seq { ~ } \l_@@_lx_str
+    \regex_extract_once:nVNT
+      { [\x{21}-\x{2C}\x{2E}\x{2F}\x{3A}-\x{40}\x{5B}-\x{60}\x{7B}-\x{7E}] }
+      \l_@@_lx_str \l_tmpa_seq
+      {
+        \@@_report:nnneeee { E } { R043 } { lexical-character }
+          { #1~'\l_@@_lx_str' }
+          { \seq_item:Nn \l_tmpa_seq { 1 } } { } { }
+      }
+    \seq_map_inline:Nn \l_@@_lx_seq
+      {
+        \regex_match:nnT { \A [a-z] } {##1}
+          {
+            \@@_report:nnneeee { E } { R044 } { lexical-case }
+              { #1~'\l_@@_lx_str' } {##1} { } { }
+            \seq_map_break:
+          }
+      }
+  }
+\cs_generate_variant:Nn \seq_set_split:Nnn { NnV }
+\prg_generate_conditional_variant:Nnn \regex_extract_once:nnN
+  { nV } { T }
+%    \end{macrocode}
+% The words of a list, read like the names, and whether a word is one of
+% them, ignoring case.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_lexical_words:N #1
+  {
+    \seq_clear:N \l_@@_lx_words_seq
+    \clist_map_inline:Nn #1
+      {
+        \@@_identifier:Nn \l_@@_lx_word_str {##1}
+        \seq_put_right:Ne \l_@@_lx_words_seq
+          { \str_lowercase:f { \l_@@_lx_word_str } }
+      }
+  }
+\prg_new_protected_conditional:Npnn \@@_lexical_if_word:n #1 { T , F }
+  {
+    \bool_set_false:N \l_tmpa_bool
+    \seq_map_inline:Nn \l_@@_lx_words_seq
+      {
+        \str_if_eq:eeT { \str_lowercase:n {#1} } {##1}
+          { \bool_set_true:N \l_tmpa_bool }
+      }
+    \bool_if:NTF \l_tmpa_bool
+      { \prg_return_true: } { \prg_return_false: }
+  }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -5330,6 +6073,7 @@
     \bool_lazy_and:nnT
       { \l_@@_in_diagram_bool } { \l_@@_dg_valid_bool }
       { \@@_register_geometry: }
+    \bool_if:NT \l_@@_in_diagram_bool { \@@_register_check: }
   }
 \cs_new_protected:Npn \@@_register_geometry:
   {
@@ -5514,8 +6258,8 @@
         \prop_get:NnN \g_@@_junction_count_prop {##1} \l_tmpa_tl
         \int_compare:nNnT { \l_tmpa_tl } < { 3 }
           {
-            \msg_warning:nnee { tikz-idef0 } { junction-segments }
-              {##1} { \l_tmpa_tl }
+            \@@_report:nnneeee { O } { R027 } { junction-segments }
+              {##1} { \l_tmpa_tl } { } { }
           }
         \prop_gremove:Nn \g_@@_junctions_prop {##1}
         \prop_gremove:Nn \g_@@_junction_count_prop {##1}
@@ -5953,8 +6697,8 @@
   }
 \cs_new_protected:Npn \@@_route_wrong_side:
   {
-    \msg_warning:nnee { tikz-idef0 } { route-wrong-side }
-      { \l_@@_route_kind_tl } { \l_@@_end_box_tl }
+    \@@_report:nnneeee { O } { R030 } { route-wrong-side }
+      { \l_@@_route_kind_tl } { \l_@@_end_box_tl } { } { }
   }
 \cs_new_protected:Npn \@@_route_horizontal_z:
   {
@@ -6437,8 +7181,8 @@
       \g_@@_loops_seq \l_@@_loop_new_seq
     \bool_if:NT \l_@@_loop_overlap_bool
       {
-        \msg_warning:nnee { tikz-idef0 } { loops-overlap }
-          { \l_@@_start_box_tl } { \l_@@_loop_other_tl }
+        \@@_report:nnneeee { E } { R064 , R151 } { loops-overlap }
+          { \l_@@_start_box_tl } { \l_@@_loop_other_tl } { } { }
       }
   }
 %    \end{macrocode}
@@ -6711,7 +7455,7 @@
           { \dim_abs:n { \pgf@y - \l_@@_ys_dim } < 0.01pt }
       }
       { \@@_record_segment: }
-      { \@@_check_warn:n { diagonal-segment } }
+      { \@@_check_warn:nn { R020 } { diagonal-segment } }
   }
 \cs_new_protected:Npn \@@_check_curveto:
   {
@@ -6768,7 +7512,7 @@
           {
             \dim_set_eq:NN \pgf@x \l_@@_xe_dim
             \dim_set_eq:NN \pgf@y \l_@@_ye_dim
-            \@@_check_warn:n { curved-segment }
+            \@@_check_warn:nn { R020 , R021 } { curved-segment }
           }
       }
   }
@@ -6787,17 +7531,18 @@
           { v } { d }
       }
   }
-\cs_new_protected:Npn \@@_check_warn:n #1
+\cs_new_protected:Npn \@@_check_warn:nn #1#2
   {
     \bool_if:NF \g_@@_check_warned_bool
       {
         \bool_gset_true:N \g_@@_check_warned_bool
-        \msg_warning:nnee { tikz-idef0 } {#1}
+        \@@_report:nnneeee { O } {#1} {#2}
           {
             ( \@@_pt:n { \l_@@_xs_dim } ,~
               \@@_pt:n { \l_@@_ys_dim } )
           }
           { ( \@@_pt:n { \pgf@x } ,~ \@@_pt:n { \pgf@y } ) }
+          { } { }
       }
   }
 %    \end{macrocode}
@@ -6886,6 +7631,7 @@
   {
     \tl_gclear:N \g_@@_route_marks_tl
     \bool_if:NT \l_@@_dg_top_bool { \@@_route_context_boundary: }
+    \@@_lexical_label:
     \@@_set_page_length:Nn \l_@@_sep_dim {
       \l_@@_label_sep_tl }
     \@@_route_boundary_end:
@@ -6999,7 +7745,10 @@
 \cs_new_protected:Npn \@@_route_boundary_label:
   {
     \bool_if:NT \l_@@_route_squiggle_bool
-      { \msg_warning:nn { tikz-idef0 } { squiggle-boundary } }
+      {
+        \@@_report:nnnnnnn { K } { R042 } { squiggle-boundary }
+          { } { } { } { }
+      }
     \int_compare:nNnTF { \@@_dir_h:V \l_@@_out_tl } = { 1 }
       {
         \@@_route_node:nnnNn
@@ -7282,7 +8031,10 @@
 \cs_new_protected:Npn \@@_route_tunnel:nn #1#2
   {
     \str_if_eq:eeTF { \use:c { l_@@_ #1 _side_tl } } { junction }
-      { \msg_warning:nn { tikz-idef0 } { tunnel-junction } }
+      {
+        \@@_report:nnnnnnn { K } { R080 , R081 , R082 }
+          { tunnel-junction } { } { } { } { }
+      }
       {
         \@@_set_page_length:Nn \l_@@_th_dim {
           \l_@@_tunnel_height_tl }
@@ -7529,13 +8281,14 @@
               {
                 \seq_gput_right:Ne \g_@@_crossings_seq
                   { #1 / \int_use:N \g_@@_arrow_int }
-                \msg_warning:nneee { tikz-idef0 } { arrows-cross }
+                \@@_report:nnneeee { E } { R152 } { arrows-cross }
                   { \prop_item:Nn \g_@@_arrow_descs_prop {#1} }
                   { \g_@@_arrow_desc_tl }
                   {
                     ( \@@_pt:n { \l_@@_cx_dim } ,~
                       \@@_pt:n { \l_@@_cy_dim } )
                   }
+                  { }
               }
           }
       }
@@ -7691,8 +8444,8 @@
                 \@@_if_overlap:VVT \l_@@_rect_tl
                   \l_@@_rect_b_tl
                   {
-                    \msg_warning:nnnn { tikz-idef0 } { label-box }
-                      {#2} {##1}
+                    \@@_report:nnnnnnn { E } { R150 } { label-box }
+                      {#2} {##1} { } { }
                   }
               }
           }
@@ -7703,7 +8456,10 @@
 \cs_new_protected:Npn \@@_label_pair:nnnnnn #1#2#3#4#5#6
   {
     \@@_if_overlap:VnT \l_@@_rect_tl { {#2} {#3} {#4} {#5} }
-      { \msg_warning:nnnn { tikz-idef0 } { label-label } {#1} {#6} }
+      {
+        \@@_report:nnnnnnn { E } { R150 } { label-label }
+          {#1} {#6} { } { }
+      }
   }
 %    \end{macrocode}
 % The rectangle of a node, |{x1}{y1}{x2}{y2}| (south west, north east),
@@ -7863,6 +8619,34 @@
               }
           }
       } ,
+    /idef0/strict/.code =
+      { \@@_set_bool:nNn { strict } \l_@@_strict_bool {#1} } ,
+    /idef0/strict/.default = true ,
+    /idef0/validate/.code =
+      { \@@_set_bool:nNn { validate } \l_@@_validate_bool {#1} } ,
+    /idef0/validate/.default = true ,
+    /idef0/ignore~rules/.code =
+      { \clist_set:Nn \l_@@_ignore_rules_clist {#1} } ,
+    /idef0/box~count/.code =
+      {
+        \str_case_e:nnTF { \tl_trim_spaces:n {#1} }
+          { { ieee } { } { fips } { } }
+          { \tl_set:Ne \l_@@_box_count_tl { \tl_trim_spaces:n {#1} } }
+          {
+            \msg_error:nne { tikz-idef0 } { box-count-value }
+              { \tl_to_str:n {#1} }
+          }
+      } ,
+    /idef0/lexical~checks/.code =
+      {
+        \@@_set_bool:nNn { lexical~checks }
+          \l_@@_lexical_bool {#1}
+      } ,
+    /idef0/lexical~checks/.default = true ,
+    /idef0/forbidden~box~words/.code =
+      { \clist_set:Nn \l_@@_box_words_clist {#1} } ,
+    /idef0/forbidden~labels/.code =
+      { \clist_set:Nn \l_@@_label_words_clist {#1} } ,
     /idef0/context~prefix/.code =
       { \tl_set:Nn \l_@@_context_prefix_tl {#1} } ,
     /idef0/labels/model/.code =
@@ -7980,6 +8764,21 @@
     /idef0/trace/.code =
       { \@@_set_bool:nNn { trace } \l_@@_trace_bool {#1} } ,
     /idef0/trace/.default = true
+  }
+%    \end{macrocode}
+% The keys of the checks can also be given to one diagram.
+%    \begin{macrocode}
+\clist_map_inline:nn
+  {
+    strict , validate , ignore~rules , box~count , lexical~checks ,
+    forbidden~box~words , forbidden~labels
+  }
+  {
+    \pgfkeys
+      {
+        /idef0/diagram/#1/.code = { \pgfkeys { /idef0/#1 = {##1} } } ,
+        /idef0/diagram/#1/.default = true
+      }
   }
 \clist_map_inline:nn { input , control , output , mechanism }
   {

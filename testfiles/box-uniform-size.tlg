@@ -68,6 +68,8 @@ TEST 4: Saved values of another diagram are not used
 a.north east = (35.4, 20.4)
 \idefz@node{A4}{A4}{a}{A41}
 \idefz@boxes{A4}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}}
+Package tikz-idef0 Warning: Diagram 'A4': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A4': box 1 'Mix' has the same name as box 3 of diagram 'A1'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A4' have changed. Rerun to get them right.
 \idefz@diagram{A4}{70pt}{40pt}{}{}{0}{free 1}
 ============================================================
@@ -83,6 +85,10 @@ d.north east = (391.83, 20.4)
 \idefz@node{A5}{A5}{c}{A51}
 \idefz@node{A5}{A5}{d}{A52}
 \idefz@boxes{A5}{{{3}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{4}{78.41}{-28.64}{149.21}{28.64}{Bake Loaves in the Big Oven Today}}{{1}{192.22}{-20.4}{263.02}{20.4}{Pack}}{{2}{291.03}{-20.4}{391.83}{20.4}{Sell}}}
+Package tikz-idef0 Warning: Diagram 'A5': box 3 'Mix' has the same name as box 3 of diagram 'A1'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A5': box 4 'Bake Loaves in the Big Oven Today' has the same name as box 4 of diagram 'A1'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A5': box 1 'Pack' has the same name as box 1 of diagram 'A1'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A5': box 2 'Sell' has the same name as box 2 of diagram 'A1'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A5' have changed. Rerun to get them right.
 \idefz@diagram{A5}{}{}{}{}{0}{free 3,free 4,free 1,free 2}
 ============================================================
@@ -101,9 +107,12 @@ l. ...}
 Use 'natural', 'uniform' or a width and a height, as in {8em}{5em}.
 \idefz@node{A6}{A6}{a}{A61}
 \idefz@boxes{A6}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}}
+Package tikz-idef0 Warning: Diagram 'A6': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A6': box 1 'Mix' has the same name as box 3 of diagram 'A1'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A6' have changed. Rerun to get them right.
 \idefz@diagram{A6}{}{}{}{}{0}{free 1}
 Package tikz-idef0 Warning: Two diagrams have the reference 'A6': the values saved for one of them in the .aux file are used for both.
 \idefz@boxes{A6}{}
+Package tikz-idef0 Warning: Diagram 'A6': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 \idefz@diagram{A6}{}{}{}{}{0}{}
 ============================================================

@@ -1,0 +1,28 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R015 and R062 (IEEE 1320.1 §10.1): outside the context diagrams the
+% boxes are numbered 1, 2, 3 and so on, down the staircase and then off it.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\DIAGRAM[2]{\begin{idef0diagram}[number=#1]#2\end{idef0diagram}}
+\newcommand\B[1]{\node [idef0 box={#1}] {};}
+\START
+\TEST{Good numbers: none, given, off the diagonal, context diagrams}{
+  \BOTH{%
+    \DIAGRAM{A1}{\B{}\B{}\B{}}%
+    \DIAGRAM{A2}{\B{number=1}\B{}\B{number=3}}%
+    \DIAGRAM{A3}{\B{}\B{}\node [idef0 box={place=free}] at (5,5) {};}%
+    \DIAGRAM{A-1}{\B{number=-1}\B{number=0}\B{number=3}}}
+}
+\TEST{Box 0 or a negative box in a decomposition diagram}{
+  \BOTH{\DIAGRAM{A1}{\B{number=0}\B{}}\DIAGRAM{A2}{\B{}\B{number=-2}}}
+}
+\TEST{A number twice}{ \BOTH{\DIAGRAM{A1}{\B{}\B{number=1}\B{}}} }
+\TEST{A gap}{ \BOTH{\DIAGRAM{A1}{\B{}\B{}\B{number=5}}} }
+\TEST{Out of order on the staircase}{
+  \BOTH{\DIAGRAM{A1}{\B{number=2}\B{number=1}\B{}}}
+}
+\END

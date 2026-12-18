@@ -6,6 +6,7 @@ TEST 1: Page breaks
 idef0 trace: sheet: page break before: yes
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A31: reference A31, context unknown, title ''
+Package tikz-idef0 Warning: Diagram 'A31': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A31: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 idef0 trace: sheet: node 'A31', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
@@ -18,6 +19,7 @@ idef0 trace: sheet: page break after: yes
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A32: reference A32, context unknown, title ''
+Package tikz-idef0 Warning: Diagram 'A32': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A32: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 idef0 trace: sheet: node 'A32', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
@@ -28,6 +30,7 @@ idef0 trace: sheet: page break after: no
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A33: reference A33, context unknown, title ''
+Package tikz-idef0 Warning: Diagram 'A33': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A33: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 idef0 trace: sheet: node 'A33', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
@@ -43,6 +46,7 @@ Package tikz-idef0 Warning: 'new page=true' cannot break the page inside a float
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A34: reference A34, context unknown, title ''
+Package tikz-idef0 Warning: Diagram 'A34': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A34: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 idef0 trace: sheet: node 'A34', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
@@ -53,6 +57,7 @@ idef0 trace: sheet: page break after: no
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A35: reference A35, context unknown, title ''
+Package tikz-idef0 Warning: Diagram 'A35': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A35: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 idef0 trace: sheet: node 'A35', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
@@ -70,6 +75,7 @@ If that doesn't work, type X <return> to quit.
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A36: reference A36, context unknown, title ''
+Package tikz-idef0 Warning: Diagram 'A36': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A36: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 idef0 trace: sheet: node 'A36', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty

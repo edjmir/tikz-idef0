@@ -203,6 +203,7 @@ idef0 trace: diagram A4, box b: node A41
 idef0 trace: text colour: default
 b.center = (200, -130)
 \idefz@boxes{A4}{{{2}{-35.4}{-20.4}{35.4}{20.4}{}}{{1}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: Diagram 'A4': box 2 is in place 1 of the staircase. Boxes are numbered from the upper left down the diagonal, and then those off it (rule R062, IEEE 1320.1 section 10.1).
 idef0 trace: diagram A4: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
 \idefz@diagram{A4}{70pt}{40pt}{70pt}{40pt}{2}{}
 \idefz@node{A5}{A5}{a}{A51}
@@ -222,6 +223,7 @@ l. ...}
 Use 'place=stair' or 'place=free'.
 \idefz@node{A6}{A6}{a}{A61}
 \idefz@boxes{A6}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'A6': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A6' have changed. Rerun to get them right.
 \idefz@diagram{A6}{70pt}{40pt}{70pt}{40pt}{1}{}
 ============================================================
