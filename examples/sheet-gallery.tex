@@ -5,7 +5,9 @@
 % moved with 'at' (4a); node numbers and the A-0 diagram (4b); diagram
 % sheets (4c). The model (a bakery) is our own example. Run LaTeX twice:
 % box sizes and the staircase use the .aux file. Sections 1 to 4 repeat the
-% same boxes in separate examples, so they ignore rule R046.
+% same boxes in separate examples, so they ignore rule R046; sections 3, 4
+% and 6 only show the layout, without all the arrows, so they ignore rules
+% R031 and R063.
 \documentclass{article}
 \usepackage[T1]{fontenc}
 \usepackage[a4paper, margin=2cm]{geometry}
@@ -37,6 +39,8 @@ whose name needs three lines.
   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (cool.input 1);
   \draw [idef0 arrow] (cool.output 1) to [idef0 route] (pack.input 1);
   \draw [idef0 arrow] (pack.output 1) to [idef0 route] ++(1.5,0);
+  \draw [idef0 arrow] (cool.control 1) ++(0,1) to [idef0 route] (cool.control 1);
+  \draw [idef0 arrow] (pack.control 1) ++(0,1) to [idef0 route] (pack.control 1);
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}
@@ -61,6 +65,10 @@ the side of box~2). The arrow from box~1 to box~3 has a single bend; with
   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (proof.input 1);
   \draw [idef0 arrow] (proof.control 2) ++(0,1.2)
     to [idef0 route] (proof.control 2);
+  \draw [idef0 arrow] (mix.control 1) ++(0,1.5) to [idef0 route] (mix.control 1);
+  \draw [idef0 arrow] (shape.control 1) ++(0,0.8)
+    to [idef0 route] (shape.control 1);
+  \draw [idef0 arrow] (proof.output 1) to [idef0 route] ++(1.5,0);
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}
@@ -71,7 +79,7 @@ Boxes 4 and 5 are off the diagonal (\verb|place=free|, placed with
 counterclockwise (rule R062). Box~2 is moved down a little with
 \verb|nudge|.
 \begin{center}
-\begin{idef0diagram}[number=A2, ignore rules={R046}]
+\begin{idef0diagram}[number=A2, ignore rules={R031,R046,R063}]
   \node [idef0 box] (mix) {Mix Dough};
   \node [idef0 box={nudge={0pt}{-0.5cm}}] (bake) {Bake Loaves};
   \node [idef0 box] (pack) {Pack Bread};
@@ -87,11 +95,11 @@ counterclockwise (rule R062). Box~2 is moved down a little with
 Left: \verb|box size=natural|, each box with its own size. Right: one
 box with a fixed size, \verb|size={9em}{6em}|; the others are uniform.
 \begin{center}
-\begin{idef0diagram}[number=A3, box size=natural, ignore rules={R046}]
+\begin{idef0diagram}[number=A3, box size=natural, ignore rules={R031,R046,R063}]
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Bake Traditional Sourdough Loaves};
 \end{idef0diagram}\qquad
-\begin{idef0diagram}[number=A4, ignore rules={R046}]
+\begin{idef0diagram}[number=A4, ignore rules={R031,R046,R063}]
   \node [idef0 box={size={9em}{6em}}] (a) {Weigh Flour};
   \node [idef0 box] (b) {Bake Traditional Sourdough Loaves};
 \end{idef0diagram}
@@ -138,7 +146,7 @@ before it is drawn (the value comes from the \texttt{.aux} file). There is
 also a box \texttt{shape} in A1, so \verb|\idefnode{shape}| alone would be
 ambiguous: it prints \textbf{??} and a warning.
 \begin{center}
-\begin{idef0diagram}[number=A42]
+\begin{idef0diagram}[number=A42, ignore rules={R031,R063}]
   \node [idef0 box] {Divide Dough};
   \node [idef0 box] {Weigh Pieces};
   \node [idef0 box] (shape) {Shape Rolls};
@@ -156,9 +164,11 @@ Title of this diagram: \emph{Contexto de Operación de la panadería}.
     purpose=Mostrar cómo se hace y se vende el pan.]
     [idef0={context prefix=Contexto de, labels/model=Modelo:,
       labels/viewpoint=Punto de vista:, labels/purpose=Propósito:}]
-  \node [idef0 box] (run) {Operar Panadería};
+  \node [idef0 box={detailed}] (run) {Operar Panadería};
   \draw [idef0 arrow] (run.input 1) ++(-2.5,0)
     to [idef0 route={label=Harina}] (run.input 1);
+  \draw [idef0 arrow] (run.control 1) ++(0,1)
+    to [idef0 route={label=Recetas}] (run.control 1);
   \draw [idef0 arrow] (run.output 1)
     to [idef0 route={label=Pan}] ++(2.5,0);
 \end{idef0diagram}
@@ -197,7 +207,7 @@ its own page (rule R002) and in the \texttt{landscape} environment of
     purpose=To show how the bakery turns flour into bread.,
     date=2026-12-17, rev=2026-12-18, status=draft, notes used={2,5},
     reader=AB, reader date=2026-12-19, c number=EJ1, kit page=1a]
-  \node [idef0 box={inputs=2, size={12em}{5em}}] (run) {Operate Bakery};
+  \node [idef0 box={inputs=2, detailed, size={12em}{5em}}] (run) {Operate Bakery};
   \draw [idef0 arrow] (run.input 1) ++(-3,0)
     to [idef0 route={label=Flour}] (run.input 1);
   \draw [idef0 arrow] (run.input 2) ++(-3,0)
@@ -211,8 +221,8 @@ its own page (rule R002) and in the \texttt{landscape} environment of
 \end{idef0sheet}
 
 \begin{idef0sheet}[number=A0, date=2026-12-17, c number=EJ2, kit page=2a]
-  \node [idef0 box={inputs=2}] (dough) {Mix Dough};
-  \node [idef0 box] (rise) {Proof Loaves};
+  \node [idef0 box={inputs=2, detailed}] (dough) {Mix Dough};
+  \node [idef0 box={detailed}] (rise) {Proof Loaves};
   \node [idef0 box] (oven) {Bake Loaves};
   \node [idef0 box] (pack) {Finish Loaves};
   \draw [idef0 arrow] (dough.input 1) ++(-2,0)
@@ -221,12 +231,19 @@ its own page (rule R002) and in the \texttt{landscape} environment of
     to [idef0 route={label=Water, icom=I2}] (dough.input 2);
   \draw [idef0 arrow] (dough.output 1) to [idef0 route={label=Dough}]
     (rise.input 1);
-  \draw [idef0 arrow] (rise.output 1) to [idef0 route] (oven.input 1);
-  \draw [idef0 arrow] (oven.output 1) to [idef0 route] (pack.input 1);
+  \draw [idef0 arrow] (rise.output 1)
+    to [idef0 route={label=Proofed Loaves, label side=left}] (oven.input 1);
+  \draw [idef0 arrow] (oven.output 1)
+    to [idef0 route={label=Baked Loaves, label side=left}] (pack.input 1);
   \draw [idef0 arrow] (pack.output 1)
     to [idef0 route={label=Bread, icom=O1}] ++(2,0);
-  \draw [idef0 arrow] (dough.control 1) ++(0,1.5)
-    to [idef0 route={label=Recipes, icom=C1}] (dough.control 1);
+  \coordinate [idef0 fork=east] (c) at ([shift={(-1,1)}]dough.north west);
+  \draw [idef0 arrow] (c) ++(-1.5,0)
+    to [idef0 route={label=Recipes, icom=C1}] (c);
+  \draw [idef0 arrow] (c) to [idef0 route] (dough.control 1);
+  \draw [idef0 arrow] (c) to [idef0 route] (rise.control 1);
+  \draw [idef0 arrow] (c) to [idef0 route] (oven.control 1);
+  \draw [idef0 arrow] (c) to [idef0 route] (pack.control 1);
   \draw [idef0 arrow] (pack.mechanism 1) ++(0,-1.5)
     to [idef0 route={label=Bakers, icom=M1}] (pack.mechanism 1);
 \end{idef0sheet}
@@ -243,8 +260,12 @@ its own page (rule R002) and in the \texttt{landscape} environment of
   \draw [idef0 arrow] (knead.output 1) to [idef0 route] (rest.input 1);
   \draw [idef0 arrow] (rest.output 1)
     to [idef0 route={label=Dough, icom=O1}] ++(2,0);
-  \draw [idef0 arrow] (weigh.control 1) ++(0,1.5)
-    to [idef0 route={label=Recipes, icom=C1}] (weigh.control 1);
+  \coordinate [idef0 fork=east] (c) at ([shift={(-1,1)}]weigh.north west);
+  \draw [idef0 arrow] (c) ++(-1.5,0)
+    to [idef0 route={label=Recipes, icom=C1}] (c);
+  \draw [idef0 arrow] (c) to [idef0 route] (weigh.control 1);
+  \draw [idef0 arrow] (c) to [idef0 route] (knead.control 1);
+  \draw [idef0 arrow] (c) to [idef0 route] (rest.control 1);
 \end{idef0sheet}
 
 \begin{idef0sheet}[number=A1, page type=feo, date=2026-12-18,
@@ -271,6 +292,16 @@ its own page (rule R002) and in the \texttt{landscape} environment of
   \node [idef0 box] (wait) {Proof Dough};
   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (tray.input 1);
   \draw [idef0 arrow] (tray.output 1) to [idef0 route] (wait.input 1);
+  \draw [idef0 arrow] (shape.input 1) ++(-2,0)
+    to [idef0 route={label=Dough, icom=I1}] (shape.input 1);
+  \draw [idef0 arrow] (wait.output 1)
+    to [idef0 route={label=Proofed Loaves, icom=O1}] ++(3,0);
+  \coordinate [idef0 fork=east] (c) at ([shift={(-1,1)}]shape.north west);
+  \draw [idef0 arrow] (c) ++(-1.5,0)
+    to [idef0 route={label=Recipes, icom=C1}] (c);
+  \draw [idef0 arrow] (c) to [idef0 route] (shape.control 1);
+  \draw [idef0 arrow] (c) to [idef0 route] (tray.control 1);
+  \draw [idef0 arrow] (c) to [idef0 route] (wait.control 1);
 \end{idef0sheet}
 \end{landscape}
 \restoregeometry
@@ -291,6 +322,16 @@ its own page (rule R002) and in the \texttt{landscape} environment of
   \node [idef0 box] (sell) {Vender Pan};
   \draw [idef0 arrow] (buy.output 1) to [idef0 route] (bake.input 1);
   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (sell.input 1);
+  \draw [idef0 arrow] (buy.input 1) ++(-2,0)
+    to [idef0 route={label=Harina, icom=I1}] (buy.input 1);
+  \draw [idef0 arrow] (sell.output 1)
+    to [idef0 route={label=Pan, icom=O1}] ++(2,0);
+  \coordinate [idef0 fork=east] (c) at ([shift={(-1,1)}]buy.north west);
+  \draw [idef0 arrow] (c) ++(-1.5,0)
+    to [idef0 route={label=Recetas, icom=C1}] (c);
+  \draw [idef0 arrow] (c) to [idef0 route] (buy.control 1);
+  \draw [idef0 arrow] (c) to [idef0 route] (bake.control 1);
+  \draw [idef0 arrow] (c) to [idef0 route] (sell.control 1);
 \end{idef0sheet}
 \end{landscape}
 

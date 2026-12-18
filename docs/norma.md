@@ -72,7 +72,7 @@ figuras copiadas. Para el texto exacto hay que consultar la norma citada.
 | R022 | Las flechas se dibujan con línea continua. | FIPS §3.2.1.3 | O | D |
 | R023 | El extremo de la flecha toca el borde de la caja sin entrar en ella. | FIPS §3.2.1.3 | O | D |
 | R024 | Las flechas se unen a los lados de la caja, nunca a las esquinas. | FIPS §3.2.1.3 | O | D |
-| R025 | Flechas y cajas nunca comparten espacio: si una flecha pasa junto a una caja a la que no se une, la esquiva. | IEEE §9.1 | O | M |
+| R025 | Flechas y cajas nunca comparten espacio: si una flecha pasa junto a una caja a la que no se une, la esquiva. | IEEE §9.1 | O | V |
 | R026 | Las ramificaciones, las uniones y los codos también llevan esquinas curvas. | FIPS §B.2.4.3 | E | D |
 | R027 | Una flecha puede ramificarse (branch/fork) o unirse (join); en el punto de unión confluyen tres o más tramos. | IEEE §5.2, §6.2 | O | D + V |
 | R028 | Toda flecha termina en una punta de flecha en su extremo de destino. | IEEE §5.2, §2.1.8 | O | D |
@@ -94,7 +94,8 @@ figuras copiadas. Para el texto exacto hay que consultar la norma citada.
 
 **Nota sobre la validación.** El paquete solo puede comprobar lo que se dibuja con sus propios
 comandos y llaves. Una flecha dibujada con `\draw` de TikZ, sin pasar por el paquete, no se
-registra y queda fuera de todas las comprobaciones (R030–R039 y siguientes). El manual lo dirá.
+registra y queda fuera de todas las comprobaciones (R030–R039 y siguientes). El manual lo dice.
+Sí se comprueba una flecha hecha a mano con el estilo `idef0 arrow`.
 
 ## 5. Nombres y etiquetas
 

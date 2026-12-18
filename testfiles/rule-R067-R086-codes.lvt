@@ -1,0 +1,41 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R067 (IEEE 1320.1 §9.3.2): with ICOM codes, every free end without
+% a tunnel has one; and R086 (§7.6): the optional context diagrams have no
+% tunnels except at box 0.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\DIAGRAM[2]{\begin{idef0diagram}[number=A1, #1]
+    \node [idef0 box={inputs=2, controls=2, outputs=2}] (a) {};
+    \node [idef0 box={inputs=2, controls=2, outputs=2}] (b) {};
+    #2
+  \end{idef0diagram}}
+\START
+\TEST{All, none, or a tunnel}{
+  \BOTH{\DIAGRAM{}{
+    \draw [idef0 arrow] (a.input 1) ++(-1,0) to [idef0 route] (a.input 1);
+    \draw [idef0 arrow] (b.output 1) to [idef0 route] ++(1,0);}}
+  \BOTH{\DIAGRAM{}{
+    \draw [idef0 arrow] (a.input 1) ++(-1,0) to [idef0 route={icom=I1}] (a.input 1);
+    \draw [idef0 arrow] (a.control 1) ++(0,1) to [idef0 route={tunnel=tail}] (a.control 1);
+    \draw [idef0 arrow] (b.output 1) to [idef0 route={icom=O1}] ++(1,0);}}
+}
+\TEST{Some}{
+  \BOTH{\DIAGRAM{}{
+    \draw [idef0 arrow] (a.input 1) ++(-1,0) to [idef0 route={icom=I1}] (a.input 1);
+    \draw [idef0 arrow] (a.control 1) ++(0,1) to [idef0 route={tunnel=head}] (a.control 1);
+    \draw [idef0 arrow] (b.output 1) -- ++(1,0);}}
+}
+\TEST{Tunnels in the diagram A-1}{
+  \BOTH{\begin{idef0diagram}[number=A-1]
+    \node [idef0 box={number=0}] (a) {};
+    \node [idef0 box={number=1}] (b) {};
+    \draw [idef0 arrow] (a.control 1) ++(0,1) to [idef0 route={tunnel=head}] (a.control 1);
+    \draw [idef0 arrow] (b.control 1) ++(0,1) to [idef0 route={tunnel=head}] (b.control 1);
+    \draw [idef0 arrow] (a.input 1) ++(-1,0) to [idef0 route={tunnel=tail}] (a.input 1);
+  \end{idef0diagram}}
+}
+\END

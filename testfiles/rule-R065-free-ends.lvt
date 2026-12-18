@@ -1,0 +1,29 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R065 (IEEE 1320.1 §9.3): a boundary arrow joins a free end to a box
+% or to a fork or a join, never two free ends.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\DIAGRAM[2]{\begin{idef0diagram}[number=A1, #1]
+    \node [idef0 box={inputs=2, controls=2, outputs=2}] (a) {};
+    \node [idef0 box={inputs=2, controls=2, outputs=2}] (b) {};
+    #2
+  \end{idef0diagram}}
+\START
+\TEST{One free end}{
+  \BOTH{\DIAGRAM{}{
+    \coordinate [idef0 fork=south] (j) at (a.control 1 |- 0,2);
+    \draw [idef0 arrow] (j) ++(0,1) to [idef0 route] (j);
+    \draw [idef0 arrow] (j) to [idef0 route] (a.control 1);
+    \draw [idef0 arrow] (j) to [idef0 route] (b.control 1);}}
+}
+\TEST{Two free ends: a route, by hand, by hand up to a box}{
+  \BOTH{\DIAGRAM{}{
+    \draw [idef0 arrow] (0,2) to [idef0 route] (3,2);
+    \draw [idef0 arrow] (0,3) -- (3,3);
+    \draw [idef0 arrow] (3,-1) to [idef0 route] ++(1,0) |- (b.input 1);}}
+}
+\END

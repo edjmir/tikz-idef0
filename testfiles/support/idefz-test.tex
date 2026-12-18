@@ -44,6 +44,13 @@
     \prop_gclear:N \g__idefz_letters_prop
     \prop_gclear:N \g__idefz_names_prop
   }
+% \IGNORE{<rules>}: rules that give no message in the rest of the file.
+% Most diagrams of the tests are incomplete on purpose: rules R031 (a
+% control and an output in every box) and R063 (connected boxes) are off
+% unless a test asks for them with \IGNORE{}.
+\cs_new_protected:Npn \IGNORE #1
+  { \tikzset { idef0 = { ignore~rules = {#1} } } }
+\IGNORE { R031 , R063 }
 % \BOTH{<code>}: the code in normal and in strict mode, in a box.
 \cs_new_protected:Npn \BOTH #1
   {

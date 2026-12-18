@@ -1,0 +1,39 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R030 (IEEE 1320.1 §5.4) for arrows drawn by hand: an arrow leaves a
+% box by its right side and enters it by the left, the top or the bottom.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\DIAGRAM[2]{\begin{idef0diagram}[number=A1, #1]
+    \node [idef0 box={inputs=2, controls=2, outputs=2}] (a) {};
+    \node [idef0 box={inputs=2, controls=2, outputs=2}] (b) {};
+    #2
+  \end{idef0diagram}}
+\START
+\TEST{Good sides, with anchors, borders and corners}{
+  \BOTH{\DIAGRAM{}{
+    \draw [idef0 arrow] (a.output 1) -| (b.control 1);
+    \draw [idef0 arrow] (a.east) -| ([xshift=2mm]b.north west);
+    \draw [idef0 arrow] (a.west) ++(-1,0) -- (a.west);
+    \draw [idef0 arrow] (b.south) ++(0,-1) -- (b.south);
+    \draw [idef0 arrow] (a.north east) ++(0,1) -- (a.north east);}}
+}
+\TEST{Out of the left, the top and the bottom}{
+  \BOTH{\DIAGRAM{}{
+    \draw [idef0 arrow] (a.west) -- ++(-1,0);
+    \draw [idef0 arrow] (a.control 1) -- ++(0,1);
+    \draw [idef0 arrow] (b.south) -- ++(0,-1);}}
+}
+\TEST{Into the right side, also after a route}{
+  \BOTH{\DIAGRAM{}{
+    \draw [idef0 arrow] (b.output 1) ++(1,0) -- (b.output 1);
+    \draw [idef0 arrow] (8,-1) to [idef0 route] (6,-1) |- (b.output 2);}}
+}
+\TEST{A route gives its own error, once}{
+  \BOTH{\DIAGRAM{}{
+    \draw [idef0 arrow] (a.input 1) to [idef0 route] ++(-2,0);}}
+}
+\END

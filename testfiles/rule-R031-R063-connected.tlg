@@ -1,0 +1,186 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: All connected
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+============================================================
+============================================================
+TEST 2: No arrows
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': box 1 has no control and no output. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Package tikz-idef0 Warning: Diagram 'A1': box 2 has no control and no output. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Package tikz-idef0 Warning: Diagram 'A1': no path of arrows and boxes joins box 1 and box 2 to a boundary control. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: Diagram 'A1': no path of arrows and boxes joins box 1 and box 2 to a boundary output. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': box 1 has no control and no output. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Type <return> to continue.
+ ...                                              
+l. ...\TEST{No arrows}{ \BOTH{\DIAGRAM{}{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': box 2 has no control and no output. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Type <return> to continue.
+ ...                                              
+l. ...\TEST{No arrows}{ \BOTH{\DIAGRAM{}{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': no path of arrows and boxes joins box 1 and box 2 to a boundary control. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...\TEST{No arrows}{ \BOTH{\DIAGRAM{}{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': no path of arrows and boxes joins box 1 and box 2 to a boundary output. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...\TEST{No arrows}{ \BOTH{\DIAGRAM{}{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+============================================================
+============================================================
+TEST 3: An arrow without the style is not known
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+Package tikz-idef0 Info: The bends of a route were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': box 2 has no control. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+Package tikz-idef0 Info: The bends of a route were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': box 2 has no control. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+============================================================
+============================================================
+TEST 4: Two groups of boxes
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+Package tikz-idef0 Warning: Diagram 'A1': The arrows from 'b' output 2 to 'b' control 1 and from 'b' output 1 to (163.85, -62.37) cross at (150.4, -62.37). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': no path of arrows and boxes joins box 2 to a boundary control. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: Diagram 'A1': no path of arrows and boxes joins box 1 to a boundary output. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+Package tikz-idef0 Warning: Diagram 'A1': The arrows from 'b' output 2 to 'b' control 1 and from 'b' output 1 to (163.85, -62.37) cross at (150.4, -62.37). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': no path of arrows and boxes joins box 2 to a boundary control. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': no path of arrows and boxes joins box 1 to a boundary output. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+============================================================
+============================================================
+TEST 5: Connected through a fork, against the direction of the arrow
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+Package tikz-idef0 Info: The bends of a route were drawn with radius 3.92pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+Package tikz-idef0 Info: The bends of a route were drawn with radius 3.92pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+============================================================
+============================================================
+TEST 6: The context diagram, and a diagram that ignores the rules
+============================================================
+---normal
+\idefz@node{A-0}{A-0}{r}{A0}
+\idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'A-0': box 0 has no control. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Package tikz-idef0 Warning: Diagram 'A-0': no path of arrows and boxes joins box 0 to a boundary control. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
+\idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+---strict
+\idefz@node{A-0}{A-0}{r}{A0}
+\idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
+! Package tikz-idef0 Error: Diagram 'A-0': box 0 has no control. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A-0': no path of arrows and boxes joins box 0 to a boundary control. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
+\idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+============================================================

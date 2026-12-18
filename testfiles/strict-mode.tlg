@@ -9,6 +9,9 @@ Package tikz-idef0 Warning: Diagram 'A1': An idef0 arrow has a diagonal segment 
 Package tikz-idef0 Warning: Diagram 'A1': The arrows drawn by hand from (113.81, -56.91) and drawn by hand from (142.26, -28.45) cross at (142.26, -56.91). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'A1': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, 0) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, -56.91) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (142.26, -28.45) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
 ---strict
@@ -23,6 +26,27 @@ If that doesn't work, type X <return> to quit.
 Package tikz-idef0 Warning: Diagram 'A1': The arrows drawn by hand from (113.81, -56.91) and drawn by hand from (142.26, -28.45) cross at (142.26, -56.91). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Type <return> to continue.
+ ...                                              
+l. ......, R020) and style (R152)}{ \BOTH{\BAD{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, 0) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Type <return> to continue.
+ ...                                              
+l. ......, R020) and style (R152)}{ \BOTH{\BAD{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, -56.91) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Type <return> to continue.
+ ...                                              
+l. ......, R020) and style (R152)}{ \BOTH{\BAD{}} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': both ends of the arrow drawn by hand from (142.26, -28.45) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
 Type <return> to continue.
  ...                                              
 l. ......, R020) and style (R152)}{ \BOTH{\BAD{}} }
@@ -52,6 +76,27 @@ l. ...}
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, 0) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, -56.91) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': both ends of the arrow drawn by hand from (142.26, -28.45) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
 \idefz@node{A1}{A1}{a}{A11}
@@ -59,6 +104,9 @@ Package tikz-idef0 Warning: Diagram 'A1': An idef0 arrow has a diagonal segment 
 Package tikz-idef0 Warning: Diagram 'A1': The arrows drawn by hand from (113.81, -56.91) and drawn by hand from (142.26, -28.45) cross at (142.26, -56.91). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'A1': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, 0) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, -56.91) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (142.26, -28.45) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
 ============================================================
@@ -70,6 +118,9 @@ Package tikz-idef0 Warning: Diagram 'A1': An idef0 arrow has a diagonal segment 
 Package tikz-idef0 Warning: Diagram 'A1': The arrows drawn by hand from (113.81, -56.91) and drawn by hand from (142.26, -28.45) cross at (142.26, -56.91). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'A1': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, 0) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, -56.91) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (142.26, -28.45) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
 ============================================================
@@ -102,6 +153,12 @@ TEST 5: Rules to ignore
 \idefz@node{A1}{A1}{a}{A11}
 Package tikz-idef0 Warning: Diagram 'A1': An idef0 arrow has a diagonal segment from (113.81, 0) to (142.26, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, 0) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, -56.91) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A1': both ends of the arrow drawn by hand from (142.26, -28.45) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A1': box 1 has no control and no output. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Package tikz-idef0 Warning: Diagram 'A1': no path of arrows and boxes joins box 1 to a boundary control. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: Diagram 'A1': no path of arrows and boxes joins box 1 to a boundary output. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
 ---strict
@@ -114,6 +171,48 @@ LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, 0) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': both ends of the arrow drawn by hand from (113.81, -56.91) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': both ends of the arrow drawn by hand from (142.26, -28.45) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': box 1 has no control and no output. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': no path of arrows and boxes joins box 1 to a boundary control. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': no path of arrows and boxes joins box 1 to a boundary output. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
 ============================================================

@@ -1,0 +1,248 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Around the box: nothing
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+============================================================
+============================================================
+TEST 2: Over a box: a route, by hand, and scaled
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': the arrow from 'a' output 1 to 'c' input 1 runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': the arrow from 'a' output 1 to 'c' input 1 runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': the arrow drawn by hand from (35.4, 0) runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': the arrow drawn by hand from (35.4, 0) runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-12.64}{-20.4}{58.16}{20.4}{}}{{2}{87.36}{-85.4}{158.16}{-44.6}{}}{{3}{187.36}{-150.4}{258.16}{-109.6}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': the arrow from 'a' output 1 to 'c' input 1 runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-12.64}{-20.4}{58.16}{20.4}{}}{{2}{87.36}{-85.4}{158.16}{-44.6}{}}{{3}{187.36}{-150.4}{258.16}{-109.6}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': the arrow from 'a' output 1 to 'c' input 1 runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+============================================================
+============================================================
+TEST 3: Over its own box, and over a box drawn later
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': the arrow drawn by hand from (-63.85, 0) runs over box 1. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': the arrow drawn by hand from (-63.85, 0) runs over box 1. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-20.4}{149.21}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': the arrow from 'a' output 1 to (206.12, 0) runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{free 1}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-20.4}{149.21}{20.4}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': the arrow from 'a' output 1 to (206.12, 0) runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{free 1}
+============================================================
+============================================================
+TEST 4: Close to a box: a warning, its keys
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': the arrow from 'a' output 1 to 'c' input 1 passes very close to box 2 (less than 'box clearance' = 0.5em; advice of this package, not a rule). Move it with the route keys 'x' and 'y'. This warning can be turned off with 'clearance warnings=false'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': the arrow from 'a' output 1 to 'c' input 1 passes very close to box 2 (less than 'box clearance' = 0.5em; advice of this package, not a rule). Move it with the route keys 'x' and 'y'. This warning can be turned off with 'clearance warnings=false'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': the arrow from 'a' output 1 to 'c' input 1 passes very close to box 2 (less than 'box clearance' = 2em; advice of this package, not a rule). Move it with the route keys 'x' and 'y'. This warning can be turned off with 'clearance warnings=false'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': the arrow from 'a' output 1 to 'c' input 1 passes very close to box 2 (less than 'box clearance' = 2em; advice of this package, not a rule). Move it with the route keys 'x' and 'y'. This warning can be turned off with 'clearance warnings=false'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
+============================================================
+============================================================
+TEST 5: The call arrow of a box: not an arrow drawn by hand (R030)
+============================================================
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{tikz@f@1}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{tikz@f@2}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{tikz@f@3}{A14}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{-35.4}{-77.31}{35.4}{-36.51}{}}{{4}{78.41}{-20.4}{149.21}{20.4}{}}{{3}{78.41}{-77.31}{149.21}{-36.51}{}}}
+Package tikz-idef0 Warning: Diagram 'A1': the arrow 'call' of box 'a' runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Package tikz-idef0 Warning: Diagram 'A1': the arrow 'call' of a box without a name runs over box 3. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{free 1,free 3,free 2}
+---strict
+\idefz@node{A1}{A1}{a}{A11}
+\idefz@node{A1}{A1}{b}{A12}
+\idefz@node{A1}{A1}{tikz@f@4}{A14}
+\idefz@node{A1}{A1}{c}{A13}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{-35.4}{-77.31}{35.4}{-36.51}{}}{{4}{78.41}{-20.4}{149.21}{20.4}{}}{{3}{78.41}{-77.31}{149.21}{-36.51}{}}}
+! Package tikz-idef0 Error: Diagram 'A1': the arrow 'call' of box 'a' runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A1': the arrow 'call' of a box without a name runs over box 3. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{free 1,free 3,free 2}
+============================================================

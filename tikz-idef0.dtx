@@ -727,6 +727,8 @@
 %   \node [idef0 box] (run) {Operate Bakery};
 %   \draw [idef0 arrow] (run.input 1) ++(-2,0)
 %     to [idef0 route={label=Flour}] (run.input 1);
+%   \draw [idef0 arrow] (run.control 1) ++(0,1)
+%     to [idef0 route={label=Recipes}] (run.control 1);
 %   \draw [idef0 arrow] (run.output 1)
 %     to [idef0 route={label=Bread}] ++(2,0);
 % \end{idef0diagram}
@@ -738,6 +740,8 @@
 %   \node [idef0 box] (run) {Operate Bakery};
 %   \draw [idef0 arrow] (run.input 1) ++(-2,0)
 %     to [idef0 route={label=Flour}] (run.input 1);
+%   \draw [idef0 arrow] (run.control 1) ++(0,1)
+%     to [idef0 route={label=Recipes}] (run.control 1);
 %   \draw [idef0 arrow] (run.output 1)
 %     to [idef0 route={label=Bread}] ++(2,0);
 % \end{idef0diagram}
@@ -775,6 +779,11 @@
 %   \draw [idef0 arrow] (mix.output 1)
 %     to [idef0 route={y={([yshift=1em]mix.north)}}] (proof.control 1);
 %   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (proof.input 1);
+%   \draw [idef0 arrow] (shape.control 1) ++(0,0.8)
+%     to [idef0 route] (shape.control 1);
+%   \draw [idef0 arrow] (mix.control 1) ++(0,1.4)
+%     to [idef0 route] (mix.control 1);
+%   \draw [idef0 arrow] (proof.output 1) to [idef0 route] ++(1.5,0);
 % \end{idef0diagram}
 % \end{verbatim}
 % \begin{center}
@@ -787,6 +796,11 @@
 %   \draw [idef0 arrow] (mix.output 1)
 %     to [idef0 route={y={([yshift=1em]mix.north)}}] (proof.control 1);
 %   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (proof.input 1);
+%   \draw [idef0 arrow] (shape.control 1) ++(0,0.8)
+%     to [idef0 route] (shape.control 1);
+%   \draw [idef0 arrow] (mix.control 1) ++(0,1.4)
+%     to [idef0 route] (mix.control 1);
+%   \draw [idef0 arrow] (proof.output 1) to [idef0 route] ++(1.5,0);
 % \end{idef0diagram}
 % \end{center}
 %
@@ -936,6 +950,12 @@
 %   \node [idef0 box] (cool) {Cool Loaves};
 %   \node [idef0 box] (pack) {Pack Bread};
 %   \draw [idef0 arrow] (cool.output 1) to [idef0 route] (pack.input 1);
+%   \draw [idef0 arrow] (cool.control 1) ++(0,0.8)
+%     to [idef0 route={label=Cooling Time}] (cool.control 1);
+%   \draw [idef0 arrow] (pack.control 1) ++(0,0.8)
+%     to [idef0 route={label=Orders}] (pack.control 1);
+%   \draw [idef0 arrow] (pack.output 1)
+%     to [idef0 route={label=Packed Bread}] ++(2.5,0);
 % \end{idef0sheet}
 % \end{verbatim}
 % \begin{idef0sheet}[number=A3, model=MN, size={\linewidth}{9cm},
@@ -944,6 +964,12 @@
 %   \node [idef0 box] (cool) {Cool Loaves};
 %   \node [idef0 box] (pack) {Pack Bread};
 %   \draw [idef0 arrow] (cool.output 1) to [idef0 route] (pack.input 1);
+%   \draw [idef0 arrow] (cool.control 1) ++(0,0.8)
+%     to [idef0 route={label=Cooling Time}] (cool.control 1);
+%   \draw [idef0 arrow] (pack.control 1) ++(0,0.8)
+%     to [idef0 route={label=Orders}] (pack.control 1);
+%   \draw [idef0 arrow] (pack.output 1)
+%     to [idef0 route={label=Packed Bread}] ++(2.5,0);
 % \end{idef0sheet}
 %
 % \section{Checking the rules}\label{sec:rules}
@@ -954,9 +980,10 @@
 % of the diagram, so the line number of those messages is that of
 % |\end{idef0diagram}| or |\end{idef0sheet}|.
 %
-% The number and the names of the boxes and the texts of the model are
-% only checked in \texttt{idef0diagram} and \texttt{idef0sheet}: an
-% ordinary \texttt{tikzpicture} may show a single box. A FEO page
+% The number and the names of the boxes, the texts of the model and the
+% connections of the arrows are only checked in \texttt{idef0diagram} and
+% \texttt{idef0sheet}: an ordinary \texttt{tikzpicture} may show a single
+% box. A FEO page
 % (\texttt{page type=feo}) is not checked at all, because it does not have
 % to follow the syntax (rule R006).
 %
@@ -1026,9 +1053,45 @@
 %     are told apart by the key \texttt{model}: a document with several
 %     models gives each its own.
 % \end{description}
+%
+% \emph{Arrows.} One |\draw| with the style \texttt{idef0 arrow}, with a
+% route or drawn by hand, is one arrow. The arrows that share a fork or a
+% join count as one: a branch can repeat the label of its trunk or of
+% another branch. An arrow drawn with |\draw| but without the style is not
+% known to the package. These rules are checked:
+% \begin{description}
+%   \item[R025] An arrow does not run over a box.
+%   \item[R030] An arrow leaves a box by its right side and enters it by
+%     the left, the top or the bottom, also if it is drawn by hand.
+%   \item[R031] Every box has at least one control and one output. Only
+%     the arrows that are drawn count, not the anchors of the box.
+%   \item[R046] Two arrows of a diagram have different labels.
+%   \item[R063] Every box is connected, by arrows and other boxes, to a
+%     boundary control and to a boundary output. The direction of the
+%     arrows does not matter.
+%   \item[R065] An arrow does not have two free ends.
+%   \item[R066] Two boundary arrows with the same label or the same ICOM
+%     code are one arrow, which branches (\texttt{idef0 fork}) or joins
+%     (\texttt{idef0 join}).
+%   \item[R067] If one boundary arrow has an ICOM code, all have one,
+%     except at a tunnel.
+%   \item[R086] The optional context diagrams have no tunnels, except at
+%     box 0, where they can come from A-0.
+% \end{description}
+% The package also warns about an arrow that passes closer than
+% \texttt{box clearance} to a box that it is not attached to. That is
+% advice of the package, not a rule, so it is never an error. Its keys,
+% also global or for one diagram:
+% \begin{description}
+%   \item[\texttt{box clearance=}\meta{length}] That distance
+%     (\texttt{0.5em}).
+%   \item[\texttt{clearance warnings}] \texttt{clearance warnings=false}
+%     turns the warning off (\texttt{true}).
+% \end{description}
+%
 % For example, this diagram
 % \begin{verbatim}
-% \begin{idef0diagram}[number=A5, model=MN]
+% \begin{idef0diagram}[number=A5, model=MN, ignore rules={R031, R063}]
 %   \node [idef0 box] {Weigh Flour};
 % \end{idef0diagram}
 % \end{verbatim}
@@ -1450,7 +1513,8 @@
 \msg_new:nnn { tikz-idef0 } { box-count }
   {
     \@@_where: \@@_plural:nnn {#1} { box } { boxes } .~
-    A~diagram~other~than~A-0~has~from~2~to~9~boxes~(rule~R060,~IEEE~1320.1~section~9.1).
+    A~diagram~other~than~A-0~has~from~2~to~9~boxes~(rule~R060,~
+    IEEE~1320.1~section~9.1).
   }
 \msg_new:nnn { tikz-idef0 } { box-count-fips }
   {
@@ -1547,6 +1611,76 @@
   {
     \@@_where: the~#1~only~names~a~kind~of~arrow~or~object.~Say~what~
     the~arrow~carries~(rule~R048,~IEEE~1320.1~section~5.3b).
+  }
+\msg_new:nnn { tikz-idef0 } { arrow-over-box }
+  {
+    \@@_where: the~arrow~#1~runs~over~#2.~An~arrow~does~not~cover~a~
+    box:~it~goes~around~it~(rule~R025,~IEEE~1320.1~section~9.1).~
+    Move~it~with~the~route~keys~'x'~and~'y'.
+  }
+\msg_new:nnn { tikz-idef0 } { arrow-near-box }
+  {
+    \@@_where: the~arrow~#1~passes~very~close~to~#2~
+    (less~than~'box~clearance'~=~#3;~advice~of~this~package,~not~a~
+    rule).~Move~it~with~the~route~keys~'x'~and~'y'.~This~warning~can~
+    be~turned~off~with~'clearance~warnings=false'.
+  }
+\msg_new:nnn { tikz-idef0 } { arrow-side-start }
+  {
+    \@@_where: the~arrow~#1~starts~at~the~#2~side~of~#3.~An~arrow~
+    leaves~a~box~only~by~its~right~side,~as~an~output~(rule~R030,~IEEE~
+    1320.1~section~5.4).~The~call~arrow~is~drawn~with~the~key~'call'.
+  }
+\msg_new:nnn { tikz-idef0 } { arrow-side-end }
+  {
+    \@@_where: the~arrow~#1~ends~at~the~right~side~of~#2.~An~arrow~
+    enters~a~box~by~the~left~side~(input),~the~top~(control)~or~the~
+    bottom~(mechanism)~(rule~R030,~IEEE~1320.1~section~5.4).
+  }
+\msg_new:nnn { tikz-idef0 } { box-no-arrow }
+  {
+    \@@_where: #1~has~no~#2.~Every~box~has~at~least~one~control~and~one~
+    output~(rule~R031,~IEEE~1320.1~section~5.4).~An~arrow~drawn~with~
+    \token_to_str:N \draw\c_space_tl but~without~the~style~'idef0~
+    arrow'~is~not~known~to~the~package.
+  }
+\msg_new:nnn { tikz-idef0 } { box-unconnected }
+  {
+    \@@_where: no~path~of~arrows~and~boxes~joins~#1~to~a~boundary~#2.~
+    Every~box~is~connected~to~a~boundary~control~and~to~a~boundary~
+    output~(rule~R063,~IEEE~1320.1~section~9.2).
+  }
+\msg_new:nnn { tikz-idef0 } { arrow-two-free }
+  {
+    \@@_where: both~ends~of~the~arrow~#1~are~free.~A~boundary~arrow~has~
+    one~end~at~a~box,~a~fork~or~a~join~(rule~R065,~IEEE~1320.1~section~
+    9.3).
+  }
+\msg_new:nnn { tikz-idef0 } { boundary-twice }
+  {
+    \@@_where: the~boundary~arrows~#1~and~#2~have~the~same~#3.~Draw~one~
+    boundary~arrow,~with~an~'idef0~fork'~for~inputs,~controls~and~
+    mechanisms~or~an~'idef0~join'~for~outputs~(rule~R066,~IEEE~1320.1~
+    section~9.3).
+  }
+\msg_new:nnn { tikz-idef0 } { arrow-label-twice }
+  {
+    \@@_where: the~arrows~#1~and~#2~have~the~same~label~'#3'.~Different~
+    arrows~have~different~labels~(rule~R046,~IEEE~1320.1~section~5.3).~
+    If~they~are~parts~of~one~arrow,~join~them~with~an~'idef0~fork'~or~
+    an~'idef0~join'.
+  }
+\msg_new:nnn { tikz-idef0 } { boundary-no-code }
+  {
+    \@@_where: the~boundary~arrow~#1~has~no~ICOM~code,~but~others~have~
+    one.~With~ICOM~codes,~every~free~end~without~a~tunnel~has~its~code~
+    (rule~R067,~IEEE~1320.1~section~9.3.2).
+  }
+\msg_new:nnn { tikz-idef0 } { context-tunnel }
+  {
+    \@@_where: the~arrow~#1~has~a~tunnel.~The~optional~context~diagrams~
+    have~no~tunnels,~except~those~that~diagram~A-0~shows~at~box~0~(rule~
+    R086,~IEEE~1320.1~section~7.6).
   }
 \msg_new:nnnn { tikz-idef0 } { box-count-value }
   { Unknown~value~'#1'~for~'box~count'. }
@@ -2222,7 +2356,7 @@
 \cs_new_protected:Npn \@@_draw_call:n #1
   {
     \begin{pgfinterruptpath}
-      \draw [ idef0~arrow ]
+      \draw [ idef0~arrow , idef0~arrow~call ]
         ( \tikzlastnode.call ) -- ( \tikzlastnode.call~end ) ;
       \node
         [
@@ -3011,6 +3145,7 @@
     \seq_gclear:N \g_@@_dg_pending_seq
     \seq_gclear:N \g_@@_dg_boxes_seq
     \seq_gclear:N \g_@@_dg_checks_seq
+    \seq_gclear:N \g_@@_rects_seq
   }
 \cs_generate_variant:Nn \seq_if_in:NnTF { NV }
 \cs_generate_variant:Nn \tl_trim_spaces:n { V }
@@ -4582,12 +4717,27 @@
 %   \texttt{idef0sheet} is not a diagram, and has no such checks; neither
 %   has a FEO (rule R006). Each box is kept as: its number (empty for a box off the
 %   diagonal that takes its place in the order), its key, its call
-%   references, whether it has a detail reference, and its name.
+%   references, whether it has a detail reference, and its name. Its
+%   rectangle on the canvas goes, in the same order, to
+%   \cs{g_@@_rects_seq}, for the checks of the arrows.
 %    \begin{macrocode}
 \seq_new:N \g_@@_dg_checks_seq
 \bool_new:N \l_@@_dg_again_bool
+\seq_new:N \g_@@_rects_seq
 \cs_new_protected:Npn \@@_register_check:
   {
+    \pgfpointtransformed { \southwest }
+    \dim_set_eq:NN \l_tmpa_dim \pgf@x
+    \dim_set_eq:NN \l_tmpb_dim \pgf@y
+    \pgfpointtransformed { \northeast }
+    \seq_gput_right:Ne \g_@@_rects_seq
+      {
+        { \int_eval:n { \seq_count:N \g_@@_rects_seq + 1 } }
+        { \dim_min:nn { \l_tmpa_dim } { \pgf@x } }
+        { \dim_min:nn { \l_tmpb_dim } { \pgf@y } }
+        { \dim_max:nn { \l_tmpa_dim } { \pgf@x } }
+        { \dim_max:nn { \l_tmpb_dim } { \pgf@y } }
+      }
     \seq_gput_right:Ne \g_@@_dg_checks_seq
       {
         {
@@ -4609,6 +4759,7 @@
           { \@@_check_context: } { \@@_check_count: }
         \@@_check_letter:
         \@@_check_boxes:
+        \@@_check_arrows:
         \bool_if:NT \l_@@_lexical_bool { \@@_lexical_diagram: }
       }
   }
@@ -4721,6 +4872,7 @@
 %   numbers: their numbers are not checked yet.
 %    \begin{macrocode}
 \seq_new:N \l_@@_ck_numbers_seq
+\seq_new:N \l_@@_ck_descs_seq
 \tl_new:N \l_@@_ck_number_tl
 \tl_new:N \l_@@_ck_order_tl
 \str_new:N \l_@@_ck_name_str
@@ -4728,6 +4880,7 @@
 \cs_new_protected:Npn \@@_check_boxes:
   {
     \seq_clear:N \l_@@_ck_numbers_seq
+    \seq_clear:N \l_@@_ck_descs_seq
     \tl_clear:N \l_@@_ck_order_tl
     \bool_set:Nn \l_@@_ck_numbers_bool { ! \l_@@_dg_top_bool }
     \regex_match:nVT { \A [A-Z] - [1-9] \Z } \l_@@_dg_id_tl
@@ -4746,6 +4899,7 @@
       }
       { \tl_set:Nn \l_@@_ck_number_tl {#1} }
     \@@_identifier:Nn \l_@@_ck_name_str {#5}
+    \seq_put_right:Ne \l_@@_ck_descs_seq { \@@_check_box_desc: }
     \bool_if:NT \l_@@_ck_numbers_bool
       {
         \int_compare:nNnTF { \l_@@_ck_number_tl } < { 1 }
@@ -4897,6 +5051,799 @@
   }
 \cs_generate_variant:Nn \@@_identifier:Nn { NV }
 \cs_generate_variant:Nn \text_purify:n { V }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{Checking the arrows of a diagram}
+%
+% \begin{macro}{\@@_check_arrows:}
+%   Runs after the boxes have been checked, when every box and arrow is
+%   known. One |\draw| with \texttt{idef0 arrow} is one arrow here: its ends
+%   are the first and the last point of its path. The work has four steps:
+%   what each end is attached to; the \emph{nets}, sets of arrows joined by
+%   forks and joins, which count as one arrow; the boxes that the nets
+%   connect; and the rules.
+%
+%   Boxes are identified by their order in the diagram; arrows by the
+%   number of \cs{g_@@_arrow_int}; a net by one of its arrows.
+%    \begin{macrocode}
+\prop_new:N \l_@@_ck_start_prop
+\prop_new:N \l_@@_ck_end_prop
+\prop_new:N \l_@@_ck_data_prop
+\prop_new:N \l_@@_ck_net_prop
+\prop_new:N \l_@@_ck_junction_prop
+\prop_new:N \l_@@_ck_group_prop
+\seq_new:N \l_@@_ck_arrows_seq
+\seq_new:N \l_@@_ck_controls_seq
+\seq_new:N \l_@@_ck_outputs_seq
+\cs_new_protected:Npn \@@_check_arrows:
+  {
+    \seq_clear:N \l_@@_ck_arrows_seq
+    \seq_clear:N \l_@@_ck_controls_seq
+    \seq_clear:N \l_@@_ck_outputs_seq
+    \prop_clear:N \l_@@_ck_start_prop
+    \prop_clear:N \l_@@_ck_end_prop
+    \prop_clear:N \l_@@_ck_data_prop
+    \prop_clear:N \l_@@_ck_net_prop
+    \prop_clear:N \l_@@_ck_junction_prop
+    \prop_clear:N \l_@@_ck_group_prop
+    \seq_map_inline:Nn \g_@@_arrows_seq
+      { \@@_ck_arrow:nnnnnn ##1 }
+    \seq_map_inline:Nn \g_@@_rects_seq
+      { \@@_ck_box:nnnnn ##1 }
+    \@@_ck_connect:
+    \@@_ck_connected:
+    \@@_ck_labels:
+    \@@_ck_codes:
+    \@@_ck_over:
+  }
+\cs_generate_variant:Nn \prop_item:Nn { Ne }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_ck_arrow:nnnnnn, \@@_ck_point:nnNn}
+%   The ends of an arrow, each stored as |{|\meta{kind}|}{|\meta{what}|}|:
+%   |input|, |control|, |output| or |mechanism| and the box; |junction| and
+%   its name; |free|; or |wrong|, for an end at the wrong side of a box
+%   (rule R030). An end of a route at a fork or a join, or that already
+%   gave an error, was recorded with the route, because the route does not
+%   reach the junction itself. The other ends are found from the point: on
+%   the border of a box (within 0.1pt), at a junction, or free.
+%    \begin{macrocode}
+\tl_new:N \l_@@_ck_end_tl
+\cs_new_protected:Npn \@@_ck_arrow:nnnnnn #1#2#3#4#5#6
+  {
+    \seq_put_right:Nn \l_@@_ck_arrows_seq {#1}
+    \prop_put:Nne \l_@@_ck_data_prop {#1}
+      {
+        {#6}
+        { \tl_map_function:nN {#4} \@@_ck_icom:n }
+        { \tl_map_function:nN {#4} \@@_ck_tunnel:n }
+        { \exp_not:n {#5} }
+      }
+    \tl_clear:N \l_@@_ck_end_tl
+    \tl_set:Ne \l_tmpa_tl { \tl_item:nn {#4} { 1 } }
+    \tl_if_empty:NF \l_tmpa_tl
+      {
+        \tl_set:Nn \l_tmpb_tl {#2}
+        \exp_last_unbraced:NV \@@_ck_route_start:nnnnnn \l_tmpa_tl
+      }
+    \@@_ck_find:nn {#2} { start }
+    \prop_put:NnV \l_@@_ck_start_prop {#1} \l_@@_ck_end_tl
+    \@@_ck_side:nnn {#1} { start } {#6}
+    \tl_clear:N \l_@@_ck_end_tl
+    \tl_set:Ne \l_tmpa_tl { \tl_item:nn {#4} { -1 } }
+    \tl_if_empty:NF \l_tmpa_tl
+      {
+        \tl_set:Nn \l_tmpb_tl {#3}
+        \exp_last_unbraced:NV \@@_ck_route_end:nnnnnn \l_tmpa_tl
+      }
+    \@@_ck_find:nn {#3} { end }
+    \prop_put:NnV \l_@@_ck_end_prop {#1} \l_@@_ck_end_tl
+    \@@_ck_side:nnn {#1} { end } {#6}
+    \bool_lazy_and:nnT
+      { \@@_ck_kind_p:nnn {#1} { start } { free } }
+      { \@@_ck_kind_p:nnn {#1} { end } { free } }
+      {
+        \@@_report:nnnnnnn { O } { R065 } { arrow-two-free }
+          {#6} { } { } { }
+      }
+  }
+\cs_generate_variant:Nn \prop_put:Nnn { Nne , NnV }
+\cs_new:Npn \@@_ck_icom:n #1 { \@@_ck_icom:nnnnnn #1 }
+\cs_new:Npn \@@_ck_icom:nnnnnn #1#2#3#4#5#6 { \exp_not:n {#5} }
+\cs_new:Npn \@@_ck_tunnel:n #1 { \@@_ck_tunnel:nnnnnn #1 }
+\cs_new:Npn \@@_ck_tunnel:nnnnnn #1#2#3#4#5#6 { \exp_not:n {#6} }
+%    \end{macrocode}
+% The first route tells the start of the arrow if the path begins with it;
+% the last one, the end.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_route_start:nnnnnn #1#2#3#4#5#6
+  {
+    \exp_last_unbraced:NV \@@_ck_if_same:nnnnT \l_tmpb_tl #1
+      { \@@_ck_route_end_aux:nn #3 }
+  }
+\cs_new_protected:Npn \@@_ck_route_end:nnnnnn #1#2#3#4#5#6
+  {
+    \exp_last_unbraced:NV \@@_ck_if_same:nnnnT \l_tmpb_tl #2
+      { \@@_ck_route_end_aux:nn #4 }
+  }
+\cs_new_protected:Npn \@@_ck_route_end_aux:nn #1#2
+  {
+    \tl_if_empty:nF {#1}
+      { \tl_set:Nn \l_@@_ck_end_tl { {#1} {#2} } }
+  }
+\prg_new_protected_conditional:Npnn \@@_ck_if_same:nnnn #1#2#3#4 { T }
+  {
+    \bool_lazy_and:nnTF
+      { \dim_compare_p:n { \dim_abs:n { #1 - #3 } < 0.1pt } }
+      { \dim_compare_p:n { \dim_abs:n { #2 - #4 } < 0.1pt } }
+      { \prg_return_true: } { \prg_return_false: }
+  }
+%    \end{macrocode}
+% An end that is not known yet is found from its point. The one of a route
+% that gave an error is still |wrong|, but it keeps its box: the arrow is
+% not a stranger to it. The same for the end of a call arrow.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_find:nn #1#2
+  {
+    \str_case:VnF \l_@@_ck_end_tl
+      {
+        { {wrong} {} }
+          { \@@_ck_point:nnn #1 {#2} \@@_ck_kind:n { wrong } }
+        { {call} {} }
+          { \@@_ck_point:nnn #1 {#2} \@@_ck_kind:n { call } }
+      }
+      {
+        \tl_if_empty:NT \l_@@_ck_end_tl
+          { \@@_ck_point:nnn #1 {#2} }
+      }
+  }
+\cs_new_protected:Npn \@@_ck_kind:n #1
+  {
+    \tl_set:Ne \l_@@_ck_end_tl
+      { {#1} { \tl_item:Nn \l_@@_ck_end_tl { 2 } } }
+  }
+%    \end{macrocode}
+% A point on the border of a box. At a corner, the side that is right for
+% the start (|#3| is |start|) or the end of an arrow wins.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_point:nnn #1#2#3
+  {
+    \tl_set:Nn \l_@@_ck_end_tl { { free } { } }
+    \seq_map_inline:Nn \g_@@_rects_seq
+      { \@@_ck_border:nnnnnnnn ##1 {#1} {#2} {#3} }
+    \str_if_eq:eeT { \tl_item:Nn \l_@@_ck_end_tl { 1 } } { free }
+      {
+        \group_begin:
+          \pgftransformreset
+          \prop_map_inline:Nn \g_@@_junctions_prop
+            {
+              \cs_if_exist:cT { pgf@sh@pi@ ##1 }
+                {
+                  \str_if_eq:eeT
+                    { \use:c { pgf@sh@pi@ ##1 } } { \pgfpictureid }
+                    {
+                      \pgfpointanchor {##1} { center }
+                      \use:e
+                        {
+                          \@@_ck_if_same:nnnnT {#1} {#2}
+                            { \dim_use:N \pgf@x } { \dim_use:N \pgf@y }
+                        }
+                        {
+                          \tl_gset:Nn \g_@@_ck_end_tl
+                            { { junction } {##1} }
+                        }
+                    }
+                }
+            }
+        \group_end:
+        \tl_if_empty:NF \g_@@_ck_end_tl
+          { \tl_set_eq:NN \l_@@_ck_end_tl \g_@@_ck_end_tl }
+        \tl_gclear:N \g_@@_ck_end_tl
+      }
+  }
+\tl_new:N \g_@@_ck_end_tl
+\cs_new_protected:Npn \@@_ck_border:nnnnnnnn #1#2#3#4#5#6#7#8
+  {
+    \bool_lazy_all:nT
+      {
+        { \dim_compare_p:n { #2 - 0.1pt < #6 } }
+        { \dim_compare_p:n { #6 < #4 + 0.1pt } }
+        { \dim_compare_p:n { #3 - 0.1pt < #7 } }
+        { \dim_compare_p:n { #7 < #5 + 0.1pt } }
+      }
+      {
+        \str_if_eq:nnTF {#8} { start }
+          {
+            \@@_ck_border:nnnn {#7} {#3} { mechanism } {#1}
+            \@@_ck_border:nnnn {#7} {#5} { control } {#1}
+            \@@_ck_border:nnnn {#6} {#2} { input } {#1}
+            \@@_ck_border:nnnn {#6} {#4} { output } {#1}
+          }
+          {
+            \@@_ck_border:nnnn {#6} {#4} { output } {#1}
+            \@@_ck_border:nnnn {#7} {#3} { mechanism } {#1}
+            \@@_ck_border:nnnn {#7} {#5} { control } {#1}
+            \@@_ck_border:nnnn {#6} {#2} { input } {#1}
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_ck_border:nnnn #1#2#3#4
+  {
+    \dim_compare:nT { \dim_abs:n { #1 - #2 } < 0.1pt }
+      { \tl_set:Nn \l_@@_ck_end_tl { {#3} {#4} } }
+  }
+%    \end{macrocode}
+% Whether the end |#2| of the arrow |#1| is of the kind |#3|, and what it
+% is attached to.
+%    \begin{macrocode}
+\cs_new:Npn \@@_ck_end:nnn #1#2#3
+  {
+    \exp_args:Ne \tl_item:nn
+      { \prop_item:cn { l_@@_ck_#2_prop } {#1} } {#3}
+  }
+\cs_generate_variant:Nn \prop_item:Nn { c }
+\prg_new_conditional:Npnn \@@_ck_kind:nnn #1#2#3 { p , T , TF }
+  {
+    \str_if_eq:eeTF { \@@_ck_end:nnn {#1} {#2} { 1 } } {#3}
+      { \prg_return_true: } { \prg_return_false: }
+  }
+%    \end{macrocode}
+% The wrong sides (rule R030): an arrow drawn by hand that starts at a side
+% other than the right one, or ends at the right one.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_side:nnn #1#2#3
+  {
+    \str_case:enT { #2 / \@@_ck_end:nnn {#1} {#2} { 1 } }
+      {
+        { start/input } { \tl_set:Nn \l_tmpb_tl { left } }
+        { start/control } { \tl_set:Nn \l_tmpb_tl { top } }
+        { start/mechanism } { \tl_set:Nn \l_tmpb_tl { bottom } }
+        { end/output } { \tl_set:Nn \l_tmpb_tl { right } }
+      }
+      {
+        \str_if_eq:nnTF {#2} { start }
+          {
+            \@@_report:nnneeee { O } { R030 } { arrow-side-start }
+              {#3} { \l_tmpb_tl }
+              {
+                \@@_ck_desc:e
+                  { \@@_ck_end:nnn {#1} {#2} { 2 } }
+              }
+              { }
+          }
+          {
+            \@@_report:nnneeee { O } { R030 } { arrow-side-end }
+              {#3}
+              { \@@_ck_desc:e { \@@_ck_end:nnn {#1} {#2} { 2 } } }
+              { } { }
+          }
+        \@@_ck_kind:n { wrong }
+        \prop_put:cnV { l_@@_ck_#2_prop } {#1} \l_@@_ck_end_tl
+      }
+  }
+\cs_generate_variant:Nn \prop_put:Nnn { cnV }
+\cs_generate_variant:Nn \str_case:nnT { e }
+\cs_new:Npn \@@_ck_desc:n #1
+  { \seq_item:Nn \l_@@_ck_descs_seq {#1} }
+\cs_generate_variant:Nn \@@_ck_desc:n { e }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_ck_box:nnnnn}
+%   Every box has a control and an output (rule R031). Only the arrows that
+%   are drawn count, not the anchors of the box: a box has one anchor of
+%   each kind even if nobody uses it. Also gives every box a group of its
+%   own, for \cs{@@_ck_connect:}.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_box:nnnnn #1#2#3#4#5
+  {
+    \prop_put:Nnn \l_@@_ck_group_prop {#1} {#1}
+    \bool_set_false:N \l_tmpa_bool
+    \bool_set_false:N \l_tmpb_bool
+    \seq_map_inline:Nn \l_@@_ck_arrows_seq
+      {
+        \str_if_eq:eeT
+          { \prop_item:Nn \l_@@_ck_end_prop {##1} } { {control} {#1} }
+          { \bool_set_true:N \l_tmpa_bool }
+        \str_if_eq:eeT
+          { \prop_item:Nn \l_@@_ck_start_prop {##1} } { {output} {#1} }
+          { \bool_set_true:N \l_tmpb_bool }
+      }
+    \bool_lazy_and:nnF { \l_tmpa_bool } { \l_tmpb_bool }
+      {
+        \@@_report:nnneeee { O } { R031 } { box-no-arrow }
+          { \@@_ck_desc:n {#1} }
+          {
+            \bool_if:NF \l_tmpa_bool { control }
+            \bool_lazy_or:nnF { \l_tmpa_bool } { \l_tmpb_bool }
+              { ~and~no~ }
+            \bool_if:NF \l_tmpb_bool { output }
+          }
+          { } { }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_ck_connect:, \@@_ck_connected:}
+%   First the nets: an arrow with an end at a junction takes the net of the
+%   arrows already there. Then the groups of boxes joined by a net, in any
+%   direction (rule R063, IEEE 1320.1 \S 9.2: ``some sequence''). A net
+%   with a free tail that ends at a control is a boundary control; one
+%   with a free head that starts at an output, a boundary output.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_connect:
+  {
+    \seq_map_inline:Nn \l_@@_ck_arrows_seq
+      {
+        \prop_put:Nnn \l_@@_ck_net_prop {##1} {##1}
+        \@@_ck_join:nn {##1} { start }
+        \@@_ck_join:nn {##1} { end }
+      }
+    \seq_map_inline:Nn \l_@@_ck_arrows_seq
+      {
+        \@@_ck_attach:nn {##1} { start }
+        \@@_ck_attach:nn {##1} { end }
+      }
+  }
+\cs_new_protected:Npn \@@_ck_join:nn #1#2
+  {
+    \@@_ck_kind:nnnT {#1} {#2} { junction }
+      {
+        \tl_set:Ne \l_tmpa_tl { \@@_ck_end:nnn {#1} {#2} { 2 } }
+        \prop_get:NVNTF \l_@@_ck_junction_prop \l_tmpa_tl \l_tmpb_tl
+          {
+            \@@_ck_merge:Nee \l_@@_ck_net_prop
+              { \prop_item:NV \l_@@_ck_net_prop \l_tmpb_tl }
+              { \prop_item:Nn \l_@@_ck_net_prop {#1} }
+          }
+          { \prop_put:NVn \l_@@_ck_junction_prop \l_tmpa_tl {#1} }
+      }
+  }
+\cs_generate_variant:Nn \prop_item:Nn { NV }
+\cs_generate_variant:Nn \prop_put:Nnn { NV }
+%    \end{macrocode}
+% Gives |#2| to every key of the property list |#1| whose value is |#3|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_merge:Nnn #1#2#3
+  {
+    \str_if_eq:nnF {#2} {#3}
+      {
+        \prop_map_inline:Nn #1
+          {
+            \str_if_eq:nnT {##2} {#3}
+              { \prop_put:Nnn #1 {##1} {#2} }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_ck_merge:Nnn { Nee }
+%    \end{macrocode}
+% The first box of a net is kept in \cs{l_@@_ck_junction_prop} under the
+% key |net| and the number of the net; the group of every other box of the
+% net is merged with it.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_attach:nn #1#2
+  {
+    \tl_set:Ne \l_tmpa_tl { \@@_ck_end:nnn {#1} {#2} { 2 } }
+    \bool_lazy_any:nF
+      {
+        { \tl_if_empty_p:N \l_tmpa_tl }
+        { \@@_ck_kind_p:nnn {#1} {#2} { junction } }
+      }
+      {
+        \tl_set:Ne \l_tmpb_tl
+          { net~\prop_item:Nn \l_@@_ck_net_prop {#1} }
+        \prop_get:NVNTF \l_@@_ck_junction_prop \l_tmpb_tl
+          \l_@@_ck_end_tl
+          {
+            \@@_ck_merge:Nee \l_@@_ck_group_prop
+              { \prop_item:NV \l_@@_ck_group_prop \l_@@_ck_end_tl }
+              { \prop_item:NV \l_@@_ck_group_prop \l_tmpa_tl }
+          }
+          {
+            \prop_put:NVV \l_@@_ck_junction_prop
+              \l_tmpb_tl \l_tmpa_tl
+          }
+      }
+  }
+\cs_generate_variant:Nn \prop_put:Nnn { NVV }
+%    \end{macrocode}
+% The groups with a boundary control or output, and the boxes of the
+% others.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_connected:
+  {
+    \@@_ck_boundary:nnnN { start } { end } { control }
+      \l_@@_ck_controls_seq
+    \@@_ck_boundary:nnnN { end } { start } { output }
+      \l_@@_ck_outputs_seq
+    \@@_ck_lonely:Nn \l_@@_ck_controls_seq { control }
+    \@@_ck_lonely:Nn \l_@@_ck_outputs_seq { output }
+  }
+\cs_new_protected:Npn \@@_ck_boundary:nnnN #1#2#3#4
+  {
+    \seq_map_inline:Nn \l_@@_ck_arrows_seq
+      {
+        \@@_ck_kind:nnnT {##1} {#1} { free }
+          {
+            \tl_set:Ne \l_tmpa_tl
+              { \prop_item:Nn \l_@@_ck_net_prop {##1} }
+            \seq_map_inline:Nn \l_@@_ck_arrows_seq
+              {
+                \bool_lazy_and:nnT
+                  { \@@_ck_kind_p:nnn {####1} {#2} {#3} }
+                  {
+                    \str_if_eq_p:ee { \l_tmpa_tl }
+                      { \prop_item:Nn \l_@@_ck_net_prop {####1} }
+                  }
+                  {
+                    \seq_put_right:Ne #4
+                      {
+                        \prop_item:Ne \l_@@_ck_group_prop
+                          { \@@_ck_end:nnn {####1} {#2} { 2 } }
+                      }
+                  }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_ck_lonely:Nn #1#2
+  {
+    \seq_clear:N \l_tmpa_seq
+    \seq_map_inline:Nn \g_@@_rects_seq
+      {
+        \seq_if_in:NeF #1
+          {
+            \prop_item:Ne \l_@@_ck_group_prop { \use_i:nnnnn ##1 }
+          }
+          {
+            \seq_put_right:Ne \l_tmpa_seq
+              { \@@_ck_desc:e { \use_i:nnnnn ##1 } }
+          }
+      }
+    \seq_if_empty:NF \l_tmpa_seq
+      {
+        \@@_report:nnneeee { O } { R063 } { box-unconnected }
+          { \seq_use:Nnnn \l_tmpa_seq { ~and~ } { ,~ } { ~and~ } }
+          {#2} { } { }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_ck_labels:}
+%   Labels that are repeated (rules R046 and R066). The arrows of one net
+%   are one arrow, so a branch may repeat the label of its trunk or of
+%   another branch. Two boundary arrows that bring the same thing in, or
+%   take it out, have to be one (rule R066); any other two arrows with the
+%   same label break rule R046. The boundary codes are compared in the
+%   same way. Only the first pair with each label is reported.
+%    \begin{macrocode}
+\seq_new:N \l_@@_ck_seen_seq
+\seq_new:N \l_@@_ck_told_seq
+\cs_new_protected:Npn \@@_ck_labels:
+  {
+    \seq_clear:N \l_@@_ck_seen_seq
+    \seq_clear:N \l_@@_ck_told_seq
+    \seq_map_inline:Nn \l_@@_ck_arrows_seq
+      {
+        \tl_set:Ne \l_tmpa_tl
+          { \@@_ck_data:nn {##1} { 4 } }
+        \tl_map_inline:Nn \l_tmpa_tl
+          { \@@_ck_same:nnn {##1} { label } {####1} }
+        \@@_ck_if_free:nT {##1}
+          {
+            \tl_set:Ne \l_tmpa_tl { \@@_ck_data:nn {##1} { 2 } }
+            \tl_if_blank:VF \l_tmpa_tl
+              { \@@_ck_same:nnV {##1} { ICOM~code } \l_tmpa_tl }
+          }
+      }
+  }
+\cs_new:Npn \@@_ck_data:nn #1#2
+  {
+    \exp_args:Ne \tl_item:nn
+      { \prop_item:Nn \l_@@_ck_data_prop {#1} } {#2}
+  }
+\prg_new_conditional:Npnn \@@_ck_if_free:n #1 { p , T }
+  {
+    \bool_lazy_or:nnTF
+      { \@@_ck_kind_p:nnn {#1} { start } { free } }
+      { \@@_ck_kind_p:nnn {#1} { end } { free } }
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\cs_new_protected:Npn \@@_ck_same:nnn #1#2#3
+  {
+    \seq_map_inline:Nn \l_@@_ck_seen_seq
+      { \@@_ck_pair:nnnnnn ##1 {#1} {#2} {#3} }
+    \seq_put_right:Nn \l_@@_ck_seen_seq { {#1} {#2} {#3} }
+  }
+\cs_generate_variant:Nn \@@_ck_same:nnn { nnV }
+\cs_new_protected:Npn \@@_ck_pair:nnnnnn #1#2#3#4#5#6
+  {
+    \bool_lazy_all:nT
+      {
+        { \str_if_eq_p:nn {#2} {#5} }
+        { \str_if_eq_p:ee { \tl_to_str:n {#3} } { \tl_to_str:n {#6} } }
+        {
+          ! \str_if_eq_p:ee
+            { \prop_item:Nn \l_@@_ck_net_prop {#1} }
+            { \prop_item:Nn \l_@@_ck_net_prop {#4} }
+        }
+      }
+      {
+        \seq_if_in:NeF \l_@@_ck_told_seq { #2 / \tl_to_str:n {#3} }
+          {
+            \seq_put_right:Ne \l_@@_ck_told_seq
+              { #2 / \tl_to_str:n {#3} }
+            \bool_lazy_or:nnTF
+              { \str_if_eq_p:nn {#2} { ICOM~code } }
+              {
+                \bool_lazy_or_p:nn
+                  {
+                    \@@_ck_net_free_p:nn {#1} { start }
+                    && \@@_ck_net_free_p:nn {#4} { start }
+                  }
+                  {
+                    \@@_ck_net_free_p:nn {#1} { end }
+                    && \@@_ck_net_free_p:nn {#4} { end }
+                  }
+              }
+              {
+                \@@_report:nnneeee { O } { R066 } { boundary-twice }
+                  { \@@_ck_data:nn {#1} { 1 } }
+                  { \@@_ck_data:nn {#4} { 1 } }
+                  { #2~'\tl_to_str:n {#3}' } { }
+              }
+              {
+                \@@_report:nnneeee { O } { R046 } { arrow-label-twice }
+                  { \@@_ck_data:nn {#1} { 1 } }
+                  { \@@_ck_data:nn {#4} { 1 } }
+                  { \tl_to_str:n {#3} } { }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% Whether the net of an arrow has an arrow with the end |#2| free.
+%    \begin{macrocode}
+\prg_new_conditional:Npnn \@@_ck_net_free:nn #1#2 { p }
+  {
+    \tl_if_empty:eTF
+      {
+        \seq_map_tokens:Nn \l_@@_ck_arrows_seq
+          { \@@_ck_net_free_aux:nnn {#1} {#2} }
+      }
+      { \prg_return_false: } { \prg_return_true: }
+  }
+\cs_new:Npn \@@_ck_net_free_aux:nnn #1#2#3
+  {
+    \bool_lazy_and:nnT
+      { \@@_ck_kind_p:nnn {#3} {#2} { free } }
+      {
+        \str_if_eq_p:ee
+          { \prop_item:Nn \l_@@_ck_net_prop {#1} }
+          { \prop_item:Nn \l_@@_ck_net_prop {#3} }
+      }
+      { * }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_ck_codes:}
+%   ICOM codes are all or none (rule R067): if a free end without a tunnel
+%   has a code, the others have one too. Not in the context diagram A-0,
+%   which has no codes. In the optional context diagrams A-1 to A-9, no
+%   tunnels except at box 0 (rule R086, IEEE 1320.1 \S 7.6e).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_codes:
+  {
+    \bool_set_false:N \l_tmpa_bool
+    \seq_clear:N \l_tmpa_seq
+    \seq_map_inline:Nn \l_@@_ck_arrows_seq
+      {
+        \bool_lazy_and:nnT
+          { \@@_ck_one_free_p:n {##1} }
+          { ! \@@_ck_tunnel_free_p:n {##1} }
+          {
+            \tl_if_blank:eTF { \@@_ck_data:nn {##1} { 2 } }
+              { \seq_put_right:Nn \l_tmpa_seq {##1} }
+              { \bool_set_true:N \l_tmpa_bool }
+          }
+      }
+    \bool_lazy_and:nnT
+      { \l_tmpa_bool } { ! \l_@@_dg_top_bool }
+      {
+        \seq_map_inline:Nn \l_tmpa_seq
+          {
+            \@@_report:nnneeee { O } { R067 } { boundary-no-code }
+              { \@@_ck_data:nn {##1} { 1 } } { } { } { }
+          }
+      }
+    \regex_match:nVT { \A [A-Z] - [1-9] \Z } \l_@@_dg_id_tl
+      {
+        \seq_map_inline:Nn \l_@@_ck_arrows_seq
+          { \@@_ck_context_tunnel:n {##1} }
+      }
+  }
+\prg_new_conditional:Npnn \@@_ck_one_free:n #1 { p }
+  {
+    \bool_xor:nnTF
+      { \@@_ck_kind_p:nnn {#1} { start } { free } }
+      { \@@_ck_kind_p:nnn {#1} { end } { free } }
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\cs_new:Npn \@@_ck_tunnel_end:n #1
+  {
+    \str_case:en { \@@_ck_data:nn {#1} { 3 } }
+      { { head } { end } { tail } { start } }
+  }
+\prg_new_conditional:Npnn \@@_ck_tunnel_free:n #1 { p }
+  {
+    \tl_if_empty:eTF { \@@_ck_tunnel_end:n {#1} }
+      { \prg_return_false: }
+      {
+        \str_if_eq:eeTF
+          {
+            \exp_args:Nne \@@_ck_end:nnn {#1}
+              { \@@_ck_tunnel_end:n {#1} } { 1 }
+          }
+          { free }
+          { \prg_return_true: } { \prg_return_false: }
+      }
+  }
+\cs_generate_variant:Nn \str_case:nn { e }
+\cs_new_protected:Npn \@@_ck_context_tunnel:n #1
+  {
+    \tl_set:Ne \l_tmpa_tl { \@@_ck_tunnel_end:n {#1} }
+    \tl_if_empty:NF \l_tmpa_tl
+      {
+        \str_if_eq:eeF { box~0 }
+          {
+            \str_range:enn
+              {
+                \bool_if:nF { \@@_ck_tunnel_free_p:n {#1} }
+                  {
+                    \@@_ck_desc:e
+                      {
+                        \exp_args:NnV \@@_ck_end:nnn {#1}
+                          \l_tmpa_tl { 2 }
+                      }
+                  }
+              }
+              { 1 } { 5 }
+          }
+          {
+            \@@_report:nnneeee { O } { R086 } { context-tunnel }
+              { \@@_ck_data:nn {#1} { 1 } } { } { } { }
+          }
+      }
+  }
+\cs_generate_variant:Nn \str_range:nnn { e }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_ck_over:}
+%   An arrow does not run over a box (rule R025, IEEE 1320.1 \S 9.1): no
+%   segment enters a box by more than 0.5pt, not even a box the arrow is
+%   attached to. Running closer than \texttt{box clearance} to a box that
+%   its net is not attached to is only advice (a design choice, not
+%   normative). One message for each arrow and box.
+%    \begin{macrocode}
+\tl_new:N \l_@@_box_clearance_tl
+\tl_set:Nn \l_@@_box_clearance_tl { 0.5em }
+\bool_new:N \l_@@_clearance_warn_bool
+\bool_set_true:N \l_@@_clearance_warn_bool
+\dim_new:N \l_@@_ck_clearance_dim
+\seq_new:N \l_@@_ck_over_seq
+\seq_new:N \l_@@_ck_near_seq
+\cs_new_protected:Npn \@@_ck_over:
+  {
+    \@@_set_length:Nn \l_@@_ck_clearance_dim
+      { \l_@@_box_clearance_tl }
+    \seq_clear:N \l_@@_ck_over_seq
+    \seq_clear:N \l_@@_ck_near_seq
+    \seq_map_inline:Nn \g_@@_segments_seq
+      {
+        \@@_ck_segment:nnnnn ##1
+        \seq_map_inline:Nn \g_@@_rects_seq
+          { \@@_ck_over:nnnnnn {##1} ####1 }
+      }
+    \seq_map_inline:Nn \l_@@_ck_over_seq
+      {
+        \@@_report:nnneeee { O } { R025 } { arrow-over-box }
+          { \@@_ck_over_arrow:nn ##1 }
+          { \@@_ck_desc:e { \use_ii:nn ##1 } }
+          { } { }
+      }
+    \bool_if:NT \l_@@_clearance_warn_bool
+      {
+        \seq_map_inline:Nn \l_@@_ck_near_seq
+          {
+            \seq_if_in:NnF \l_@@_ck_over_seq {##1}
+              {
+                \@@_report:nnneeee { E } { R025 } { arrow-near-box }
+                  { \@@_ck_over_arrow:nn ##1 }
+                  { \@@_ck_desc:e { \use_ii:nn ##1 } }
+                  { \tl_to_str:N \l_@@_box_clearance_tl } { }
+              }
+          }
+      }
+  }
+\cs_new:Npn \@@_ck_over_arrow:nn #1#2 { \@@_ck_data:nn {#1} { 1 } }
+\dim_new:N \l_@@_ck_xa_dim
+\dim_new:N \l_@@_ck_ya_dim
+\dim_new:N \l_@@_ck_xb_dim
+\dim_new:N \l_@@_ck_yb_dim
+\cs_new_protected:Npn \@@_ck_segment:nnnnn #1#2#3#4#5
+  {
+    \dim_set:Nn \l_@@_ck_xa_dim { \dim_min:nn {#2} {#4} }
+    \dim_set:Nn \l_@@_ck_ya_dim { \dim_min:nn {#3} {#5} }
+    \dim_set:Nn \l_@@_ck_xb_dim { \dim_max:nn {#2} {#4} }
+    \dim_set:Nn \l_@@_ck_yb_dim { \dim_max:nn {#3} {#5} }
+  }
+%    \end{macrocode}
+% The distance between the segment |#1| and the box |#2|, whose corners are
+% |#3| to |#6|, is the larger of the horizontal and the vertical one;
+% negative inside the box.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_over:nnnnnn #1#2#3#4#5#6
+  {
+    \dim_set:Nn \l_tmpa_dim
+      {
+        \dim_max:nn
+          {
+            \dim_max:nn
+              { #3 - \l_@@_ck_xb_dim } { \l_@@_ck_xa_dim - #5 }
+          }
+          {
+            \dim_max:nn
+              { #4 - \l_@@_ck_yb_dim } { \l_@@_ck_ya_dim - #6 }
+          }
+      }
+    \tl_set:Ne \l_tmpa_tl { { \use_i:nnnnn #1 } {#2} }
+    \dim_compare:nNnTF { \l_tmpa_dim } < { -0.5pt }
+      { \@@_ck_add:NV \l_@@_ck_over_seq \l_tmpa_tl }
+      {
+        \dim_compare:nNnT
+          { \l_tmpa_dim } < { \l_@@_ck_clearance_dim - 0.01pt }
+          {
+            \exp_after:wN \@@_ck_net_box:nnF \l_tmpa_tl
+              { \@@_ck_add:NV \l_@@_ck_near_seq \l_tmpa_tl }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_ck_add:Nn #1#2
+  { \seq_if_in:NnF #1 {#2} { \seq_put_right:Nn #1 {#2} } }
+\cs_generate_variant:Nn \@@_ck_add:Nn { NV }
+%    \end{macrocode}
+% Whether the net of the arrow |#1| is attached to the box |#2|.
+%    \begin{macrocode}
+\prg_new_protected_conditional:Npnn \@@_ck_net_box:nn #1#2 { F }
+  {
+    \bool_set_false:N \l_tmpa_bool
+    \seq_map_inline:Nn \l_@@_ck_arrows_seq
+      {
+        \bool_lazy_all:nT
+          {
+            {
+              \str_if_eq_p:ee
+                { \prop_item:Nn \l_@@_ck_net_prop {#1} }
+                { \prop_item:Nn \l_@@_ck_net_prop {##1} }
+            }
+            {
+              \str_if_eq_p:ee
+                { \@@_ck_end:nnn {##1} { start } { 2 } } {#2}
+              || \str_if_eq_p:ee
+                { \@@_ck_end:nnn {##1} { end } { 2 } } {#2}
+            }
+          }
+          { \bool_set_true:N \l_tmpa_bool }
+      }
+    \bool_if:NTF \l_tmpa_bool
+      { \prg_return_true: } { \prg_return_false: }
+  }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6497,6 +7444,7 @@
     \@@_route_build:
     \@@_route_desc:
     \@@_route_marks:
+    \@@_path_route:
     \@@_trace:e
       {
         route~\l_@@_route_kind_tl :~
@@ -6550,7 +7498,7 @@
   {
     \pgfgettransformentries
       \l_@@_ta_tl \l_@@_tb_tl \l_@@_tc_tl \l_@@_td_tl
-      \l_tmpa_tl \l_tmpb_tl
+      \l_@@_tx_tl \l_@@_ty_tl
     \fp_set:Nn \l_@@_scale_fp
       {
         sqrt ( abs ( \l_@@_ta_tl * \l_@@_td_tl
@@ -6574,11 +7522,13 @@
 %   Only five attachments exist (rule R030): an arrow leaves a box only by
 %   an output, and enters it only by an input, a control or a mechanism.
 %   The call arrow is drawn by the box itself. A wrong end is an error and
-%   is then treated as a free point. The full check of rule R030, also for
-%   arrows drawn by hand, comes with the rule checks.
+%   is then treated as a free point. Arrows drawn by hand are checked at the
+%   end of the diagram (see \cs{@@_check_arrows:}).
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_route_check_ends:
   {
+    \bool_set_false:N \l_@@_start_wrong_bool
+    \bool_set_false:N \l_@@_end_wrong_bool
     \str_case:VnF \l_@@_start_side_tl
       { { free } { } { output } { } { junction } { } }
       {
@@ -6588,6 +7538,7 @@
               \l_@@_start_side_tl \l_@@_start_index_tl
           }
           { \l_@@_start_box_tl } { \l_@@_start_side_tl }
+        \bool_set_true:N \l_@@_start_wrong_bool
         \tl_set:Nn \l_@@_start_side_tl { free }
       }
     \str_case:VnF \l_@@_end_side_tl
@@ -6602,6 +7553,7 @@
               \l_@@_end_side_tl \l_@@_end_index_tl
           }
           { \l_@@_end_box_tl } { \l_@@_end_side_tl }
+        \bool_set_true:N \l_@@_end_wrong_bool
         \tl_set:Nn \l_@@_end_side_tl { free }
       }
   }
@@ -7527,6 +8479,7 @@
     \pgfpointdecoratedinputsegmentlast \scan_stop:
     \dim_set_eq:NN \l_@@_xe_dim \pgf@x
     \dim_set_eq:NN \l_@@_ye_dim \pgf@y
+    \@@_path_segment:
     \bool_lazy_or:nnTF
       {
         \dim_compare_p:n
@@ -7553,6 +8506,7 @@
     \pgfpointdecoratedinputsegmentlast \scan_stop:
     \dim_set_eq:NN \l_@@_xe_dim \pgf@x
     \dim_set_eq:NN \l_@@_ye_dim \pgf@y
+    \@@_path_segment:
     \pgfpointdecoratedinputsegmentsupportb \scan_stop:
     \tl_set:Ne \l_@@_check_b_tl
       {
@@ -8319,6 +9273,136 @@
       }
   }
 \cs_generate_variant:Nn \@@_end_desc:nnnNN { VVV }
+%    \end{macrocode}
+% The data of the arrow being drawn, for the checks at the end of the
+% diagram: its first and last points on the canvas, its routes (see
+% \cs{@@_path_route:}) and its labels. All are cleared by \texttt{idef0
+% arrow lock} and collected by \cs{@@_path_finish:}, which runs after the
+% path has been drawn and its segments have been recorded.
+%    \begin{macrocode}
+\tl_new:N \g_@@_path_first_tl
+\tl_new:N \g_@@_path_last_tl
+\seq_new:N \g_@@_path_routes_seq
+\seq_new:N \g_@@_path_labels_seq
+\seq_new:N \g_@@_arrows_seq
+\bool_new:N \g_@@_path_call_bool
+\cs_new_protected:Npn \@@_path_clear:
+  {
+    \bool_gset_false:N \g_@@_path_call_bool
+    \tl_gclear:N \g_@@_path_first_tl
+    \tl_gclear:N \g_@@_path_last_tl
+    \seq_gclear:N \g_@@_path_routes_seq
+    \seq_gclear:N \g_@@_path_labels_seq
+  }
+\cs_new_protected:Npn \@@_path_segment:
+  {
+    \tl_if_empty:NT \g_@@_path_first_tl
+      {
+        \tl_gset:Ne \g_@@_path_first_tl
+          {
+            { \dim_use:N \l_@@_xs_dim } { \dim_use:N \l_@@_ys_dim }
+          }
+      }
+    \tl_gset:Ne \g_@@_path_last_tl
+      { { \dim_use:N \l_@@_xe_dim } { \dim_use:N \l_@@_ye_dim } }
+  }
+%    \end{macrocode}
+% A route is kept as: the two points where it is drawn (on the canvas),
+% its two ends (|junction| and its name; |wrong| for an end that gave an
+% error; or nothing, when the point itself tells), its ICOM code and its
+% tunnel. The call arrow that a box draws (\texttt{idef0 arrow call}) is
+% kept in the same way, with two ends |call|: it is not an input, a
+% control, an output or a mechanism.
+%    \begin{macrocode}
+\bool_new:N \l_@@_start_wrong_bool
+\bool_new:N \l_@@_end_wrong_bool
+\cs_new_protected:Npn \@@_path_route:
+  {
+    \seq_gput_right:Ne \g_@@_path_routes_seq
+      {
+        { \exp_args:Ne \@@_canvas:n
+            { \seq_item:Nn \l_@@_route_seq { 1 } } }
+        { \exp_args:Ne \@@_canvas:n
+            { \seq_item:Nn \l_@@_route_seq { -1 } } }
+        { \@@_path_end:n { start } } { \@@_path_end:n { end } }
+        { \exp_not:V \l_@@_route_icom_tl }
+        { \exp_not:V \l_@@_route_tunnel_tl }
+      }
+    \tl_if_blank:VF \l_@@_route_label_tl
+      {
+        \@@_identifier:NV \l_tmpa_str \l_@@_route_label_tl
+        \seq_gput_right:NV \g_@@_path_labels_seq \l_tmpa_str
+      }
+  }
+\cs_new:Npn \@@_path_end:n #1
+  {
+    \bool_if:cTF { l_@@_#1_wrong_bool }
+      { { wrong } { } }
+      {
+        \str_if_eq:eeTF { \use:c { l_@@_#1_side_tl } } { junction }
+          { { junction } { \use:c { l_@@_#1_box_tl } } }
+          { { } { } }
+      }
+  }
+%    \end{macrocode}
+% A point of the picture on the canvas, with the current transformation.
+%    \begin{macrocode}
+\cs_new:Npn \@@_canvas:n #1 { \@@_canvas:nn #1 }
+\cs_new:Npn \@@_canvas:nn #1#2
+  {
+    {
+      \fp_to_dim:n
+        { \l_@@_ta_tl * (#1) + \l_@@_tc_tl * (#2) + \l_@@_tx_tl }
+    }
+    {
+      \fp_to_dim:n
+        { \l_@@_tb_tl * (#1) + \l_@@_td_tl * (#2) + \l_@@_ty_tl }
+    }
+  }
+\cs_new:Npn \@@_path_point:nn #1#2
+  { ( \@@_pt:n {#1} ,~ \@@_pt:n {#2} ) }
+\cs_new:Npn \@@_braced:n #1 { { \exp_not:n {#1} } }
+\tl_new:N \l_@@_tx_tl
+\tl_new:N \l_@@_ty_tl
+\cs_new_protected:Npn \@@_path_finish:
+  {
+    \bool_lazy_and:nnT
+      { \l_@@_in_diagram_bool }
+      { ! \tl_if_empty_p:N \g_@@_path_first_tl }
+      {
+        \bool_if:NT \g_@@_path_call_bool
+          {
+            \seq_gput_right:Ne \g_@@_path_routes_seq
+              {
+                { \g_@@_path_first_tl } { \g_@@_path_last_tl }
+                { { call } { } } { { call } { } } { } { }
+              }
+          }
+        \seq_gput_right:Ne \g_@@_arrows_seq
+          {
+            { \int_use:N \g_@@_arrow_int }
+            { \g_@@_path_first_tl } { \g_@@_path_last_tl }
+            {
+              \seq_map_function:NN \g_@@_path_routes_seq
+                \@@_braced:n
+            }
+            {
+              \seq_map_function:NN \g_@@_path_labels_seq
+                \@@_braced:n
+            }
+            {
+              \tl_if_empty:NTF \g_@@_arrow_desc_tl
+                {
+                  drawn~by~hand~from~
+                  \exp_after:wN \@@_path_point:nn
+                    \g_@@_path_first_tl
+                }
+                { \g_@@_arrow_desc_tl }
+            }
+          }
+      }
+    \@@_path_clear:
+  }
 \cs_new_protected:Npn \@@_record_segment:
   {
     \prop_if_in:NVF \g_@@_arrow_descs_prop \g_@@_arrow_int
@@ -8588,6 +9672,8 @@
     \@@_check_labels:
     \seq_gclear:N \g_@@_segments_seq
     \seq_gclear:N \g_@@_crossings_seq
+    \seq_gclear:N \g_@@_arrows_seq
+    \seq_gclear:N \g_@@_rects_seq
     \prop_gclear:N \g_@@_arrow_descs_prop
   }
 %    \end{macrocode}
@@ -8722,6 +9808,14 @@
               { \tl_to_str:n {#1} }
           }
       } ,
+    /idef0/box~clearance/.code =
+      { \tl_set:Nn \l_@@_box_clearance_tl {#1} } ,
+    /idef0/clearance~warnings/.code =
+      {
+        \@@_set_bool:nNn { clearance~warnings }
+          \l_@@_clearance_warn_bool {#1}
+      } ,
+    /idef0/clearance~warnings/.default = true ,
     /idef0/lexical~checks/.code =
       {
         \@@_set_bool:nNn { lexical~checks }
@@ -8858,6 +9952,7 @@
 \clist_map_inline:nn
   {
     strict , validate , ignore~rules , box~count , lexical~checks ,
+    box~clearance , clearance~warnings ,
     forbidden~words , forbidden~box~words , forbidden~labels
   }
   {
@@ -8898,7 +9993,8 @@
         -{ Triangle [ length = 0pt~8 , width = 0pt~6 ] } ,
         idef0~arrow~gaps ,
         postaction = { idef0~arrow~check } ,
-        postaction = { /utils/exec = { \@@_draw_marks: } }
+        postaction =
+          { /utils/exec = { \@@_draw_marks: \@@_path_finish: } }
       } ,
     idef0~arrow~gaps/.code =
       {
@@ -8967,6 +10063,7 @@
         \@@_set_length:Nn \l_@@_tmp_dim
           { \l_@@_corner_radius_tl }
         \@@_arc_radius:n { \l_@@_tmp_dim }
+        \@@_path_clear:
         \pgfkeys
           {
             /tikz/dash~pattern/.code = { } ,
@@ -8974,6 +10071,18 @@
             /tikz/dash/.code = { } ,
             /tikz/rounded~corners/.code = { } ,
             /tikz/sharp~corners/.code = { }
+          }
+      } ,
+    idef0~arrow~call/.code =
+      {
+        \bool_gset_true:N \g_@@_path_call_bool
+        \tl_gset:Ne \g_@@_arrow_desc_tl
+          {
+            'call'~of~
+            \str_if_eq:eeTF
+              { \str_range:enn { \tikzlastnode } { 1 } { 7 } }
+              { \tl_to_str:n { tikz@f@ } }
+              { a~box~without~a~name } { box~'\tikzlastnode' }
           }
       } ,
     idef0~arrow~check/.style =
