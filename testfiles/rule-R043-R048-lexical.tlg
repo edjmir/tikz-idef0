@@ -30,7 +30,7 @@ Package tikz-idef0 Warning: Diagram 'A1': the label 'Control Data' only names a 
 Package tikz-idef0 Warning: Diagram 'A1': character '.' in the label 'Bread 2.0'. Names and labels have only letters, digits, spaces and hyphens, except in proper names (rule R043, IEEE 1320.1 section 5.3).
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix \& Bake}}{{2}{64.6}{-86.67}{135.4}{-43.33}{Control the Process}}}
 Package tikz-idef0 Warning: Diagram 'A1': character '&' in the box name 'Mix & Bake'. Names and labels have only letters, digits, spaces and hyphens, except in proper names (rule R043, IEEE 1320.1 section 5.3).
-Package tikz-idef0 Warning: Diagram 'A1': word 'the' in the box name 'Control the Process' has no capital. Every word of a name or a label starts with a capital (rule R044, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A1': word 'the' in the box name 'Control the Process'. Names and labels have no articles, prepositions or conjunctions, except in a term of art defined in the glossary (rule R045, IEEE 1320.1 section 5.3).
 Package tikz-idef0 Warning: Diagram 'A1': word 'Process' in the box name 'Control the Process'. The name of a box does not use it (rule R047, IEEE 1320.1 section 5.3a).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{42.54pt}{70pt}{42.54pt}{2}{}
@@ -43,13 +43,33 @@ Package tikz-idef0 Warning: Diagram 'A1': the label 'Control Data' only names a 
 Package tikz-idef0 Warning: Diagram 'A1': character '.' in the label 'Bread 2.0'. Names and labels have only letters, digits, spaces and hyphens, except in proper names (rule R043, IEEE 1320.1 section 5.3).
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix \& Bake}}{{2}{64.6}{-86.67}{135.4}{-43.33}{Control the Process}}}
 Package tikz-idef0 Warning: Diagram 'A1': character '&' in the box name 'Mix & Bake'. Names and labels have only letters, digits, spaces and hyphens, except in proper names (rule R043, IEEE 1320.1 section 5.3).
-Package tikz-idef0 Warning: Diagram 'A1': word 'the' in the box name 'Control the Process' has no capital. Every word of a name or a label starts with a capital (rule R044, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A1': word 'the' in the box name 'Control the Process'. Names and labels have no articles, prepositions or conjunctions, except in a term of art defined in the glossary (rule R045, IEEE 1320.1 section 5.3).
 Package tikz-idef0 Warning: Diagram 'A1': word 'Process' in the box name 'Control the Process'. The name of a box does not use it (rule R047, IEEE 1320.1 section 5.3a).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{42.54pt}{70pt}{42.54pt}{2}{}
 ============================================================
 ============================================================
-TEST 3: Good names
+TEST 3: Articles, prepositions and conjunctions, with or without capital
+============================================================
+---normal
+\idefz@boxes{A1}{{{1}{-35.4}{-21.67}{35.4}{21.67}{Bake the Bread}}{{2}{64.6}{-86.67}{135.4}{-43.33}{Cool And Pack Bread}}{{3}{164.6}{-158.64}{235.4}{-101.36}{Send bread to small shops}}}
+Package tikz-idef0 Warning: Diagram 'A1': word 'the' in the box name 'Bake the Bread'. Names and labels have no articles, prepositions or conjunctions, except in a term of art defined in the glossary (rule R045, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A1': word 'And' in the box name 'Cool And Pack Bread'. Names and labels have no articles, prepositions or conjunctions, except in a term of art defined in the glossary (rule R045, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A1': word 'bread' in the box name 'Send bread to small shops' has no capital. Every word of a name or a label starts with a capital (rule R044, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A1': word 'to' in the box name 'Send bread to small shops'. Names and labels have no articles, prepositions or conjunctions, except in a term of art defined in the glossary (rule R045, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{56.49pt}{70pt}{56.49pt}{3}{}
+---strict
+\idefz@boxes{A1}{{{1}{-35.4}{-21.67}{35.4}{21.67}{Bake the Bread}}{{2}{64.6}{-86.67}{135.4}{-43.33}{Cool And Pack Bread}}{{3}{164.6}{-158.64}{235.4}{-101.36}{Send bread to small shops}}}
+Package tikz-idef0 Warning: Diagram 'A1': word 'the' in the box name 'Bake the Bread'. Names and labels have no articles, prepositions or conjunctions, except in a term of art defined in the glossary (rule R045, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A1': word 'And' in the box name 'Cool And Pack Bread'. Names and labels have no articles, prepositions or conjunctions, except in a term of art defined in the glossary (rule R045, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A1': word 'bread' in the box name 'Send bread to small shops' has no capital. Every word of a name or a label starts with a capital (rule R044, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A1': word 'to' in the box name 'Send bread to small shops'. Names and labels have no articles, prepositions or conjunctions, except in a term of art defined in the glossary (rule R045, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{56.49pt}{70pt}{56.49pt}{3}{}
+============================================================
+============================================================
+TEST 4: Good names
 ============================================================
 ---normal
 \idefz@node{A1}{A1}{a}{A11}
@@ -67,16 +87,17 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@diagram{A1}{70pt}{56.49pt}{70pt}{56.49pt}{2}{}
 ============================================================
 ============================================================
-TEST 4: Lists in another language
+TEST 5: Lists in another language
 ============================================================
 ---normal
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
 Package tikz-idef0 Info: The bends of a route were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 Package tikz-idef0 Warning: Diagram 'A1': the label 'Datos' only names a kind of arrow or object. Say what the arrow carries (rule R048, IEEE 1320.1 section 5.3b).
-\idefz@boxes{A1}{{{1}{-35.4}{-21.67}{35.4}{21.67}{Definir Funci^^c3^^b3n}}{{2}{64.6}{-86.62}{135.4}{-43.38}{Seguir Proceso}}}
+\idefz@boxes{A1}{{{1}{-35.4}{-21.67}{35.4}{21.67}{Definir Funci^^c3^^b3n}}{{2}{64.6}{-86.67}{135.4}{-43.33}{Seguir el Proceso}}}
 Package tikz-idef0 Warning: Diagram 'A1': word 'Funci^^c3^^b3n' in the box name 'Definir Funci^^c3^^b3n'. The name of a box does not use it (rule R047, IEEE 1320.1 section 5.3a).
-Package tikz-idef0 Warning: Diagram 'A1': word 'Proceso' in the box name 'Seguir Proceso'. The name of a box does not use it (rule R047, IEEE 1320.1 section 5.3a).
+Package tikz-idef0 Warning: Diagram 'A1': word 'el' in the box name 'Seguir el Proceso'. Names and labels have no articles, prepositions or conjunctions, except in a term of art defined in the glossary (rule R045, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A1': word 'Proceso' in the box name 'Seguir el Proceso'. The name of a box does not use it (rule R047, IEEE 1320.1 section 5.3a).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{42.54pt}{70pt}{42.54pt}{2}{}
 ---strict
@@ -84,14 +105,15 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@node{A1}{A1}{b}{A12}
 Package tikz-idef0 Info: The bends of a route were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 Package tikz-idef0 Warning: Diagram 'A1': the label 'Datos' only names a kind of arrow or object. Say what the arrow carries (rule R048, IEEE 1320.1 section 5.3b).
-\idefz@boxes{A1}{{{1}{-35.4}{-21.67}{35.4}{21.67}{Definir Funci^^c3^^b3n}}{{2}{64.6}{-86.62}{135.4}{-43.38}{Seguir Proceso}}}
+\idefz@boxes{A1}{{{1}{-35.4}{-21.67}{35.4}{21.67}{Definir Funci^^c3^^b3n}}{{2}{64.6}{-86.67}{135.4}{-43.33}{Seguir el Proceso}}}
 Package tikz-idef0 Warning: Diagram 'A1': word 'Funci^^c3^^b3n' in the box name 'Definir Funci^^c3^^b3n'. The name of a box does not use it (rule R047, IEEE 1320.1 section 5.3a).
-Package tikz-idef0 Warning: Diagram 'A1': word 'Proceso' in the box name 'Seguir Proceso'. The name of a box does not use it (rule R047, IEEE 1320.1 section 5.3a).
+Package tikz-idef0 Warning: Diagram 'A1': word 'el' in the box name 'Seguir el Proceso'. Names and labels have no articles, prepositions or conjunctions, except in a term of art defined in the glossary (rule R045, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A1': word 'Proceso' in the box name 'Seguir el Proceso'. The name of a box does not use it (rule R047, IEEE 1320.1 section 5.3a).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{42.54pt}{70pt}{42.54pt}{2}{}
 ============================================================
 ============================================================
-TEST 5: The name of the model
+TEST 6: The name of the model
 ============================================================
 ---normal
 \idefz@boxes{BK/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}

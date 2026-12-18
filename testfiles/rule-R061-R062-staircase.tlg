@@ -223,7 +223,7 @@ l. ...}
 Use 'place=stair' or 'place=free'.
 \idefz@node{A6}{A6}{a}{A61}
 \idefz@boxes{A6}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
-Package tikz-idef0 Warning: Diagram 'A6': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A6': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A6' have changed. Rerun to get them right.
 \idefz@diagram{A6}{70pt}{40pt}{70pt}{40pt}{1}{}
 ============================================================

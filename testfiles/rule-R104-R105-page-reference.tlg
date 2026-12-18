@@ -5,17 +5,17 @@ TEST 1: References
 ============================================================
 idef0 trace: diagram A42: reference A42, context unknown, title ''
 \idefz@boxes{A42}{}
-Package tikz-idef0 Warning: Diagram 'A42': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A42': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A42: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A42}{}{}{}{}{0}{}
 idef0 trace: diagram A42: reference BK/A42, context unknown, title ''
 \idefz@boxes{BK/A42}{}
-Package tikz-idef0 Warning: Diagram 'BK/A42': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'BK/A42': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A42: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A42}{}{}{}{}{0}{}
 idef0 trace: diagram A42: reference BK/A42D2, context unknown, title ''
 \idefz@boxes{BK/A42D2}{}
-Package tikz-idef0 Warning: Diagram 'BK/A42D2': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'BK/A42D2': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A42: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A42D2}{}{}{}{}{0}{}
 idef0 trace: diagram A42: FEO, the rules of the syntax are not checked
@@ -37,7 +37,7 @@ Package tikz-idef0 Warning: Diagram 'BK/A-0': the context diagram has no 'title'
 idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A-0}{}{}{}{}{0}{}
 idef0 trace: diagram unnumbered 1: reference none, context unknown, title ''
-Package tikz-idef0 Warning: Diagram 'unnumbered 1': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'unnumbered 1': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram unnumbered 1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{unnumbered 1}{}{}{}{}{0}{}
 ============================================================
@@ -46,12 +46,12 @@ TEST 2: The model for the whole document
 ============================================================
 idef0 trace: diagram A3: reference QA/A3, context unknown, title ''
 \idefz@boxes{QA/A3}{}
-Package tikz-idef0 Warning: Diagram 'QA/A3': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'QA/A3': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A3: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{QA/A3}{}{}{}{}{0}{}
 idef0 trace: diagram A31: reference BK/A31, context unknown, title ''
 \idefz@boxes{BK/A31}{}
-Package tikz-idef0 Warning: Diagram 'BK/A31': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'BK/A31': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A31: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A31}{}{}{}{}{0}{}
 ============================================================
@@ -69,7 +69,7 @@ Package tikz-idef0 Warning: Diagram 'CD/A-0': the context diagram lacks 'model n
 Package tikz-idef0 Warning: Diagram 'CD/A-0': the context diagram has no 'title'. Give the noun form of the name of its box (rule R112, IEEE 1320.1 section 7.1).
 \idefz@diagram{CD/A-0}{}{}{}{}{0}{}
 \idefz@boxes{AB/A7}{}
-Package tikz-idef0 Warning: Diagram 'AB/A7': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'AB/A7': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 \idefz@diagram{AB/A7}{}{}{}{}{0}{}
 \idefz@boxes{AB/A7F1}{}
 \idefz@diagram{AB/A7F1}{}{}{}{}{0}{}
@@ -87,7 +87,7 @@ l. ...}
 Use 'diagram' or 'feo'. Text and glossary pages are planned for a later version.
 idef0 trace: diagram A1: reference A1, context unknown, title ''
 \idefz@boxes{A1}{}
-Package tikz-idef0 Warning: Diagram 'A1': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A1': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A1}{}{}{}{}{0}{}
 ! Package tikz-idef0 Error: Invalid page sequence number '0'.
@@ -97,7 +97,7 @@ l. ...}
 Give a positive integer. The key is ignored.
 idef0 trace: diagram A2: reference A2, context unknown, title ''
 \idefz@boxes{A2}{}
-Package tikz-idef0 Warning: Diagram 'A2': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A2': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A2: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A2}{}{}{}{}{0}{}
 ! Package tikz-idef0 Error: Invalid page sequence number 'two'.
@@ -107,7 +107,7 @@ l. ...}
 Give a positive integer. The key is ignored.
 idef0 trace: diagram A3: reference A3, context unknown, title ''
 \idefz@boxes{A3}{}
-Package tikz-idef0 Warning: Diagram 'A3': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A3': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A3: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A3}{}{}{}{}{0}{}
 ============================================================

@@ -38,10 +38,16 @@
 \TEST{An ignored key always has its message (R085)}{
   \BOTH{\KEY{validate=false}}
 }
-\TEST{A picture that is not a diagram}{
-  \BOTH{\begin{tikzpicture}
-    \node [idef0 box={number=1, call=A-0, detailed}] (a) {};
-    \draw [idef0 arrow] (4,0) -- (5,1);
-  \end{tikzpicture}}
+\newcommand\PLAIN{\node [idef0 box={number=1, call=A-0, detailed}] (a) {};
+  \draw [idef0 arrow] (4,0) -- (5,1);}
+\TEST{A picture that is not a diagram: warnings, also with a global strict}{
+  \BOTH{\begin{tikzpicture}\PLAIN\end{tikzpicture}}
+}
+\TEST{A picture that is not a diagram, strict itself}{
+  \setbox0\hbox{\begin{tikzpicture}[idef0={strict}]\PLAIN\end{tikzpicture}}
+  \setbox0\hbox{\begin{tikzpicture}\tikzset{idef0={strict}}\PLAIN
+    \end{tikzpicture}}
+  % It does not reach the next picture.
+  \setbox0\hbox{\begin{tikzpicture}\PLAIN\end{tikzpicture}}
 }
 \END

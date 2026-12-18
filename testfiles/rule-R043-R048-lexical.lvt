@@ -1,7 +1,7 @@
 % Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
 % LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
 %
-% Rules R043, R044, R047 and R048 (IEEE 1320.1 §5.3): optional checks of
+% Rules R043, R044, R045, R047 and R048 (IEEE 1320.1 §5.3): optional checks of
 % names and labels. Off by default, and warnings also with 'strict'.
 \documentclass{article}
 \input{regression-test}
@@ -19,6 +19,12 @@
 \START
 \TEST{Off by default}{ \BOTH{\DIAGRAM{}{\BAD}} }
 \TEST{Words and characters}{ \BOTH{\DIAGRAM{lexical checks}{\BAD}} }
+\TEST{Articles, prepositions and conjunctions, with or without capital}{
+  \BOTH{\DIAGRAM{lexical checks}{
+    \node [idef0 box] {Bake the Bread};
+    \node [idef0 box] {Cool And Pack Bread};
+    \node [idef0 box] {Send bread to small shops};}}
+}
 \TEST{Good names}{
   \BOTH{\DIAGRAM{lexical checks}{
     \node [idef0 box] (a) {Mix Well-defined\\Dough 2};
@@ -27,10 +33,11 @@
       (b.input 1);}}
 }
 \TEST{Lists in another language}{
-  \BOTH{\DIAGRAM{lexical checks, forbidden box words={función,proceso},
+  \BOTH{\DIAGRAM{lexical checks, forbidden words={el,y},
+      forbidden box words={función,proceso},
       forbidden labels={datos}}{
     \node [idef0 box] (a) {Definir Función};
-    \node [idef0 box] (b) {Seguir Proceso};
+    \node [idef0 box] (b) {Seguir el Proceso};
     \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Datos}]
       (b.input 1);}}
 }

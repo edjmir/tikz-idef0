@@ -724,7 +724,7 @@
 % \begin{idef0diagram}[number=A-0, model=BK, model name=Bakery Model,
 %     title=Bakery Operation, viewpoint=Owner of the bakery,
 %     purpose=To show how bread is made and sold.]
-%   \node [idef0 box] (run) {Run the Bakery};
+%   \node [idef0 box] (run) {Operate Bakery};
 %   \draw [idef0 arrow] (run.input 1) ++(-2,0)
 %     to [idef0 route={label=Flour}] (run.input 1);
 %   \draw [idef0 arrow] (run.output 1)
@@ -735,7 +735,7 @@
 % \begin{idef0diagram}[number=A-0, model=BK, model name=Bakery Model,
 %     title=Bakery Operation, viewpoint=Owner of the bakery,
 %     purpose=To show how bread is made and sold.]
-%   \node [idef0 box] (run) {Run the Bakery};
+%   \node [idef0 box] (run) {Operate Bakery};
 %   \draw [idef0 arrow] (run.input 1) ++(-2,0)
 %     to [idef0 route={label=Flour}] (run.input 1);
 %   \draw [idef0 arrow] (run.output 1)
@@ -768,7 +768,7 @@
 % \begin{verbatim}
 % \begin{idef0diagram}[number=A1, step y=0.75cm]
 %   \node [idef0 box={outputs=2, output 2 at=0.7}] (mix)
-%     {Mix Dough by Hand};
+%     {Mix Dough Manually};
 %   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
 %   \node [idef0 box] (proof) {Proof Loaves};
 %   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
@@ -780,7 +780,7 @@
 % \begin{center}
 % \begin{idef0diagram}[number=A1, step y=0.75cm]
 %   \node [idef0 box={outputs=2, output 2 at=0.7}] (mix)
-%     {Mix Dough by Hand};
+%     {Mix Dough Manually};
 %   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
 %   \node [idef0 box] (proof) {Proof Loaves};
 %   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
@@ -932,7 +932,7 @@
 % \begin{verbatim}
 % \begin{idef0sheet}[number=A3, model=MN, size={\linewidth}{9cm},
 %     new page=false, author=EJ, project=M1, status=working,
-%     notes used={1}, c number=EJ9, title=Cool and Pack]
+%     notes used={1}, c number=EJ9, title=Finish Loaves]
 %   \node [idef0 box] (cool) {Cool Loaves};
 %   \node [idef0 box] (pack) {Pack Bread};
 %   \draw [idef0 arrow] (cool.output 1) to [idef0 route] (pack.input 1);
@@ -940,7 +940,7 @@
 % \end{verbatim}
 % \begin{idef0sheet}[number=A3, model=MN, size={\linewidth}{9cm},
 %     new page=false, author=EJ, project=M1, status=working,
-%     notes used={1}, c number=EJ9, title=Cool and Pack]
+%     notes used={1}, c number=EJ9, title=Finish Loaves]
 %   \node [idef0 box] (cool) {Cool Loaves};
 %   \node [idef0 box] (pack) {Pack Bread};
 %   \draw [idef0 arrow] (cool.output 1) to [idef0 route] (pack.input 1);
@@ -970,6 +970,12 @@
 %   \tikzset{idef0={strict}}
 %   \begin{idef0diagram}[number=A3, strict=false]
 % \end{verbatim}
+% The option and the global key act on \texttt{idef0diagram} and
+% \texttt{idef0sheet}. An ordinary \texttt{tikzpicture} is strict only if the
+% key is given in the picture itself, in its options or inside it:
+% \begin{verbatim}
+%   \begin{tikzpicture}[idef0={strict}]
+% \end{verbatim}
 %
 % The keys of the checks, global or for one diagram:
 % \begin{description}
@@ -984,6 +990,12 @@
 %     FIPS~183.
 %   \item[\texttt{lexical checks}] Checks the words of names and labels
 %     (\texttt{false}).
+%   \item[\texttt{forbidden words=}\marg{list}] Words that no name or label
+%     uses. The default is a list of common articles, prepositions and
+%     conjunctions of English: \texttt{a}, \texttt{an}, \texttt{the},
+%     \texttt{and}, \texttt{or}, \texttt{nor}, \texttt{but}, \texttt{at},
+%     \texttt{by}, \texttt{for}, \texttt{from}, \texttt{in}, \texttt{of},
+%     \texttt{on}, \texttt{to}, \texttt{with}.
 %   \item[\texttt{forbidden box words=}\marg{list}] Words that the name of
 %     a box does not use (\texttt{function, activity, process}).
 %   \item[\texttt{forbidden labels=}\marg{list}] Words that are not a label
@@ -1022,14 +1034,15 @@
 % \end{verbatim}
 % gives the warning
 % \begin{verbatim}
-% Package tikz-idef0 Warning: Diagram 'MN/A5': 1 box(es). A diagram
+% Package tikz-idef0 Warning: Diagram 'MN/A5': 1 box. A diagram
 % other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1
 % section 9.1).
 % \end{verbatim}
 %
 % \emph{Names and labels.} \texttt{lexical checks} looks at the name of the
 % model, the names of the boxes and the labels of the routes: their
-% characters (rule R043), a capital in every word (rule R044), the words
+% characters (rule R043), a capital in every word (rule R044), articles,
+% prepositions and conjunctions (rule R045), the words
 % that the name of a box does not use (rule R047) and labels that say
 % nothing (rule R048). Letters with accents are accepted. These checks
 % depend on the language and do not know proper names, so they are off by
@@ -1037,6 +1050,8 @@
 % Spanish:
 % \begin{verbatim}
 % \tikzset{idef0={lexical checks,
+%   forbidden words={el, la, los, las, un, una, y, o, a, al, con, de, del,
+%     en, para, por, sin},
 %   forbidden box words={función, actividad, proceso},
 %   forbidden labels={entrada, control, salida, mecanismo, llamada,
 %     objeto, datos}}}
@@ -1106,6 +1121,12 @@
 %
 % \subsection{Messages}
 %
+% A number with its noun, in the singular or the plural.
+%    \begin{macrocode}
+\cs_new:Npn \@@_plural:nnn #1#2#3
+  { #1 ~ \int_compare:nNnTF {#1} = { 1 } {#2} {#3} }
+%    \end{macrocode}
+%
 %    \begin{macrocode}
 \msg_new:nnnn { tikz-idef0 } { too-many-arrows }
   { A~box~can~have~at~most~9~#1~arrows;~'#2'~were~requested. }
@@ -1133,7 +1154,10 @@
     Give~it~one~with~'number=<digit>'.
   }
 \msg_new:nnnn { tikz-idef0 } { anchor-not-available }
-  { This~box~has~#3~#1~arrow(s):~anchor~'#1~#2'~does~not~exist. }
+  {
+    This~box~has~\@@_plural:nnn {#3} { #1~arrow } { #1~arrows } :~
+    anchor~'#1~#2'~does~not~exist.
+  }
   {
     Set~the~number~of~#1~arrows~with~'#1s=<n>'~in~the~options~of~the~
     box.~The~center~of~the~box~is~used~instead.
@@ -1167,7 +1191,9 @@
 \msg_new:nnn { tikz-idef0 } { junction-segments }
   {
     \@@_where: 
-    Junction~'#1'~joins~#2~segment(s).~A~branch~or~a~join~has~at~least~
+    Junction~'#1'~joins~
+    \@@_plural:nnn {#2} { segment } { segments } .~
+    A~branch~or~a~join~has~at~least~
     three:~the~trunk~and~two~branches~(rule~R027,~IEEE~1320.1~
     section~5.2).~Only~arrows~drawn~with~'idef0~route'~are~counted.
   }
@@ -1222,7 +1248,10 @@
   { Unknown~value~'#1'~for~'crossings'. }
   { Use~'crossings=gap'~or~'crossings=none'. }
 \msg_new:nnnn { tikz-idef0 } { at-no-arrow }
-  { The~box~has~no~anchor~'#1~#2':~it~has~#3~#1~arrow(s). }
+  {
+    The~box~has~no~anchor~'#1~#2':~it~has~
+    \@@_plural:nnn {#3} { #1~arrow } { #1~arrows } .
+  }
   { The~key~'#1~#2~at'~is~ignored. }
 \msg_new:nnnn { tikz-idef0 } { at-value }
   { Invalid~position~'#3'~for~anchor~'#1~#2'. }
@@ -1285,7 +1314,8 @@
 \msg_new:nnn { tikz-idef0 } { context-boundary }
   {
     The~boundary~arrows~of~the~context~diagram~'#1'~have~no~ICOM~codes~
-    and~no~tunnels~(rule~R085,~IEEE~1320.1~section~7.2):~the~key~'#2'~is~ignored.
+    and~no~tunnels~(rule~R085,~IEEE~1320.1~section~7.2):~
+    the~key~'#2'~is~ignored.
   }
 \msg_new:nnnn { tikz-idef0 } { page-type-value }
   { Unknown~page~type~'#1'. }
@@ -1419,12 +1449,13 @@
   }
 \msg_new:nnn { tikz-idef0 } { box-count }
   {
-    \@@_where: #1~box(es).~A~diagram~other~than~A-0~has~from~2~to~9~
-    boxes~(rule~R060,~IEEE~1320.1~section~9.1).
+    \@@_where: \@@_plural:nnn {#1} { box } { boxes } .~
+    A~diagram~other~than~A-0~has~from~2~to~9~boxes~(rule~R060,~IEEE~1320.1~section~9.1).
   }
 \msg_new:nnn { tikz-idef0 } { box-count-fips }
   {
-    \@@_where: #1~box(es).~With~'box~count=fips',~a~diagram~other~than~
+    \@@_where: \@@_plural:nnn {#1} { box } { boxes } .~
+    With~'box~count=fips',~a~diagram~other~than~
     A-0~has~from~3~to~6~boxes~(rule~R060,~FIPS~183~section~3.3.2.6).
   }
 \msg_new:nnn { tikz-idef0 } { box-number-context }
@@ -1464,7 +1495,8 @@
 \msg_new:nnn { tikz-idef0 } { box-name-twice }
   {
     \@@_where: #1~has~the~same~name~as~#2.~Different~boxes~have~
-    different~names~(rule~R046,~IEEE~1320.1~section~5.3).
+    different~names~(rule~R046,~IEEE~1320.1~section~5.3).~If~they~are~
+    boxes~of~different~models,~give~each~model~its~'model'.
   }
 \msg_new:nnn { tikz-idef0 } { context-no-box }
   {
@@ -1493,6 +1525,12 @@
     \@@_where: character~'#2'~in~the~#1.~Names~and~labels~have~only~
     letters,~digits,~spaces~and~hyphens,~except~in~proper~names~(rule~
     R043,~IEEE~1320.1~section~5.3).
+  }
+\msg_new:nnn { tikz-idef0 } { lexical-word }
+  {
+    \@@_where: word~'#2'~in~the~#1.~Names~and~labels~have~no~articles,~
+    prepositions~or~conjunctions,~except~in~a~term~of~art~defined~in~
+    the~glossary~(rule~R045,~IEEE~1320.1~section~5.3).
   }
 \msg_new:nnn { tikz-idef0 } { lexical-case }
   {
@@ -1528,6 +1566,10 @@
 %   because of the rule. |#2| is a list of the identifiers of the rules,
 %   |#3| the message and |#4| to |#7| its arguments.
 %
+%   A picture that is not a diagram is strict only if the key is given in
+%   the picture itself: \cs{l_@@_strict_here_bool} is set with the key
+%   and reset at the beginning of every picture.
+%
 %   Nothing is reported in a FEO (rule R006), in a diagram with
 %   \texttt{validate=false}, or for a rule in \texttt{ignore rules},
 %   except for |K|: an ignored key always has its message.
@@ -1535,6 +1577,14 @@
 \bool_new:N \l_@@_validate_bool
 \bool_set_true:N \l_@@_validate_bool
 \clist_new:N \l_@@_ignore_rules_clist
+\bool_new:N \l_@@_strict_here_bool
+\prg_new_conditional:Npnn \@@_if_strict: { p }
+  {
+    \bool_if:NTF \l_@@_in_diagram_bool
+      { \bool_if:NTF \l_@@_strict_bool }
+      { \bool_if:NTF \l_@@_strict_here_bool }
+      { \prg_return_true: } { \prg_return_false: }
+  }
 \bool_new:N \l_@@_report_bool
 \cs_new_protected:Npn \@@_report:nnnnnnn #1#2#3#4#5#6#7
   {
@@ -1551,7 +1601,7 @@
     \bool_if:NT \l_@@_report_bool
       {
         \bool_lazy_and:nnTF
-          { \l_@@_strict_bool }
+          { \@@_if_strict_p: }
           { ! \str_if_eq_p:nn {#1} { E } }
           {
             \msg_error:nnnnnn { tikz-idef0 }
@@ -4851,14 +4901,23 @@
 %   The characters (rule R043): any ASCII character other than a letter, a
 %   digit, a space or a hyphen gives a warning. The standard only names
 %   the letters of English; letters with accents and other alphabets are
-%   accepted here (a design choice, not normative). A capital in every
-%   word (rule R044): only a lower case ASCII letter is detected. The words that a box
-%   does not use (rule R047) and those that are not a label by themselves
-%   (rule R048) are lists that the user can replace.
+%   accepted here (a design choice, not normative). No articles,
+%   prepositions or conjunctions (rule R045): the standard only gives
+%   examples, so the list of words is a design choice. The standard also
+%   rules out abbreviations, which are not detected. A capital in every
+%   other word (rule R044): only a lower case ASCII letter is detected.
+%   The words that a box does not use (rule R047) and those that are not a label by themselves
+%   (rule R048) are also lists that the user can replace.
 %    \begin{macrocode}
 \bool_new:N \l_@@_lexical_bool
 \clist_new:N \l_@@_box_words_clist
 \clist_set:Nn \l_@@_box_words_clist { function , activity , process }
+\clist_new:N \l_@@_words_clist
+\clist_set:Nn \l_@@_words_clist
+  {
+    a , an , the , and , or , nor , but , at , by , for , from , in , of ,
+    on , to , with
+  }
 \clist_new:N \l_@@_label_words_clist
 \clist_set:Nn \l_@@_label_words_clist
   { input , control , output , mechanism , call , object , data }
@@ -4931,13 +4990,25 @@
           { #1~'\l_@@_lx_str' }
           { \seq_item:Nn \l_tmpa_seq { 1 } } { } { }
       }
+    \@@_lexical_words:N \l_@@_words_clist
+    \bool_set_false:N \l_@@_lx_bool
     \seq_map_inline:Nn \l_@@_lx_seq
       {
-        \regex_match:nnT { \A [a-z] } {##1}
+        \@@_lexical_if_word:nTF {##1}
           {
-            \@@_report:nnneeee { E } { R044 } { lexical-case }
+            \@@_report:nnneeee { E } { R045 } { lexical-word }
               { #1~'\l_@@_lx_str' } {##1} { } { }
-            \seq_map_break:
+          }
+          {
+            \bool_if:NF \l_@@_lx_bool
+              {
+                \regex_match:nnT { \A [a-z] } {##1}
+                  {
+                    \bool_set_true:N \l_@@_lx_bool
+                    \@@_report:nnneeee { E } { R044 } { lexical-case }
+                      { #1~'\l_@@_lx_str' } {##1} { } { }
+                  }
+              }
           }
       }
   }
@@ -4958,7 +5029,8 @@
           { \str_lowercase:f { \l_@@_lx_word_str } }
       }
   }
-\prg_new_protected_conditional:Npnn \@@_lexical_if_word:n #1 { T , F }
+\prg_new_protected_conditional:Npnn \@@_lexical_if_word:n #1
+  { T , F , TF }
   {
     \bool_set_false:N \l_tmpa_bool
     \seq_map_inline:Nn \l_@@_lx_words_seq
@@ -8620,7 +8692,10 @@
           }
       } ,
     /idef0/strict/.code =
-      { \@@_set_bool:nNn { strict } \l_@@_strict_bool {#1} } ,
+      {
+        \@@_set_bool:nNn { strict } \l_@@_strict_bool {#1}
+        \bool_set_eq:NN \l_@@_strict_here_bool \l_@@_strict_bool
+      } ,
     /idef0/strict/.default = true ,
     /idef0/validate/.code =
       { \@@_set_bool:nNn { validate } \l_@@_validate_bool {#1} } ,
@@ -8643,6 +8718,8 @@
           \l_@@_lexical_bool {#1}
       } ,
     /idef0/lexical~checks/.default = true ,
+    /idef0/forbidden~words/.code =
+      { \clist_set:Nn \l_@@_words_clist {#1} } ,
     /idef0/forbidden~box~words/.code =
       { \clist_set:Nn \l_@@_box_words_clist {#1} } ,
     /idef0/forbidden~labels/.code =
@@ -8771,7 +8848,7 @@
 \clist_map_inline:nn
   {
     strict , validate , ignore~rules , box~count , lexical~checks ,
-    forbidden~box~words , forbidden~labels
+    forbidden~words , forbidden~box~words , forbidden~labels
   }
   {
     \pgfkeys
@@ -8940,7 +9017,10 @@
       } ,
     idef0~join/.default = { east } ,
     every~picture/.append~style =
-      { execute~at~end~picture = { \@@_end_picture: } } ,
+      {
+        /utils/exec = { \bool_set_false:N \l_@@_strict_here_bool } ,
+        execute~at~end~picture = { \@@_end_picture: }
+      } ,
     idef0~label/.style =
       { align = center , inner~sep = 0pt , outer~sep = 0pt } ,
     idef0~call~reference/.style =

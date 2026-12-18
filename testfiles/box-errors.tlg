@@ -46,7 +46,7 @@ Package tikz-idef0 Warning: An IDEF0 box has no number (rule R014). Give it one 
 ============================================================
 TEST 5: Anchor that does not exist
 ============================================================
-! Package tikz-idef0 Error: This box has 2 input arrow(s): anchor 'input 3' does not exist.
+! Package tikz-idef0 Error: This box has 2 input arrows: anchor 'input 3' does not exist.
 For immediate help type H <return>.
  ...                                              
 l. ...}

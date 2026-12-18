@@ -26,7 +26,7 @@ whose name needs three lines.
 \begin{center}
 \begin{idef0diagram}[number=A0]
   \node [idef0 box={inputs=2, outputs=2}] (mix) {Mix Dough};
-  \node [idef0 box={controls=2}] (bake) {Bake Loaves in the Stone Oven};
+  \node [idef0 box={controls=2}] (bake) {Bake Traditional Sourdough Loaves};
   \node [idef0 box] (cool) {Cool Loaves};
   \node [idef0 box] (pack) {Pack Bread};
   \draw [idef0 arrow] (mix.input 1) ++(-1.5,0) to [idef0 route] (mix.input 1);
@@ -52,7 +52,7 @@ the side of box~2). The arrow from box~1 to box~3 has a single bend; with
 \verb|control 2 at=0.8| moves a control towards the right corner.
 \begin{center}
 \begin{idef0diagram}[number=A1, step y=0.75cm]
-  \node [idef0 box={outputs=2, output 2 at=0.7}] (mix) {Mix Dough by Hand};
+  \node [idef0 box={outputs=2, output 2 at=0.7}] (mix) {Mix Dough Manually};
   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
   \node [idef0 box={controls=2, control 2 at=0.8}] (proof) {Proof Loaves};
   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
@@ -88,12 +88,12 @@ Left: \verb|box size=natural|, each box with its own size. Right: one
 box with a fixed size, \verb|size={9em}{6em}|; the others are uniform.
 \begin{center}
 \begin{idef0diagram}[number=A3, box size=natural, ignore rules={R046}]
-  \node [idef0 box] (a) {Weigh};
-  \node [idef0 box] (b) {Bake Loaves in the Stone Oven};
+  \node [idef0 box] (a) {Weigh Flour};
+  \node [idef0 box] (b) {Bake Traditional Sourdough Loaves};
 \end{idef0diagram}\qquad
 \begin{idef0diagram}[number=A4, ignore rules={R046}]
-  \node [idef0 box={size={9em}{6em}}] (a) {Weigh};
-  \node [idef0 box] (b) {Bake Loaves in the Stone Oven};
+  \node [idef0 box={size={9em}{6em}}] (a) {Weigh Flour};
+  \node [idef0 box] (b) {Bake Traditional Sourdough Loaves};
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}
@@ -110,7 +110,7 @@ codes (rule R085). Title of this diagram, as the sheet will show it:
     purpose=To show how the bakery turns flour into bread and sells it
       every morning.]
   \node [idef0 box={inputs=2, controls=2, size={12em}{5em}}] (run)
-    {Run the Bakery};
+    {Operate Bakery};
   \draw [idef0 arrow] (run.input 1) ++(-2.5,0)
     to [idef0 route={label=Flour}] (run.input 1);
   \draw [idef0 arrow] (run.input 2) ++(-2.5,0)
@@ -156,7 +156,7 @@ Title of this diagram: \emph{Contexto de Operación de la panadería}.
     purpose=Mostrar cómo se hace y se vende el pan.]
     [idef0={context prefix=Contexto de, labels/model=Modelo:,
       labels/viewpoint=Punto de vista:, labels/purpose=Propósito:}]
-  \node [idef0 box] (run) {Operar la panadería};
+  \node [idef0 box] (run) {Operar Panadería};
   \draw [idef0 arrow] (run.input 1) ++(-2.5,0)
     to [idef0 route={label=Harina}] (run.input 1);
   \draw [idef0 arrow] (run.output 1)
@@ -197,7 +197,7 @@ its own page (rule R002) and in the \texttt{landscape} environment of
     purpose=To show how the bakery turns flour into bread.,
     date=2026-12-17, rev=2026-12-18, status=draft, notes used={2,5},
     reader=AB, reader date=2026-12-19, c number=EJ1, kit page=1a]
-  \node [idef0 box={inputs=2, size={12em}{5em}}] (run) {Run the Bakery};
+  \node [idef0 box={inputs=2, size={12em}{5em}}] (run) {Operate Bakery};
   \draw [idef0 arrow] (run.input 1) ++(-3,0)
     to [idef0 route={label=Flour}] (run.input 1);
   \draw [idef0 arrow] (run.input 2) ++(-3,0)
@@ -214,7 +214,7 @@ its own page (rule R002) and in the \texttt{landscape} environment of
   \node [idef0 box={inputs=2}] (dough) {Mix Dough};
   \node [idef0 box] (rise) {Proof Loaves};
   \node [idef0 box] (oven) {Bake Loaves};
-  \node [idef0 box] (pack) {Cool and Pack};
+  \node [idef0 box] (pack) {Finish Loaves};
   \draw [idef0 arrow] (dough.input 1) ++(-2,0)
     to [idef0 route={label=Flour, icom=I1}] (dough.input 1);
   \draw [idef0 arrow] (dough.input 2) ++(-2,0)
@@ -268,7 +268,7 @@ its own page (rule R002) and in the \texttt{landscape} environment of
     used at=QA/A3, c number={pg.\ 6}]
   \node [idef0 box] (shape) {Shape Loaves};
   \node [idef0 box] (tray) {Fill Trays};
-  \node [idef0 box] (wait) {Let Rise};
+  \node [idef0 box] (wait) {Proof Dough};
   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (tray.input 1);
   \draw [idef0 arrow] (tray.output 1) to [idef0 route] (wait.input 1);
 \end{idef0sheet}
@@ -286,9 +286,9 @@ its own page (rule R002) and in the \texttt{landscape} environment of
       labels/context=Contexto:, labels/top=ARRIBA, labels/none=NINGUNO,
       labels/node=Nodo:, labels/title=Título:, labels/number=Número:,
       labels/kit page=Página:]
-  \node [idef0 box] (buy) {Comprar harina};
-  \node [idef0 box] (bake) {Hornear pan};
-  \node [idef0 box] (sell) {Vender pan};
+  \node [idef0 box] (buy) {Comprar Harina};
+  \node [idef0 box] (bake) {Hornear Pan};
+  \node [idef0 box] (sell) {Vender Pan};
   \draw [idef0 arrow] (buy.output 1) to [idef0 route] (bake.input 1);
   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (sell.input 1);
 \end{idef0sheet}

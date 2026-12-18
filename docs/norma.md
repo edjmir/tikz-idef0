@@ -105,7 +105,7 @@ registra y queda fuera de todas las comprobaciones (R030–R039 y siguientes). E
 | R042 | Etiqueta ICOM: en una flecha de frontera, la etiqueta va pegada a la punta (output) o a la cola (input, control, mechanism) y nunca lleva squiggle. | IEEE §5.2, §2.1.59 | O | D |
 | R043 | Los identificadores (nombre del modelo, nombres de caja, etiquetas) solo usan letras, dígitos, espacio y guion; se admiten otros caracteres solo en nombres propios. | IEEE §5.3 | O | Vo |
 | R044 | En *title case* y con espacios simples: así se escriben nombres, etiquetas y demás identificadores. | IEEE §5.3 | O | Vo |
-| R045 | Los identificadores nunca llevan abreviaturas. Tampoco llevan preposiciones, conjunciones ni artículos, salvo que formen parte de un término propio del área definido en el glosario. | IEEE §5.3 | O | M |
+| R045 | Los identificadores nunca llevan abreviaturas. Tampoco llevan preposiciones, conjunciones ni artículos, salvo que formen parte de un término propio del área definido en el glosario. | IEEE §5.3 | O | Vo |
 | R046 | Dos cajas distintas, o dos flechas distintas, no pueden tener el mismo identificador. | IEEE §5.3 | O | V |
 | R047 | El nombre de una caja no incluye las palabras *function*, *activity* ni *process*. | IEEE §5.3a | O | Vo |
 | R048 | Una etiqueta no puede ser solo *input*, *control*, *output*, *mechanism*, *call*, *object* o *data*. | IEEE §5.3b | O | Vo |

@@ -4,7 +4,7 @@ Don't change this file in any respect.
 TEST 1: An error for a mandatory rule
 ============================================================
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
-! Package tikz-idef0 Error: Diagram 'A1': 1 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+! Package tikz-idef0 Error: Diagram 'A1': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 Type <return> to continue.
  ...                                              
 l. ...}
@@ -13,4 +13,20 @@ Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 2: Only a warning in a picture that is not a diagram
+============================================================
+Package tikz-idef0 Warning: An idef0 arrow has a diagonal segment from (0, 0) to (28.45, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+============================================================
+============================================================
+TEST 3: An error if the picture itself is strict
+============================================================
+! Package tikz-idef0 Error: An idef0 arrow has a diagonal segment from (0, 0) to (28.45, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
 ============================================================

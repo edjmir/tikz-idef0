@@ -12,4 +12,12 @@
     \node [idef0 box] {};
   \end{idef0diagram}}
 }
+\TEST{Only a warning in a picture that is not a diagram}{
+  \PICTURE{\draw [idef0 arrow] (0,0) -- (1,1);}
+}
+\TEST{An error if the picture itself is strict}{
+  \setbox0\hbox{\begin{tikzpicture}[idef0={strict}]
+    \draw [idef0 arrow] (0,0) -- (1,1);
+  \end{tikzpicture}}
+}
 \END

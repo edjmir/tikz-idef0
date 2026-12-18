@@ -77,7 +77,7 @@ idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircas
 \idefz@diagram{A-0}{}{}{}{}{0}{}
 idef0 trace: diagram A0: reference A0, context unknown, title 'Run Bakery'
 \idefz@boxes{A0}{}
-Package tikz-idef0 Warning: Diagram 'A0': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A0': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A0}{}{}{}{}{0}{}
 ============================================================
@@ -86,22 +86,22 @@ TEST 4: Model abbreviations
 ============================================================
 Package tikz-idef0 Warning: Diagram 'B/A1': The model abbreviation 'B' should be 2 or 3 capital letters or digits (rule R111).
 \idefz@boxes{B/A1}{}
-Package tikz-idef0 Warning: Diagram 'B/A1': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'B/A1': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 \idefz@diagram{B/A1}{}{}{}{}{0}{}
 Package tikz-idef0 Warning: Diagram 'bk/A2': The model abbreviation 'bk' should be 2 or 3 capital letters or digits (rule R111).
 \idefz@boxes{bk/A2}{}
-Package tikz-idef0 Warning: Diagram 'bk/A2': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'bk/A2': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 \idefz@diagram{bk/A2}{}{}{}{}{0}{}
 Package tikz-idef0 Warning: Diagram 'BAKE/A3': The model abbreviation 'BAKE' should be 2 or 3 capital letters or digits (rule R111).
 \idefz@boxes{BAKE/A3}{}
-Package tikz-idef0 Warning: Diagram 'BAKE/A3': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'BAKE/A3': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 \idefz@diagram{BAKE/A3}{}{}{}{}{0}{}
 Package tikz-idef0 Warning: Diagram 'B-K/A4': The model abbreviation 'B-K' should be 2 or 3 capital letters or digits (rule R111).
 \idefz@boxes{B-K/A4}{}
-Package tikz-idef0 Warning: Diagram 'B-K/A4': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'B-K/A4': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 \idefz@diagram{B-K/A4}{}{}{}{}{0}{}
 \idefz@boxes{Q2A/A5}{}
-Package tikz-idef0 Warning: Diagram 'Q2A/A5': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'Q2A/A5': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 \idefz@diagram{Q2A/A5}{}{}{}{}{0}{}
 ============================================================
 ============================================================

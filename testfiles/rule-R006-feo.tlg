@@ -43,7 +43,7 @@ idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A1: reference BK/A1, context A0, title 'Mix Dough'
 \idefz@boxes{BK/A1}{}
-Package tikz-idef0 Warning: Diagram 'BK/A1': 0 box(es). A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'BK/A1': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A1}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'BK/A1', title 'Mix Dough', c-number '', status working, notes used none
