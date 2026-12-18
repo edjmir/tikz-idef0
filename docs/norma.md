@@ -56,7 +56,7 @@ figuras copiadas. Para el texto exacto hay que consultar la norma citada.
 | R011 | La caja se dibuja con línea continua. | FIPS §3.2.1.3 | O | D |
 | R012 | El nombre de la caja queda entero dentro de ella; la caja es lo bastante grande para contenerlo. | IEEE §5.1; FIPS §3.2.1.3 | O | D |
 | R013 | El nombre de la caja empieza con un verbo en voz activa y dice lo que la función logra. | IEEE §5.1, §5.3a, §6.1a | O | M |
-| R014 | El número de caja va dentro de la caja, en la esquina inferior derecha. | IEEE §5.1, §2.1.20 | O | D |
+| R014 | El número de caja va dentro de la caja, en la esquina inferior derecha. | IEEE §5.1, §2.1.20 | O | D + V |
 | R015 | El número de caja es un solo dígito (0–9); el 0 se reserva para la caja de la función A0 en los diagramas A-0 y A-1. | IEEE §2.1.20, §10.1 | O | V |
 | R016 | Si la caja está descompuesta, su número se enmarca con una esquina cerrada (referencia de detalle de la caja). | IEEE §5.1, §2.1.17 | O | D |
 | R017 | Una caja hoja (no descompuesta) no lleva esa esquina. | IEEE §7.8, §2.1.69 | O | D |
@@ -67,14 +67,14 @@ figuras copiadas. Para el texto exacto hay que consultar la norma citada.
 
 | ID | Regla | Fuente | Clase | Paquete |
 |---|---|---|---|---|
-| R020 | Las flechas se componen de tramos horizontales y verticales; nunca diagonales. | IEEE §5.2; FIPS §3.2.1.3, §3.3.3 regla 7 | O | D |
-| R021 | Cada cambio de dirección se dibuja con un arco de 90°. | IEEE §5.2; FIPS §3.2.1.3 | O | D |
+| R020 | Las flechas se componen de tramos horizontales y verticales; nunca diagonales. | IEEE §5.2; FIPS §3.2.1.3, §3.3.3 regla 7 | O | D + V |
+| R021 | Cada cambio de dirección se dibuja con un arco de 90°. | IEEE §5.2; FIPS §3.2.1.3 | O | D + V |
 | R022 | Las flechas se dibujan con línea continua. | FIPS §3.2.1.3 | O | D |
 | R023 | El extremo de la flecha toca el borde de la caja sin entrar en ella. | FIPS §3.2.1.3 | O | D |
 | R024 | Las flechas se unen a los lados de la caja, nunca a las esquinas. | FIPS §3.2.1.3 | O | D |
 | R025 | Flechas y cajas nunca comparten espacio: si una flecha pasa junto a una caja a la que no se une, la esquiva. | IEEE §9.1 | O | M |
 | R026 | Las ramificaciones, las uniones y los codos también llevan esquinas curvas. | FIPS §B.2.4.3 | E | D |
-| R027 | Una flecha puede ramificarse (branch/fork) o unirse (join); en el punto de unión confluyen tres o más tramos. | IEEE §5.2, §6.2 | O | D |
+| R027 | Una flecha puede ramificarse (branch/fork) o unirse (join); en el punto de unión confluyen tres o más tramos. | IEEE §5.2, §6.2 | O | D + V |
 | R028 | Toda flecha termina en una punta de flecha en su extremo de destino. | IEEE §5.2, §2.1.8 | O | D |
 
 ## 4. Flechas: unión a la caja (ICOM)
@@ -89,7 +89,7 @@ figuras copiadas. Para el texto exacto hay que consultar la norma citada.
 | R035 | Justo encima de la punta de la flecha de llamada, a su derecha, se ponen sus referencias (una o varias; son referencias de página), sin squiggle. Varias forman una columna alineada a la izquierda, cuya última línea queda donde iría una sola. | IEEE §5.2, §5.5 | O | D |
 | R036 | Una referencia de llamada no puede apuntar a un diagrama de contexto; debe apuntar a un diagrama de descomposición. | IEEE §5.5 | O | V |
 | R037 | Si una caja puede llamar a varios diagramas, o si las flechas no coinciden con las del diagrama llamado, una nota de modelo lo explica. | IEEE §5.5 | O | M |
-| R038 | Las posiciones se cuentan de izquierda a derecha para controles y mechanisms, y de arriba abajo para inputs y outputs. | IEEE §9.3.2, §9.4.2 | O | D |
+| R038 | Las posiciones se cuentan de izquierda a derecha para controles y mechanisms, y de arriba abajo para inputs y outputs. | IEEE §9.3.2, §9.4.2 | O | D + V |
 | R039 | Cuando un mismo objeto es control e input de una caja y ambos papeles salen de la misma raíz, basta con dibujarlo como control; algún diagrama descendiente debe separar después los dos papeles. | IEEE §6.6; FIPS §B.2.4.1 | R | M |
 
 **Nota sobre la validación.** El paquete solo puede comprobar lo que se dibuja con sus propios
@@ -177,7 +177,7 @@ registra y queda fuera de todas las comprobaciones (R030–R039 y siguientes). E
 |---|---|---|---|---|
 | R110 | El A-0 tiene una sola caja, numerada 0, que representa la función A0. | IEEE §7.2, §10.1a; FIPS §3.3.3 reglas 2–3 | O | V |
 | R111 | El A-0 muestra el nombre del modelo con su abreviatura (2 o 3 caracteres alfanuméricos en mayúsculas), el punto de vista y el propósito. Estos textos no se marcan como notas de modelo. | IEEE §7.2–§7.5 | O | D + V |
-| R112 | Un diagrama sin caja padre (A-0 o el contexto más alto) se titula "Context of …" seguido de la forma sustantiva del nombre de su caja principal. | IEEE §7.1 | O | D |
+| R112 | Un diagrama sin caja padre (A-0 o el contexto más alto) se titula "Context of …" seguido de la forma sustantiva del nombre de su caja principal. | IEEE §7.1 | O | D + V |
 | R113 | El contexto padre del A-0 es TOP y el del contexto opcional más alto es NONE. | IEEE §7.2, §7.6; FIPS §C.4.1.5 | O | D |
 | R114 | El A-1 contiene la caja 0 con exactamente las mismas flechas que la caja 0 del A-0, ni más ni menos. | IEEE §7.6 | O | V× (v1.1) |
 | R115 | En los contextos opcionales, la caja del ancestro de A0 lleva el número negativo predefinido de la Tabla 1, está descompuesta y lleva referencia de detalle. | IEEE §7.6, §10.1c, Tabla 1 | O | V (v1.1) |
