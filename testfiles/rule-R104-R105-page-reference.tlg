@@ -4,22 +4,30 @@ Don't change this file in any respect.
 TEST 1: References
 ============================================================
 idef0 trace: diagram A42: reference A42, context unknown, title ''
+\idefz@boxes{A42}{}
 idef0 trace: diagram A42: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A42}{}{}{}{}{0}{}
 idef0 trace: diagram A42: reference BK/A42, context unknown, title ''
+\idefz@boxes{BK/A42}{}
 idef0 trace: diagram A42: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A42}{}{}{}{}{0}{}
 idef0 trace: diagram A42: reference BK/A42D2, context unknown, title ''
+\idefz@boxes{BK/A42D2}{}
 idef0 trace: diagram A42: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A42D2}{}{}{}{}{0}{}
+idef0 trace: diagram A42: FEO, the rules of the syntax are not checked
 idef0 trace: diagram A42: reference BK/A42F1, context unknown, title ''
+\idefz@boxes{BK/A42F1}{}
 idef0 trace: diagram A42: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A42F1}{}{}{}{}{0}{}
+idef0 trace: diagram A0: FEO, the rules of the syntax are not checked
 idef0 trace: diagram A0: reference BK/A0F3, context unknown, title ''
+\idefz@boxes{BK/A0F3}{}
 idef0 trace: diagram A0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A0F3}{}{}{}{}{0}{}
 idef0 trace: diagram A-0: reference BK/A-0, context TOP, title ''
 idef0 trace: model text: Model: BK
+\idefz@boxes{BK/A-0}{}
 idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A-0}{}{}{}{}{0}{}
 idef0 trace: diagram unnumbered 1: reference none, context unknown, title ''
@@ -30,20 +38,27 @@ idef0 trace: diagram unnumbered 1: uniform size  x , staircase box  x , 0 on the
 TEST 2: The model for the whole document
 ============================================================
 idef0 trace: diagram A3: reference QA/A3, context unknown, title ''
+\idefz@boxes{QA/A3}{}
 idef0 trace: diagram A3: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{QA/A3}{}{}{}{}{0}{}
 idef0 trace: diagram A31: reference BK/A31, context unknown, title ''
+\idefz@boxes{BK/A31}{}
 idef0 trace: diagram A31: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A31}{}{}{}{}{0}{}
 ============================================================
 ============================================================
 TEST 3: The page reference identifies the diagram in the .aux file
 ============================================================
+\idefz@boxes{AB/A-0}{}
 \idefz@diagram{AB/A-0}{}{}{}{}{0}{}
+\idefz@boxes{CD/A-0}{}
 \idefz@diagram{CD/A-0}{}{}{}{}{0}{}
+\idefz@boxes{AB/A7}{}
 \idefz@diagram{AB/A7}{}{}{}{}{0}{}
+\idefz@boxes{AB/A7F1}{}
 \idefz@diagram{AB/A7F1}{}{}{}{}{0}{}
 Package tikz-idef0 Warning: Two diagrams have the reference 'AB/A7F1': the values saved for one of them in the .aux file are used for both.
+\idefz@boxes{AB/A7F1}{}
 \idefz@diagram{AB/A7F1}{}{}{}{}{0}{}
 ============================================================
 ============================================================
@@ -55,6 +70,7 @@ For immediate help type H <return>.
 l. ...}
 Use 'diagram' or 'feo'. Text and glossary pages are planned for a later version.
 idef0 trace: diagram A1: reference A1, context unknown, title ''
+\idefz@boxes{A1}{}
 idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A1}{}{}{}{}{0}{}
 ! Package tikz-idef0 Error: Invalid page sequence number '0'.
@@ -63,6 +79,7 @@ For immediate help type H <return>.
 l. ...}
 Give a positive integer. The key is ignored.
 idef0 trace: diagram A2: reference A2, context unknown, title ''
+\idefz@boxes{A2}{}
 idef0 trace: diagram A2: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A2}{}{}{}{}{0}{}
 ! Package tikz-idef0 Error: Invalid page sequence number 'two'.
@@ -71,6 +88,7 @@ For immediate help type H <return>.
 l. ...}
 Give a positive integer. The key is ignored.
 idef0 trace: diagram A3: reference A3, context unknown, title ''
+\idefz@boxes{A3}{}
 idef0 trace: diagram A3: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A3}{}{}{}{}{0}{}
 ============================================================

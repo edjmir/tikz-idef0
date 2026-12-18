@@ -1,0 +1,34 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R002 (IEEE 1320.1 §8.1), Phase 4c: each diagram has its own page.
+% With 'new page=auto' a sheet starts and ends a page only in the body of
+% the document, never in a float (also with a caption), a minipage or a
+% box; 'true' warns when it cannot break the page; 'false' never breaks
+% it. The test runs in the body of the document, without .aux file
+% (\nofiles), and starts after \begin{document} so that the log does not
+% depend on the engine.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\nofiles
+\tikzset{idef0={trace}}
+\begin{document}
+\START
+\TEST{Page breaks}{
+  \begin{idef0sheet}[number=A31, size={10cm}{6cm}]\end{idef0sheet}
+  \begin{figure}
+    \begin{idef0sheet}[number=A32, size={10cm}{6cm}]\end{idef0sheet}
+    \caption{A sheet in a float}
+  \end{figure}
+  \noindent\begin{minipage}{11cm}
+    \begin{idef0sheet}[number=A33, size={10cm}{6cm}]\end{idef0sheet}
+  \end{minipage}
+  \setbox0\hbox{\begin{idef0sheet}[number=A34, size={10cm}{6cm},
+      new page=true]\end{idef0sheet}}
+  \begin{idef0sheet}[number=A35, size={10cm}{6cm}, new page=false]
+  \end{idef0sheet}
+  \setbox0\hbox{\begin{idef0sheet}[number=A36, size={10cm}{6cm},
+      new page=maybe]\end{idef0sheet}}
+}
+\END

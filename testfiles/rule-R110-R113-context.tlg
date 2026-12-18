@@ -13,6 +13,7 @@ run.center = (0, 0)
 idef0 trace: model text: Model: Run the Bakery (BK)
 idef0 trace: model text: Viewpoint: Owner of the bakery
 idef0 trace: model text: Purpose: To show how bread is made.
+\idefz@boxes{BK/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
 idef0 trace: diagram A-0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' have changed. Rerun to get them right.
 \idefz@diagram{BK/A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
@@ -28,16 +29,19 @@ idef0 trace: diagram PN/A-0, box run: node A0
 idef0 trace: text colour: default
 idef0 trace: model text: Modelo: PN
 idef0 trace: model text: Punto de vista: Dueno
+\idefz@boxes{PN/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
 idef0 trace: diagram A-0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'PN/A-0' have changed. Rerun to get them right.
 \idefz@diagram{PN/A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
 Package tikz-idef0 Warning: The title of diagram 'PQ/A-0' already starts with 'Contexto de', which the package adds to the title of a context diagram (rule R112). Give only the noun form of the name of its box.
 idef0 trace: diagram A-0: reference PQ/A-0, context TOP, title 'Contexto de Contexto de la Panaderia'
 idef0 trace: model text: Model: PQ
+\idefz@boxes{PQ/A-0}{}
 idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{PQ/A-0}{}{}{}{}{0}{}
 idef0 trace: diagram A-0: reference PR/A-0, context TOP, title 'Contexto de Context of the Bakery'
 idef0 trace: model text: Model: PR
+\idefz@boxes{PR/A-0}{}
 idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{PR/A-0}{}{}{}{}{0}{}
 ============================================================
@@ -45,18 +49,22 @@ idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircas
 TEST 3: Without prefix; no title; prefix written twice
 ============================================================
 idef0 trace: diagram A-0: reference A-0, context TOP, title 'Bakery'
+\idefz@boxes{A-0}{}
 idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A-0}{}{}{}{}{0}{}
 idef0 trace: diagram A-0: reference A-0, context TOP, title ''
 Package tikz-idef0 Warning: Two diagrams have the reference 'A-0': the values saved for one of them in the .aux file are used for both.
+\idefz@boxes{A-0}{}
 idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A-0}{}{}{}{}{0}{}
 Package tikz-idef0 Warning: The title of diagram 'A-0' already starts with 'Context of', which the package adds to the title of a context diagram (rule R112). Give only the noun form of the name of its box.
 idef0 trace: diagram A-0: reference A-0, context TOP, title 'Context of context of the Bakery'
 Package tikz-idef0 Warning: Two diagrams have the reference 'A-0': the values saved for one of them in the .aux file are used for both.
+\idefz@boxes{A-0}{}
 idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A-0}{}{}{}{}{0}{}
 idef0 trace: diagram A0: reference A0, context unknown, title 'Run Bakery'
+\idefz@boxes{A0}{}
 idef0 trace: diagram A0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{A0}{}{}{}{}{0}{}
 ============================================================
@@ -64,13 +72,18 @@ idef0 trace: diagram A0: uniform size  x , staircase box  x , 0 on the staircase
 TEST 4: Model abbreviations
 ============================================================
 Package tikz-idef0 Warning: The model abbreviation 'B' should be 2 or 3 capital letters or digits (rule R111).
+\idefz@boxes{B/A1}{}
 \idefz@diagram{B/A1}{}{}{}{}{0}{}
 Package tikz-idef0 Warning: The model abbreviation 'bk' should be 2 or 3 capital letters or digits (rule R111).
+\idefz@boxes{bk/A2}{}
 \idefz@diagram{bk/A2}{}{}{}{}{0}{}
 Package tikz-idef0 Warning: The model abbreviation 'BAKE' should be 2 or 3 capital letters or digits (rule R111).
+\idefz@boxes{BAKE/A3}{}
 \idefz@diagram{BAKE/A3}{}{}{}{}{0}{}
 Package tikz-idef0 Warning: The model abbreviation 'B-K' should be 2 or 3 capital letters or digits (rule R111).
+\idefz@boxes{B-K/A4}{}
 \idefz@diagram{B-K/A4}{}{}{}{}{0}{}
+\idefz@boxes{Q2A/A5}{}
 \idefz@diagram{Q2A/A5}{}{}{}{}{0}{}
 ============================================================
 ============================================================
@@ -82,11 +95,13 @@ Package tikz-idef0 Warning: The context diagram 'A-0' has more than one box (rul
 \idefz@node{A-0}{A-0}{b}{A0}
 Package tikz-idef0 Warning: The box of the context diagram 'A-0' is numbered 3: it should be 0 (rule R110).
 \idefz@node{A-0}{A-0}{c}{A-03}
+\idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}{{0}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{106.86}{-20.4}{177.66}{20.4}{}}}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
 \idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{2}{free 1}
 Package tikz-idef0 Warning: Two diagrams have the reference 'A-0': the values saved for one of them in the .aux file are used for both.
 Package tikz-idef0 Warning: The box of the context diagram 'A-0' is numbered 1: it should be 0 (rule R110).
 \idefz@node{A-0}{A-0}{a}{A-01}
+\idefz@boxes{A-0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
 \idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
 ============================================================

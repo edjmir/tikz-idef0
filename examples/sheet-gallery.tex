@@ -6,8 +6,9 @@
 % sheets (4c). The model (a bakery) is our own example. Run LaTeX twice:
 % box sizes and the staircase use the .aux file.
 \documentclass{article}
-\usepackage[margin=2cm]{geometry}
+\usepackage[a4paper, margin=2cm]{geometry}
 \usepackage{tikz-idef0}
+\usepackage{pdflscape}
 
 \newenvironment{gallerysection}[1]
   {\par\noindent\begin{minipage}{\linewidth}\section*{#1}}
@@ -100,9 +101,9 @@ One box, numbered 0 (rule R110); the title is ``Context of'' and the noun
 form of its name (rule R112); under the drawing, the model, the
 viewpoint and the purpose (rule R111). The boundary arrows have no ICOM
 codes (rule R085). Title of this diagram, as the sheet will show it:
-\emph{Context of Bakery Operation}; reference BK/A-0, context TOP.
+\emph{Context of Bakery Operation}; reference CB/A-0, context TOP.
 \begin{center}
-\begin{idef0diagram}[number=A-0, model=BK, model name=Bakery Model,
+\begin{idef0diagram}[number=A-0, model=CB, model name=Corner Bakery Model,
     title=Bakery Operation, viewpoint=Owner of the bakery,
     purpose=To show how the bakery turns flour into bread and sells it
       every morning.]
@@ -129,7 +130,7 @@ The node numbers of the boxes come from the diagram number and the box
 number (rules R101 to R103). In A0 (section 1),
 \verb|\idefnode[A0]{bake}| gives \idefnode[A0]{bake}; in A1 (section 2),
 \verb|\idefnode{proof}| gives \idefnode{proof}; the box of the context
-diagram, \verb|\idefnode[BK/A-0]{run}|, is \idefnode[BK/A-0]{run}; and
+diagram, \verb|\idefnode[CB/A-0]{run}|, is \idefnode[CB/A-0]{run}; and
 box~3 of diagram A42, drawn below, is \idefnode[A42]{shape}, cited here
 before it is drawn (the value comes from the \texttt{.aux} file). There is
 also a box \texttt{shape} in A1, so \verb|\idefnode{shape}| alone would be
@@ -159,5 +160,133 @@ Title of this diagram: \emph{Contexto de Operación de la panadería}.
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}
+
+\begin{gallerysection}{8. Diagram sheets}
+The next pages are sheets of the model BK (rules R140 to R149), each on
+its own page (rule R002) and in the \texttt{landscape} environment of
+\textsf{pdflscape}; the sheet takes the text area.
+\begin{itemize}
+  \item BK/A-0: status, author, project, dates, reader notes 2 and 5
+    struck out (rule R148), CONTEXT = TOP. The texts of the model are in
+    the message field.
+  \item BK/A0: four boxes on a staircase that fills the message field;
+    CONTEXT sketches A-0 with its box highlighted; the title is the name
+    of the box of A-0 (rule R144).
+  \item BK/A1: the decomposition of box 1 (\emph{Mix Dough}); CONTEXT
+    sketches A0 with box 1 highlighted and ``A0'' at the lower left.
+  \item BK/A1F1: a FEO of A1 (rule R006); its node has F1.
+  \item BK/A2 for publication, in \texttt{a4-landscape} on a page without
+    margins (\verb|\newgeometry{margin=0pt}|): no working zone;
+    the \texttt{used at} text is at the top of the message field (rule
+    R147). Its C-number is a page number (rule R145).
+  \item PN/A0: the labels of the sheet in Spanish; its context is the
+    A-0 of section 7.
+\end{itemize}
+\end{gallerysection}
+
+\tikzset{idef0={sheet/author=E. Jiménez, sheet/project=Bakery,
+  diagram/model=BK}}
+\begin{landscape}
+\begin{idef0sheet}[number=A-0, model name=Bakery Model,
+    title=Bakery Operation, viewpoint=Owner of the bakery,
+    purpose=To show how the bakery turns flour into bread.,
+    date=2026-12-17, rev=2026-12-18, status=draft, notes used={2,5},
+    reader=AB, reader date=2026-12-19, c number=EJ1, kit page=1a]
+  \node [idef0 box={inputs=2, size={12em}{5em}}] (run) {Run the Bakery};
+  \draw [idef0 arrow] (run.input 1) ++(-3,0)
+    to [idef0 route={label=Flour}] (run.input 1);
+  \draw [idef0 arrow] (run.input 2) ++(-3,0)
+    to [idef0 route={label=Water}] (run.input 2);
+  \draw [idef0 arrow] (run.control 1) ++(0,1.5)
+    to [idef0 route={label=Recipes}] (run.control 1);
+  \draw [idef0 arrow] (run.output 1)
+    to [idef0 route={label=Bread}] ++(3,0);
+  \draw [idef0 arrow] (run.mechanism 1) ++(0,-1.5)
+    to [idef0 route={label=Bakers}] (run.mechanism 1);
+\end{idef0sheet}
+
+\begin{idef0sheet}[number=A0, date=2026-12-17, c number=EJ2, kit page=2a]
+  \node [idef0 box={inputs=2}] (dough) {Mix Dough};
+  \node [idef0 box] (rise) {Proof Loaves};
+  \node [idef0 box] (oven) {Bake Loaves};
+  \node [idef0 box] (pack) {Cool and Pack};
+  \draw [idef0 arrow] (dough.input 1) ++(-2,0)
+    to [idef0 route={label=Flour, icom=I1}] (dough.input 1);
+  \draw [idef0 arrow] (dough.input 2) ++(-2,0)
+    to [idef0 route={label=Water, icom=I2}] (dough.input 2);
+  \draw [idef0 arrow] (dough.output 1) to [idef0 route={label=Dough}]
+    (rise.input 1);
+  \draw [idef0 arrow] (rise.output 1) to [idef0 route] (oven.input 1);
+  \draw [idef0 arrow] (oven.output 1) to [idef0 route] (pack.input 1);
+  \draw [idef0 arrow] (pack.output 1)
+    to [idef0 route={label=Bread, icom=O1}] ++(2,0);
+  \draw [idef0 arrow] (dough.control 1) ++(0,1.5)
+    to [idef0 route={label=Recipes, icom=C1}] (dough.control 1);
+  \draw [idef0 arrow] (pack.mechanism 1) ++(0,-1.5)
+    to [idef0 route={label=Bakers, icom=M1}] (pack.mechanism 1);
+\end{idef0sheet}
+
+\begin{idef0sheet}[number=A1, date=2026-12-17, c number=EJ3, kit page=3a]
+  \node [idef0 box={inputs=2}] (weigh) {Weigh Flour};
+  \node [idef0 box] (knead) {Knead Dough};
+  \node [idef0 box] (rest) {Rest Dough};
+  \draw [idef0 arrow] (weigh.input 1) ++(-2,0)
+    to [idef0 route={label=Flour, icom=I1}] (weigh.input 1);
+  \draw [idef0 arrow] (weigh.input 2) ++(-2,0)
+    to [idef0 route={label=Water, icom=I2}] (weigh.input 2);
+  \draw [idef0 arrow] (weigh.output 1) to [idef0 route] (knead.input 1);
+  \draw [idef0 arrow] (knead.output 1) to [idef0 route] (rest.input 1);
+  \draw [idef0 arrow] (rest.output 1)
+    to [idef0 route={label=Dough, icom=O1}] ++(2,0);
+  \draw [idef0 arrow] (weigh.control 1) ++(0,1.5)
+    to [idef0 route={label=Recipes, icom=C1}] (weigh.control 1);
+\end{idef0sheet}
+
+\begin{idef0sheet}[number=A1, page type=feo, date=2026-12-18,
+    c number=EJ4, kit page=3b]
+  \node [idef0 box] (weigh) {Weigh Flour};
+  \node [idef0 box] (knead) {Knead Dough};
+  \node [idef0 box] (rest) {Rest Dough};
+  \draw [idef0 arrow, line width=2pt, gray] (weigh.output 1)
+    to [idef0 route] (knead.input 1);
+  \draw [idef0 arrow, line width=2pt, gray] (knead.output 1)
+    to [idef0 route] (rest.input 1);
+  \node [draw, dashed, text width=12em, align=left, font=\small]
+    at ([shift={(3cm,1.5cm)}]knead.north east)
+    {The path of the dough, from the scale to the resting trays.};
+\end{idef0sheet}
+\end{landscape}
+
+\newgeometry{margin=0pt}
+\begin{landscape}
+\begin{idef0sheet}[number=A2, size=a4-landscape, publication,
+    used at=QA/A3, c number={pg.\ 6}]
+  \node [idef0 box] (shape) {Shape Loaves};
+  \node [idef0 box] (tray) {Fill Trays};
+  \node [idef0 box] (wait) {Let Rise};
+  \draw [idef0 arrow] (shape.output 1) to [idef0 route] (tray.input 1);
+  \draw [idef0 arrow] (tray.output 1) to [idef0 route] (wait.input 1);
+\end{idef0sheet}
+\end{landscape}
+\restoregeometry
+
+\begin{landscape}
+\begin{idef0sheet}[model=PN, number=A0, date=17-12-2026,
+    author=E. Jiménez, project=Panadería, status=recommended,
+    c number=EJ7, labels/used at=Usado en:, labels/author=Autor:,
+      labels/project=Proyecto:, labels/notes=Notas:, labels/date=Fecha:,
+      labels/rev=Rev.:, labels/working=EN TRABAJO, labels/draft=BORRADOR,
+      labels/recommended=RECOMENDADO, labels/publication=PUBLICACIÓN,
+      labels/reader=LECTOR, labels/reader date=FECHA,
+      labels/context=Contexto:, labels/top=ARRIBA, labels/none=NINGUNO,
+      labels/node=Nodo:, labels/title=Título:, labels/number=Número:,
+      labels/kit page=Página:]
+  \node [idef0 box] (buy) {Comprar harina};
+  \node [idef0 box] (bake) {Hornear pan};
+  \node [idef0 box] (sell) {Vender pan};
+  \draw [idef0 arrow] (buy.output 1) to [idef0 route] (bake.input 1);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (sell.input 1);
+\end{idef0sheet}
+\end{landscape}
 
 \end{document}

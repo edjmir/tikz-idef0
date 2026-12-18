@@ -1,0 +1,59 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R146 and R144 (FIPS 183 §C.4.1.5, §C.4.4), Phase 4c. Every
+% diagram writes its boxes (number, corners, name) to the .aux file. The
+% context field of a child diagram sketches the boxes of its parent, with
+% the parent box highlighted; it is TOP for A-0 and NONE for the highest
+% context A-n; it stays empty when the parent is not known. Without a
+% title, the child takes the name of its parent box. The .aux file of a
+% previous run is simulated with \idefz@boxes.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newcommand\BOXES[2]{\csname idefz@boxes\endcsname{#1}{#2}}
+\makeatother
+\tikzset{idef0={trace, diagram/model=BK}}
+\START
+\TEST{A diagram writes its boxes with their names}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A0]
+    \node [idef0 box] (mix) {Mix Dough};
+    \node [idef0 box] (bake) {Bake Loaves};
+    \node [idef0 box={place=free}] (sell) at (0,-4cm) {Sell Bread};
+  \end{idef0diagram}}
+}
+\TEST{Parent known: sketch, highlighted box and title}{
+  \BOXES{PB/A-0}{{{0}{-35}{-20}{35}{20}{Run the Bakery}}}
+  \BOXES{BK/A0}{{{1}{-35}{-20}{35}{20}{Mix Dough}}{{2}{65}{-85}{135}{-45}{Bake\\Loaves}}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A0, model=PB, size={10cm}{6cm}]
+  \end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A2, size={10cm}{6cm}]
+  \end{idef0sheet}}
+  % A title given by the user is kept.
+  \setbox0\hbox{\begin{idef0sheet}[number=A1, size={10cm}{6cm},
+      title=Prepare Dough]
+  \end{idef0sheet}}
+  % The parent of another model is not the parent.
+  \setbox0\hbox{\begin{idef0sheet}[number=A1, model=QA, size={10cm}{6cm}]
+  \end{idef0sheet}}
+}
+\TEST{TOP, NONE and an unknown parent}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A-0, model=, size={10cm}{6cm}]
+  \end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A-1, size={10cm}{6cm}]
+  \end{idef0sheet}}
+  \BOXES{BK/A-3}{{{-2}{0}{0}{70}{40}{Run the Town}}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A-2, size={10cm}{6cm}]
+  \end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A43, size={10cm}{6cm}]
+  \end{idef0sheet}}
+}
+\TEST{Parents in Table 1}{
+  \BOXES{BK/A4}{{{2}{0}{0}{70}{40}{Shape Loaves}}}
+  \BOXES{BK/A-1}{{{2}{0}{0}{70}{40}{Buy Flour}}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A42]\end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A-12]\end{idef0diagram}}
+}
+\END

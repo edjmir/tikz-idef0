@@ -1,0 +1,93 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R140 to R149 (FIPS 183 §C.4; IEEE 1320.1 Annex C) and R002
+% (IEEE 1320.1 §8.1), Phase 4c. The diagram sheet: its size (the text
+% area by default, letter-landscape, a4-landscape or given), its zones,
+% its fields, the status, the reader notes used (struck out), the sheet
+% for publication without its working zone (the 'used at' text goes to
+% the message field), the check that the drawing fits, and the staircase that fills the message
+% field. Boxes have no text, so sizes do not depend on the fonts.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newcommand\EXTENT[3]{\csname idefz@extent\endcsname{#1}{#2}{#3}}
+\newcommand\DG[7]{\csname idefz@diagram\endcsname{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
+\makeatother
+\tikzset{idef0={trace}}
+\START
+\TEST{Sizes of the sheet}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A1]\end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A2, size=letter-landscape]
+  \end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A3, size=a4-landscape]
+  \end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A4, size={10cm}{6cm}]
+  \end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A5, size=b4]\end{idef0sheet}}
+}
+\TEST{Fields, status and reader notes}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A11, model=BK, size={10cm}{6cm},
+      author=EJ, project=Bakery, date=2026-12-17, rev=2, status=draft,
+      notes used={2,5}, reader=AB, reader date=2026-12-18, c number=EJ12,
+      kit page=4a, used at=QA/A2, title=Mix Dough]
+    \node [idef0 box] (m) {};
+  \end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A12, size={10cm}{6cm},
+      status=final, notes used={3,12}]
+  \end{idef0sheet}}
+}
+\TEST{Global keys and labels given to the sheet}{
+  % 'context prefix' and 'labels/...' are global keys: the sheet runs
+  % them; the keys of the diagram are passed on to it. No model: its text
+  % under the drawing would depend on the fonts.
+  \setbox0\hbox{\begin{idef0sheet}[number=A-0, size={10cm}{6cm},
+      context prefix=Contexto de, labels/node=Nodo:,
+      labels/kit page=Pagina:, title=Panaderia]
+  \end{idef0sheet}}
+}
+\TEST{A sheet for publication}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A21, size={10cm}{6cm},
+      publication, used at=QA/A2]
+  \end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A22, size={10cm}{6cm},
+      publication]
+  \end{idef0sheet}}
+}
+\TEST{A drawing larger than the message field}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A41, size={6cm}{4cm}]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    \node [idef0 box] (c) {};
+  \end{idef0sheet}}
+}
+\TEST{The staircase fills the message field}{
+  % Without a measure of the room around the staircase: margins of 4em
+  % and 3em on each side.
+  \DG{A51}{70pt}{40pt}{70pt}{40pt}{3}{}
+  \setbox0\hbox{\begin{idef0sheet}[number=A51, size=letter-landscape]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    \node [idef0 box] (c) {};
+  \end{idef0sheet}}
+  % With the room measured in the last run (arrows and labels), plus 1em
+  % on each side: the same room is measured again, no rerun.
+  \DG{A53}{70pt}{40pt}{70pt}{40pt}{3}{}
+  \EXTENT{A53}{1pt}{1pt}
+  \setbox0\hbox{\begin{idef0sheet}[number=A53, size=letter-landscape]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    \node [idef0 box] (c) {};
+  \end{idef0sheet}}
+  % A step given by the user is kept.
+  \DG{A52}{70pt}{40pt}{70pt}{40pt}{3}{}
+  \setbox0\hbox{\begin{idef0sheet}[number=A52, size=letter-landscape,
+      step x=4cm]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    \node [idef0 box] (c) {};
+  \end{idef0sheet}}
+}
+\END

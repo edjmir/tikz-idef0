@@ -22,6 +22,7 @@ idef0 trace: text colour: default
 a.center = (0, 0)
 b.center = (100, -65)
 c.center = (200, -140)
+\idefz@boxes{A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-160.4}{235.4}{-119.6}{}}}
 idef0 trace: diagram A0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have changed. Rerun to get them right.
 \idefz@diagram{A0}{70pt}{40pt}{70pt}{40pt}{3}{}
@@ -41,6 +42,7 @@ idef0 trace: diagram A1, box b: node A12
 \idefz@node{A1}{A1}{b}{A12}
 idef0 trace: text colour: default
 b.center = (113.81, -75)
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-95.4}{149.21}{-54.6}{}}}
 idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
@@ -79,6 +81,7 @@ idef0 trace: diagram A2, box e: node A24
 \idefz@node{A2}{A2}{e}{A24}
 idef0 trace: diagram A2, box f: node A25
 \idefz@node{A2}{A2}{f}{A25}
+\idefz@boxes{A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}{{6}{-63.85}{-134.21}{6.95}{-93.41}{}}{{4}{135.32}{-48.85}{206.12}{-8.05}{}}{{5}{135.32}{8.05}{206.12}{48.85}{}}}
 idef0 trace: diagram A2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: free 2,free 3,free 1
 \idefz@diagram{A2}{70pt}{40pt}{70pt}{40pt}{3}{free 2,free 3,free 1}
 ============================================================
@@ -116,6 +119,7 @@ idef0 trace: diagram A3, box e: node A34
 \idefz@node{A3}{A3}{e}{A34}
 idef0 trace: diagram A3, box f: node A35
 \idefz@node{A3}{A3}{f}{A35}
+\idefz@boxes{A3}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}{{6}{-63.85}{-134.21}{6.95}{-93.41}{}}{{4}{135.32}{-48.85}{206.12}{-8.05}{}}{{5}{135.32}{8.05}{206.12}{48.85}{}}}
 idef0 trace: diagram A3: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: free 2,free 3,free 1
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
 \idefz@diagram{A3}{70pt}{40pt}{70pt}{40pt}{3}{free 2,free 3,free 1}
@@ -149,6 +153,7 @@ idef0 trace: diagram A7, box weigh: node A73
 \idefz@node{A7}{A7}{weigh}{A73}
 idef0 trace: diagram A7, box order: node A74
 \idefz@node{A7}{A7}{order}{A74}
+\idefz@boxes{A7}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{5}{-35.4}{-134.21}{35.4}{-93.41}{}}{{3}{135.32}{-77.31}{206.12}{-36.51}{}}{{4}{135.32}{8.05}{206.12}{48.85}{}}}
 idef0 trace: diagram A7: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: free 2,free 3,free 1
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A7' have changed. Rerun to get them right.
 \idefz@diagram{A7}{70pt}{40pt}{70pt}{40pt}{2}{free 2,free 3,free 1}
@@ -178,6 +183,7 @@ idef0 trace: diagram A8, box weigh: node A83
 \idefz@node{A8}{A8}{weigh}{A83}
 idef0 trace: diagram A8, box order: node A84
 \idefz@node{A8}{A8}{order}{A84}
+\idefz@boxes{A8}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{5}{-35.4}{-134.21}{35.4}{-93.41}{}}{{3}{135.32}{-77.31}{206.12}{-36.51}{}}{{4}{135.32}{8.05}{206.12}{48.85}{}}}
 idef0 trace: diagram A8: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: free 2,free 3,free 1
 \idefz@diagram{A8}{70pt}{40pt}{70pt}{40pt}{2}{free 2,free 3,free 1}
 ============================================================
@@ -196,11 +202,13 @@ idef0 trace: diagram A4, box b: node A41
 \idefz@node{A4}{A4}{b}{A41}
 idef0 trace: text colour: default
 b.center = (200, -130)
+\idefz@boxes{A4}{{{2}{-35.4}{-20.4}{35.4}{20.4}{}}{{1}{64.6}{-85.4}{135.4}{-44.6}{}}}
 idef0 trace: diagram A4: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
 \idefz@diagram{A4}{70pt}{40pt}{70pt}{40pt}{2}{}
 \idefz@node{A5}{A5}{a}{A51}
 Package tikz-idef0 Warning: Box 2 of diagram 'A5' is on the staircase but was placed with 'at'. Use 'nudge' to move it a little, or 'place=free' for a box off the diagonal.
 \idefz@node{A5}{A5}{b}{A52}
+\idefz@boxes{A5}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{106.86}{-20.4}{177.66}{20.4}{}}}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A5' have changed. Rerun to get them right.
 \idefz@diagram{A5}{70pt}{40pt}{70pt}{40pt}{2}{}
 ============================================================
@@ -213,6 +221,7 @@ For immediate help type H <return>.
 l. ...}
 Use 'place=stair' or 'place=free'.
 \idefz@node{A6}{A6}{a}{A61}
+\idefz@boxes{A6}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A6' have changed. Rerun to get them right.
 \idefz@diagram{A6}{70pt}{40pt}{70pt}{40pt}{1}{}
 ============================================================

@@ -213,6 +213,10 @@
 %   \item[\texttt{labels/model}, \texttt{labels/viewpoint},
 %     \texttt{labels/purpose}] The labels of the texts of the context
 %     diagram (\texttt{Model:}, \texttt{Viewpoint:}, \texttt{Purpose:}).
+%   \item[\texttt{labels/}\meta{field}] The labels of the fields of the
+%     diagram sheet (section~\ref{sec:sheet}).
+%   \item[\texttt{sheet/}\meta{key}] A default for a key of the diagram
+%     sheet, such as \texttt{sheet/author=EJ}.
 %   \item[\texttt{trace}] Writes to the log file what is drawn for each box
 %     and the points of each route (for debugging and for the regression
 %     tests).
@@ -695,8 +699,8 @@
 % page of diagram A42 is |BK/A42| (rule R104). A FEO
 % (\texttt{page type=feo}) adds its letter and sequence number, as in
 % |BK/A42F1|; a diagram page writes D and the number only from the second
-% page on, as in |BK/A42D2| (rule R105). The diagram sheet will show this
-% reference in its NODE field. To give the model to every diagram of the
+% page on, as in |BK/A42D2| (rule R105). The diagram sheet shows this
+% reference in its NODE field (section~\ref{sec:sheet}). To give the model to every diagram of the
 % document, write \verb|\tikzset{idef0={diagram/model=BK}}| in the
 % preamble.
 %
@@ -782,6 +786,134 @@
 %   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (proof.input 1);
 % \end{idef0diagram}
 % \end{center}
+%
+% \section{The diagram sheet (provisional interface)}
+% \label{sec:sheet}
+%
+% \begin{function}{idef0sheet}
+%   \begin{syntax}
+%     \cs{begin}\{idef0sheet\}\oarg{keys of the sheet and of the diagram}\oarg{picture options}
+%     ~~\meta{boxes and arrows}
+%     \cs{end}\{idef0sheet\}
+%   \end{syntax}
+% \end{function}
+% The environment \texttt{idef0sheet} draws a diagram on its sheet. The
+% IEEE standard leaves the form of the page to the user (its Annex C);
+% the package follows the description of the standard diagram form in
+% FIPS 183 (\S C.4), with proportions of its own. The sheet has three
+% zones (rule R140):
+% \begin{itemize}
+%   \item at the top, the working information (rule R141): USED AT; the
+%     author, the project and the reader notes 1 to 10, with the numbers
+%     already used struck out (rule R148); the date and the revision; the
+%     status (WORKING, DRAFT, RECOMMENDED or PUBLICATION), whose square is
+%     filled; the reader and the date of the reading; and the CONTEXT;
+%   \item in the middle, the message field, with the drawing in its
+%     centre;
+%   \item at the bottom, the identification (rules R142 to R145): NODE,
+%     the page reference such as |BK/A42| or |BK/A42F1|; TITLE; and
+%     NUMBER, the C-number, with a small field for the kit page number.
+% \end{itemize}
+%
+% The CONTEXT field (rule R146) shows TOP for the context diagram A-0,
+% NONE for the highest context diagram A-$n$ drawn, and otherwise a sketch
+% of the boxes of the parent diagram, with the parent box in grey and the
+% number of the parent diagram at the lower left. Every diagram writes its
+% boxes to the \texttt{.aux} file, so the parent can be anywhere in the
+% document, also on a plain \texttt{idef0diagram}; a parent that is not
+% in the document leaves the field empty. A diagram without
+% \texttt{title} takes the name of its parent box (rule R144).
+%
+% Each sheet takes a page of its own (rule R002): with \texttt{new
+% page=auto} the sheet starts and ends a page when it is in the body of
+% the document, never inside a float, a minipage or a box. On a sheet,
+% the staircase fills the message field: unless \texttt{step x} or
+% \texttt{step y} are given, the steps are as large as the field allows,
+% once the arrows and labels around the staircase, measured in the last
+% run, have their room. Run \LaTeX{} twice (three times may be needed
+% the first time).
+%
+% Keys of the sheet (the other keys are those of the diagram,
+% section~\ref{sec:diagrams}, and the global keys):
+% \begin{description}
+%   \item[\texttt{size=}\meta{size}] The size of the sheet (rule R149):
+%     \texttt{text}, \texttt{letter-landscape} (11\,in by 8.5\,in),
+%     \texttt{a4-landscape} (297\,mm by 210\,mm) or
+%     \marg{width}\marg{height}. The default, \texttt{text}, is
+%     the text area, \cs{linewidth} by \cs{textheight}; with the class
+%     \texttt{standalone}, it is \texttt{letter-landscape}, the size of
+%     the original form. A sheet larger than the text area gives a
+%     warning, and so does a drawing larger than the message field.
+%   \item[\texttt{new page=auto\textbar true\textbar false}] The page
+%     breaks (\texttt{auto}). \texttt{true} also warns when the page
+%     cannot be broken.
+%   \item[\texttt{publication}] A sheet for publication: without the
+%     working zone; the text of \texttt{used at} goes to the top of the
+%     message field (rule R147).
+%   \item[\meta{field}\texttt{=}\meta{text}] The texts of the fields:
+%     \texttt{used at}, \texttt{author}, \texttt{project},
+%     \texttt{date}, \texttt{rev}, \texttt{reader}, \texttt{reader date},
+%     \texttt{c number} and \texttt{kit page}. The C-number is two or
+%     three initials of the author and a number, as in |EJ12|, or in the
+%     published model a page number (rule R145).
+%   \item[\texttt{notes used=}\meta{list}] The reader notes used, struck
+%     out (rule R148).
+%   \item[\texttt{status=}\meta{status}] One of \texttt{working} (the
+%     default), \texttt{draft}, \texttt{recommended} and
+%     \texttt{publication}.
+%   \item[\texttt{node=}\meta{text}] Replaces the page reference in the
+%     NODE field.
+% \end{description}
+% {\raggedright The labels of the fields are global keys, with these defaults:
+% \texttt{labels/used at} (\texttt{Used at:}), \texttt{labels/author},
+% \texttt{labels/project}, \texttt{labels/notes}, \texttt{labels/date},
+% \texttt{labels/rev}, \texttt{labels/working} (\texttt{WORKING}),
+% \texttt{labels/draft}, \texttt{labels/recommended},
+% \texttt{labels/publication}, \texttt{labels/reader}
+% (\texttt{READER}), \texttt{labels/reader date} (\texttt{DATE}),
+% \texttt{labels/context}, \texttt{labels/top} (\texttt{TOP}),
+% \texttt{labels/none} (\texttt{NONE}), \texttt{labels/node},
+% \texttt{labels/title}, \texttt{labels/number} and
+% \texttt{labels/kit page} (\texttt{Page:}). They can also be given to
+% one sheet, as in \verb|labels/author=Autor:|.\par}
+%
+% A page of a FEO (\texttt{page type=feo}) is drawn the same way; it is
+% marked so that the checks of the syntax, in a later version, leave it
+% alone (rule R006).
+%
+% A landscape sheet in a portrait document goes in the
+% \texttt{landscape} environment of \pkg{pdflscape}, which turns the
+% page; the package itself does not turn pages:
+% \begin{verbatim}
+% \usepackage{pdflscape}
+% ...
+% \begin{landscape}
+% \begin{idef0sheet}[number=A0, model=BK, author=E. Jiménez,
+%     status=draft, c number=EJ2]
+%   ...
+% \end{idef0sheet}
+% \end{landscape}
+% \end{verbatim}
+%
+% A small sheet, here 9\,cm high and without page breaks. The sheet is
+% made for a landscape page: on a narrow one, the fields of the working
+% zone have little room, so short texts are best.
+% \begin{verbatim}
+% \begin{idef0sheet}[number=A3, model=MN, size={\linewidth}{9cm},
+%     new page=false, author=EJ, project=M1, status=working,
+%     notes used={1}, c number=EJ9, title=Cool and Pack]
+%   \node [idef0 box] (cool) {Cool Loaves};
+%   \node [idef0 box] (pack) {Pack Bread};
+%   \draw [idef0 arrow] (cool.output 1) to [idef0 route] (pack.input 1);
+% \end{idef0sheet}
+% \end{verbatim}
+% \begin{idef0sheet}[number=A3, model=MN, size={\linewidth}{9cm},
+%     new page=false, author=EJ, project=M1, status=working,
+%     notes used={1}, c number=EJ9, title=Cool and Pack]
+%   \node [idef0 box] (cool) {Cool Loaves};
+%   \node [idef0 box] (pack) {Pack Bread};
+%   \draw [idef0 arrow] (cool.output 1) to [idef0 route] (pack.input 1);
+% \end{idef0sheet}
 %
 % \section{License}
 %
@@ -1028,6 +1160,36 @@
     numbers:~give~the~diagram,~as~in~\token_to_str:N \idefnode [A0] {#1},~
     or~the~page~reference,~as~in~\token_to_str:N \idefnode [BK/A0] {#1}.
   }
+\msg_new:nnn { tikz-idef0 } { sheet-size-value }
+  {
+    Unknown~sheet~size~'#1'.~Use~'text',~'letter-landscape',~
+    'a4-landscape'~or~{<width>}{<height>}.
+  }
+\msg_new:nnn { tikz-idef0 } { sheet-new-page-value }
+  { Unknown~value~'#1'~of~'new~page'.~Use~'auto',~'true'~or~'false'. }
+\msg_new:nnn { tikz-idef0 } { sheet-status-value }
+  {
+    Unknown~status~'#1'.~Use~'working',~'draft',~'recommended'~or~
+    'publication'~(rule~R141).
+  }
+\msg_new:nnn { tikz-idef0 } { sheet-too-large }
+  {
+    The~diagram~sheet~(#1)~is~larger~than~the~text~area~(#2).~For~a~
+    landscape~sheet~in~a~portrait~document,~use~the~'landscape'~
+    environment~of~the~package~pdflscape~(rule~R149).
+  }
+\msg_new:nnn { tikz-idef0 } { sheet-drawing-large }
+  {
+    The~drawing~(#1)~does~not~fit~in~the~message~field~of~its~sheet~
+    (#2).~Give~smaller~steps,~or~a~larger~'size'.
+  }
+\msg_new:nnn { tikz-idef0 } { sheet-no-break }
+  {
+    'new~page=true'~cannot~break~the~page~inside~a~float,~a~minipage~or~
+    a~box.
+  }
+\msg_new:nnn { tikz-idef0 } { sheet-note-number }
+  { Reader~note~number~'#1'~is~not~between~1~and~10~(rule~R148). }
 \msg_new:nnn { tikz-idef0 } { node-rerun }
   {
     The~node~number~of~box~'#1'~of~diagram~'#2'~has~changed.~Rerun~to~
@@ -1242,6 +1404,7 @@
     \int_set:Nn \l_@@_outputs_int { 1 }
     \int_set:Nn \l_@@_mechanisms_int { 1 }
     \clist_clear:N \l_@@_call_clist
+    \tl_clear:N \l_@@_box_text_tl
     \bool_set_false:N \l_@@_detailed_bool
     \tl_clear:N \l_@@_number_tl
     \tl_clear:N \l_@@_detail_ref_tl
@@ -1574,7 +1737,8 @@
     \@@_save:Nn \l_@@_sv_tip_length_tl
       {
         \dim_eval:n
-          { \c_@@_tip_length_factor_int \l_@@_arrow_line_width_dim }
+          { \c_@@_tip_length_factor_int
+            \l_@@_arrow_line_width_dim }
       }
 %    \end{macrocode}
 % Options for TikZ. The box grows so that its name fits (rule R012) and so
@@ -2451,6 +2615,9 @@
           \l_@@_dg_page_tl
       }
       { \seq_gput_right:NV \g_@@_dg_ids_seq \l_@@_dg_page_tl }
+    \prop_get:NVNF \g_@@_aux_extent_prop \l_@@_dg_page_tl
+      \l_@@_dg_extent_tl
+      { \tl_clear:N \l_@@_dg_extent_tl }
     \prop_get:NVNF \g_@@_aux_prop \l_@@_dg_page_tl
       \l_@@_dg_saved_tl
       { \tl_set:Nn \l_@@_dg_saved_tl { { } { } { } { } { 0 } { } } }
@@ -2464,6 +2631,7 @@
     \seq_gclear:N \g_@@_dg_free_seq
     \seq_gclear:N \g_@@_dg_stair_seq
     \seq_gclear:N \g_@@_dg_pending_seq
+    \seq_gclear:N \g_@@_dg_boxes_seq
   }
 \cs_generate_variant:Nn \seq_if_in:NnTF { NV }
 \cs_generate_variant:Nn \tl_trim_spaces:n { V }
@@ -2480,6 +2648,12 @@
     \bool_if:NT \l_@@_dg_top_bool { \@@_model_text: }
     \@@_free_order:
     \@@_free_nodes:
+    \@@_boxes_write:
+    \bool_if:NT \l_@@_in_sheet_bool
+      {
+        \@@_sheet_extent:
+        \@@_sheet_export:
+      }
     \tl_set:Ne \l_@@_dg_new_tl
       {
         {
@@ -2581,6 +2755,14 @@
   }
 \cs_new_protected:Npn \@@_free_node:nn #1#2
   {
+    \@@_free_number:n {#1}
+    \@@_node_record:ee {#2}
+      { \@@_node:Ve \l_@@_dg_id_tl { \int_use:N
+        \l_@@_free_number_int } }
+  }
+\int_new:N \l_@@_free_number_int
+\cs_new_protected:Npn \@@_free_number:n #1
+  {
     \int_zero:N \l_tmpa_int
     \int_zero:N \l_tmpb_int
     \seq_map_inline:Nn \l_@@_free_order_seq
@@ -2589,10 +2771,51 @@
         \str_if_eq:nnT {##1} {#1}
           { \int_set_eq:NN \l_tmpa_int \l_tmpb_int }
       }
-    \@@_node_record:ee {#2}
+    \int_set:Nn \l_@@_free_number_int
+      { \g_@@_dg_stair_int + \l_tmpa_int }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_boxes_write:}
+%   The boxes of a diagram with a valid number go to the \texttt{.aux}
+%   file, for the context field of its child diagrams (rule R146) and for
+%   their titles (rule R144): for each box its number, its corners on the
+%   canvas and its name, as |\idefz@boxes{|\meta{page
+%   reference}|}{{|\meta{number}|}{|\meta{x1}|}{|\meta{y1}|}{|\meta{x2}%
+%   |}{|\meta{y2}|}{|\meta{name}|}|\ldots|}|.
+%    \begin{macrocode}
+\seq_new:N \g_@@_dg_boxes_seq
+\tl_new:N \l_@@_dg_boxes_tl
+\cs_new_protected:Npn \@@_boxes_write:
+  {
+    \bool_if:NT \l_@@_dg_valid_bool
       {
-        \@@_node:Ve \l_@@_dg_id_tl
-          { \int_eval:n { \g_@@_dg_stair_int + \l_tmpa_int } }
+        \tl_clear:N \l_@@_dg_boxes_tl
+        \seq_map_inline:Nn \g_@@_dg_boxes_seq
+          { \@@_boxes_item:nnnnnnn ##1 }
+        \legacy_if:nT { @filesw }
+          {
+            \iow_now:Ne \@auxout
+              {
+                \c_backslash_str idefz@boxes
+                { \l_@@_dg_page_tl } { \exp_not:V
+                  \l_@@_dg_boxes_tl }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_boxes_item:nnnnnnn #1#2#3#4#5#6#7
+  {
+    \tl_if_blank:nTF {#1}
+      {
+        \@@_free_number:n {#2}
+        \tl_set:Ne \l_tmpa_tl { \int_use:N \l_@@_free_number_int }
+      }
+      { \tl_set:Nn \l_tmpa_tl {#1} }
+    \tl_put_right:Ne \l_@@_dg_boxes_tl
+      {
+        { { \l_tmpa_tl } {#3} {#4} {#5} {#6} { \exp_not:n {#7} } }
       }
   }
 \cs_new:Npn \@@_free_angle:nnn #1#2#3
@@ -2609,7 +2832,8 @@
                 - 360 * floor
                   (
                     (
-                      atand ( #3 - \l_@@_cy_fp , #2 - \l_@@_cx_fp )
+                      atand ( #3 - \l_@@_cy_fp , #2 -
+                        \l_@@_cx_fp )
                       + 450
                     )
                     / 360
@@ -2744,8 +2968,28 @@
         \@@_box_stair:
       }
     \bool_if:NT \l_@@_dg_top_bool { \@@_box_context_check: }
+    \@@_grab_text:
   }
 \cs_generate_variant:Nn \str_case:nnF { Vn }
+%    \end{macrocode}
+% The name of a box in a diagram is kept for the \texttt{.aux} file. TikZ
+% typesets the text of a node as soon as it reads it, so the package
+% takes it just before: TikZ reads the brace group of the text with
+% \cs{tikz@fig@main}, which is redefined, once, to copy it first. The
+% redefinition removes itself at its first use.
+%    \begin{macrocode}
+\tl_new:N \l_@@_box_text_tl
+\cs_new_protected:Npn \@@_grab_text:
+  {
+    \cs_set_eq:NN \@@_tikz_fig_main: \tikz@fig@main
+    \cs_set:Npn \tikz@fig@main ##1
+      {
+        \cs_set_eq:NN \tikz@fig@main \@@_tikz_fig_main:
+        \tl_set:Nn \l_@@_box_text_tl {##1}
+        \tikz@fig@main {##1}
+      }
+  }
+\cs_new_eq:NN \@@_tikz_fig_main: \tikz@fig@main
 %    \end{macrocode}
 % A fixed size, |{|\meta{width}|}{|\meta{height}|}|: the box still grows
 % if its name or its arrows need more room.
@@ -2809,6 +3053,9 @@
         \@@_set_length:Nn \l_@@_sy_dim
           { \l_@@_dg_step_y_tl }
       }
+    \@@_sheet_fill:
+    \dim_gset_eq:NN \g_@@_dg_sx_dim \l_@@_sx_dim
+    \dim_gset_eq:NN \g_@@_dg_sy_dim \l_@@_sy_dim
     \int_compare:nNnTF { \tl_count:N \l_@@_nudge_tl } = { 2 }
       { \exp_last_unbraced:NV \@@_nudge:nn \l_@@_nudge_tl }
       {
@@ -2853,6 +3100,141 @@
               \dim_use:N \l_@@_stx_dim ,
               \dim_use:N \l_@@_sty_dim
             )
+          }
+      }
+  }
+%    \end{macrocode}
+% On a sheet, a step that is not given fills the message field: the
+% staircase of the last run, with its $n$ boxes, spans the field less its
+% margins (the step is rounded down to whole points), unless the gaps
+% already need more room (a design choice, not normative).
+%    \begin{macrocode}
+\dim_new:N \g_@@_dg_sx_dim
+\dim_new:N \g_@@_dg_sy_dim
+\prop_new:N \g_@@_aux_extent_prop
+\cs_new_protected:cpn { idefz@extent } #1#2#3
+  { \prop_gput:Nnn \g_@@_aux_extent_prop {#1} { {#2} {#3} } }
+%    \end{macrocode}
+% At the end of a diagram on a sheet with a staircase of two boxes or
+% more, the room around the staircase is measured on the picture so far
+% and saved, rounded up to whole points. Only a room larger by more than
+% 1em asks for a rerun: the step leaves 1em on each side, so with a
+% smaller change the drawing still fits.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_extent:
+  {
+    \int_compare:nNnT { \g_@@_dg_stair_int } > { 1 }
+      {
+        \tl_set:Ne \l_tmpa_tl
+          {
+            { \@@_ceil_pt:n
+              {
+                \pgf@picmaxx - \pgf@picminx - \g_@@_dg_sw_dim
+                - \g_@@_dg_sx_dim * ( \g_@@_dg_stair_int - 1 )
+              }
+            }
+            { \@@_ceil_pt:n
+              {
+                \pgf@picmaxy - \pgf@picminy - \g_@@_dg_sh_dim
+                - \g_@@_dg_sy_dim * ( \g_@@_dg_stair_int - 1 )
+              }
+            }
+          }
+        \@@_trace:e
+          {
+            diagram~\l_@@_dg_page_tl :~room~around~the~staircase~
+            \tl_item:Nn \l_tmpa_tl { 1 } \c_space_tl x~
+            \tl_item:Nn \l_tmpa_tl { 2 }
+          }
+        \bool_lazy_or:nnT
+          { \tl_if_blank_p:V \l_@@_dg_extent_tl }
+          {
+            \bool_lazy_or_p:nn
+              { \@@_room_larger_p:n { 1 } }
+              { \@@_room_larger_p:n { 2 } }
+          }
+          {
+            \msg_warning:nnV { tikz-idef0 } { diagram-rerun }
+              \l_@@_dg_page_tl
+          }
+        \legacy_if:nT { @filesw }
+          {
+            \iow_now:Ne \@auxout
+              {
+                \c_backslash_str idefz@extent
+                { \l_@@_dg_page_tl } \exp_not:V \l_tmpa_tl
+              }
+          }
+      }
+  }
+\cs_new:Npn \@@_room_larger_p:n #1
+  {
+    \dim_compare_p:nNn
+      { \tl_item:Nn \l_tmpa_tl {#1} }
+      > { \tl_item:Nn \l_@@_dg_extent_tl {#1} + \l_@@_dg_em_dim }
+  }
+\cs_new:Npn \@@_ceil_pt:n #1
+  { \fp_eval:n { max ( 0 , ceil ( \dim_to_fp:n {#1} ) ) } pt }
+\cs_new:Npn \@@_floor_pt:n #1
+  { \fp_eval:n { floor ( \dim_to_fp:n {#1} ) } pt }
+%    \end{macrocode}
+% The room that the drawing needs around its staircase (arrows, labels):
+% what the last run measured, plus 1em on each side; before that, the
+% margins of the sheet on each side.
+%    \begin{macrocode}
+\tl_new:N \l_@@_dg_extent_tl
+\cs_new:Npn \@@_sheet_room:n #1
+  {
+    (
+      \tl_if_blank:VTF \l_@@_dg_extent_tl
+        {
+          2 \int_compare:nNnTF {#1} = { 1 }
+            { \l_@@_sh_margin_x_dim } { \l_@@_sh_margin_y_dim }
+        }
+        { \tl_item:Nn \l_@@_dg_extent_tl {#1} + 2
+          \l_@@_dg_em_dim }
+    )
+  }
+\cs_new_protected:Npn \@@_sheet_fill:
+  {
+    \bool_lazy_all:nT
+      {
+        { \l_@@_in_sheet_bool }
+        { \int_compare_p:nNn { 0 \@@_saved:n { 5 } } > { 1 } }
+        { ! \tl_if_blank_p:e { \@@_saved:n { 3 } } }
+      }
+      {
+        \tl_if_blank:VT \l_@@_dg_step_x_tl
+          {
+            \dim_set:Nn \l_@@_sx_dim
+              {
+                \dim_max:nn { \l_@@_sx_dim }
+                  {
+                    \@@_floor_pt:n
+                      {
+                        ( \l_@@_sh_msg_w_dim - \@@_sheet_room:n
+                          { 1 }
+                          - \@@_saved:n { 3 } )
+                        / ( \@@_saved:n { 5 } - 1 )
+                      }
+                  }
+              }
+          }
+        \tl_if_blank:VT \l_@@_dg_step_y_tl
+          {
+            \dim_set:Nn \l_@@_sy_dim
+              {
+                \dim_max:nn { \l_@@_sy_dim }
+                  {
+                    \@@_floor_pt:n
+                      {
+                        ( \l_@@_sh_msg_h_dim - \@@_sheet_room:n
+                          { 2 }
+                          - \@@_saved:n { 4 } )
+                        / ( \@@_saved:n { 5 } - 1 )
+                      }
+                  }
+              }
           }
       }
   }
@@ -3012,6 +3394,11 @@
 \tl_set:Nn \l_@@_label_viewpoint_tl { Viewpoint: }
 \tl_new:N \l_@@_label_purpose_tl
 \tl_set:Nn \l_@@_label_purpose_tl { Purpose: }
+\bool_new:N \l_@@_dg_feo_bool
+\tl_new:N \l_@@_dg_parent_tl
+\tl_new:N \l_@@_dg_parent_box_tl
+\tl_new:N \l_@@_dg_parent_ref_tl
+\tl_new:N \l_@@_dg_parent_boxes_tl
 %    \end{macrocode}
 % \end{variable}
 %
@@ -3033,6 +3420,9 @@
     \bool_gset_false:N \g_@@_dg_boxes_warned_bool
     \tl_clear:N \l_@@_dg_context_tl
     \tl_clear:N \l_@@_dg_reference_tl
+    \tl_clear:N \l_@@_dg_parent_tl
+    \tl_clear:N \l_@@_dg_parent_box_tl
+    \tl_clear:N \l_@@_dg_parent_boxes_tl
     \tl_if_blank:VF \l_@@_dg_number_tl
       {
         \regex_match:nVTF
@@ -3047,10 +3437,21 @@
               }
             \tl_set:Ne \l_@@_dg_reference_tl
               { \@@_dg_reference: }
+            \bool_if:NF \l_@@_dg_top_bool { \@@_dg_parent: }
           }
           {
             \msg_error:nnV { tikz-idef0 } { diagram-number }
               \l_@@_dg_id_tl
+          }
+      }
+    \bool_set_false:N \l_@@_dg_feo_bool
+    \str_if_eq:VnT \l_@@_dg_page_type_tl { feo }
+      {
+        \bool_set_true:N \l_@@_dg_feo_bool
+        \@@_trace:e
+          {
+            diagram~\l_@@_dg_id_tl :~FEO,~the~rules~of~the~syntax~
+            are~not~checked
           }
       }
     \tl_if_blank:VF \l_@@_dg_model_tl
@@ -3118,6 +3519,105 @@
           { \tl_trim_spaces:V \l_@@_context_prefix_tl }
       }
   }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_dg_parent:}
+%   The parent of a diagram and its parent box (rule R101, IEEE 1320.1
+%   Table 1): the parent of |A0| is box 0 of |A-0|; the parent of |A4|
+%   is box 4 of |A0|; the parent of |A42| is box 2 of |A4|; the parent of
+%   |A-12| is box 2 of |A-1|. The parent of a context diagram |A-1| is
+%   the context diagram |A-2|, with no box of its own to show (rule
+%   R146). If the \texttt{.aux} file knows the boxes of the parent
+%   diagram (of the same model), the diagram has a context, the number of
+%   its parent, and without a \texttt{title} it takes the name of its
+%   parent box (rule R144). A context diagram |A-1| to |A-9| whose parent
+%   is not known is the highest one: its context is NONE.
+%    \begin{macrocode}
+\prop_new:N \g_@@_aux_boxes_prop
+\cs_new_protected:cpn { idefz@boxes } #1#2
+  { \prop_gput:Nnn \g_@@_aux_boxes_prop {#1} {#2} }
+\tl_new:N \l_@@_dg_tail_tl
+\cs_new_protected:Npn \@@_dg_parent:
+  {
+    \tl_set:Ne \l_@@_dg_tail_tl { \tl_tail:V \l_@@_dg_id_tl }
+    \tl_set:Ne \l_tmpa_tl { \tl_head:V \l_@@_dg_id_tl }
+    \str_if_eq:VnTF \l_@@_dg_tail_tl { 0 }
+      {
+        \tl_set:Ne \l_@@_dg_parent_tl { \l_tmpa_tl -0 }
+        \tl_set:Nn \l_@@_dg_parent_box_tl { 0 }
+      }
+      {
+        \str_if_eq:eeTF { \tl_head:V \l_@@_dg_tail_tl } { - }
+          {
+            \tl_set:Ne \l_tmpb_tl { \tl_tail:V \l_@@_dg_tail_tl }
+            \int_compare:nNnTF { \tl_count:N \l_tmpb_tl } = { 1 }
+              {
+                \int_compare:nNnT { \l_tmpb_tl } < { 9 }
+                  {
+                    \tl_set:Ne \l_@@_dg_parent_tl
+                      { \l_tmpa_tl - \int_eval:n { \l_tmpb_tl + 1 } }
+                  }
+              }
+              {
+                \tl_set:Ne \l_@@_dg_parent_tl
+                  { \l_tmpa_tl - \tl_range:Nnn \l_tmpb_tl { 1 } { -2 } }
+                \tl_set:Ne \l_@@_dg_parent_box_tl
+                  { \tl_item:Nn \l_tmpb_tl { -1 } }
+              }
+          }
+          {
+            \int_compare:nNnTF { \tl_count:N \l_@@_dg_tail_tl } = { 1 }
+              { \tl_set:Ne \l_@@_dg_parent_tl { \l_tmpa_tl 0 } }
+              {
+                \tl_set:Ne \l_@@_dg_parent_tl
+                  {
+                    \l_tmpa_tl
+                    \tl_range:Nnn \l_@@_dg_tail_tl { 1 } { -2 }
+                  }
+              }
+            \tl_set:Ne \l_@@_dg_parent_box_tl
+              { \tl_item:Nn \l_@@_dg_tail_tl { -1 } }
+          }
+      }
+    \tl_if_empty:NF \l_@@_dg_parent_tl
+      {
+        \tl_set:Ne \l_@@_dg_parent_ref_tl
+          {
+            \tl_if_blank:VF \l_@@_dg_model_tl
+              { \tl_trim_spaces:V \l_@@_dg_model_tl / }
+            \l_@@_dg_parent_tl
+          }
+        \prop_get:NVNTF \g_@@_aux_boxes_prop
+          \l_@@_dg_parent_ref_tl
+          \l_@@_dg_parent_boxes_tl
+          {
+            \tl_set_eq:NN \l_@@_dg_context_tl \l_@@_dg_parent_tl
+            \tl_if_blank:VT \l_@@_dg_title_tl
+              {
+                \tl_map_inline:Nn \l_@@_dg_parent_boxes_tl
+                  { \@@_dg_parent_title:nnnnnn ##1 }
+              }
+          }
+          { \tl_clear:N \l_@@_dg_parent_boxes_tl }
+      }
+    \bool_lazy_and:nnT
+      { \tl_if_empty_p:N \l_@@_dg_context_tl }
+      { \str_if_eq_p:ee { \tl_head:V \l_@@_dg_tail_tl } { - } }
+      {
+        \int_compare:nNnT { \tl_count:V \l_@@_dg_tail_tl } = { 2 }
+          { \tl_set:Nn \l_@@_dg_context_tl { NONE } }
+      }
+  }
+\cs_new_protected:Npn \@@_dg_parent_title:nnnnnn #1#2#3#4#5#6
+  {
+    \str_if_eq:VnT \l_@@_dg_parent_box_tl {#1}
+      { \tl_set:Nn \l_@@_dg_title_tl {#6} }
+  }
+\cs_generate_variant:Nn \tl_head:n { V }
+\cs_generate_variant:Nn \tl_count:n { V }
+\cs_generate_variant:Nn \str_if_eq:nnT { Vn }
+\cs_generate_variant:Nn \str_if_eq:nnTF { Vn }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -3327,14 +3827,18 @@
 %   \meta{page reference}\verb+|+\meta{box name} (the reference, such as
 %   |BK/A0|, identifies the page), \meta{diagram number}\verb+|+\meta{box
 %   name} and \meta{box name}. When two boxes give a key different node
-%   numbers, its value is |*|: the key is ambiguous.
+%   numbers, its value is |*|: the key is ambiguous. The values of the
+%   \texttt{.aux} file under the page reference alone, which is never
+%   ambiguous, are also kept apart, to detect a change.
 %    \begin{macrocode}
 \prop_new:N \g_@@_nodes_prop
 \prop_new:N \g_@@_aux_nodes_prop
+\prop_new:N \g_@@_aux_refs_prop
 \cs_new_protected:cpn { idefz@node } #1#2#3#4
   {
     \@@_node_store:Nnnnn \g_@@_aux_nodes_prop
       {#1} {#2} {#3} {#4}
+    \prop_gput:Nnn \g_@@_aux_refs_prop { #1 | #3 } {#4}
   }
 \cs_new_protected:Npn \@@_node_store:Nnnnn #1#2#3#4#5
   {
@@ -3382,7 +3886,8 @@
           }
           {
             \@@_node_record:ee { \pgf@node@name }
-              { \@@_node:VV \l_@@_dg_id_tl \l_@@_sv_number_tl }
+              { \@@_node:VV \l_@@_dg_id_tl
+                \l_@@_sv_number_tl }
           }
       }
   }
@@ -3393,7 +3898,7 @@
       { diagram~\l_@@_dg_page_tl ,~box~#1 :~node~#2 }
     \@@_node_store:NVVnn \g_@@_nodes_prop
       \l_@@_dg_page_tl \l_@@_dg_id_tl {#1} {#2}
-    \prop_get:NeNT \g_@@_aux_nodes_prop
+    \prop_get:NeNT \g_@@_aux_refs_prop
       { \l_@@_dg_page_tl | #1 } \l_tmpa_tl
       {
         \str_if_eq:VnF \l_tmpa_tl {#2}
@@ -3487,6 +3992,904 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \subsection{The diagram sheet}
+%
+% The sheet (rules R140 to R149) follows the description of the
+% standard diagram form in FIPS 183 \S C.4; the IEEE standard leaves the
+% form to the user (Annex C.2). Its proportions are a design choice, not
+% normative. The sheet has three zones: the working information at the
+% top, the message field in the middle, which holds the drawing, and the
+% identification at the bottom.
+%
+% \begin{variable}{\l_@@_in_sheet_bool}
+%   Whether the diagram being drawn is on a sheet; the sizes of the
+%   sheet, of its zones and of the message field; the keys of the sheet.
+%    \begin{macrocode}
+\bool_new:N \l_@@_in_sheet_bool
+\box_new:N \l_@@_sheet_box
+\dim_new:N \l_@@_sh_w_dim
+\dim_new:N \l_@@_sh_h_dim
+\dim_new:N \l_@@_sh_top_dim
+\dim_new:N \l_@@_sh_bottom_dim
+\dim_new:N \l_@@_sh_note_dim
+\dim_new:N \l_@@_sh_msg_w_dim
+\dim_new:N \l_@@_sh_msg_h_dim
+\dim_new:N \l_@@_sh_row_dim
+\dim_new:N \l_@@_sh_pad_dim
+\dim_new:N \l_@@_sh_margin_x_dim
+\dim_new:N \l_@@_sh_margin_y_dim
+\bool_new:N \l_@@_sh_publication_bool
+\bool_new:N \l_@@_sh_break_bool
+\bool_new:N \l_@@_sh_body_bool
+\bool_new:N \l_@@_sh_standalone_bool
+\tl_new:N \l_@@_sh_dg_keys_tl
+\tl_new:N \l_@@_sh_size_tl
+\tl_set:Nn \l_@@_sh_size_tl { text }
+\tl_new:N \l_@@_sh_new_page_tl
+\tl_set:Nn \l_@@_sh_new_page_tl { auto }
+\tl_new:N \l_@@_sh_status_tl
+\tl_set:Nn \l_@@_sh_status_tl { working }
+\clist_new:N \l_@@_sh_notes_clist
+\clist_map_inline:nn
+  {
+    used_at , author , project , date , rev , reader , reader_date ,
+    c_number , kit_page , node
+  }
+  { \tl_new:c { l_@@_sh_ #1 _tl } }
+\cs_new_protected:Npn \@@_sh_label_new:nn #1#2
+  {
+    \tl_new:c { l_@@_label_ #1 _tl }
+    \tl_set:cn { l_@@_label_ #1 _tl } {#2}
+  }
+\clist_map_inline:nn
+  {
+    { used_at } { Used~at: } , { author } { Author: } ,
+    { project } { Project: } , { notes } { Notes: } ,
+    { date } { Date: } , { rev } { Rev: } , { working } { WORKING } ,
+    { draft } { DRAFT } , { recommended } { RECOMMENDED } ,
+    { publication } { PUBLICATION } , { reader } { READER } ,
+    { reader_date } { DATE } , { context } { Context: } ,
+    { top } { TOP } , { none } { NONE } , { node } { Node: } ,
+    { title } { Title: } , { number } { Number: } ,
+    { kit_page } { Page: }
+  }
+  { \@@_sh_label_new:nn #1 }
+\AtBeginDocument
+  {
+    \IfClassLoadedTF { standalone }
+      { \bool_set_true:N \l_@@_sh_standalone_bool } { }
+  }
+%    \end{macrocode}
+% The values of the diagram that the sheet shows; the diagram is drawn
+% in a group, and copies them here at its end.
+%    \begin{macrocode}
+\tl_new:N \g_@@_sh_node_tl
+\tl_new:N \g_@@_sh_title_tl
+\tl_new:N \g_@@_sh_context_tl
+\tl_new:N \g_@@_sh_parent_box_tl
+\tl_new:N \g_@@_sh_parent_boxes_tl
+\cs_new_protected:Npn \@@_sheet_export:
+  {
+    \tl_gset_eq:NN \g_@@_sh_node_tl \l_@@_dg_reference_tl
+    \tl_gset_eq:NN \g_@@_sh_title_tl \l_@@_dg_full_title_tl
+    \tl_gset_eq:NN \g_@@_sh_context_tl \l_@@_dg_context_tl
+    \tl_gset_eq:NN \g_@@_sh_parent_box_tl \l_@@_dg_parent_box_tl
+    \tl_gset_eq:NN \g_@@_sh_parent_boxes_tl
+      \l_@@_dg_parent_boxes_tl
+  }
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_sheet_begin:n}
+%   Reads the keys: those of the sheet, and the others, which are passed
+%   on to the diagram. Then the size of the sheet, the page break before
+%   it (rule R002) and the size of its zones.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_begin:n #1
+  {
+    \tl_clear:N \l_@@_sh_dg_keys_tl
+    \pgfqkeys { /idef0/sheet } {#1}
+    \@@_sheet_size:
+    \mode_if_horizontal:T { \mode_if_inner:F { \par } }
+    \mode_if_inner:TF
+      { \bool_set_false:N \l_@@_sh_body_bool }
+      { \bool_set_true:N \l_@@_sh_body_bool }
+    \@@_sheet_break:n { before }
+    \@@_sheet_layout:
+    \bool_set_true:N \l_@@_in_sheet_bool
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_sheet_size:}
+%   The size of the sheet (rule R149): by default the text area
+%   (\cs{linewidth} by \cs{textheight}), or, with the class
+%   \texttt{standalone}, whose page is the sheet, the original letter
+%   size in landscape. A sheet larger than the text area gives a
+%   warning: a landscape sheet in a portrait document goes in the
+%   \texttt{landscape} environment of \pkg{pdflscape}.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_size:
+  {
+    \str_case_e:nnF { \tl_trim_spaces:V \l_@@_sh_size_tl }
+      {
+        { text }
+          {
+            \bool_if:NTF \l_@@_sh_standalone_bool
+              { \@@_sheet_size:nn { 11in } { 8.5in } }
+              { \@@_sheet_size:nn { \linewidth } { \textheight } }
+          }
+        { letter-landscape } { \@@_sheet_size:nn { 11in } { 8.5in } }
+        { a4-landscape } { \@@_sheet_size:nn { 297mm } { 210mm } }
+      }
+      {
+        \bool_lazy_and:nnTF
+          { \int_compare_p:nNn { \tl_count:N \l_@@_sh_size_tl } =
+            { 2 } }
+          { \tl_if_head_is_group_p:V \l_@@_sh_size_tl }
+          { \exp_last_unbraced:NV \@@_sheet_size:nn
+            \l_@@_sh_size_tl }
+          {
+            \msg_error:nnV { tikz-idef0 } { sheet-size-value }
+              \l_@@_sh_size_tl
+            \@@_sheet_size:nn { \linewidth } { \textheight }
+          }
+      }
+    \bool_if:NF \l_@@_sh_standalone_bool
+      {
+        \bool_lazy_or:nnT
+          {
+            \dim_compare_p:nNn
+              { \l_@@_sh_w_dim } > { \linewidth + 0.5pt }
+          }
+          {
+            \dim_compare_p:nNn
+              { \l_@@_sh_h_dim } > { \textheight + 0.5pt }
+          }
+          {
+            \msg_warning:nnee { tikz-idef0 } { sheet-too-large }
+              {
+                \@@_pt:n { \l_@@_sh_w_dim } pt~x~
+                \@@_pt:n { \l_@@_sh_h_dim } pt
+              }
+              {
+                \@@_pt:n { \linewidth } pt~x~
+                \@@_pt:n { \textheight } pt
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \tl_if_head_is_group_p:n { V }
+\cs_new_protected:Npn \@@_sheet_size:nn #1#2
+  {
+    \@@_set_length:Nn \l_@@_sh_w_dim {#1}
+    \@@_set_length:Nn \l_@@_sh_h_dim {#2}
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_sheet_break:n}
+%   Each diagram has its own page (rule R002). With \texttt{new
+%   page=auto} the sheet starts and ends a page only in the body of the
+%   document, never inside a float, a minipage or a box. The sheet
+%   starts a paragraph of its own: after \cs{par}, \TeX{} is in inner
+%   mode exactly inside a float, a minipage or a box;
+%   \texttt{true} does the same but warns when it cannot break the page;
+%   \texttt{false} never breaks it.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_break:n #1
+  {
+    \bool_set_false:N \l_@@_sh_break_bool
+    \str_case_e:nnF { \tl_trim_spaces:V \l_@@_sh_new_page_tl }
+      {
+        { auto }
+          { \bool_if:NT \l_@@_sh_body_bool {
+            \@@_sheet_break_now: } }
+        { true }
+          {
+            \bool_if:NTF \l_@@_sh_body_bool
+              { \@@_sheet_break_now: }
+              {
+                \str_if_eq:nnT {#1} { before }
+                  { \msg_warning:nn { tikz-idef0 } { sheet-no-break } }
+              }
+          }
+        { false } { }
+      }
+      {
+        \str_if_eq:nnT {#1} { before }
+          {
+            \msg_error:nnV { tikz-idef0 } { sheet-new-page-value }
+              \l_@@_sh_new_page_tl
+          }
+      }
+    \@@_trace:e
+      {
+        sheet:~page~break~#1:~
+        \bool_if:NTF \l_@@_sh_break_bool { yes } { no }
+      }
+  }
+\cs_new_protected:Npn \@@_sheet_break_now:
+  {
+    \bool_set_true:N \l_@@_sh_break_bool
+    \par
+    \clearpage
+  }
+\cs_generate_variant:Nn \msg_error:nnn { nnV }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_sheet_layout:}
+%   The heights of the zones, from the height of a line of
+%   \cs{footnotesize} text (a design choice, not normative): 5 lines for
+%   the working information, 3.4 for the identification. A sheet for
+%   publication has no working zone (rule R147); the text of its
+%   \texttt{used at} field goes to the top of the message field, which
+%   keeps 1.5 lines for it. The margins keep the staircase that fills the
+%   message field away from its edges: 4em and 3em of the text.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_layout:
+  {
+    \group_begin:
+      \footnotesize
+      \dim_gset:Nn \g_tmpa_dim { \baselineskip }
+    \group_end:
+    \dim_set_eq:NN \l_@@_sh_row_dim \g_tmpa_dim
+    \dim_set:Nn \l_@@_sh_pad_dim { 0.3 \l_@@_sh_row_dim }
+    \bool_if:NTF \l_@@_sh_publication_bool
+      { \dim_zero:N \l_@@_sh_top_dim }
+      { \dim_set:Nn \l_@@_sh_top_dim { 5 \l_@@_sh_row_dim } }
+    \dim_set:Nn \l_@@_sh_bottom_dim { 3.4 \l_@@_sh_row_dim }
+    \dim_zero:N \l_@@_sh_note_dim
+    \bool_lazy_and:nnT
+      { \l_@@_sh_publication_bool }
+      { ! \tl_if_blank_p:V \l_@@_sh_used_at_tl }
+      { \dim_set:Nn \l_@@_sh_note_dim { 1.5 \l_@@_sh_row_dim } }
+    \dim_set_eq:NN \l_@@_sh_msg_w_dim \l_@@_sh_w_dim
+    \dim_set:Nn \l_@@_sh_msg_h_dim
+      {
+        \l_@@_sh_h_dim - \l_@@_sh_top_dim -
+          \l_@@_sh_bottom_dim
+        - \l_@@_sh_note_dim
+      }
+    \dim_set:Nn \l_@@_sh_margin_x_dim { 4em }
+    \dim_set:Nn \l_@@_sh_margin_y_dim { 3em }
+    \@@_trace:e
+      {
+        sheet:~\@@_pt:n { \l_@@_sh_w_dim } pt~x~
+        \@@_pt:n { \l_@@_sh_h_dim } pt,~working~zone~
+        \@@_pt:n { \l_@@_sh_top_dim } pt,~identification~
+        \@@_pt:n { \l_@@_sh_bottom_dim } pt,~message~field~
+        \@@_pt:n { \l_@@_sh_msg_w_dim } pt~x~
+        \@@_pt:n { \l_@@_sh_msg_h_dim } pt
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_sheet_end:}
+%   The drawing is in \cs{l_@@_sheet_box}. A drawing larger than the
+%   message field gives a warning. Then the sheet, and the page break
+%   after it.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_end:
+  {
+    \@@_trace:e
+      {
+        sheet:~node~' \exp_not:V \g_@@_sh_node_tl ',~
+        title~' \exp_not:V \g_@@_sh_title_tl ',~
+        c-number~' \exp_not:V \l_@@_sh_c_number_tl ',~
+        status~\l_@@_sh_status_tl ,~
+        notes~used~
+        \clist_if_empty:NTF \l_@@_sh_notes_clist
+          { none } { \clist_use:Nn \l_@@_sh_notes_clist { , } }
+      }
+    \@@_trace:e
+      {
+        sheet:~context~
+        \tl_if_blank:VTF \g_@@_sh_context_tl
+          { empty } { \g_@@_sh_context_tl }
+        \tl_if_blank:VF \g_@@_sh_parent_boxes_tl
+          {
+            ,~\tl_count:V \g_@@_sh_parent_boxes_tl \c_space_tl boxes
+            \tl_if_blank:VF \g_@@_sh_parent_box_tl
+              { ,~box~\g_@@_sh_parent_box_tl \c_space_tl highlighted }
+          }
+      }
+    \dim_set:Nn \l_tmpa_dim
+      { \box_ht:N \l_@@_sheet_box + \box_dp:N \l_@@_sheet_box }
+    \@@_trace:e
+      {
+        sheet:~drawing~\@@_pt:n { \box_wd:N
+          \l_@@_sheet_box } pt~x~
+        \@@_pt:n { \l_tmpa_dim } pt
+      }
+    \bool_lazy_or:nnT
+      {
+        \dim_compare_p:nNn
+          { \box_wd:N \l_@@_sheet_box } > { \l_@@_sh_msg_w_dim }
+      }
+      { \dim_compare_p:nNn { \l_tmpa_dim } > { \l_@@_sh_msg_h_dim } }
+      {
+        \msg_warning:nnee { tikz-idef0 } { sheet-drawing-large }
+          {
+            \@@_pt:n { \box_wd:N \l_@@_sheet_box } pt~x~
+            \@@_pt:n { \l_tmpa_dim } pt
+          }
+          {
+            \@@_pt:n { \l_@@_sh_msg_w_dim } pt~x~
+            \@@_pt:n { \l_@@_sh_msg_h_dim } pt
+          }
+      }
+    \clist_map_inline:Nn \l_@@_sh_notes_clist
+      {
+        \regex_match:nnF { \A ( [1-9] | 10 ) \Z } {##1}
+          { \msg_warning:nnn { tikz-idef0 } { sheet-note-number } {##1} }
+      }
+    \mode_if_vertical:T { \noindent }
+    \hbox:n { \@@_sheet_draw: }
+    \@@_sheet_break:n { after }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_sheet_draw:}
+%   The sheet is a \texttt{pgfpicture} of exactly its size: the frame
+%   (0.8pt), the lines between the fields (0.4pt), the labels in
+%   \cs{scriptsize}, the values in \cs{footnotesize}, and the drawing in
+%   the centre of the message field. The widths of the fields, as
+%   fractions of the width of the sheet, are a design choice: working
+%   zone 0.12 (used at), 0.36 (author, project, notes; date and rev in
+%   its last three eighths), 0.15 (status), 0.16 (reader and date), 0.21
+%   (context), the status and the reader wider when their texts need it;
+%   identification 0.17 (node), 0.58 (title), 0.25 (number, with the
+%   kit page in its last 0.07).
+%    \begin{macrocode}
+\dim_new:N \l_@@_sh_x_dim
+\dim_new:N \l_@@_sh_y_dim
+\cs_new:Npn \@@_sh_fx:n #1 { \dim_eval:n { #1 \l_@@_sh_w_dim } }
+\cs_new_protected:Npn \@@_sh_line:nnnn #1#2#3#4
+  {
+    \pgfpathmoveto { \pgfqpoint {#1} {#2} }
+    \pgfpathlineto { \pgfqpoint {#3} {#4} }
+    \pgfusepath { stroke }
+  }
+\cs_new_protected:Npn \@@_sh_text:nnnn #1#2#3#4
+  {
+    \begin { pgfscope }
+      \pgftransformshift
+        { \pgfqpoint { \dim_eval:n {#2} } { \dim_eval:n {#3} } }
+      \pgftext [ #1 ] {#4}
+    \end { pgfscope }
+  }
+\cs_new_protected:Npn \@@_sh_label:nnn #1#2#3
+  {
+    \@@_sh_text:nnnn { left , top }
+      { \dim_eval:n { #1 + \l_@@_sh_pad_dim } }
+      { \dim_eval:n { #2 - \l_@@_sh_pad_dim } }
+      { \scriptsize #3 }
+  }
+\cs_new_protected:Npn \@@_sheet_draw:
+  {
+    \begin { pgfpicture }
+      \pgfpathrectanglecorners { \pgfpointorigin }
+        { \pgfqpoint { \l_@@_sh_w_dim } { \l_@@_sh_h_dim } }
+      \pgfusepath { use~as~bounding~box }
+      \pgfsetlinewidth { 0.8pt }
+      \pgfpathrectanglecorners { \pgfqpoint { 0.4pt } { 0.4pt } }
+        {
+          \pgfqpoint
+            { \dim_eval:n { \l_@@_sh_w_dim - 0.4pt } }
+            { \dim_eval:n { \l_@@_sh_h_dim - 0.4pt } }
+        }
+      \pgfusepath { stroke }
+      \pgfsetlinewidth { 0.4pt }
+      \bool_if:NF \l_@@_sh_publication_bool { \@@_sheet_working: }
+      \@@_sheet_identification:
+      \@@_sheet_message:
+    \end { pgfpicture }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_sheet_working:}
+%   The working zone (rule R141).
+%    \begin{macrocode}
+%    \end{macrocode}
+% The columns of the working zone: the status and the reader take at
+% least the room their labels and values need, taken from the author
+% field.
+%    \begin{macrocode}
+\dim_new:N \l_@@_sh_xa_dim
+\dim_new:N \l_@@_sh_xb_dim
+\dim_new:N \l_@@_sh_xc_dim
+\dim_new:N \l_@@_sh_xd_dim
+\cs_new:Npn \@@_sh_xdate:
+  {
+    \fp_to_dim:n
+      {
+        \l_@@_sh_xa_dim
+        + 0.625 * ( \l_@@_sh_xb_dim - \l_@@_sh_xa_dim )
+      }
+  }
+\cs_new:Npn \@@_sh_xr:n #1
+  {
+    \fp_to_dim:n
+      { \l_@@_sh_xc_dim + #1 * ( \l_@@_sh_xd_dim -
+        \l_@@_sh_xc_dim ) }
+  }
+\cs_new_protected:Npn \@@_sheet_columns:
+  {
+    \dim_zero:N \l_tmpa_dim
+    \clist_map_inline:nn { working , draft , recommended , publication }
+      {
+        \@@_sh_hbox:Nn \l_tmpa_box
+          { \scriptsize \tl_use:c { l_@@_label_ ##1 _tl } }
+        \dim_set:Nn \l_tmpa_dim
+          { \dim_max:nn { \l_tmpa_dim } { \box_wd:N \l_tmpa_box } }
+      }
+    \dim_zero:N \l_tmpb_dim
+    \clist_map_inline:nn
+      {
+        { \scriptsize \l_@@_label_reader_tl } ,
+        { \scriptsize \l_@@_label_reader_date_tl } ,
+        { \footnotesize \l_@@_sh_reader_tl } ,
+        { \footnotesize \l_@@_sh_reader_date_tl }
+      }
+      {
+        \@@_sh_hbox:Nn \l_tmpa_box {##1}
+        \dim_set:Nn \l_tmpb_dim
+          { \dim_max:nn { \l_tmpb_dim } { \box_wd:N \l_tmpa_box } }
+      }
+    \dim_set:Nn \l_@@_sh_xa_dim { \@@_sh_fx:n { 0.12 } }
+    \dim_set:Nn \l_@@_sh_xd_dim { \@@_sh_fx:n { 0.79 } }
+    \dim_set:Nn \l_@@_sh_xc_dim
+      {
+        \l_@@_sh_xd_dim
+        - \dim_max:nn { \@@_sh_fx:n { 0.16 } }
+          { 2.5 \l_tmpb_dim + 5 \l_@@_sh_pad_dim }
+      }
+    \dim_set:Nn \l_@@_sh_xb_dim
+      {
+        \l_@@_sh_xc_dim
+        - \dim_max:nn { \@@_sh_fx:n { 0.15 } }
+          { \l_tmpa_dim + 0.55 \l_@@_sh_row_dim + 4
+            \l_@@_sh_pad_dim }
+      }
+  }
+\cs_new_protected:Npn \@@_sheet_working:
+  {
+    \dim_set:Nn \l_@@_sh_y_dim
+      { \l_@@_sh_h_dim - \l_@@_sh_top_dim }
+    \@@_sh_line:nnnn { 0pt } { \l_@@_sh_y_dim }
+      { \l_@@_sh_w_dim } { \l_@@_sh_y_dim }
+    \@@_sheet_columns:
+    \clist_map_inline:nn
+      {
+        \l_@@_sh_xa_dim , \l_@@_sh_xb_dim , \l_@@_sh_xc_dim ,
+        \l_@@_sh_xd_dim
+      }
+      {
+        \@@_sh_line:nnnn {##1} {
+          \l_@@_sh_y_dim }
+          {##1} { \l_@@_sh_h_dim }
+      }
+%    \end{macrocode}
+% Used at: label and value.
+%    \begin{macrocode}
+    \@@_sh_label:nnn { 0pt } { \l_@@_sh_h_dim } {
+      \l_@@_label_used_at_tl }
+    \@@_sh_text:nnnn { left , top }
+      { \l_@@_sh_pad_dim }
+      { \dim_eval:n { \l_@@_sh_h_dim - 1.4 \l_@@_sh_row_dim } }
+      {
+        \parbox [ t ]
+          { \dim_eval:n { \l_@@_sh_xa_dim - 2
+            \l_@@_sh_pad_dim } }
+          { \raggedright \footnotesize \l_@@_sh_used_at_tl }
+      }
+%    \end{macrocode}
+% Author, project and notes; date and revision.
+%    \begin{macrocode}
+    \@@_sheet_field_line:nnnn { \l_@@_sh_xa_dim } { 1 }
+      { \l_@@_label_author_tl } { \l_@@_sh_author_tl }
+    \@@_sheet_field_line:nnnn { \l_@@_sh_xa_dim } { 2 }
+      { \l_@@_label_project_tl } { \l_@@_sh_project_tl }
+    \@@_sheet_field_line:nnnn
+      { \@@_sh_xdate: } { 1 }
+      { \l_@@_label_date_tl } { \l_@@_sh_date_tl }
+    \@@_sheet_field_line:nnnn
+      { \@@_sh_xdate: } { 2 }
+      { \l_@@_label_rev_tl } { \l_@@_sh_rev_tl }
+    \@@_sheet_notes:
+    \@@_sheet_status:
+    \@@_sheet_reader:
+    \@@_sheet_context:
+  }
+%    \end{macrocode}
+% A line of the author block: line |#2| of three, at |#1| of the width.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_field_line:nnnn #1#2#3#4
+  {
+    \@@_sh_text:nnnn { left , base }
+      { \dim_eval:n { #1 + \l_@@_sh_pad_dim } }
+      { \@@_sheet_line_y:n {#2} }
+      { \scriptsize #3 \ \footnotesize #4 }
+  }
+\cs_new:Npn \@@_sheet_line_y:n #1
+  {
+    \dim_eval:n
+      {
+        \l_@@_sh_h_dim - #1 \l_@@_sh_top_dim / 3
+        + 0.45 \l_@@_sh_row_dim
+      }
+  }
+%    \end{macrocode}
+% The numbers of the reader notes, with those already used struck out
+% (rule R148).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sh_hbox:Nn #1#2
+  {
+    \hbox_set:Nn #1
+      { \pgfinterruptpicture #2 \endpgfinterruptpicture }
+  }
+\cs_new_protected:Npn \@@_sheet_notes:
+  {
+    \@@_sh_hbox:Nn \l_tmpa_box
+      { \scriptsize \l_@@_label_notes_tl \ }
+    \dim_set:Nn \l_@@_sh_x_dim
+      {
+        \l_@@_sh_xa_dim + \l_@@_sh_pad_dim
+        + \box_wd:N \l_tmpa_box
+      }
+    \dim_set:Nn \l_@@_sh_y_dim { \@@_sheet_line_y:n { 3 } }
+    \@@_sh_text:nnnn { left , base }
+      { \dim_eval:n { \l_@@_sh_xa_dim + \l_@@_sh_pad_dim } }
+      { \l_@@_sh_y_dim }
+      { \box_use:N \l_tmpa_box }
+    \dim_set:Nn \l_tmpa_dim
+      {
+        ( \l_@@_sh_xb_dim - \l_@@_sh_pad_dim -
+          \l_@@_sh_x_dim )
+        / 10
+      }
+    \int_step_inline:nn { 10 }
+      {
+        \@@_sh_hbox:Nn \l_tmpb_box { \scriptsize ##1 }
+        \dim_set:Nn \l_tmpb_dim
+          { \l_@@_sh_x_dim + \l_tmpa_dim * ##1 - 0.5 \l_tmpa_dim }
+        \@@_sh_text:nnnn { base } { \l_tmpb_dim } {
+          \l_@@_sh_y_dim }
+          { \box_use:N \l_tmpb_box }
+        \clist_if_in:NeT \l_@@_sh_notes_clist {##1}
+          {
+            \@@_sh_line:nnnn
+              {
+                \dim_eval:n
+                  { \l_tmpb_dim - 0.5 \box_wd:N \l_tmpb_box - 1pt }
+              }
+              {
+                \dim_eval:n
+                  { \l_@@_sh_y_dim + 0.5 \box_ht:N \l_tmpb_box }
+              }
+              {
+                \dim_eval:n
+                  { \l_tmpb_dim + 0.5 \box_wd:N \l_tmpb_box + 1pt }
+              }
+              {
+                \dim_eval:n
+                  { \l_@@_sh_y_dim + 0.5 \box_ht:N \l_tmpb_box }
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \clist_if_in:NnT { Ne }
+%    \end{macrocode}
+% The status: four lines, each with a square; the square of the current
+% status is filled.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_status:
+  {
+    \dim_set:Nn \l_tmpa_dim { \l_@@_sh_top_dim / 4 }
+    \dim_set:Nn \l_tmpb_dim { 0.55 \l_@@_sh_row_dim }
+    \int_zero:N \l_tmpa_int
+    \clist_map_inline:nn
+      { working , draft , recommended , publication }
+      {
+        \int_incr:N \l_tmpa_int
+        \dim_set:Nn \l_@@_sh_y_dim
+          {
+            \l_@@_sh_h_dim - \l_tmpa_int \l_tmpa_dim
+            + 0.5 \l_tmpa_dim
+          }
+        \int_compare:nNnT { \l_tmpa_int } > { 1 }
+          {
+            \@@_sh_line:nnnn { \l_@@_sh_xb_dim }
+              { \dim_eval:n { \l_@@_sh_y_dim + 0.5 \l_tmpa_dim } }
+              { \l_@@_sh_xc_dim }
+              { \dim_eval:n { \l_@@_sh_y_dim + 0.5 \l_tmpa_dim } }
+          }
+        \pgfpathrectangle
+          {
+            \pgfqpoint
+              { \dim_eval:n { \l_@@_sh_xb_dim +
+                \l_@@_sh_pad_dim } }
+              { \dim_eval:n { \l_@@_sh_y_dim - 0.5 \l_tmpb_dim } }
+          }
+          { \pgfqpoint { \l_tmpb_dim } { \l_tmpb_dim } }
+        \str_if_eq:VnTF \l_@@_sh_status_tl {##1}
+          { \pgfusepath { fill , stroke } }
+          { \pgfusepath { stroke } }
+        \@@_sh_text:nnnn { left }
+          {
+            \dim_eval:n
+              {
+                \l_@@_sh_xb_dim + 2 \l_@@_sh_pad_dim
+                + \l_tmpb_dim
+              }
+          }
+          { \l_@@_sh_y_dim }
+          { \scriptsize \tl_use:c { l_@@_label_ ##1 _tl } }
+      }
+  }
+%    \end{macrocode}
+% Reader and date: a line of labels, then the values.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_reader:
+  {
+    \dim_set:Nn \l_@@_sh_y_dim
+      { \l_@@_sh_h_dim - \l_@@_sh_top_dim / 4 }
+    \@@_sh_line:nnnn { \l_@@_sh_xc_dim } {
+      \l_@@_sh_y_dim }
+      { \l_@@_sh_xd_dim } { \l_@@_sh_y_dim }
+    \@@_sh_line:nnnn { \@@_sh_xr:n { 0.6 } }
+      { \dim_eval:n { \l_@@_sh_h_dim - \l_@@_sh_top_dim } }
+      { \@@_sh_xr:n { 0.6 } } { \l_@@_sh_h_dim }
+    \@@_sh_text:nnnn { }
+      { \@@_sh_xr:n { 0.3 } }
+      { \dim_eval:n { \l_@@_sh_h_dim - \l_@@_sh_top_dim / 8 } }
+      { \scriptsize \l_@@_label_reader_tl }
+    \@@_sh_text:nnnn { }
+      { \@@_sh_xr:n { 0.8 } }
+      { \dim_eval:n { \l_@@_sh_h_dim - \l_@@_sh_top_dim / 8 } }
+      { \scriptsize \l_@@_label_reader_date_tl }
+    \@@_sh_text:nnnn { }
+      { \@@_sh_xr:n { 0.3 } }
+      { \dim_eval:n { \l_@@_sh_h_dim - 0.625 \l_@@_sh_top_dim } }
+      { \footnotesize \l_@@_sh_reader_tl }
+    \@@_sh_text:nnnn { }
+      { \@@_sh_xr:n { 0.8 } }
+      { \dim_eval:n { \l_@@_sh_h_dim - 0.625 \l_@@_sh_top_dim } }
+      { \footnotesize \l_@@_sh_reader_date_tl }
+  }
+%    \end{macrocode}
+% The context field (rule R146): TOP or NONE in its centre, or a sketch
+% of the boxes of the parent diagram, scaled to the field, with the
+% parent box filled in grey (a design choice, not normative) and the
+% number of the parent diagram at the lower left. Empty when the parent
+% is not known.
+%    \begin{macrocode}
+\dim_new:N \l_@@_cx_min_dim
+\dim_new:N \l_@@_cy_min_dim
+\dim_new:N \l_@@_cx_max_dim
+\dim_new:N \l_@@_cy_max_dim
+\fp_new:N \l_@@_sketch_fp
+\cs_new_protected:Npn \@@_sheet_context:
+  {
+    \@@_sh_label:nnn { \l_@@_sh_xd_dim } {
+      \l_@@_sh_h_dim }
+      { \l_@@_label_context_tl }
+    \tl_if_blank:VTF \g_@@_sh_parent_boxes_tl
+      {
+        \str_case_e:nn { \g_@@_sh_context_tl }
+          {
+            { TOP } { \@@_sheet_context_word:n {
+              \l_@@_label_top_tl } }
+            { NONE }
+              { \@@_sheet_context_word:n { \l_@@_label_none_tl } }
+          }
+      }
+      { \@@_sheet_sketch: }
+  }
+\cs_new_protected:Npn \@@_sheet_context_word:n #1
+  {
+    \@@_sh_text:nnnn { }
+      { \dim_eval:n { ( \l_@@_sh_xd_dim + \l_@@_sh_w_dim ) / 2 } }
+      { \dim_eval:n { \l_@@_sh_h_dim - 0.55 \l_@@_sh_top_dim } }
+      { \footnotesize #1 }
+  }
+%    \end{macrocode}
+% The sketch: the bounds of the boxes, the scale that fits them in the
+% field below its label, and each box.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_sketch:
+  {
+    \dim_set:Nn \l_@@_cx_min_dim { \c_max_dim }
+    \dim_set:Nn \l_@@_cy_min_dim { \c_max_dim }
+    \dim_set:Nn \l_@@_cx_max_dim { -\c_max_dim }
+    \dim_set:Nn \l_@@_cy_max_dim { -\c_max_dim }
+    \tl_map_inline:Nn \g_@@_sh_parent_boxes_tl
+      { \@@_sketch_bounds:nnnnnn ##1 }
+    \dim_set:Nn \l_tmpa_dim
+      { ( \l_@@_sh_w_dim - \l_@@_sh_xd_dim ) - 2
+        \l_@@_sh_pad_dim }
+    \dim_set:Nn \l_tmpb_dim
+      {
+        \l_@@_sh_top_dim - 2 \l_@@_sh_pad_dim
+        - 1.2 \l_@@_sh_row_dim
+      }
+    \fp_set:Nn \l_@@_sketch_fp
+      {
+        min
+          (
+            \dim_to_fp:n { \l_tmpa_dim }
+              / max ( 1 , \dim_to_fp:n
+                { \l_@@_cx_max_dim - \l_@@_cx_min_dim } ) ,
+            \dim_to_fp:n { \l_tmpb_dim }
+              / max ( 1 , \dim_to_fp:n
+                { \l_@@_cy_max_dim - \l_@@_cy_min_dim } )
+          )
+      }
+%    \end{macrocode}
+% The origin of the sketch puts the centre of the boxes at the centre of
+% the free part of the field.
+%    \begin{macrocode}
+    \dim_set:Nn \l_@@_sh_x_dim
+      {
+        \dim_eval:n { ( \l_@@_sh_xd_dim + \l_@@_sh_w_dim ) / 2 }
+        - \fp_to_dim:n
+          {
+            \l_@@_sketch_fp
+            * ( \dim_to_fp:n { \l_@@_cx_min_dim }
+              + \dim_to_fp:n { \l_@@_cx_max_dim } ) / 2
+          }
+      }
+    \dim_set:Nn \l_@@_sh_y_dim
+      {
+        \l_@@_sh_h_dim - 1.2 \l_@@_sh_row_dim -
+          \l_@@_sh_pad_dim
+        - 0.5 \l_tmpb_dim
+        - \fp_to_dim:n
+          {
+            \l_@@_sketch_fp
+            * ( \dim_to_fp:n { \l_@@_cy_min_dim }
+              + \dim_to_fp:n { \l_@@_cy_max_dim } ) / 2
+          }
+      }
+    \tl_map_inline:Nn \g_@@_sh_parent_boxes_tl
+      { \@@_sketch_box:nnnnnn ##1 }
+    \@@_sh_text:nnnn { left , bottom }
+      { \dim_eval:n { \l_@@_sh_xd_dim + \l_@@_sh_pad_dim } }
+      {
+        \dim_eval:n
+          { \l_@@_sh_h_dim - \l_@@_sh_top_dim +
+            \l_@@_sh_pad_dim }
+      }
+      { \scriptsize \g_@@_sh_context_tl }
+  }
+\cs_new_protected:Npn \@@_sketch_bounds:nnnnnn #1#2#3#4#5#6
+  {
+    \dim_set:Nn \l_@@_cx_min_dim
+      { \dim_min:nn { \l_@@_cx_min_dim } { #2 pt } }
+    \dim_set:Nn \l_@@_cy_min_dim
+      { \dim_min:nn { \l_@@_cy_min_dim } { #3 pt } }
+    \dim_set:Nn \l_@@_cx_max_dim
+      { \dim_max:nn { \l_@@_cx_max_dim } { #4 pt } }
+    \dim_set:Nn \l_@@_cy_max_dim
+      { \dim_max:nn { \l_@@_cy_max_dim } { #5 pt } }
+  }
+\cs_new_protected:Npn \@@_sketch_box:nnnnnn #1#2#3#4#5#6
+  {
+    \begin { pgfscope }
+      \pgfpathrectanglecorners
+        { \@@_sketch_point:nn {#2} {#3} }
+        { \@@_sketch_point:nn {#4} {#5} }
+      \str_if_eq:VnTF \g_@@_sh_parent_box_tl {#1}
+        {
+          \pgfsetfillcolor { black!40 }
+          \pgfusepath { fill , stroke }
+        }
+        { \pgfusepath { stroke } }
+    \end { pgfscope }
+  }
+\cs_new:Npn \@@_sketch_point:nn #1#2
+  {
+    \pgfqpoint
+      {
+        \dim_eval:n
+          { \l_@@_sh_x_dim + \fp_to_dim:n { \l_@@_sketch_fp
+            * #1 } }
+      }
+      {
+        \dim_eval:n
+          { \l_@@_sh_y_dim + \fp_to_dim:n { \l_@@_sketch_fp
+            * #2 } }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_sheet_identification:}
+%   The identification zone (rules R142 to R145): node (the page
+%   reference), title (a line break in the name of the parent box is a
+%   space here) and number (the C-number at the lower left, and the kit
+%   page number in a small field at the right).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_identification:
+  {
+    \@@_sh_line:nnnn { 0pt } { \l_@@_sh_bottom_dim }
+      { \l_@@_sh_w_dim } { \l_@@_sh_bottom_dim }
+    \clist_map_inline:nn { 0.17 , 0.75 , 0.93 }
+      {
+        \@@_sh_line:nnnn { \@@_sh_fx:n {##1} } { 0pt }
+          { \@@_sh_fx:n {##1} } { \l_@@_sh_bottom_dim }
+      }
+    \@@_sh_label:nnn { 0pt } { \l_@@_sh_bottom_dim }
+      { \l_@@_label_node_tl }
+    \@@_sh_label:nnn { \@@_sh_fx:n { 0.17 } } {
+      \l_@@_sh_bottom_dim }
+      { \l_@@_label_title_tl }
+    \@@_sh_label:nnn { \@@_sh_fx:n { 0.75 } } {
+      \l_@@_sh_bottom_dim }
+      { \l_@@_label_number_tl }
+    \@@_sh_label:nnn { \@@_sh_fx:n { 0.93 } } {
+      \l_@@_sh_bottom_dim }
+      { \l_@@_label_kit_page_tl }
+    \dim_set:Nn \l_@@_sh_y_dim { 0.3 \l_@@_sh_bottom_dim }
+    \@@_sh_text:nnnn { left , base }
+      { \dim_eval:n { 2 \l_@@_sh_pad_dim } } { \l_@@_sh_y_dim }
+      {
+        \tl_if_blank:VTF \l_@@_sh_node_tl
+          { \g_@@_sh_node_tl } { \l_@@_sh_node_tl }
+      }
+    \@@_sh_text:nnnn { base } { \@@_sh_fx:n { 0.46 } } {
+      \l_@@_sh_y_dim }
+      {
+        \group_begin:
+          \cs_set:Npn \\ { ~ }
+          \cs_set:Npn \newline { ~ }
+          \g_@@_sh_title_tl
+        \group_end:
+      }
+    \@@_sh_text:nnnn { left , base }
+      { \dim_eval:n { \@@_sh_fx:n { 0.75 } + \l_@@_sh_pad_dim } }
+      { \dim_eval:n { 1.5 \l_@@_sh_pad_dim } }
+      { \footnotesize \l_@@_sh_c_number_tl }
+    \@@_sh_text:nnnn { base } { \@@_sh_fx:n { 0.965 } }
+      { \dim_eval:n { 1.5 \l_@@_sh_pad_dim } }
+      { \footnotesize \l_@@_sh_kit_page_tl }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_sheet_message:}
+%   The message field: the drawing in its centre and, on a sheet for
+%   publication, the text of the \texttt{used at} field at its top, as a
+%   note of the model (rule R147).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_message:
+  {
+    \dim_compare:nNnT { \l_@@_sh_note_dim } > { 0pt }
+      {
+        \@@_sh_text:nnnn { left , top }
+          { \dim_eval:n { 2 \l_@@_sh_pad_dim } }
+          { \dim_eval:n { \l_@@_sh_h_dim - 2 \l_@@_sh_pad_dim } }
+          {
+            \footnotesize \l_@@_label_used_at_tl \
+            \l_@@_sh_used_at_tl
+          }
+      }
+    \@@_sh_text:nnnn { }
+      { \dim_eval:n { \l_@@_sh_w_dim / 2 } }
+      {
+        \dim_eval:n
+          { \l_@@_sh_bottom_dim + \l_@@_sh_msg_h_dim / 2 }
+      }
+      { \box_use:N \l_@@_sheet_box }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsection{Arrows}
 %
 % \subsubsection{Boxes known in a picture}
@@ -3517,6 +4920,27 @@
             { \l_@@_sv_has_call_tl }
           }
         \@@_register_node:
+      }
+    \bool_lazy_and:nnT
+      { \l_@@_in_diagram_bool } { \l_@@_dg_valid_bool }
+      { \@@_register_geometry: }
+  }
+\cs_new_protected:Npn \@@_register_geometry:
+  {
+    \pgfpointtransformed { \southwest }
+    \dim_set_eq:NN \l_tmpa_dim \pgf@x
+    \dim_set_eq:NN \l_tmpb_dim \pgf@y
+    \pgfpointtransformed { \northeast }
+    \seq_gput_right:Ne \g_@@_dg_boxes_seq
+      {
+        {
+          \bool_if:NF \l_@@_number_ordered_bool
+            { \l_@@_sv_number_tl }
+        }
+        { \l_@@_dg_key_tl }
+        { \@@_pt:n { \l_tmpa_dim } } { \@@_pt:n { \l_tmpb_dim } }
+        { \@@_pt:n { \pgf@x } } { \@@_pt:n { \pgf@y } }
+        { \exp_not:V \l_@@_box_text_tl }
       }
   }
 %    \end{macrocode}
@@ -3844,7 +5268,8 @@
     \@@_trace:e
       {
         route~\l_@@_route_kind_tl :~
-        \seq_map_function:NN \l_@@_route_seq \@@_route_trace_point:n
+        \seq_map_function:NN \l_@@_route_seq
+          \@@_route_trace_point:n
       }
     \bool_if:NF \l_@@_route_x_used_bool
       {
@@ -4212,7 +5637,8 @@
       {
         \int_compare:nNnTF { \@@_dir_h:V \l_@@_dir_a_tl } = { 1 }
           { \@@_route_dirs_same:nnnn { y } { x } { z } { xm } }
-          { \@@_route_dirs_same:nnnn { x } { y } { vertical-z } { ym } }
+          { \@@_route_dirs_same:nnnn { x } { y } { vertical-z }
+            { ym } }
       }
       {
         \int_compare:nNnTF
@@ -4293,7 +5719,8 @@
     \dim_compare:nNnTF
       {
         \dim_abs:n
-          { \use:c { l_@@_ #1 e_dim } - \use:c { l_@@_ #1 s_dim } }
+          { \use:c { l_@@_ #1 e_dim } - \use:c
+            { l_@@_ #1 s_dim } }
       }
       < { 0.01pt }
       { \tl_set:Nn \l_@@_route_kind_tl { straight } }
@@ -4316,12 +5743,16 @@
           { l_@@_ #4 _dim } { l_@@_route_ #2 _tl } {#2}
         \str_if_eq:nnTF {#2} { x }
           {
-            \@@_route_add:nn { \l_@@_xm_dim } { \l_@@_ys_dim }
-            \@@_route_add:nn { \l_@@_xm_dim } { \l_@@_ye_dim }
+            \@@_route_add:nn { \l_@@_xm_dim } {
+              \l_@@_ys_dim }
+            \@@_route_add:nn { \l_@@_xm_dim } {
+              \l_@@_ye_dim }
           }
           {
-            \@@_route_add:nn { \l_@@_xs_dim } { \l_@@_ym_dim }
-            \@@_route_add:nn { \l_@@_xe_dim } { \l_@@_ym_dim }
+            \@@_route_add:nn { \l_@@_xs_dim } {
+              \l_@@_ym_dim }
+            \@@_route_add:nn { \l_@@_xe_dim } {
+              \l_@@_ym_dim }
           }
       }
   }
@@ -4460,7 +5891,8 @@
     \bool_set_true:N \l_@@_route_exact_end_bool
     \bool_set_false:N \l_@@_route_free_first_bool
     \bool_set_false:N \l_@@_route_free_last_bool
-    \@@_set_length:Nn \l_@@_tmp_dim { \l_@@_corner_radius_tl }
+    \@@_set_length:Nn \l_@@_tmp_dim {
+      \l_@@_corner_radius_tl }
     \dim_set:Nn \l_@@_tmp_dim
       { \fp_to_dim:n { \l_@@_tmp_dim / \l_@@_scale_fp } }
     \str_if_eq:VnT \l_@@_start_side_tl { junction }
@@ -4720,7 +6152,8 @@
       { ! \str_if_eq_p:Vn \l_@@_end_side_tl { junction } }
       {
         \dim_sub:Nn \l_tmpa_dim
-          { \c_@@_tip_length_factor_int \l_@@_arrow_line_width_dim }
+          { \c_@@_tip_length_factor_int
+            \l_@@_arrow_line_width_dim }
         \bool_lazy_or:nnF
           { \l_@@_route_free_last_bool }
           { \str_if_eq_p:Vn \l_@@_end_side_tl { free } }
@@ -4907,7 +6340,8 @@
                   { \l_@@_ye_dim - \l_@@_ys_dim }
               }
             \bool_set:Nn \l_tmpa_bool
-              { \str_if_eq_p:VV \l_@@_check_a_tl \l_@@_check_b_tl }
+              { \str_if_eq_p:VV \l_@@_check_a_tl
+                \l_@@_check_b_tl }
           }
           {
             \bool_set:Nn \l_tmpa_bool
@@ -4917,7 +6351,8 @@
                     \dim_abs:n
                       {
                         \dim_abs:n { \l_@@_xe_dim - \l_@@_xs_dim }
-                        - \dim_abs:n { \l_@@_ye_dim - \l_@@_ys_dim }
+                        - \dim_abs:n { \l_@@_ye_dim -
+                          \l_@@_ys_dim }
                       }
                     < 0.01pt
                   }
@@ -5962,6 +7397,58 @@
               { \tl_to_str:n {#1} }
           }
       } ,
+    /idef0/sheet/size/.code = { \tl_set:Nn \l_@@_sh_size_tl {#1} } ,
+    /idef0/sheet/new~page/.code =
+      { \tl_set:Nn \l_@@_sh_new_page_tl {#1} } ,
+    /idef0/sheet/new~page/.default = true ,
+    /idef0/sheet/publication/.code =
+      {
+        \@@_set_bool:nNn { publication }
+          \l_@@_sh_publication_bool {#1}
+      } ,
+    /idef0/sheet/publication/.default = true ,
+    /idef0/sheet/notes~used/.code =
+      { \clist_set:Ne \l_@@_sh_notes_clist { \tl_trim_spaces:n
+        {#1} } } ,
+    /idef0/sheet/status/.code =
+      {
+        \str_case_e:nnTF { \tl_trim_spaces:n {#1} }
+          {
+            { working } { } { draft } { } { recommended } { }
+            { publication } { }
+          }
+          { \tl_set:Ne \l_@@_sh_status_tl { \tl_trim_spaces:n {#1} } }
+          {
+            \msg_error:nne { tikz-idef0 } { sheet-status-value }
+              { \tl_to_str:n {#1} }
+          }
+      } ,
+    /idef0/sheet/labels/.unknown/.code =
+      {
+        \exp_args:Nne \pgfqkeys { /idef0/labels }
+          { \exp_not:o \pgfkeyscurrentname = { \exp_not:n {#1} } }
+      } ,
+    /idef0/sheet/.unknown/.code =
+      {
+        \pgfkeysifdefined { /idef0/ \pgfkeyscurrentname /.@cmd }
+          {
+            \exp_args:Nne \pgfqkeys { /idef0 }
+              {
+                \exp_not:o \pgfkeyscurrentname
+                \str_if_eq:onF { \pgfkeysnovalue } {#1}
+                  { = { \exp_not:n {#1} } }
+              }
+          }
+          {
+            \tl_put_right:Ne \l_@@_sh_dg_keys_tl
+              {
+                \exp_not:o \pgfkeyscurrentname
+                \str_if_eq:onF { \pgfkeysnovalue } {#1}
+                  { = { \exp_not:n {#1} } }
+                ,
+              }
+          }
+      } ,
     /idef0/context~prefix/.code =
       { \tl_set:Nn \l_@@_context_prefix_tl {#1} } ,
     /idef0/labels/model/.code =
@@ -6255,6 +7742,64 @@
       }
   }
 %    \end{macrocode}
+%
+% The fields of the sheet and the labels of all its fields.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_field_key:nn #1#2
+  {
+    \pgfkeys
+      { /idef0/sheet/#1/.code = { \tl_set:cn { l_@@_sh_ #2 _tl }
+        {##1} } }
+  }
+\clist_map_inline:nn
+  {
+    { used~at } { used_at } , { author } { author } ,
+    { project } { project } , { date } { date } , { rev } { rev } ,
+    { reader } { reader } , { reader~date } { reader_date } ,
+    { c~number } { c_number } , { kit~page } { kit_page } ,
+    { node } { node }
+  }
+  { \@@_sheet_field_key:nn #1 }
+\cs_new_protected:Npn \@@_label_key:nn #1#2
+  {
+    \pgfkeys
+      { /idef0/labels/#1/.code = { \tl_set:cn { l_@@_label_ #2 _tl }
+        {##1} } }
+  }
+\clist_map_inline:nn
+  {
+    { used~at } { used_at } , { author } { author } ,
+    { project } { project } , { notes } { notes } , { date } { date } ,
+    { rev } { rev } , { working } { working } , { draft } { draft } ,
+    { recommended } { recommended } , { publication } { publication } ,
+    { reader } { reader } , { reader~date } { reader_date } ,
+    { context } { context } , { top } { top } , { none } { none } ,
+    { node } { node } , { title } { title } , { number } { number } ,
+    { kit~page } { kit_page }
+  }
+  { \@@_label_key:nn #1 }
+%    \end{macrocode}
+%
+% \begin{environment}{idef0sheet}
+%   A diagram on its sheet. The first optional argument holds the keys of
+%   the sheet and of the diagram, the second the options of the picture.
+%    \begin{macrocode}
+\NewDocumentEnvironment { idef0sheet } { O { } O { } }
+  {
+    \@@_sheet_begin:n {#1}
+    \hbox_set:Nw \l_@@_sheet_box
+    \dim_set:Nn \l_@@_dg_em_dim { 1em }
+    \begin { tikzpicture } [ #2 ]
+    \exp_args:NV \@@_diagram_begin:n \l_@@_sh_dg_keys_tl
+  }
+  {
+    \@@_diagram_end:
+    \end { tikzpicture }
+    \hbox_set_end:
+    \@@_sheet_end:
+  }
+%    \end{macrocode}
+% \end{environment}
 %
 % \begin{environment}{idef0diagram}
 %   A diagram: a \texttt{tikzpicture} whose boxes share a size and are

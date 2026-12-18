@@ -18,6 +18,7 @@ idef0 trace: label 'Bread': (89.31, 3) anchor south east
 idef0 trace: route straight: (35.4, 0) (92.31, 0) 
 Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085): the key 'tunnel' is ignored.
 idef0 trace: route straight: (0, 77.31) (0, 20.4) 
+\idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
 idef0 trace: diagram A-0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
 \idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
@@ -40,6 +41,7 @@ idef0 trace: label 'Bread': (82.81, 3) anchor south east
 idef0 trace: route straight: (35.4, 0) (92.31, 0) 
 idef0 trace: tunnel at the start: centre (0, 75.31), pointing north
 idef0 trace: route straight: (0, 77.31) (0, 20.4) 
+\idefz@boxes{A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 idef0 trace: diagram A0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have changed. Rerun to get them right.
 \idefz@diagram{A0}{70pt}{40pt}{70pt}{40pt}{1}{}

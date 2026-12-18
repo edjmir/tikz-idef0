@@ -1,0 +1,265 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Sizes of the sheet
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 345pt x 550pt, working zone 47.5pt, identification 32.3pt, message field 345pt x 470.2pt
+idef0 trace: diagram A1: reference A1, context unknown, title ''
+\idefz@boxes{A1}{}
+idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A1}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A1', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: page break after: no
+Package tikz-idef0 Warning: The diagram sheet (794.97pt x 614.29pt) is larger than the text area (345pt x 550pt). For a landscape sheet in a portrait document, use the 'landscape' environment of the package pdflscape (rule R149).
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 794.97pt x 614.29pt, working zone 47.5pt, identification 32.3pt, message field 794.97pt x 534.5pt
+idef0 trace: diagram A2: reference A2, context unknown, title ''
+\idefz@boxes{A2}{}
+idef0 trace: diagram A2: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A2}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A2', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: page break after: no
+Package tikz-idef0 Warning: The diagram sheet (845.05pt x 597.51pt) is larger than the text area (345pt x 550pt). For a landscape sheet in a portrait document, use the 'landscape' environment of the package pdflscape (rule R149).
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 845.05pt x 597.51pt, working zone 47.5pt, identification 32.3pt, message field 845.05pt x 517.71pt
+idef0 trace: diagram A3: reference A3, context unknown, title ''
+\idefz@boxes{A3}{}
+idef0 trace: diagram A3: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A3}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A3', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: page break after: no
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
+idef0 trace: diagram A4: reference A4, context unknown, title ''
+\idefz@boxes{A4}{}
+idef0 trace: diagram A4: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A4}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A4', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: page break after: no
+! Package tikz-idef0 Error: Unknown sheet size 'b4'. Use 'text', 'letter-landscape', 'a4-landscape' or {<width>}{<height>}.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 345pt x 550pt, working zone 47.5pt, identification 32.3pt, message field 345pt x 470.2pt
+idef0 trace: diagram A5: reference A5, context unknown, title ''
+\idefz@boxes{A5}{}
+idef0 trace: diagram A5: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A5}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A5', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 2: Fields, status and reader notes
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
+idef0 trace: diagram A11: reference BK/A11, context unknown, title 'Mix Dough'
+idef0 trace: diagram A11, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram BK/A11, box m: node A111
+\idefz@node{BK/A11}{A11}{m}{A111}
+idef0 trace: text colour: default
+\idefz@boxes{BK/A11}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
+idef0 trace: diagram A11: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A11' have changed. Rerun to get them right.
+\idefz@diagram{BK/A11}{70pt}{40pt}{70pt}{40pt}{1}{}
+idef0 trace: sheet: node 'BK/A11', title 'Mix Dough', c-number 'EJ12', status draft, notes used 2,5
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 70.8pt x 40.8pt
+idef0 trace: sheet: page break after: no
+! Package tikz-idef0 Error: Unknown status 'final'. Use 'working', 'draft', 'recommended' or 'publication' (rule R141).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
+idef0 trace: diagram A12: reference A12, context unknown, title ''
+\idefz@boxes{A12}{}
+idef0 trace: diagram A12: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A12}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A12', title '', c-number '', status working, notes used 3,12
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+Package tikz-idef0 Warning: Reader note number '12' is not between 1 and 10 (rule R148).
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 3: Global keys and labels given to the sheet
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
+idef0 trace: diagram A-0: reference A-0, context TOP, title 'Contexto de Panaderia'
+\idefz@boxes{A-0}{}
+idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A-0}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A-0', title 'Contexto de Panaderia', c-number '', status working, notes used none
+idef0 trace: sheet: context TOP
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 4: A sheet for publication
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 284.53pt x 170.72pt, working zone 0pt, identification 32.3pt, message field 284.53pt x 124.17pt
+idef0 trace: diagram A21: reference A21, context unknown, title ''
+\idefz@boxes{A21}{}
+idef0 trace: diagram A21: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A21}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A21', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: page break after: no
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 284.53pt x 170.72pt, working zone 0pt, identification 32.3pt, message field 284.53pt x 138.42pt
+idef0 trace: diagram A22: reference A22, context unknown, title ''
+\idefz@boxes{A22}{}
+idef0 trace: diagram A22: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A22}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A22', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 5: A drawing larger than the message field
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 170.72pt x 113.81pt, working zone 47.5pt, identification 32.3pt, message field 170.72pt x 34.01pt
+idef0 trace: diagram A41: reference A41, context unknown, title ''
+idef0 trace: diagram A41, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A41, box a: node A411
+\idefz@node{A41}{A41}{a}{A411}
+idef0 trace: text colour: default
+idef0 trace: diagram A41, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A41, box b: node A412
+\idefz@node{A41}{A41}{b}{A412}
+idef0 trace: text colour: default
+idef0 trace: diagram A41, box 3: staircase 3 at (200, -130), steps 100, 65
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A41, box c: node A413
+\idefz@node{A41}{A41}{c}{A413}
+idef0 trace: text colour: default
+\idefz@boxes{A41}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
+idef0 trace: diagram A41: room around the staircase 1pt x 1pt
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A41' have changed. Rerun to get them right.
+\idefz@extent{A41}{1pt}{1pt}
+idef0 trace: diagram A41: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A41' have changed. Rerun to get them right.
+\idefz@diagram{A41}{70pt}{40pt}{70pt}{40pt}{3}{}
+idef0 trace: sheet: node 'A41', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 270.8pt x 170.8pt
+Package tikz-idef0 Warning: The drawing (270.8pt x 170.8pt) does not fit in the message field of its sheet (170.72pt x 34.01pt). Give smaller steps, or a larger 'size'.
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 6: The staircase fills the message field
+============================================================
+Package tikz-idef0 Warning: The diagram sheet (794.97pt x 614.29pt) is larger than the text area (345pt x 550pt). For a landscape sheet in a portrait document, use the 'landscape' environment of the package pdflscape (rule R149).
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 794.97pt x 614.29pt, working zone 47.5pt, identification 32.3pt, message field 794.97pt x 534.5pt
+idef0 trace: diagram A51: reference A51, context unknown, title ''
+idef0 trace: diagram A51, box 1: staircase 1 at (0, 0), steps 322, 217
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A51, box a: node A511
+\idefz@node{A51}{A51}{a}{A511}
+idef0 trace: text colour: default
+idef0 trace: diagram A51, box 2: staircase 2 at (322, -217), steps 322, 217
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A51, box b: node A512
+\idefz@node{A51}{A51}{b}{A512}
+idef0 trace: text colour: default
+idef0 trace: diagram A51, box 3: staircase 3 at (644, -434), steps 322, 217
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A51, box c: node A513
+\idefz@node{A51}{A51}{c}{A513}
+idef0 trace: text colour: default
+\idefz@boxes{A51}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{286.6}{-237.4}{357.4}{-196.6}{}}{{3}{608.6}{-454.4}{679.4}{-413.6}{}}}
+idef0 trace: diagram A51: room around the staircase 1pt x 1pt
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A51' have changed. Rerun to get them right.
+\idefz@extent{A51}{1pt}{1pt}
+idef0 trace: diagram A51: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: none
+\idefz@diagram{A51}{70pt}{40pt}{70pt}{40pt}{3}{}
+idef0 trace: sheet: node 'A51', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 714.8pt x 474.8pt
+idef0 trace: sheet: page break after: no
+Package tikz-idef0 Warning: The diagram sheet (794.97pt x 614.29pt) is larger than the text area (345pt x 550pt). For a landscape sheet in a portrait document, use the 'landscape' environment of the package pdflscape (rule R149).
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 794.97pt x 614.29pt, working zone 47.5pt, identification 32.3pt, message field 794.97pt x 534.5pt
+idef0 trace: diagram A53: reference A53, context unknown, title ''
+idef0 trace: diagram A53, box 1: staircase 1 at (0, 0), steps 351, 236
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A53, box a: node A531
+\idefz@node{A53}{A53}{a}{A531}
+idef0 trace: text colour: default
+idef0 trace: diagram A53, box 2: staircase 2 at (351, -236), steps 351, 236
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A53, box b: node A532
+\idefz@node{A53}{A53}{b}{A532}
+idef0 trace: text colour: default
+idef0 trace: diagram A53, box 3: staircase 3 at (702, -472), steps 351, 236
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A53, box c: node A533
+\idefz@node{A53}{A53}{c}{A533}
+idef0 trace: text colour: default
+\idefz@boxes{A53}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{315.6}{-256.4}{386.4}{-215.6}{}}{{3}{666.6}{-492.4}{737.4}{-451.6}{}}}
+idef0 trace: diagram A53: room around the staircase 1pt x 1pt
+\idefz@extent{A53}{1pt}{1pt}
+idef0 trace: diagram A53: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: none
+\idefz@diagram{A53}{70pt}{40pt}{70pt}{40pt}{3}{}
+idef0 trace: sheet: node 'A53', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 772.8pt x 512.8pt
+idef0 trace: sheet: page break after: no
+Package tikz-idef0 Warning: The diagram sheet (794.97pt x 614.29pt) is larger than the text area (345pt x 550pt). For a landscape sheet in a portrait document, use the 'landscape' environment of the package pdflscape (rule R149).
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 794.97pt x 614.29pt, working zone 47.5pt, identification 32.3pt, message field 794.97pt x 534.5pt
+idef0 trace: diagram A52: reference A52, context unknown, title ''
+idef0 trace: diagram A52, box 1: staircase 1 at (0, 0), steps 113.81, 217
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A52, box a: node A521
+\idefz@node{A52}{A52}{a}{A521}
+idef0 trace: text colour: default
+idef0 trace: diagram A52, box 2: staircase 2 at (113.81, -217), steps 113.81, 217
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A52, box b: node A522
+\idefz@node{A52}{A52}{b}{A522}
+idef0 trace: text colour: default
+idef0 trace: diagram A52, box 3: staircase 3 at (227.62, -434), steps 113.81, 217
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A52, box c: node A523
+\idefz@node{A52}{A52}{c}{A523}
+idef0 trace: text colour: default
+\idefz@boxes{A52}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-237.4}{149.21}{-196.6}{}}{{3}{192.22}{-454.4}{263.02}{-413.6}{}}}
+idef0 trace: diagram A52: room around the staircase 1pt x 1pt
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A52' have changed. Rerun to get them right.
+\idefz@extent{A52}{1pt}{1pt}
+idef0 trace: diagram A52: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: none
+\idefz@diagram{A52}{70pt}{40pt}{70pt}{40pt}{3}{}
+idef0 trace: sheet: node 'A52', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 298.42pt x 474.8pt
+idef0 trace: sheet: page break after: no
+============================================================

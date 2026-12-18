@@ -1,0 +1,31 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R006 (IEEE 1320.1 §8.4), Phase 4c. A FEO page ('page type=feo') is
+% marked so that the checks of the syntax (Phase 5) skip it. Its node is
+% the page reference with F and its number; its context is that of the
+% diagram it illustrates.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newcommand\BOXES[2]{\csname idefz@boxes\endcsname{#1}{#2}}
+\makeatother
+\tikzset{idef0={trace, diagram/model=BK}}
+\START
+\TEST{A FEO sheet}{
+  \BOXES{BK/A0}{{{1}{-35}{-20}{35}{20}{Mix Dough}}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A1, page type=feo,
+      size={10cm}{6cm}]
+    \node [idef0 box] (a) {};
+  \end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A1, page type=feo,
+      page sequence=2, size={10cm}{6cm}]
+  \end{idef0sheet}}
+}
+\TEST{A diagram page is not a FEO}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A1, size={10cm}{6cm}]
+  \end{idef0sheet}}
+}
+\END
