@@ -6,8 +6,9 @@
 % area by default, letter-landscape, a4-landscape or given), its zones,
 % its fields, the status, the reader notes used (struck out), the sheet
 % for publication without its working zone (the 'used at' text goes to
-% the message field), the check that the drawing fits, and the staircase that fills the message
-% field. Boxes have no text, so sizes do not depend on the fonts.
+% the message field), the print margin of the paper sizes, the check that
+% the drawing fits, and the staircase in the message field: its largest
+% step, its margin of 2em and its place in the centre. Boxes have no text, so sizes do not depend on the fonts.
 \documentclass{article}
 \input{regression-test}
 \usepackage{tikz-idef0}
@@ -63,31 +64,76 @@
     \node [idef0 box] (c) {};
   \end{idef0sheet}}
 }
-\TEST{The staircase fills the message field}{
-  % Without a measure of the room around the staircase: margins of 4em
-  % and 3em on each side.
+\TEST{The print margin of the paper sizes}{
+  % 10mm by default; the sizes 'text' and {w}{h} are those of the frame.
+  \setbox0\hbox{\begin{idef0sheet}[number=A61, size=a4-landscape]
+  \end{idef0sheet}}
+  \TYPE{\the\wd0\space x \the\ht0}
+  \setbox0\hbox{\begin{idef0sheet}[number=A62, size=a4-landscape,
+      print margin=0pt]\end{idef0sheet}}
+  \TYPE{\the\wd0\space x \the\ht0}
+  \setbox0\hbox{\begin{idef0sheet}[number=A63, size={10cm}{6cm},
+      print margin=5mm]\end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A64, size=a4-landscape,
+      print margin=-1mm]\end{idef0sheet}}
+}
+\newcommand\THREE{%
+  \node [idef0 box] (a) {};
+  \node [idef0 box] (b) {};
+  \node [idef0 box] (c) {};}
+\TEST{The largest step of the staircase}{
+  % The box plus 6em and 5em, with or without a measured room.
   \DG{A51}{70pt}{40pt}{70pt}{40pt}{3}{}
   \setbox0\hbox{\begin{idef0sheet}[number=A51, size=letter-landscape]
-    \node [idef0 box] (a) {};
-    \node [idef0 box] (b) {};
-    \node [idef0 box] (c) {};
+    \THREE
   \end{idef0sheet}}
-  % With the room measured in the last run (arrows and labels), plus 1em
-  % on each side: the same room is measured again, no rerun.
   \DG{A53}{70pt}{40pt}{70pt}{40pt}{3}{}
   \EXTENT{A53}{1pt}{1pt}
   \setbox0\hbox{\begin{idef0sheet}[number=A53, size=letter-landscape]
-    \node [idef0 box] (a) {};
-    \node [idef0 box] (b) {};
-    \node [idef0 box] (c) {};
+    \THREE
+  \end{idef0sheet}}
+  \DG{A54}{70pt}{40pt}{70pt}{40pt}{3}{}
+  \EXTENT{A54}{1pt}{1pt}
+  \setbox0\hbox{\begin{idef0sheet}[number=A54, size=letter-landscape,
+      max gap x=8em, max gap y=4em]
+    \THREE
   \end{idef0sheet}}
   % A step given by the user is kept.
   \DG{A52}{70pt}{40pt}{70pt}{40pt}{3}{}
   \setbox0\hbox{\begin{idef0sheet}[number=A52, size=letter-landscape,
       step x=4cm]
-    \node [idef0 box] (a) {};
-    \node [idef0 box] (b) {};
-    \node [idef0 box] (c) {};
+    \THREE
+  \end{idef0sheet}}
+}
+\TEST{The message field sets the step: 2em to its edges}{
+  \DG{A55}{70pt}{40pt}{70pt}{40pt}{3}{}
+  \EXTENT{A55}{1pt}{1pt}
+  \setbox0\hbox{\begin{idef0sheet}[number=A55, size={12cm}{10cm}]
+    \THREE
+  \end{idef0sheet}}
+}
+\TEST{The staircase is in the centre of the message field}{
+  % An arrow at one side does not move the staircase...
+  \DG{A56}{70pt}{40pt}{70pt}{40pt}{3}{}
+  \EXTENT{A56}{101pt}{1pt}
+  \setbox0\hbox{\begin{idef0sheet}[number=A56, size=letter-landscape]
+    \THREE
+    \draw [idef0 arrow] (a.input 1) ++(-100pt,0) -- (a.input 1);
+  \end{idef0sheet}}
+  % ... unless the drawing would come nearer than 2em to the edge.
+  \DG{A57}{70pt}{40pt}{70pt}{40pt}{3}{}
+  \EXTENT{A57}{101pt}{1pt}
+  \setbox0\hbox{\begin{idef0sheet}[number=A57, size={15cm}{10cm}]
+    \THREE
+    \draw [idef0 arrow] (a.input 1) ++(-100pt,0) -- (a.input 1);
+  \end{idef0sheet}}
+}
+\TEST{Room for the reader notes on a narrow sheet}{
+  % The text width of the class article: there must be no message. The
+  % second sheet is too narrow.
+  \setbox0\hbox{\begin{idef0sheet}[number=A81, size={345pt}{9cm}]
+  \end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A82, size={8cm}{6cm}]
   \end{idef0sheet}}
 }
 \END

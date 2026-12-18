@@ -818,7 +818,8 @@
 % The CONTEXT field (rule R146) shows TOP for the context diagram A-0,
 % NONE for the highest context diagram A-$n$ drawn, and otherwise a sketch
 % of the boxes of the parent diagram, with the parent box in grey and the
-% number of the parent diagram at the lower left. Every diagram writes its
+% number of the parent diagram at the lower left (the key
+% \texttt{context highlight} changes the colour). Every diagram writes its
 % boxes to the \texttt{.aux} file, so the parent can be anywhere in the
 % document, also on a plain \texttt{idef0diagram}; a parent that is not
 % in the document leaves the field empty. A diagram without
@@ -826,12 +827,19 @@
 %
 % Each sheet takes a page of its own (rule R002): with \texttt{new
 % page=auto} the sheet starts and ends a page when it is in the body of
-% the document, never inside a float, a minipage or a box. On a sheet,
-% the staircase fills the message field: unless \texttt{step x} or
-% \texttt{step y} are given, the steps are as large as the field allows,
-% once the arrows and labels around the staircase, measured in the last
-% run, have their room. Run \LaTeX{} twice (three times may be needed
-% the first time).
+% the document, never inside a float, a minipage or a box.
+%
+% On a sheet, the staircase opens to use the message field: unless
+% \texttt{step x} or \texttt{step y} are given, the steps grow up to the
+% size of a box plus \texttt{max gap x} and \texttt{max gap y}, as long
+% as the drawing, with the arrows and labels around the staircase
+% measured in the last run, keeps 2em to the edges of the field. The
+% staircase is in the centre of the field, moved only as far as that
+% margin asks. Run \LaTeX{} twice. If the room around the staircase
+% changes with its step (for example, an arrow whose length is a multiple
+% of the distance between two boxes), the staircase might never settle:
+% after three reruns in a row the package keeps the smallest step found
+% and gives a warning; then choose \texttt{step x} and \texttt{step y}.
 %
 % Keys of the sheet (the other keys are those of the diagram,
 % section~\ref{sec:diagrams}, and the global keys):
@@ -844,6 +852,14 @@
 %     \texttt{standalone}, it is \texttt{letter-landscape}, the size of
 %     the original form. A sheet larger than the text area gives a
 %     warning, and so does a drawing larger than the message field.
+%   \item[\texttt{print margin=}\meta{length}] With the two paper sizes,
+%     the distance from the edge of the paper to the frame (10\,mm), so
+%     that a printer does not cut it, also on a page without margins.
+%     The other sizes are those of the frame.
+%   \item[\texttt{max gap x=}\meta{length}, \texttt{max gap y=}\meta{length}]
+%     The largest gaps between the boxes of the staircase (6em and 5em).
+%   \item[\texttt{context highlight=}\meta{colour}] The colour of the
+%     parent box in the CONTEXT field (\texttt{black!40}).
 %   \item[\texttt{new page=auto\textbar true\textbar false}] The page
 %     breaks (\texttt{auto}). \texttt{true} also warns when the page
 %     cannot be broken.
@@ -881,10 +897,16 @@
 % marked so that the checks of the syntax, in a later version, leave it
 % alone (rule R006).
 %
+% With accented letters in the texts and pdf\LaTeX, load
+% \verb|\usepackage[T1]{fontenc}|: with the old default encoding the
+% accents are separate marks, and ``Jiménez'' cannot be copied or
+% searched in the PDF. Lua\LaTeX{} and Xe\LaTeX{} do not need it.
+%
 % A landscape sheet in a portrait document goes in the
 % \texttt{landscape} environment of \pkg{pdflscape}, which turns the
 % page; the package itself does not turn pages:
 % \begin{verbatim}
+% \usepackage[T1]{fontenc}
 % \usepackage{pdflscape}
 % ...
 % \begin{landscape}
@@ -895,9 +917,15 @@
 % \end{landscape}
 % \end{verbatim}
 %
-% A small sheet, here 9\,cm high and without page breaks. The sheet is
-% made for a landscape page: on a narrow one, the fields of the working
-% zone have little room, so short texts are best.
+% \emph{Narrow sheets.} The sheet is made for a landscape page, and that
+% is how it should be used. On a portrait page its working zone has
+% little room: at the text width of the class \texttt{article}
+% (345\,pt), a full date such as \texttt{2026-12-17} in \texttt{date} or
+% \texttt{rev} runs into the status column. If the sheet must be that
+% narrow, keep the texts of these fields short, or use
+% \texttt{publication}, which has no working zone.
+%
+% A small sheet, here 9\,cm high and without page breaks:
 % \begin{verbatim}
 % \begin{idef0sheet}[number=A3, model=MN, size={\linewidth}{9cm},
 %     new page=false, author=EJ, project=M1, status=working,
@@ -1171,6 +1199,19 @@
   {
     Unknown~status~'#1'.~Use~'working',~'draft',~'recommended'~or~
     'publication'~(rule~R141).
+  }
+\msg_new:nnn { tikz-idef0 } { sheet-print-margin }
+  {
+    Invalid~print~margin~'#1'~\msg_line_context: .~It~must~not~be~
+    negative,~nor~larger~than~a~quarter~of~the~height~of~the~paper;~
+    10mm~is~used.
+  }
+\msg_new:nnn { tikz-idef0 } { sheet-unsettled }
+  {
+    The~staircase~of~diagram~'#1'~has~not~settled~after~#2~more~runs:~
+    the~room~around~it~changes~with~its~step.~The~package~keeps~the~
+    smallest~step~it~found~\msg_line_context: .~Give~the~keys~'step~x'~
+    and~'step~y'~to~choose~the~step.
   }
 \msg_new:nnn { tikz-idef0 } { sheet-too-large }
   {
@@ -2618,6 +2659,7 @@
     \prop_get:NVNF \g_@@_aux_extent_prop \l_@@_dg_page_tl
       \l_@@_dg_extent_tl
       { \tl_clear:N \l_@@_dg_extent_tl }
+    \@@_settle_begin:
     \prop_get:NVNF \g_@@_aux_prop \l_@@_dg_page_tl
       \l_@@_dg_saved_tl
       { \tl_set:Nn \l_@@_dg_saved_tl { { } { } { } { } { 0 } { } } }
@@ -3104,28 +3146,116 @@
       }
   }
 %    \end{macrocode}
-% On a sheet, a step that is not given fills the message field: the
-% staircase of the last run, with its $n$ boxes, spans the field less its
-% margins (the step is rounded down to whole points), unless the gaps
-% already need more room (a design choice, not normative).
+% On a sheet, a step that is not given grows towards the size of the
+% message field: the staircase of the last run, with its $n$ boxes and
+% the room measured around them, spans the field less a margin of 2em on
+% each side. The step is never larger than the size of a box plus
+% \texttt{max gap x} or \texttt{max gap y}, nor smaller than the size of a
+% box plus \texttt{gap x} or \texttt{gap y} (a design choice, not
+% normative).
 %    \begin{macrocode}
 \dim_new:N \g_@@_dg_sx_dim
 \dim_new:N \g_@@_dg_sy_dim
+\dim_new:N \g_@@_dg_off_x_dim
+\dim_new:N \g_@@_dg_off_y_dim
 \prop_new:N \g_@@_aux_extent_prop
 \cs_new_protected:cpn { idefz@extent } #1#2#3
   { \prop_gput:Nnn \g_@@_aux_extent_prop {#1} { {#2} {#3} } }
+\tl_new:N \l_@@_dg_extent_tl
+\tl_new:N \l_@@_sh_max_gap_x_tl
+\tl_set:Nn \l_@@_sh_max_gap_x_tl { 6em }
+\tl_new:N \l_@@_sh_max_gap_y_tl
+\tl_set:Nn \l_@@_sh_max_gap_y_tl { 5em }
+\dim_new:N \l_@@_gap_dim
+\dim_new:N \l_@@_max_gap_dim
+%    \end{macrocode}
+% The step, from |#2| the size of the message field, |#3| the room around
+% the staircase with its margins, |#4| the size of the largest box,
+% |#5| the number of boxes, |#6| the gap and |#7| the largest gap. It is
+% rounded down to whole points where the field sets it.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_fill_step:Nnnnnnn #1#2#3#4#5#6#7
+  {
+    \@@_set_length:Nn \l_@@_gap_dim {#6}
+    \@@_set_length:Nn \l_@@_max_gap_dim {#7}
+    \dim_set:Nn #1
+      {
+        \dim_max:nn { #4 + \l_@@_gap_dim }
+          {
+            \dim_min:nn { #4 + \l_@@_max_gap_dim }
+              {
+                \@@_floor_pt:n
+                  { ( #2 - ( #3 ) - ( #4 ) ) / ( #5 - 1 ) }
+              }
+          }
+      }
+  }
+\cs_new:Npn \@@_ceil_pt:n #1
+  { \fp_eval:n { max ( 0 , ceil ( \dim_to_fp:n {#1} ) ) } pt }
+\cs_new:Npn \@@_floor_pt:n #1
+  { \fp_eval:n { floor ( \dim_to_fp:n {#1} ) } pt }
+%    \end{macrocode}
+% The room that the drawing needs around its staircase (arrows, labels):
+% what the last run measured, plus 2em on each side; before that, the
+% margins of the sheet on each side.
+%    \begin{macrocode}
+\cs_new:Npn \@@_sheet_room:n #1
+  {
+    \tl_if_blank:VTF \l_@@_dg_extent_tl
+      {
+        2 \int_compare:nNnTF {#1} = { 1 }
+          { \l_@@_sh_margin_x_dim } { \l_@@_sh_margin_y_dim }
+      }
+      { \tl_item:Nn \l_@@_dg_extent_tl {#1} + 4 \l_@@_dg_em_dim }
+  }
+\cs_new_protected:Npn \@@_sheet_fill:
+  {
+    \bool_lazy_all:nT
+      {
+        { \l_@@_in_sheet_bool }
+        { \int_compare_p:nNn { 0 \@@_saved:n { 5 } } > { 1 } }
+        { ! \tl_if_blank_p:e { \@@_saved:n { 3 } } }
+      }
+      {
+        \tl_if_blank:VT \l_@@_dg_step_x_tl
+          {
+            \bool_if:NTF \l_@@_dg_frozen_bool
+              { \dim_set:Nn \l_@@_sx_dim { \@@_settle:n { 2 } } }
+              {
+                \@@_fill_step:Nnnnnnn \l_@@_sx_dim
+                  { \l_@@_sh_msg_w_dim } { \@@_sheet_room:n { 1 } }
+                  { \@@_saved:n { 3 } } { \@@_saved:n { 5 } }
+                  { \l_@@_dg_gap_x_tl } { \l_@@_sh_max_gap_x_tl }
+              }
+          }
+        \tl_if_blank:VT \l_@@_dg_step_y_tl
+          {
+            \bool_if:NTF \l_@@_dg_frozen_bool
+              { \dim_set:Nn \l_@@_sy_dim { \@@_settle:n { 3 } } }
+              {
+                \@@_fill_step:Nnnnnnn \l_@@_sy_dim
+                  { \l_@@_sh_msg_h_dim } { \@@_sheet_room:n { 2 } }
+                  { \@@_saved:n { 4 } } { \@@_saved:n { 5 } }
+                  { \l_@@_dg_gap_y_tl } { \l_@@_sh_max_gap_y_tl }
+              }
+          }
+      }
+  }
 %    \end{macrocode}
 % At the end of a diagram on a sheet with a staircase of two boxes or
 % more, the room around the staircase is measured on the picture so far
-% and saved, rounded up to whole points. Only a room larger by more than
-% 1em asks for a rerun: the step leaves 1em on each side, so with a
-% smaller change the drawing still fits.
+% and saved, rounded up to whole points, and the place of the centre of
+% the staircase in the drawing is kept for the message field.
 %    \begin{macrocode}
+\tl_new:N \l_@@_dg_room_tl
 \cs_new_protected:Npn \@@_sheet_extent:
   {
+    \dim_gzero:N \g_@@_dg_off_x_dim
+    \dim_gzero:N \g_@@_dg_off_y_dim
     \int_compare:nNnT { \g_@@_dg_stair_int } > { 1 }
       {
-        \tl_set:Ne \l_tmpa_tl
+        \@@_sheet_offset:
+        \tl_set:Ne \l_@@_dg_room_tl
           {
             { \@@_ceil_pt:n
               {
@@ -3143,99 +3273,206 @@
         \@@_trace:e
           {
             diagram~\l_@@_dg_page_tl :~room~around~the~staircase~
-            \tl_item:Nn \l_tmpa_tl { 1 } \c_space_tl x~
-            \tl_item:Nn \l_tmpa_tl { 2 }
+            \tl_item:Nn \l_@@_dg_room_tl { 1 } \c_space_tl x~
+            \tl_item:Nn \l_@@_dg_room_tl { 2 }
           }
-        \bool_lazy_or:nnT
-          { \tl_if_blank_p:V \l_@@_dg_extent_tl }
-          {
-            \bool_lazy_or_p:nn
-              { \@@_room_larger_p:n { 1 } }
-              { \@@_room_larger_p:n { 2 } }
-          }
-          {
-            \msg_warning:nnV { tikz-idef0 } { diagram-rerun }
-              \l_@@_dg_page_tl
-          }
+        \@@_sheet_settle:
         \legacy_if:nT { @filesw }
           {
             \iow_now:Ne \@auxout
               {
                 \c_backslash_str idefz@extent
-                { \l_@@_dg_page_tl } \exp_not:V \l_tmpa_tl
+                { \l_@@_dg_page_tl } \exp_not:V \l_@@_dg_room_tl
+              }
+            \iow_now:Ne \@auxout
+              {
+                \c_backslash_str idefz@settle
+                { \l_@@_dg_page_tl }
+                { \exp_not:V \l_@@_dg_settle_tl }
               }
           }
       }
   }
-\cs_new:Npn \@@_room_larger_p:n #1
+\cs_new_protected:Npn \@@_sheet_offset:
   {
-    \dim_compare_p:nNn
-      { \tl_item:Nn \l_tmpa_tl {#1} }
-      > { \tl_item:Nn \l_@@_dg_extent_tl {#1} + \l_@@_dg_em_dim }
+    \dim_set:Nn \l_@@_cx_min_dim { \c_max_dim }
+    \dim_set:Nn \l_@@_cy_min_dim { \c_max_dim }
+    \dim_set:Nn \l_@@_cx_max_dim { -\c_max_dim }
+    \dim_set:Nn \l_@@_cy_max_dim { -\c_max_dim }
+    \seq_map_inline:Nn \g_@@_dg_stair_seq
+      { \@@_sheet_offset:nnn ##1 }
+    \dim_gset:Nn \g_@@_dg_off_x_dim
+      {
+        ( \l_@@_cx_min_dim + \l_@@_cx_max_dim
+          - \pgf@picminx - \pgf@picmaxx ) / 2
+      }
+    \dim_gset:Nn \g_@@_dg_off_y_dim
+      {
+        ( \l_@@_cy_min_dim + \l_@@_cy_max_dim
+          - \pgf@picminy - \pgf@picmaxy ) / 2
+      }
   }
-\cs_new:Npn \@@_ceil_pt:n #1
-  { \fp_eval:n { max ( 0 , ceil ( \dim_to_fp:n {#1} ) ) } pt }
-\cs_new:Npn \@@_floor_pt:n #1
-  { \fp_eval:n { floor ( \dim_to_fp:n {#1} ) } pt }
+\cs_new_protected:Npn \@@_sheet_offset:nnn #1#2#3
+  { \@@_sketch_bounds:nnnnnn { } {#2} {#3} {#2} {#3} { } }
 %    \end{macrocode}
-% The room that the drawing needs around its staircase (arrows, labels):
-% what the last run measured, plus 1em on each side; before that, the
-% margins of the sheet on each side.
+% The step depends on the room measured in the last run, and the room can
+% depend on the step (an arrow whose length is a multiple of the step, a
+% box at a fixed place), so the staircase could change in every run and
+% ask for a rerun forever. The step that the next run would take is
+% compared with the one used: if they differ by more than 1pt, the sheet
+% asks for a rerun and counts it. After \cs{c_@@_settle_max_int} reruns
+% in a row (a design choice) the staircase is frozen at the smallest of
+% the steps it asked for, with a warning and without asking for more
+% reruns.
+%
+% The saved values are: the number of reruns, the smallest step in $x$ and
+% in $y$, and the values that set the step but do not depend on it (the
+% number of boxes, their size and the size of the message field). When
+% one of these changes, the count starts again; it also does when the
+% room changes between two runs with the same frozen step, because then
+% the user has changed the drawing.
 %    \begin{macrocode}
-\tl_new:N \l_@@_dg_extent_tl
-\cs_new:Npn \@@_sheet_room:n #1
+\int_const:Nn \c_@@_settle_max_int { 3 }
+\bool_new:N \l_@@_dg_frozen_bool
+\bool_new:N \l_@@_dg_moving_bool
+\int_new:N \l_@@_dg_reruns_int
+\tl_new:N \l_@@_dg_settle_tl
+\tl_new:N \l_@@_dg_signature_tl
+\dim_new:N \l_@@_next_x_dim
+\dim_new:N \l_@@_next_y_dim
+\prop_new:N \g_@@_aux_settle_prop
+\cs_new_protected:cpn { idefz@settle } #1#2
+  { \prop_gput:Nnn \g_@@_aux_settle_prop {#1} {#2} }
+\cs_new:Npn \@@_settle:n #1 { \tl_item:Nn \l_@@_dg_settle_tl {#1} }
+\cs_new_protected:Npn \@@_settle_begin:
   {
-    (
-      \tl_if_blank:VTF \l_@@_dg_extent_tl
-        {
-          2 \int_compare:nNnTF {#1} = { 1 }
-            { \l_@@_sh_margin_x_dim } { \l_@@_sh_margin_y_dim }
-        }
-        { \tl_item:Nn \l_@@_dg_extent_tl {#1} + 2
-          \l_@@_dg_em_dim }
-    )
-  }
-\cs_new_protected:Npn \@@_sheet_fill:
-  {
-    \bool_lazy_all:nT
+    \prop_get:NVNF \g_@@_aux_settle_prop \l_@@_dg_page_tl
+      \l_@@_dg_settle_tl
+      { \tl_set:Nn \l_@@_dg_settle_tl { { 0 } { } { } { } } }
+    \bool_set:Nn \l_@@_dg_frozen_bool
       {
-        { \l_@@_in_sheet_bool }
-        { \int_compare_p:nNn { 0 \@@_saved:n { 5 } } > { 1 } }
-        { ! \tl_if_blank_p:e { \@@_saved:n { 3 } } }
+        ! \int_compare_p:nNn
+          { \@@_settle:n { 1 } } < { \c_@@_settle_max_int }
+      }
+  }
+\cs_new:Npn \@@_moved_p:nn #1#2
+  { \dim_compare_p:nNn { \dim_abs:n { #1 - ( #2 ) } } > { 1pt } }
+\cs_new_protected:Npn \@@_sheet_settle:
+  {
+    \dim_set_eq:NN \l_@@_next_x_dim \g_@@_dg_sx_dim
+    \dim_set_eq:NN \l_@@_next_y_dim \g_@@_dg_sy_dim
+    \tl_if_blank:VT \l_@@_dg_step_x_tl
+      {
+        \@@_fill_step:Nnnnnnn \l_@@_next_x_dim
+          { \l_@@_sh_msg_w_dim }
+          { \tl_item:Nn \l_@@_dg_room_tl { 1 } + 4 \l_@@_dg_em_dim }
+          { \g_@@_dg_sw_dim } { \g_@@_dg_stair_int }
+          { \l_@@_dg_gap_x_tl } { \l_@@_sh_max_gap_x_tl }
+      }
+    \tl_if_blank:VT \l_@@_dg_step_y_tl
+      {
+        \@@_fill_step:Nnnnnnn \l_@@_next_y_dim
+          { \l_@@_sh_msg_h_dim }
+          { \tl_item:Nn \l_@@_dg_room_tl { 2 } + 4 \l_@@_dg_em_dim }
+          { \g_@@_dg_sh_dim } { \g_@@_dg_stair_int }
+          { \l_@@_dg_gap_y_tl } { \l_@@_sh_max_gap_y_tl }
+      }
+    \tl_set:Ne \l_@@_dg_signature_tl
+      {
+        \int_use:N \g_@@_dg_stair_int ;
+        \@@_pt:n { \g_@@_dg_sw_dim } ;
+        \@@_pt:n { \g_@@_dg_sh_dim } ;
+        \@@_pt:n { \l_@@_sh_msg_w_dim } ;
+        \@@_pt:n { \l_@@_sh_msg_h_dim }
+      }
+    \int_set:Nn \l_@@_dg_reruns_int { \@@_settle:n { 1 } }
+    \str_if_eq:eeF
+      { \@@_settle:n { 4 } } { \l_@@_dg_signature_tl }
+      { \int_zero:N \l_@@_dg_reruns_int }
+    \bool_set:Nn \l_@@_dg_moving_bool
+      {
+        \bool_lazy_or_p:nn
+          {
+            \@@_moved_p:nn
+              { \l_@@_next_x_dim } { \g_@@_dg_sx_dim }
+          }
+          {
+            \@@_moved_p:nn
+              { \l_@@_next_y_dim } { \g_@@_dg_sy_dim }
+          }
+      }
+    \bool_if:NTF \l_@@_dg_moving_bool
+      { \@@_settle_moving: }
+      {
+        \int_zero:N \l_@@_dg_reruns_int
+        \@@_settle_set:
+      }
+    \@@_trace:e
+      {
+        diagram~\l_@@_dg_page_tl :~next~steps~
+        \@@_pt:n { \l_@@_next_x_dim } ,~
+        \@@_pt:n { \l_@@_next_y_dim } ,~
+        \int_compare:nNnTF
+          { \l_@@_dg_reruns_int } > { \c_@@_settle_max_int }
+          { frozen }
+          { reruns~\int_use:N \l_@@_dg_reruns_int }
+      }
+  }
+\cs_new_protected:Npn \@@_settle_moving:
+  {
+    \int_compare:nNnT
+      { \l_@@_dg_reruns_int } > { \c_@@_settle_max_int }
+      {
+        \bool_lazy_or:nnT
+          {
+            \@@_moved_p:nn { \tl_item:Nn \l_@@_dg_room_tl { 1 } }
+              { \tl_item:Nn \l_@@_dg_extent_tl { 1 } }
+          }
+          {
+            \@@_moved_p:nn { \tl_item:Nn \l_@@_dg_room_tl { 2 } }
+              { \tl_item:Nn \l_@@_dg_extent_tl { 2 } }
+          }
+          { \int_zero:N \l_@@_dg_reruns_int }
+      }
+    \int_compare:nNnTF
+      { \l_@@_dg_reruns_int } < { \c_@@_settle_max_int }
+      {
+        \int_compare:nNnF { \l_@@_dg_reruns_int } = { 0 }
+          {
+            \dim_set:Nn \l_@@_next_x_dim
+              {
+                \dim_min:nn
+                  { \l_@@_next_x_dim } { \@@_settle:n { 2 } }
+              }
+            \dim_set:Nn \l_@@_next_y_dim
+              {
+                \dim_min:nn
+                  { \l_@@_next_y_dim } { \@@_settle:n { 3 } }
+              }
+          }
+        \int_incr:N \l_@@_dg_reruns_int
+        \@@_settle_set:
+        \msg_warning:nnV { tikz-idef0 } { diagram-rerun }
+          \l_@@_dg_page_tl
       }
       {
-        \tl_if_blank:VT \l_@@_dg_step_x_tl
-          {
-            \dim_set:Nn \l_@@_sx_dim
-              {
-                \dim_max:nn { \l_@@_sx_dim }
-                  {
-                    \@@_floor_pt:n
-                      {
-                        ( \l_@@_sh_msg_w_dim - \@@_sheet_room:n
-                          { 1 }
-                          - \@@_saved:n { 3 } )
-                        / ( \@@_saved:n { 5 } - 1 )
-                      }
-                  }
-              }
-          }
-        \tl_if_blank:VT \l_@@_dg_step_y_tl
-          {
-            \dim_set:Nn \l_@@_sy_dim
-              {
-                \dim_max:nn { \l_@@_sy_dim }
-                  {
-                    \@@_floor_pt:n
-                      {
-                        ( \l_@@_sh_msg_h_dim - \@@_sheet_room:n
-                          { 2 }
-                          - \@@_saved:n { 4 } )
-                        / ( \@@_saved:n { 5 } - 1 )
-                      }
-                  }
-              }
-          }
+        \int_set:Nn \l_@@_dg_reruns_int { \c_@@_settle_max_int + 1 }
+        \dim_set:Nn \l_@@_next_x_dim { \g_@@_dg_sx_dim }
+        \dim_set:Nn \l_@@_next_y_dim { \g_@@_dg_sy_dim }
+        \@@_settle_set:
+        \msg_warning:nnee { tikz-idef0 } { sheet-unsettled }
+          { \l_@@_dg_page_tl }
+          { \int_use:N \c_@@_settle_max_int }
+      }
+  }
+\cs_new_protected:Npn \@@_settle_set:
+  {
+    \tl_set:Ne \l_@@_dg_settle_tl
+      {
+        { \int_use:N \l_@@_dg_reruns_int }
+        { \@@_pt:n { \l_@@_next_x_dim } pt }
+        { \@@_pt:n { \l_@@_next_y_dim } pt }
+        { \l_@@_dg_signature_tl }
       }
   }
 \cs_new_protected:Npn \@@_nudge:nn #1#2
@@ -4109,18 +4346,22 @@
 %   warning: a landscape sheet in a portrait document goes in the
 %   \texttt{landscape} environment of \pkg{pdflscape}.
 %    \begin{macrocode}
+\dim_new:N \l_@@_sh_print_dim
+\tl_new:N \l_@@_sh_print_margin_tl
+\tl_set:Nn \l_@@_sh_print_margin_tl { 10mm }
 \cs_new_protected:Npn \@@_sheet_size:
   {
+    \dim_zero:N \l_@@_sh_print_dim
     \str_case_e:nnF { \tl_trim_spaces:V \l_@@_sh_size_tl }
       {
         { text }
           {
             \bool_if:NTF \l_@@_sh_standalone_bool
-              { \@@_sheet_size:nn { 11in } { 8.5in } }
+              { \@@_sheet_paper:nn { 11in } { 8.5in } }
               { \@@_sheet_size:nn { \linewidth } { \textheight } }
           }
-        { letter-landscape } { \@@_sheet_size:nn { 11in } { 8.5in } }
-        { a4-landscape } { \@@_sheet_size:nn { 297mm } { 210mm } }
+        { letter-landscape } { \@@_sheet_paper:nn { 11in } { 8.5in } }
+        { a4-landscape } { \@@_sheet_paper:nn { 297mm } { 210mm } }
       }
       {
         \bool_lazy_and:nnTF
@@ -4140,17 +4381,21 @@
         \bool_lazy_or:nnT
           {
             \dim_compare_p:nNn
-              { \l_@@_sh_w_dim } > { \linewidth + 0.5pt }
+              { \l_@@_sh_w_dim + 2 \l_@@_sh_print_dim }
+              > { \linewidth + 0.5pt }
           }
           {
             \dim_compare_p:nNn
-              { \l_@@_sh_h_dim } > { \textheight + 0.5pt }
+              { \l_@@_sh_h_dim + 2 \l_@@_sh_print_dim }
+              > { \textheight + 0.5pt }
           }
           {
             \msg_warning:nnee { tikz-idef0 } { sheet-too-large }
               {
-                \@@_pt:n { \l_@@_sh_w_dim } pt~x~
-                \@@_pt:n { \l_@@_sh_h_dim } pt
+                \@@_pt:n
+                  { \l_@@_sh_w_dim + 2 \l_@@_sh_print_dim } pt~x~
+                \@@_pt:n
+                  { \l_@@_sh_h_dim + 2 \l_@@_sh_print_dim } pt
               }
               {
                 \@@_pt:n { \linewidth } pt~x~
@@ -4164,6 +4409,30 @@
   {
     \@@_set_length:Nn \l_@@_sh_w_dim {#1}
     \@@_set_length:Nn \l_@@_sh_h_dim {#2}
+  }
+%    \end{macrocode}
+% The sizes of paper: the sheet takes the paper and its frame is inside,
+% at the print margin, whatever the margins of the page (a design choice,
+% not normative). Below, the size of the sheet is that of its frame.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_paper:nn #1#2
+  {
+    \@@_sheet_size:nn {#1} {#2}
+    \@@_set_length:Nn \l_@@_sh_print_dim
+      { \l_@@_sh_print_margin_tl }
+    \bool_lazy_or:nnT
+      { \dim_compare_p:nNn { \l_@@_sh_print_dim } < { 0pt } }
+      {
+        \dim_compare_p:nNn
+          { 4 \l_@@_sh_print_dim } > { \l_@@_sh_h_dim }
+      }
+      {
+        \msg_error:nnV { tikz-idef0 } { sheet-print-margin }
+          \l_@@_sh_print_margin_tl
+        \dim_set:Nn \l_@@_sh_print_dim { 10mm }
+      }
+    \dim_sub:Nn \l_@@_sh_w_dim { 2 \l_@@_sh_print_dim }
+    \dim_sub:Nn \l_@@_sh_h_dim { 2 \l_@@_sh_print_dim }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -4225,8 +4494,9 @@
 %   the working information, 3.4 for the identification. A sheet for
 %   publication has no working zone (rule R147); the text of its
 %   \texttt{used at} field goes to the top of the message field, which
-%   keeps 1.5 lines for it. The margins keep the staircase that fills the
-%   message field away from its edges: 4em and 3em of the text.
+%   keeps 1.5 lines for it. The margins are the room left on each side
+%   of the staircase before the last run has measured it: 4em and 3em of
+%   the text.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_sheet_layout:
   {
@@ -4262,6 +4532,8 @@
         \@@_pt:n { \l_@@_sh_bottom_dim } pt,~message~field~
         \@@_pt:n { \l_@@_sh_msg_w_dim } pt~x~
         \@@_pt:n { \l_@@_sh_msg_h_dim } pt
+        \dim_compare:nNnT { \l_@@_sh_print_dim } > { 0pt }
+          { ,~print~margin~\@@_pt:n { \l_@@_sh_print_dim } pt }
       }
   }
 %    \end{macrocode}
@@ -4293,7 +4565,10 @@
           {
             ,~\tl_count:V \g_@@_sh_parent_boxes_tl \c_space_tl boxes
             \tl_if_blank:VF \g_@@_sh_parent_box_tl
-              { ,~box~\g_@@_sh_parent_box_tl \c_space_tl highlighted }
+              {
+                ,~box~\g_@@_sh_parent_box_tl \c_space_tl highlighted~
+                in~\l_@@_sh_highlight_tl
+              }
           }
       }
     \dim_set:Nn \l_tmpa_dim
@@ -4334,7 +4609,8 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_sheet_draw:}
-%   The sheet is a \texttt{pgfpicture} of exactly its size: the frame
+%   The sheet is a \texttt{pgfpicture} of exactly its size (with the
+%   print margin, if any, around the frame): the frame
 %   (0.8pt), the lines between the fields (0.4pt), the labels in
 %   \cs{scriptsize}, the values in \cs{footnotesize}, and the drawing in
 %   the centre of the message field. The widths of the fields, as
@@ -4372,8 +4648,16 @@
 \cs_new_protected:Npn \@@_sheet_draw:
   {
     \begin { pgfpicture }
-      \pgfpathrectanglecorners { \pgfpointorigin }
-        { \pgfqpoint { \l_@@_sh_w_dim } { \l_@@_sh_h_dim } }
+      \pgfpathrectanglecorners
+        {
+          \pgfqpoint
+            { - \l_@@_sh_print_dim } { - \l_@@_sh_print_dim }
+        }
+        {
+          \pgfqpoint
+            { \dim_eval:n { \l_@@_sh_w_dim + \l_@@_sh_print_dim } }
+            { \dim_eval:n { \l_@@_sh_h_dim + \l_@@_sh_print_dim } }
+        }
       \pgfusepath { use~as~bounding~box }
       \pgfsetlinewidth { 0.8pt }
       \pgfpathrectanglecorners { \pgfqpoint { 0.4pt } { 0.4pt } }
@@ -4431,23 +4715,17 @@
     \dim_zero:N \l_tmpb_dim
     \clist_map_inline:nn
       {
-        { \scriptsize \l_@@_label_reader_tl } ,
-        { \scriptsize \l_@@_label_reader_date_tl } ,
-        { \footnotesize \l_@@_sh_reader_tl } ,
-        { \footnotesize \l_@@_sh_reader_date_tl }
+        { \scriptsize \l_@@_label_reader_tl } { 0.6 } ,
+        { \scriptsize \l_@@_label_reader_date_tl } { 0.4 } ,
+        { \footnotesize \l_@@_sh_reader_tl } { 0.6 } ,
+        { \footnotesize \l_@@_sh_reader_date_tl } { 0.4 }
       }
-      {
-        \@@_sh_hbox:Nn \l_tmpa_box {##1}
-        \dim_set:Nn \l_tmpb_dim
-          { \dim_max:nn { \l_tmpb_dim } { \box_wd:N \l_tmpa_box } }
-      }
-    \dim_set:Nn \l_@@_sh_xa_dim { \@@_sh_fx:n { 0.12 } }
+      { \@@_sheet_reader_room:nn ##1 }
     \dim_set:Nn \l_@@_sh_xd_dim { \@@_sh_fx:n { 0.79 } }
     \dim_set:Nn \l_@@_sh_xc_dim
       {
         \l_@@_sh_xd_dim
-        - \dim_max:nn { \@@_sh_fx:n { 0.16 } }
-          { 2.5 \l_tmpb_dim + 5 \l_@@_sh_pad_dim }
+        - \dim_max:nn { \@@_sh_fx:n { 0.16 } } { \l_tmpb_dim }
       }
     \dim_set:Nn \l_@@_sh_xb_dim
       {
@@ -4456,6 +4734,65 @@
           { \l_tmpa_dim + 0.55 \l_@@_sh_row_dim + 4
             \l_@@_sh_pad_dim }
       }
+%    \end{macrocode}
+% The reader notes need 3pt between their numbers: if they do not have
+% them, the \texttt{used at} field gives up room, down to the width of
+% its label.
+%    \begin{macrocode}
+    \@@_sheet_notes_measure:
+    \@@_sh_hbox:Nn \l_tmpa_box
+      { \scriptsize \l_@@_label_used_at_tl }
+    \dim_set:Nn \l_@@_sh_xa_dim
+      {
+        \dim_min:nn { \@@_sh_fx:n { 0.12 } }
+          {
+            \dim_max:nn
+              { \box_wd:N \l_tmpa_box + 2 \l_@@_sh_pad_dim }
+              {
+                \l_@@_sh_xb_dim - 2 \l_@@_sh_pad_dim
+                - \l_@@_sh_notes_dim - 30pt
+              }
+          }
+      }
+%    \end{macrocode}
+% If that is not enough, the context field gives up to 0.06 of the width
+% of the sheet.
+%    \begin{macrocode}
+    \dim_set:Nn \l_tmpa_dim
+      {
+        \l_@@_sh_notes_dim + 30pt + 2 \l_@@_sh_pad_dim
+        - \l_@@_sh_xb_dim + \l_@@_sh_xa_dim
+      }
+    \dim_set:Nn \l_tmpa_dim
+      {
+        \dim_max:nn { 0pt }
+          { \dim_min:nn { \l_tmpa_dim } { \@@_sh_fx:n { 0.06 } } }
+      }
+    \dim_add:Nn \l_@@_sh_xb_dim { \l_tmpa_dim }
+    \dim_add:Nn \l_@@_sh_xc_dim { \l_tmpa_dim }
+    \dim_add:Nn \l_@@_sh_xd_dim { \l_tmpa_dim }
+  }
+\cs_new_protected:Npn \@@_sheet_reader_room:nn #1#2
+  {
+    \@@_sh_hbox:Nn \l_tmpa_box {#1}
+    \dim_set:Nn \l_tmpb_dim
+      {
+        \dim_max:nn { \l_tmpb_dim }
+          {
+            \fp_to_dim:n
+              {
+                ( \box_wd:N \l_tmpa_box + 2 * \l_@@_sh_pad_dim )
+                / #2
+              }
+          }
+      }
+  }
+\dim_new:N \l_@@_sh_notes_dim
+\cs_new_protected:Npn \@@_sheet_notes_measure:
+  {
+    \@@_sh_hbox:Nn \l_tmpa_box
+      { \scriptsize \l_@@_label_notes_tl \ 12345678910 }
+    \dim_set:Nn \l_@@_sh_notes_dim { \box_wd:N \l_tmpa_box }
   }
 \cs_new_protected:Npn \@@_sheet_working:
   {
@@ -4547,17 +4884,28 @@
       { \dim_eval:n { \l_@@_sh_xa_dim + \l_@@_sh_pad_dim } }
       { \l_@@_sh_y_dim }
       { \box_use:N \l_tmpa_box }
+%    \end{macrocode}
+% The same space between every two numbers.
+%    \begin{macrocode}
     \dim_set:Nn \l_tmpa_dim
       {
-        ( \l_@@_sh_xb_dim - \l_@@_sh_pad_dim -
-          \l_@@_sh_x_dim )
-        / 10
+        ( \l_@@_sh_xb_dim - \l_@@_sh_xa_dim - 2 \l_@@_sh_pad_dim
+          - \l_@@_sh_notes_dim ) / 10
       }
+    \dim_compare:nNnT { \l_tmpa_dim } < { 2pt }
+      { \@@_trace:e { sheet:~no~room~for~the~reader~notes } }
     \int_step_inline:nn { 10 }
       {
         \@@_sh_hbox:Nn \l_tmpb_box { \scriptsize ##1 }
         \dim_set:Nn \l_tmpb_dim
-          { \l_@@_sh_x_dim + \l_tmpa_dim * ##1 - 0.5 \l_tmpa_dim }
+          {
+            \l_@@_sh_x_dim + 0.5 \l_tmpa_dim
+            + 0.5 \box_wd:N \l_tmpb_box
+          }
+        \dim_set:Nn \l_@@_sh_x_dim
+          {
+            \l_@@_sh_x_dim + \l_tmpa_dim + \box_wd:N \l_tmpb_box
+          }
         \@@_sh_text:nnnn { base } { \l_tmpb_dim } {
           \l_@@_sh_y_dim }
           { \box_use:N \l_tmpb_box }
@@ -4702,6 +5050,8 @@
 % The sketch: the bounds of the boxes, the scale that fits them in the
 % field below its label, and each box.
 %    \begin{macrocode}
+\tl_new:N \l_@@_sh_highlight_tl
+\tl_set:Nn \l_@@_sh_highlight_tl { black!40 }
 \cs_new_protected:Npn \@@_sheet_sketch:
   {
     \dim_set:Nn \l_@@_cx_min_dim { \c_max_dim }
@@ -4713,6 +5063,17 @@
     \dim_set:Nn \l_tmpa_dim
       { ( \l_@@_sh_w_dim - \l_@@_sh_xd_dim ) - 2
         \l_@@_sh_pad_dim }
+%    \end{macrocode}
+% A single box would reach the lower left corner, where the number of
+% the parent diagram is: it leaves room for it.
+%    \begin{macrocode}
+    \int_compare:nNnT { \tl_count:N \g_@@_sh_parent_boxes_tl } = { 1 }
+      {
+        \@@_sh_hbox:Nn \l_tmpa_box
+          { \scriptsize \g_@@_sh_context_tl }
+        \dim_sub:Nn \l_tmpa_dim
+          { 2 \box_wd:N \l_tmpa_box + 2 \l_@@_sh_pad_dim }
+      }
     \dim_set:Nn \l_tmpb_dim
       {
         \l_@@_sh_top_dim - 2 \l_@@_sh_pad_dim
@@ -4758,6 +5119,19 @@
       }
     \tl_map_inline:Nn \g_@@_sh_parent_boxes_tl
       { \@@_sketch_box:nnnnnn ##1 }
+    \int_compare:nNnT { \tl_count:N \g_@@_sh_parent_boxes_tl } = { 1 }
+      {
+        \dim_compare:nNnT
+          {
+            \l_@@_sh_x_dim
+            + \fp_to_dim:n { \l_@@_sketch_fp * \l_@@_cx_min_dim }
+          }
+          <
+          {
+            \l_@@_sh_xd_dim + \l_@@_sh_pad_dim + \box_wd:N \l_tmpa_box
+          }
+          { \@@_trace:e { sheet:~the~sketch~covers~the~parent~number } }
+      }
     \@@_sh_text:nnnn { left , bottom }
       { \dim_eval:n { \l_@@_sh_xd_dim + \l_@@_sh_pad_dim } }
       {
@@ -4786,7 +5160,7 @@
         { \@@_sketch_point:nn {#4} {#5} }
       \str_if_eq:VnTF \g_@@_sh_parent_box_tl {#1}
         {
-          \pgfsetfillcolor { black!40 }
+          \exp_args:NV \pgfsetfillcolor \l_@@_sh_highlight_tl
           \pgfusepath { fill , stroke }
         }
         { \pgfusepath { stroke } }
@@ -4863,7 +5237,8 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_sheet_message:}
-%   The message field: the drawing in its centre and, on a sheet for
+%   The message field: the drawing, with its staircase in the centre (or
+%   the whole drawing, without a staircase), and, on a sheet for
 %   publication, the text of the \texttt{used at} field at its top, as a
 %   note of the model (rule R147).
 %    \begin{macrocode}
@@ -4879,14 +5254,45 @@
             \l_@@_sh_used_at_tl
           }
       }
+    \dim_set:Nn \l_tmpa_dim
+      {
+        \@@_sheet_shift:nnn { \g_@@_dg_off_x_dim }
+          { \l_@@_sh_msg_w_dim } { \box_wd:N \l_@@_sheet_box }
+      }
+    \dim_set:Nn \l_tmpb_dim
+      {
+        \@@_sheet_shift:nnn { \g_@@_dg_off_y_dim }
+          { \l_@@_sh_msg_h_dim }
+          { \box_ht:N \l_@@_sheet_box + \box_dp:N \l_@@_sheet_box }
+      }
+    \@@_trace:e
+      {
+        sheet:~drawing~moved~by~\@@_pt:n { - \l_tmpa_dim } ,~
+        \@@_pt:n { - \l_tmpb_dim }
+      }
     \@@_sh_text:nnnn { }
-      { \dim_eval:n { \l_@@_sh_w_dim / 2 } }
+      { \dim_eval:n { \l_@@_sh_w_dim / 2 - \l_tmpa_dim } }
       {
         \dim_eval:n
-          { \l_@@_sh_bottom_dim + \l_@@_sh_msg_h_dim / 2 }
+          {
+            \l_@@_sh_bottom_dim + \l_@@_sh_msg_h_dim / 2
+            - \l_tmpb_dim
+          }
       }
       { \box_use:N \l_@@_sheet_box }
   }
+%    \end{macrocode}
+% The shift that brings the centre of the staircase, at |#1| from the
+% centre of the drawing, to the centre of the field, of size |#2|, as far
+% as the drawing, of size |#3|, keeps its margin of 2em.
+%    \begin{macrocode}
+\cs_new:Npn \@@_sheet_shift:nnn #1#2#3
+  {
+    \dim_max:nn { - \@@_sheet_slack:nn {#2} {#3} }
+      { \dim_min:nn {#1} { \@@_sheet_slack:nn {#2} {#3} } }
+  }
+\cs_new:Npn \@@_sheet_slack:nn #1#2
+  { \dim_max:nn { 0pt } { ( #1 - ( #2 ) ) / 2 - 2 \l_@@_dg_em_dim } }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7398,6 +7804,14 @@
           }
       } ,
     /idef0/sheet/size/.code = { \tl_set:Nn \l_@@_sh_size_tl {#1} } ,
+    /idef0/sheet/print~margin/.code =
+      { \tl_set:Nn \l_@@_sh_print_margin_tl {#1} } ,
+    /idef0/sheet/max~gap~x/.code =
+      { \tl_set:Nn \l_@@_sh_max_gap_x_tl {#1} } ,
+    /idef0/sheet/max~gap~y/.code =
+      { \tl_set:Nn \l_@@_sh_max_gap_y_tl {#1} } ,
+    /idef0/sheet/context~highlight/.code =
+      { \tl_set:Nn \l_@@_sh_highlight_tl {#1} } ,
     /idef0/sheet/new~page/.code =
       { \tl_set:Nn \l_@@_sh_new_page_tl {#1} } ,
     /idef0/sheet/new~page/.default = true ,

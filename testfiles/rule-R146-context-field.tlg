@@ -34,8 +34,10 @@ idef0 trace: diagram A0: reference PB/A0, context A-0, title 'Run the Bakery'
 idef0 trace: diagram A0: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{PB/A0}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'PB/A0', title 'Run the Bakery', c-number '', status working, notes used none
-idef0 trace: sheet: context A-0, 1 boxes, box 0 highlighted
+idef0 trace: sheet: context A-0, 1 boxes, box 0 highlighted in black!40
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
@@ -44,8 +46,10 @@ idef0 trace: diagram A2: reference BK/A2, context A0, title 'Bake\\Loaves'
 idef0 trace: diagram A2: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A2}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'BK/A2', title 'Bake\\Loaves', c-number '', status working, notes used none
-idef0 trace: sheet: context A0, 2 boxes, box 2 highlighted
+idef0 trace: sheet: context A0, 2 boxes, box 2 highlighted in black!40
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
@@ -54,8 +58,10 @@ idef0 trace: diagram A1: reference BK/A1, context A0, title 'Prepare Dough'
 idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A1}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'BK/A1', title 'Prepare Dough', c-number '', status working, notes used none
-idef0 trace: sheet: context A0, 2 boxes, box 1 highlighted
+idef0 trace: sheet: context A0, 2 boxes, box 1 highlighted in black!40
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
@@ -66,6 +72,8 @@ idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase
 idef0 trace: sheet: node 'QA/A1', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 ============================================================
 ============================================================
@@ -80,6 +88,8 @@ idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A-0', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context TOP
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
@@ -90,6 +100,8 @@ idef0 trace: diagram A-1: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'BK/A-1', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context NONE
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
@@ -100,6 +112,8 @@ idef0 trace: diagram A-2: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'BK/A-2', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context A-3, 1 boxes
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
@@ -110,6 +124,8 @@ idef0 trace: diagram A43: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'BK/A43', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 ============================================================
 ============================================================
@@ -123,4 +139,35 @@ idef0 trace: diagram A-12: reference BK/A-12, context A-1, title 'Buy Flour'
 \idefz@boxes{BK/A-12}{}
 idef0 trace: diagram A-12: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A-12}{}{}{}{}{0}{}
+============================================================
+============================================================
+TEST 5: The colour of the parent box
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
+idef0 trace: diagram A71: reference BK/A71, context A7, title 'Pack Bread'
+\idefz@boxes{BK/A71}{}
+idef0 trace: diagram A71: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{BK/A71}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'BK/A71', title 'Pack Bread', c-number '', status working, notes used none
+idef0 trace: sheet: context A7, 1 boxes, box 1 highlighted in blue!30
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 6: One parent box on a narrow sheet: it does not cover the number
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 345pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 345pt x 90.92pt
+idef0 trace: diagram A81: reference BK/A81, context A8, title 'Pack Bread'
+\idefz@boxes{BK/A81}{}
+idef0 trace: diagram A81: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{BK/A81}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'BK/A81', title 'Pack Bread', c-number '', status working, notes used none
+idef0 trace: sheet: context A8, 1 boxes, box 1 highlighted in black!40
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
 ============================================================

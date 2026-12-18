@@ -17,8 +17,10 @@ idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1F1' have changed. Rerun to get them right.
 \idefz@diagram{BK/A1F1}{70pt}{40pt}{70pt}{40pt}{1}{}
 idef0 trace: sheet: node 'BK/A1F1', title 'Mix Dough', c-number '', status working, notes used none
-idef0 trace: sheet: context A0, 1 boxes, box 1 highlighted
+idef0 trace: sheet: context A0, 1 boxes, box 1 highlighted in black!40
 idef0 trace: sheet: drawing 70.8pt x 40.8pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
@@ -28,8 +30,10 @@ idef0 trace: diagram A1: reference BK/A1F2, context A0, title 'Mix Dough'
 idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A1F2}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'BK/A1F2', title 'Mix Dough', c-number '', status working, notes used none
-idef0 trace: sheet: context A0, 1 boxes, box 1 highlighted
+idef0 trace: sheet: context A0, 1 boxes, box 1 highlighted in black!40
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 ============================================================
 ============================================================
@@ -42,7 +46,9 @@ idef0 trace: diagram A1: reference BK/A1, context A0, title 'Mix Dough'
 idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
 \idefz@diagram{BK/A1}{}{}{}{}{0}{}
 idef0 trace: sheet: node 'BK/A1', title 'Mix Dough', c-number '', status working, notes used none
-idef0 trace: sheet: context A0, 1 boxes, box 1 highlighted
+idef0 trace: sheet: context A0, 1 boxes, box 1 highlighted in black!40
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 ============================================================

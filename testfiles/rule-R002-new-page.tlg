@@ -10,6 +10,8 @@ idef0 trace: diagram A31: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A31', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 [1
 ]
 idef0 trace: sheet: page break after: yes
@@ -20,6 +22,8 @@ idef0 trace: diagram A32: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A32', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
@@ -28,6 +32,8 @@ idef0 trace: diagram A33: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A33', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line ....
@@ -41,6 +47,8 @@ idef0 trace: diagram A34: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A34', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
@@ -49,6 +57,8 @@ idef0 trace: diagram A35: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A35', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 ! Package tikz-idef0 Error: Unknown value 'maybe' of 'new page'. Use 'auto', 'true' or 'false'.
 Type <return> to continue.
@@ -64,5 +74,7 @@ idef0 trace: diagram A36: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A36', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 ============================================================

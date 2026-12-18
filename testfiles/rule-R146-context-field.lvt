@@ -56,4 +56,15 @@
   \setbox0\hbox{\begin{idef0diagram}[number=A42]\end{idef0diagram}}
   \setbox0\hbox{\begin{idef0diagram}[number=A-12]\end{idef0diagram}}
 }
+\TEST{The colour of the parent box}{
+  \BOXES{BK/A7}{{{1}{0}{0}{70}{40}{Pack Bread}}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A71, size={10cm}{6cm},
+      context highlight=blue!30]
+  \end{idef0sheet}}
+}
+\TEST{One parent box on a narrow sheet: it does not cover the number}{
+  \BOXES{BK/A8}{{{1}{0}{0}{70}{40}{Pack Bread}}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A81, size={345pt}{6cm}]
+  \end{idef0sheet}}
+}
 \END

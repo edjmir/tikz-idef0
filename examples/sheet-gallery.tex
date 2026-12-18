@@ -6,6 +6,7 @@
 % sheets (4c). The model (a bakery) is our own example. Run LaTeX twice:
 % box sizes and the staircase use the .aux file.
 \documentclass{article}
+\usepackage[T1]{fontenc}
 \usepackage[a4paper, margin=2cm]{geometry}
 \usepackage{tikz-idef0}
 \usepackage{pdflscape}
@@ -169,18 +170,19 @@ its own page (rule R002) and in the \texttt{landscape} environment of
   \item BK/A-0: status, author, project, dates, reader notes 2 and 5
     struck out (rule R148), CONTEXT = TOP. The texts of the model are in
     the message field.
-  \item BK/A0: four boxes on a staircase that fills the message field;
+  \item BK/A0: four boxes on a staircase in the centre of the message field;
     CONTEXT sketches A-0 with its box highlighted; the title is the name
     of the box of A-0 (rule R144).
   \item BK/A1: the decomposition of box 1 (\emph{Mix Dough}); CONTEXT
     sketches A0 with box 1 highlighted and ``A0'' at the lower left.
   \item BK/A1F1: a FEO of A1 (rule R006); its node has F1.
   \item BK/A2 for publication, in \texttt{a4-landscape} on a page without
-    margins (\verb|\newgeometry{margin=0pt}|): no working zone;
+    margins (\verb|\newgeometry{margin=0pt}|): the frame keeps a print
+    margin of 10\,mm to the edge of the paper; no working zone;
     the \texttt{used at} text is at the top of the message field (rule
     R147). Its C-number is a page number (rule R145).
   \item PN/A0: the labels of the sheet in Spanish; its context is the
-    A-0 of section 7.
+    A-0 of section 7, with \texttt{context highlight=blue!30}.
 \end{itemize}
 \end{gallerysection}
 
@@ -273,7 +275,7 @@ its own page (rule R002) and in the \texttt{landscape} environment of
 \begin{landscape}
 \begin{idef0sheet}[model=PN, number=A0, date=17-12-2026,
     author=E. Jiménez, project=Panadería, status=recommended,
-    c number=EJ7, labels/used at=Usado en:, labels/author=Autor:,
+    c number=EJ7, context highlight=blue!30, labels/used at=Usado en:, labels/author=Autor:,
       labels/project=Proyecto:, labels/notes=Notas:, labels/date=Fecha:,
       labels/rev=Rev.:, labels/working=EN TRABAJO, labels/draft=BORRADOR,
       labels/recommended=RECOMENDADO, labels/publication=PUBLICACIÓN,

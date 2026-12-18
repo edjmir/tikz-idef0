@@ -1,0 +1,64 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Phase 4c (design choice, not normative). The step of the staircase on a
+% sheet depends on the room measured in the last run. Each \RUN is one
+% run of LaTeX: it draws the sheet and reads back what it wrote to the
+% .aux file. A normal drawing settles in the second run. A drawing whose
+% room grows with the step goes back and forth: after 3 reruns the step
+% is frozen, with a warning and no more reruns; it starts again when the
+% user changes the drawing.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\usetikzlibrary{calc}
+\input{idefz-test}
+\tikzset{idef0={trace}}
+\newcount\RUNS
+\makeatletter
+\newwrite\SIMAUX
+\ExplSyntaxOn
+\cs_new_protected:Npn \FORGET { \seq_gclear:N \g__idefz_dg_ids_seq }
+\ExplSyntaxOff
+\newcommand\RUN[1]{%
+  \advance\RUNS by 1
+  \TYPE{--- run \the\RUNS}%
+  \FORGET
+  \begingroup
+    \immediate\openout\SIMAUX=\jobname.sim\relax
+    \let\@auxout\SIMAUX
+    \@fileswtrue
+    \setbox0\hbox{#1}%
+    \immediate\closeout\SIMAUX
+  \endgroup
+  \begingroup
+    \makeatletter
+    \@@input \jobname.sim\relax
+  \endgroup}
+\makeatother
+\newcommand\SHEET[2]{%
+  \begin{idef0sheet}[number=#1, size={15cm}{10cm}, step y=2cm,
+      max gap x=50cm]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    #2
+  \end{idef0sheet}}
+\START
+\TEST{A normal drawing settles in the second run}{
+  \RUN{\SHEET{A1}{}}
+  \RUN{\SHEET{A1}{}}
+  \RUN{\SHEET{A1}{}}
+}
+\TEST{The room grows with the step: frozen after 3 reruns}{
+  \RUNS=0
+  \RUN{\SHEET{A2}{\path ($(a.center)!-1!(b.center)$);}}
+  \RUN{\SHEET{A2}{\path ($(a.center)!-1!(b.center)$);}}
+  \RUN{\SHEET{A2}{\path ($(a.center)!-1!(b.center)$);}}
+  \RUN{\SHEET{A2}{\path ($(a.center)!-1!(b.center)$);}}
+  \RUN{\SHEET{A2}{\path ($(a.center)!-1!(b.center)$);}}
+}
+\TEST{The user changes the drawing: it settles again}{
+  \RUN{\SHEET{A2}{}}
+  \RUN{\SHEET{A2}{}}
+}
+\END
