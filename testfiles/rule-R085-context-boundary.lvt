@@ -30,6 +30,15 @@
     \ARROWS
   \end{idef0diagram}}
 }
+\TEST{A tunnel at box 0 itself is kept (section 9.4)}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0][idef0={trace}]
+    \node [idef0 box] (run) {};
+    \draw [idef0 arrow] (run.control 1) ++(0,2cm)
+      to [idef0 route={tunnel=head}] (run.control 1);
+    \draw [idef0 arrow] (run.output 1)
+      to [idef0 route={tunnel=tail}] ++(2cm,0);
+  \end{idef0diagram}}
+}
 \TEST{Diagram A0: the codes and tunnels stay}{
   \setbox0\hbox{\begin{idef0diagram}[number=A0][idef0={trace}]
     \ARROWS

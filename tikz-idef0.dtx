@@ -4276,7 +4276,9 @@
 %
 % \begin{macro}{\@@_route_context_boundary:}
 %   In the context diagram the free ends of the boundary arrows have no
-%   ICOM codes and no tunnels (rule R085): the keys are ignored.
+%   ICOM codes and no tunnels (rule R085): the keys are ignored. A tunnel
+%   at the end attached to box 0 is kept: an arrow can enter or leave a
+%   tunnel there (IEEE 1320.1 \S 9.4).
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_route_context_boundary:
   {
@@ -4286,7 +4288,15 @@
           { \l_@@_dg_page_tl } { icom } { } { }
         \tl_clear:N \l_@@_route_icom_tl
       }
-    \tl_if_blank:VF \l_@@_route_tunnel_tl
+    \str_if_eq:eeT
+      {
+        \str_case:Vn \l_@@_route_tunnel_tl
+          {
+            { head } { \l_@@_end_side_tl }
+            { tail } { \l_@@_start_side_tl }
+          }
+      }
+      { free }
       {
         \@@_report:nnneeee { K } { R085 } { context-boundary }
           { \l_@@_dg_page_tl } { tunnel } { } { }

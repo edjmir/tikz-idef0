@@ -26,7 +26,28 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have
 \idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
 ============================================================
 ============================================================
-TEST 2: Diagram A0: the codes and tunnels stay
+TEST 2: A tunnel at box 0 itself is kept (section 9.4)
+============================================================
+idef0 trace: diagram A-0: reference A-0, context TOP, title ''
+Package tikz-idef0 Warning: Two diagrams have the reference 'A-0': the values saved for one of them in the .aux file are used for both.
+idef0 trace: diagram A-0, box 0: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 0: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A-0, box run: node A0
+\idefz@node{A-0}{A-0}{run}{A0}
+idef0 trace: text colour: default
+idef0 trace: tunnel at the end: centre (0, 25.9), pointing south
+idef0 trace: route straight: (0, 77.31) (0, 20.4) 
+idef0 trace: tunnel at the start: centre (42.9, 0), pointing west
+idef0 trace: route straight: (35.4, 0) (92.31, 0) 
+\idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
+Package tikz-idef0 Warning: Diagram 'A-0': the context diagram lacks 'model name', 'model' (the abbreviation), 'viewpoint' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).
+Package tikz-idef0 Warning: Diagram 'A-0': the context diagram has no 'title'. Give the noun form of the name of its box (rule R112, IEEE 1320.1 section 7.1).
+idef0 trace: diagram A-0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
+\idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 3: Diagram A0: the codes and tunnels stay
 ============================================================
 idef0 trace: diagram A0: reference A0, context unknown, title ''
 idef0 trace: diagram A0, box 1: staircase 1 at (0, 0), steps 100, 65
