@@ -96,7 +96,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have 
 idef0 trace: sheet: node 'A2', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 235.4pt x 134.21pt
-idef0 trace: sheet: drawing moved by -32.3, 18.25
+idef0 trace: sheet: drawing moved by -32.3, 15.26
 idef0 trace: sheet: page break after: no
 (sheet-staircase-settle.sim)
 --- run 2
@@ -120,7 +120,7 @@ idef0 trace: sheet: node 'A2', title '', c-number '', status working, notes used
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 535.4pt x 134.21pt
 Package tikz-idef0 Warning: The drawing (535.4pt x 134.21pt) does not fit in the message field of its sheet (426.79pt x 204.73pt). Give smaller steps, or a larger 'size'.
-idef0 trace: sheet: drawing moved by 0, 18.25
+idef0 trace: sheet: drawing moved by 0, 15.26
 idef0 trace: sheet: page break after: no
 (sheet-staircase-settle.sim)
 --- run 3
@@ -143,7 +143,7 @@ idef0 trace: diagram A2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 
 idef0 trace: sheet: node 'A2', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 235.4pt x 134.21pt
-idef0 trace: sheet: drawing moved by -32.3, 18.25
+idef0 trace: sheet: drawing moved by -32.3, 15.26
 idef0 trace: sheet: page break after: no
 (sheet-staircase-settle.sim)
 --- run 4
@@ -166,7 +166,7 @@ idef0 trace: diagram A2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 
 idef0 trace: sheet: node 'A2', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 235.4pt x 134.21pt
-idef0 trace: sheet: drawing moved by -32.3, 18.25
+idef0 trace: sheet: drawing moved by -32.3, 15.26
 idef0 trace: sheet: page break after: no
 (sheet-staircase-settle.sim)
 --- run 5
@@ -189,7 +189,7 @@ idef0 trace: diagram A2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 
 idef0 trace: sheet: node 'A2', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 235.4pt x 134.21pt
-idef0 trace: sheet: drawing moved by -32.3, 18.25
+idef0 trace: sheet: drawing moved by -32.3, 15.26
 idef0 trace: sheet: page break after: no
 (sheet-staircase-settle.sim)
 ============================================================
@@ -239,6 +239,56 @@ idef0 trace: sheet: node 'A2', title '', c-number '', status working, notes used
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 385.8pt x 97.71pt
 idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+(sheet-staircase-settle.sim)
+============================================================
+============================================================
+TEST 4: The drawing keeps 2em to the edges: the staircase leaves the centre
+============================================================
+--- run 1
+Package tikz-idef0 Warning: The diagram sheet (426.79pt x 284.53pt) is larger than the text area (345pt x 550pt). For a landscape sheet in a portrait document, use the 'landscape' environment of the package pdflscape (rule R149).
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 426.79pt x 284.53pt, working zone 47.5pt, identification 32.3pt, message field 426.79pt x 204.73pt
+idef0 trace: diagram A3: reference A3, context unknown, title ''
+idef0 trace: diagram A3, box 1: staircase 1 at (0, 0), steps 100, 56.91
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A3, box a: node A31
+idef0 trace: text colour: default
+idef0 trace: diagram A3, box 2: staircase 2 at (100, -56.91), steps 100, 56.91
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A3, box b: node A32
+idef0 trace: text colour: default
+idef0 trace: diagram A3: room around the staircase 172pt x 64pt
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
+idef0 trace: diagram A3: next steps 144, 56.91, reruns 1
+idef0 trace: diagram A3: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
+idef0 trace: sheet: node 'A3', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 341.52pt x 160.3pt
+idef0 trace: sheet: drawing moved by 22.64, 2.21
+idef0 trace: sheet: page break after: no
+(sheet-staircase-settle.sim)
+--- run 2
+Package tikz-idef0 Warning: The diagram sheet (426.79pt x 284.53pt) is larger than the text area (345pt x 550pt). For a landscape sheet in a portrait document, use the 'landscape' environment of the package pdflscape (rule R149).
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 426.79pt x 284.53pt, working zone 47.5pt, identification 32.3pt, message field 426.79pt x 204.73pt
+idef0 trace: diagram A3: reference A3, context unknown, title ''
+idef0 trace: diagram A3, box 1: staircase 1 at (0, 0), steps 144, 56.91
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A3, box a: node A31
+idef0 trace: text colour: default
+idef0 trace: diagram A3, box 2: staircase 2 at (144, -56.91), steps 144, 56.91
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A3, box b: node A32
+idef0 trace: text colour: default
+idef0 trace: diagram A3: room around the staircase 172pt x 64pt
+idef0 trace: diagram A3: next steps 144, 56.91, reruns 0
+idef0 trace: diagram A3: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+idef0 trace: sheet: node 'A3', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 385.52pt x 160.3pt
+idef0 trace: sheet: drawing moved by 0.64, 2.21
 idef0 trace: sheet: page break after: no
 (sheet-staircase-settle.sim)
 ============================================================

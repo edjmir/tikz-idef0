@@ -491,7 +491,7 @@ idef0 trace: diagram A57: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3
 idef0 trace: sheet: node 'A57', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 385.1pt x 170.8pt
-idef0 trace: sheet: drawing moved by -20.85, 0
+idef0 trace: sheet: drawing moved by -0.85, 0
 idef0 trace: sheet: page break after: no
 ============================================================
 ============================================================

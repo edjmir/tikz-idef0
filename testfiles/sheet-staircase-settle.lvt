@@ -58,4 +58,8 @@
   \RUN{\SHEET{A2}{}}
   \RUN{\SHEET{A2}{}}
 }
+\TEST{The drawing keeps 2em to the edges: the staircase leaves the centre}{
+  \RUN{\SHEET{A3}{\path (a.north) -- ++(0,2.2) (b.east) -- ++(6,0);}}
+  \RUN{\SHEET{A3}{\path (a.north) -- ++(0,2.2) (b.east) -- ++(6,0);}}
+}
 \END

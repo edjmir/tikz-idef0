@@ -9086,12 +9086,14 @@
 % \begin{environment}{idef0sheet}
 %   A diagram on its sheet. The first optional argument holds the keys of
 %   the sheet and of the diagram, the second the options of the picture.
+%   The size of 1em is taken outside of the box: the place of the drawing
+%   on the sheet needs it after the box is closed.
 %    \begin{macrocode}
 \NewDocumentEnvironment { idef0sheet } { O { } O { } }
   {
     \@@_sheet_begin:n {#1}
-    \hbox_set:Nw \l_@@_sheet_box
     \dim_set:Nn \l_@@_dg_em_dim { 1em }
+    \hbox_set:Nw \l_@@_sheet_box
     \begin { tikzpicture } [ #2 ]
     \exp_args:NV \@@_diagram_begin:n \l_@@_sh_dg_keys_tl
   }
