@@ -1,0 +1,111 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R100 to R103 (IEEE 1320.1 §10.2, §10.3, Table 1), Phase 4b.
+% A diagram number is a capital letter followed by 0, by digits from 1 to
+% 9, or by a hyphen and such digits. The node number of a box is the
+% diagram number followed by the box number, except that A0 drops its
+% zero, box 0 is the function A0 and a negative box -k is A-k.
+% \idefnode gives the node number of a named box; it also uses the values
+% of the .aux file (given here by hand), so a box can be cited before it
+% is drawn. Its optional argument is a diagram number or a page
+% reference; a name used by boxes with different node numbers is
+% ambiguous, also when the ambiguity comes from the .aux file.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newcommand\SAVEDNODE[4]{\csname idefz@node\endcsname{#1}{#2}{#3}{#4}}
+\makeatother
+\ExplSyntaxOn
+\cs_new_protected:Npn \NODE #1
+  { \hbox_set:Nn \l_tmpa_box {#1} \TYPE { \exp_not:n {#1}~=~\g__idefz_last_node_tl } }
+\ExplSyntaxOff
+\START
+\TEST{Node numbers (IEEE 1320.1 Table 1)}{
+  \tikzset{idef0={trace}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A0]
+    \node [idef0 box] (mix) {}; \node [idef0 box] (bake) {};
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A42]
+    \node [idef0 box={number=3}] (shape) {};
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0]
+    \node [idef0 box] (run) {};
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A-1]
+    \node [idef0 box={number=0}] (zero) {};
+    \node [idef0 box={number=1}] (one) {};
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=B-2]
+    \node [idef0 box={number=-1}] (minus) {};
+  \end{idef0diagram}}
+  \tikzset{idef0={trace=false}}
+}
+\TEST{idefnode after the boxes}{
+  \NODE{\idefnode{bake}}
+  \NODE{\idefnode{shape}}
+  \NODE{\idefnode[A-1]{one}}
+  \NODE{\idefnode{minus}}
+  \NODE{\idefnode[ A0 ]{ mix }}
+}
+\TEST{idefnode inside a diagram looks in it first}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A1]
+    \node [idef0 box] (mix) {};
+    \node [idef0 box] (knead) {};
+    \path (0,0) node {\NODE{\idefnode{mix}}};
+  \end{idef0diagram}}
+}
+\TEST{Unknown and ambiguous names}{
+  \NODE{\idefnode{mix}}
+  \NODE{\idefnode{oven}}
+  \NODE{\idefnode[A7]{mix}}
+}
+\TEST{Values of the last run: cite before drawing, rerun when changed}{
+  \SAVEDNODE{A3}{A3}{cool}{A31}
+  \SAVEDNODE{A3}{A3}{wrap}{A31}
+  \NODE{\idefnode{cool}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A3]
+    \node [idef0 box] (cool) {};
+    \node [idef0 box] (wrap) {};
+  \end{idef0diagram}}
+  \NODE{\idefnode{wrap}}
+}
+\TEST{Page references and ambiguity}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A0, model=BK]
+    \node [idef0 box] (oven) {}; \node [idef0 box] (shelf) {};
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A0, model=PN]
+    \node [idef0 box] (shelf) {}; \node [idef0 box] (oven) {};
+  \end{idef0diagram}}
+  \NODE{\idefnode[BK/A0]{oven}}
+  \NODE{\idefnode[PN/A0]{oven}}
+  \NODE{\idefnode[A0]{oven}}
+  \NODE{\idefnode{oven}}
+  \SAVEDNODE{A5}{A5}{tray}{A51}
+  \SAVEDNODE{A6}{A6}{tray}{A61}
+  \setbox0\hbox{\begin{idef0diagram}[number=A5]
+    \node [idef0 box] (tray) {};
+  \end{idef0diagram}}
+  \NODE{\idefnode{tray}}
+  \NODE{\idefnode[A6]{tray}}
+}
+\TEST{A provisional number is not written to the .aux file}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A8]
+    \node [idef0 box] (a) {};
+    \node [idef0 box={place=free}] (b) at (4cm,-3cm) {};
+    \node [idef0 box={place=free, number=7}] (c) at (-2cm,-3cm) {};
+  \end{idef0diagram}}
+}
+\TEST{Invalid diagram numbers: no node numbers}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A01]
+    \node [idef0 box] (p) {};\end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=a1]
+    \node [idef0 box] (q) {};\end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A-]\end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=AB1]\end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A4-2]\end{idef0diagram}}
+  \NODE{\idefnode{p}}
+}
+\END

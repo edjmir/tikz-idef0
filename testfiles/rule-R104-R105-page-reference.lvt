@@ -1,0 +1,53 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R104 and R105 (IEEE 1320.1 §10.6, §10.7), Phase 4b. The reference
+% of a page is the model abbreviation and a slash (if given), the diagram
+% number, and the letter of the type of page with its sequence number. A
+% diagram page omits D and 1; a FEO shows F and its number (a design
+% choice, not normative). The trace gives the reference of each diagram.
+% The .aux file identifies each diagram by its page reference: two pages
+% with the same diagram number but different models or types of page are
+% different diagrams.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newcommand\SAVEDNODE[3]{\csname idefz@node\endcsname{#1}{#2}{#3}}
+\makeatother
+\ExplSyntaxOn
+\cs_new_protected:Npn \NODE #1
+  { \hbox_set:Nn \l_tmpa_box {#1} \TYPE { \exp_not:n {#1}~=~\g__idefz_last_node_tl } }
+\ExplSyntaxOff
+\newcommand\DG[1]{\setbox0\hbox{\begin{idef0diagram}[#1]\end{idef0diagram}}}
+\START
+\TEST{References}{
+  \tikzset{idef0={trace}}
+  \DG{number=A42}
+  \DG{number=A42, model=BK}
+  \DG{number=A42, model=BK, page sequence=2}
+  \DG{number=A42, model=BK, page type=feo}
+  \DG{number=A0, model=BK, page type=feo, page sequence=3}
+  \DG{number=A-0, model=BK}
+  \DG{model=BK}
+}
+\TEST{The model for the whole document}{
+  \tikzset{idef0={trace, diagram/model=QA}}
+  \DG{number=A3}
+  \DG{number=A31, model=BK}
+}
+\TEST{The page reference identifies the diagram in the .aux file}{
+  \DG{number=A-0, model=AB}
+  \DG{number=A-0, model=CD}
+  \DG{number=A7, model=AB}
+  \DG{number=A7, model=AB, page type=feo}
+  \DG{number=A7, model=AB, page type=feo}
+}
+\TEST{Errors}{
+  \tikzset{idef0={trace}}
+  \DG{number=A1, page type=text}
+  \DG{number=A2, page sequence=0}
+  \DG{number=A3, page sequence=two}
+}
+\END

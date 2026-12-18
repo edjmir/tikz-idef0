@@ -3,17 +3,22 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: First run: natural sizes and a rerun
 ============================================================
+idef0 trace: diagram A1: reference A1, context unknown, title ''
 idef0 trace: diagram A1, box 1: off the diagonal (free 1)
 idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A1, box a: node A11
 idef0 trace: text colour: default
 idef0 trace: diagram A1, box 2: off the diagonal (free 2)
 idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A1, box b: node A12
 idef0 trace: text colour: default
 idef0 trace: diagram A1, box 3: off the diagonal (free 3)
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A1, box c: node A13
 idef0 trace: text colour: default
 idef0 trace: diagram A1, box 4: off the diagonal (free 4)
 idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A1, box d: node A14
 idef0 trace: text colour: default
 a.north east = (35.4, 20.4)
 b.north east = (149.21, 28.89)
@@ -26,11 +31,14 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 ============================================================
 TEST 2: Saved size from the last run is used
 ============================================================
+idef0 trace: diagram A2: reference A2, context unknown, title ''
 idef0 trace: diagram A2, box 1: off the diagonal (free 1)
 idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A2, box a: node A21
 idef0 trace: text colour: default
 idef0 trace: diagram A2, box 2: off the diagonal (free 2)
 idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A2, box b: node A22
 idef0 trace: text colour: default
 a.north east = (45.4, 30.4)
 b.north east = (177.66, 20.4)
@@ -41,6 +49,8 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have 
 ============================================================
 TEST 3: Saved values equal to the new ones: no rerun
 ============================================================
+\idefz@node{A7}{A7}{a}{A71}
+\idefz@node{A7}{A7}{b}{A72}
 \idefz@diagram{A7}{70pt}{40pt}{70pt}{40pt}{2}{}
 ============================================================
 ============================================================
@@ -75,6 +85,6 @@ l. ...}
 Use 'natural', 'uniform' or a width and a height, as in {8em}{5em}.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A6' have changed. Rerun to get them right.
 \idefz@diagram{A6}{}{}{}{}{0}{free 1}
-Package tikz-idef0 Warning: Two diagrams have the number 'A6': the values saved for one of them in the .aux file are used for both.
+Package tikz-idef0 Warning: Two diagrams have the reference 'A6': the values saved for one of them in the .aux file are used for both.
 \idefz@diagram{A6}{}{}{}{}{0}{}
 ============================================================

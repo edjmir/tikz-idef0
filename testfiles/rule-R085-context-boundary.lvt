@@ -1,0 +1,38 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rule R085 (IEEE 1320.1 §7.2), Phase 4b: in the context diagram A-0 the
+% free ends of the boundary arrows have no ICOM codes and no tunnels. The
+% keys give a warning and are ignored: the trace shows no ICOM code and
+% no tunnel. In another diagram the same arrows keep them.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newcommand\SAVEDNODE[3]{\csname idefz@node\endcsname{#1}{#2}{#3}}
+\makeatother
+\ExplSyntaxOn
+\cs_new_protected:Npn \NODE #1
+  { \hbox_set:Nn \l_tmpa_box {#1} \TYPE { \exp_not:n {#1}~=~\g__idefz_last_node_tl } }
+\ExplSyntaxOff
+\newcommand\ARROWS{%
+  \node [idef0 box] (run) {};
+  \draw [idef0 arrow] (run.input 1) ++(-2cm,0)
+    to [idef0 route={label=Flour, icom=I1}] (run.input 1);
+  \draw [idef0 arrow] (run.output 1)
+    to [idef0 route={label=Bread, tunnel=head, icom=A-0.0O1}] ++(2cm,0);
+  \draw [idef0 arrow] (run.control 1) ++(0,2cm)
+    to [idef0 route={tunnel=tail}] (run.control 1);}
+\START
+\TEST{Context diagram A-0}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0][idef0={trace}]
+    \ARROWS
+  \end{idef0diagram}}
+}
+\TEST{Diagram A0: the codes and tunnels stay}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A0][idef0={trace}]
+    \ARROWS
+  \end{idef0diagram}}
+}
+\END

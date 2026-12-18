@@ -1,0 +1,170 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Node numbers (IEEE 1320.1 Table 1)
+============================================================
+idef0 trace: diagram A0: reference A0, context unknown, title ''
+idef0 trace: diagram A0, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A0, box mix: node A1
+\idefz@node{A0}{A0}{mix}{A1}
+idef0 trace: text colour: default
+idef0 trace: diagram A0, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A0, box bake: node A2
+\idefz@node{A0}{A0}{bake}{A2}
+idef0 trace: text colour: default
+idef0 trace: diagram A0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have changed. Rerun to get them right.
+\idefz@diagram{A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+idef0 trace: diagram A42: reference A42, context unknown, title ''
+idef0 trace: diagram A42, box 3: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A42, box shape: node A423
+\idefz@node{A42}{A42}{shape}{A423}
+idef0 trace: text colour: default
+idef0 trace: diagram A42: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{1}{}
+idef0 trace: diagram A-0: reference A-0, context TOP, title ''
+idef0 trace: diagram A-0, box 0: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 0: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A-0, box run: node A0
+\idefz@node{A-0}{A-0}{run}{A0}
+idef0 trace: text colour: default
+idef0 trace: diagram A-0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
+\idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+idef0 trace: diagram A-1: reference A-1, context unknown, title ''
+idef0 trace: diagram A-1, box 0: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 0: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A-1, box zero: node A0
+\idefz@node{A-1}{A-1}{zero}{A0}
+idef0 trace: text colour: default
+idef0 trace: diagram A-1, box 1: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A-1, box one: node A-11
+\idefz@node{A-1}{A-1}{one}{A-11}
+idef0 trace: text colour: default
+idef0 trace: diagram A-1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-1' have changed. Rerun to get them right.
+\idefz@diagram{A-1}{70pt}{40pt}{70pt}{40pt}{2}{}
+idef0 trace: diagram B-2: reference B-2, context unknown, title ''
+idef0 trace: diagram B-2, box -1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box -1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram B-2, box minus: node B-1
+\idefz@node{B-2}{B-2}{minus}{B-1}
+idef0 trace: text colour: default
+idef0 trace: diagram B-2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'B-2' have changed. Rerun to get them right.
+\idefz@diagram{B-2}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 2: idefnode after the boxes
+============================================================
+\idefnode {bake} = A2
+\idefnode {shape} = A423
+\idefnode [A-1]{one} = A-11
+\idefnode {minus} = B-1
+\idefnode [ A0 ]{ mix } = A1
+============================================================
+============================================================
+TEST 3: idefnode inside a diagram looks in it first
+============================================================
+\idefz@node{A1}{A1}{mix}{A11}
+\idefz@node{A1}{A1}{knead}{A12}
+\idefnode {mix} = A11
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 4: Unknown and ambiguous names
+============================================================
+Package tikz-idef0 Warning: Boxes named 'mix' in different diagrams have different node numbers: give the diagram, as in \idefnode[A0]{mix}, or the page reference, as in \idefnode[BK/A0]{mix}.
+\idefnode {mix} = ??
+Package tikz-idef0 Warning: Unknown box 'oven' for \idefnode. If the box is drawn later, rerun.
+\idefnode {oven} = ??
+Package tikz-idef0 Warning: Unknown box 'mix in A7' for \idefnode. If the box is drawn later, rerun.
+\idefnode [A7]{mix} = ??
+============================================================
+============================================================
+TEST 5: Values of the last run: cite before drawing, rerun when changed
+============================================================
+\idefnode {cool} = A31
+\idefz@node{A3}{A3}{cool}{A31}
+Package tikz-idef0 Warning: The node number of box 'wrap' of diagram 'A3' has changed. Rerun to get the references right.
+\idefz@node{A3}{A3}{wrap}{A32}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
+\idefz@diagram{A3}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefnode {wrap} = A32
+============================================================
+============================================================
+TEST 6: Page references and ambiguity
+============================================================
+\idefz@node{BK/A0}{A0}{oven}{A1}
+\idefz@node{BK/A0}{A0}{shelf}{A2}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@node{PN/A0}{A0}{shelf}{A1}
+\idefz@node{PN/A0}{A0}{oven}{A2}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'PN/A0' have changed. Rerun to get them right.
+\idefz@diagram{PN/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefnode [BK/A0]{oven} = A1
+\idefnode [PN/A0]{oven} = A2
+Package tikz-idef0 Warning: Boxes named 'oven' in different diagrams have different node numbers: give the diagram, as in \idefnode[A0]{oven}, or the page reference, as in \idefnode[BK/A0]{oven}.
+\idefnode [A0]{oven} = ??
+Package tikz-idef0 Warning: Boxes named 'oven' in different diagrams have different node numbers: give the diagram, as in \idefnode[A0]{oven}, or the page reference, as in \idefnode[BK/A0]{oven}.
+\idefnode {oven} = ??
+\idefz@node{A5}{A5}{tray}{A51}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A5' have changed. Rerun to get them right.
+\idefz@diagram{A5}{70pt}{40pt}{70pt}{40pt}{1}{}
+Package tikz-idef0 Warning: Boxes named 'tray' in different diagrams have different node numbers: give the diagram, as in \idefnode[A0]{tray}, or the page reference, as in \idefnode[BK/A0]{tray}.
+\idefnode {tray} = ??
+\idefnode [A6]{tray} = A61
+============================================================
+============================================================
+TEST 7: A provisional number is not written to the .aux file
+============================================================
+\idefz@node{A8}{A8}{a}{A81}
+\idefz@node{A8}{A8}{c}{A87}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A8' have changed. Rerun to get them right.
+\idefz@diagram{A8}{70pt}{40pt}{70pt}{40pt}{1}{free 1,free 2}
+============================================================
+============================================================
+TEST 8: Invalid diagram numbers: no node numbers
+============================================================
+! Package tikz-idef0 Error: Invalid diagram number 'A01'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A diagram number is a capital letter followed by 0, by digits from 1 to 9, or by a hyphen and such digits, as in A0, A42, A-0 or A-12 (rules R100 to R102). No node numbers are given to its boxes.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A01' have changed. Rerun to get them right.
+\idefz@diagram{A01}{70pt}{40pt}{70pt}{40pt}{1}{}
+! Package tikz-idef0 Error: Invalid diagram number 'a1'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A diagram number is a capital letter followed by 0, by digits from 1 to 9, or by a hyphen and such digits, as in A0, A42, A-0 or A-12 (rules R100 to R102). No node numbers are given to its boxes.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'a1' have changed. Rerun to get them right.
+\idefz@diagram{a1}{70pt}{40pt}{70pt}{40pt}{1}{}
+! Package tikz-idef0 Error: Invalid diagram number 'A-'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A diagram number is a capital letter followed by 0, by digits from 1 to 9, or by a hyphen and such digits, as in A0, A42, A-0 or A-12 (rules R100 to R102). No node numbers are given to its boxes.
+\idefz@diagram{A-}{}{}{}{}{0}{}
+! Package tikz-idef0 Error: Invalid diagram number 'AB1'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A diagram number is a capital letter followed by 0, by digits from 1 to 9, or by a hyphen and such digits, as in A0, A42, A-0 or A-12 (rules R100 to R102). No node numbers are given to its boxes.
+\idefz@diagram{AB1}{}{}{}{}{0}{}
+! Package tikz-idef0 Error: Invalid diagram number 'A4-2'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A diagram number is a capital letter followed by 0, by digits from 1 to 9, or by a hyphen and such digits, as in A0, A42, A-0 or A-12 (rules R100 to R102). No node numbers are given to its boxes.
+\idefz@diagram{A4-2}{}{}{}{}{0}{}
+Package tikz-idef0 Warning: Unknown box 'p' for \idefnode. If the box is drawn later, rerun.
+\idefnode {p} = ??
+============================================================

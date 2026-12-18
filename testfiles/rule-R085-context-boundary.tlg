@@ -1,0 +1,46 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Context diagram A-0
+============================================================
+idef0 trace: diagram A-0: reference A-0, context TOP, title ''
+idef0 trace: diagram A-0, box 0: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 0: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A-0, box run: node A0
+\idefz@node{A-0}{A-0}{run}{A0}
+idef0 trace: text colour: default
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085): the key 'icom' is ignored.
+idef0 trace: label 'Flour': (-89.31, 3) anchor south west
+idef0 trace: route straight: (-92.31, 0) (-35.4, 0) 
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085): the key 'icom' is ignored.
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085): the key 'tunnel' is ignored.
+idef0 trace: label 'Bread': (89.31, 3) anchor south east
+idef0 trace: route straight: (35.4, 0) (92.31, 0) 
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085): the key 'tunnel' is ignored.
+idef0 trace: route straight: (0, 77.31) (0, 20.4) 
+idef0 trace: diagram A-0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
+\idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 2: Diagram A0: the codes and tunnels stay
+============================================================
+idef0 trace: diagram A0: reference A0, context unknown, title ''
+idef0 trace: diagram A0, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A0, box run: node A1
+\idefz@node{A0}{A0}{run}{A1}
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-95.31, 0) anchor east
+idef0 trace: label 'Flour': (-89.31, 3) anchor south west
+idef0 trace: route straight: (-92.31, 0) (-35.4, 0) 
+idef0 trace: tunnel at the end: centre (90.31, 0), pointing east
+idef0 trace: label 'A-0.0O1': (97.81, 0) anchor west
+idef0 trace: label 'Bread': (82.81, 3) anchor south east
+idef0 trace: route straight: (35.4, 0) (92.31, 0) 
+idef0 trace: tunnel at the start: centre (0, 75.31), pointing north
+idef0 trace: route straight: (0, 77.31) (0, 20.4) 
+idef0 trace: diagram A0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have changed. Rerun to get them right.
+\idefz@diagram{A0}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================

@@ -207,6 +207,12 @@
 %     (\texttt{white}).
 %   \item[\texttt{crossing warnings}] Warns about every pair of arrows that
 %     cross (\texttt{true}).
+%   \item[\texttt{context prefix=}\meta{text}] The prefix of the title of
+%     a context diagram (\texttt{Context of}); a space follows it. Empty,
+%     no prefix.
+%   \item[\texttt{labels/model}, \texttt{labels/viewpoint},
+%     \texttt{labels/purpose}] The labels of the texts of the context
+%     diagram (\texttt{Model:}, \texttt{Viewpoint:}, \texttt{Purpose:}).
 %   \item[\texttt{trace}] Writes to the log file what is drawn for each box
 %     and the points of each route (for debugging and for the regression
 %     tests).
@@ -640,16 +646,97 @@
 % \emph{Two runs.} The size of the largest box and the number of boxes on
 % the staircase are only known at the end of the diagram: they are saved
 % in the \texttt{.aux} file and used in the next run, like the
-% cross-references of \LaTeX. A diagram is identified there by its
-% \texttt{number}; give each diagram its number, so that a diagram added
-% before it does not take its values. When the values change, a warning
+% cross-references of \LaTeX. A diagram is identified there by its page
+% reference: its \texttt{number}, with the \texttt{model} and the type of
+% page if they are given (see below), as in |BK/A42F1|; give each diagram
+% its number, so that a diagram added before it does not take its
+% values. When the values change, a warning
 % asks for one more run. \texttt{step x}, \texttt{step y} and a fixed
 % \texttt{box size} need no second run for the positions and sizes.
+%
+% \emph{Diagram and node numbers.} A diagram number is a capital letter
+% (the node letter, normally A; rule R100) followed by |0|, by digits
+% from 1 to 9, or by a hyphen and such digits: |A0|, |A42|, |A-0|, and,
+% for the optional context diagrams, |A-1| or |A-12|. Any other number is
+% an error. The node number of a box is the diagram number followed by
+% the box number (rule R101), with the exceptions of IEEE 1320.1 Table 1:
+% the boxes of A0 are A1, A2\ldots, box 0 is the function A0 (rule R103),
+% and a negative box $-k$ is A-$k$.
+%
+% \begin{function}{\idefnode}
+%   \begin{syntax}
+%     \cs{idefnode} \oarg{diagram} \marg{box name}
+%   \end{syntax}
+%   Writes the node number of a named box (provisional interface):
+% \end{function}
+% \begin{verbatim}
+% Box \idefnode{bake} bakes the bread; its parent is \idefnode[A0]{run}.
+% \end{verbatim}
+% Without the optional argument the box is looked for in the current
+% diagram, or, outside a diagram, by its name alone; the optional argument
+% gives a diagram number (|A0|) or a page reference (|BK/A0|), needed when
+% boxes with the same name have different node numbers. Node numbers are saved in the \texttt{.aux} file, so
+% a box can be cited before it is drawn, as with \cs{ref}: an unknown
+% box prints \textbf{??} and a warning.
+%
+% \emph{Page reference.} With \texttt{model=BK}, the reference of the
+% page of diagram A42 is |BK/A42| (rule R104). A FEO
+% (\texttt{page type=feo}) adds its letter and sequence number, as in
+% |BK/A42F1|; a diagram page writes D and the number only from the second
+% page on, as in |BK/A42D2| (rule R105). The diagram sheet will show this
+% reference in its NODE field. To give the model to every diagram of the
+% document, write \verb|\tikzset{idef0={diagram/model=BK}}| in the
+% preamble.
+%
+% \emph{The context diagram A-0.} The diagram |A-0| has a single box,
+% numbered 0 and placed at the origin (rule R110); a second box, or a
+% box with another number, gives a warning. Its context is TOP (rule
+% R113) and its title is ``Context of'' followed by the \texttt{title} of
+% the diagram, which should be the noun form of the name of the box, as
+% in ``Context of Bakery Operation'' (rule R112). Under the drawing it
+% shows the name of the model with its abbreviation, the viewpoint and
+% the purpose (rule R111); the abbreviation should be 2 or 3 capital
+% letters or digits. The free ends of its boundary arrows have no ICOM
+% codes and no tunnels (rule R085): the keys \texttt{icom} and
+% \texttt{tunnel} give a warning and are ignored there.
+% \begin{verbatim}
+% \begin{idef0diagram}[number=A-0, model=BK, model name=Bakery Model,
+%     title=Bakery Operation, viewpoint=Owner of the bakery,
+%     purpose=To show how bread is made and sold.]
+%   \node [idef0 box] (run) {Run the Bakery};
+%   \draw [idef0 arrow] (run.input 1) ++(-2,0)
+%     to [idef0 route={label=Flour}] (run.input 1);
+%   \draw [idef0 arrow] (run.output 1)
+%     to [idef0 route={label=Bread}] ++(2,0);
+% \end{idef0diagram}
+% \end{verbatim}
+% \begin{center}
+% \begin{idef0diagram}[number=A-0, model=BK, model name=Bakery Model,
+%     title=Bakery Operation, viewpoint=Owner of the bakery,
+%     purpose=To show how bread is made and sold.]
+%   \node [idef0 box] (run) {Run the Bakery};
+%   \draw [idef0 arrow] (run.input 1) ++(-2,0)
+%     to [idef0 route={label=Flour}] (run.input 1);
+%   \draw [idef0 arrow] (run.output 1)
+%     to [idef0 route={label=Bread}] ++(2,0);
+% \end{idef0diagram}
+% \end{center}
 %
 % Keys of the diagram:
 % \begin{description}
 %   \item[\texttt{number=}\meta{diagram number}] The diagram number, such
 %     as \texttt{A0} or \texttt{A42}.
+%   \item[\texttt{model=}\meta{abbreviation}] The abbreviation of the
+%     model, as in \texttt{BK}.
+%   \item[\texttt{model name}, \texttt{viewpoint}, \texttt{purpose}] The
+%     texts shown by the context diagram.
+%   \item[\texttt{title=}\meta{text}] The title of the diagram; in the
+%     context diagram, without the prefix.
+%   \item[\texttt{page type=diagram\textbar feo}] The type of page
+%     (\texttt{diagram}). Text and glossary pages are planned for a later
+%     version.
+%   \item[\texttt{page sequence=}\meta{number}] The sequence number of the
+%     page (1).
 %   \item[\texttt{box size=uniform\textbar natural\textbar}\marg{width}\marg{height}]
 %     The size of the boxes (\texttt{uniform}).
 %   \item[\texttt{step x}, \texttt{step y}] The steps of the staircase.
@@ -872,8 +959,63 @@
   }
 \msg_new:nnn { tikz-idef0 } { diagram-duplicate }
   {
-    Two~diagrams~have~the~number~'#1':~the~values~saved~for~one~of~
+    Two~diagrams~have~the~reference~'#1':~the~values~saved~for~one~of~
     them~in~the~.aux~file~are~used~for~both.
+  }
+\msg_new:nnnn { tikz-idef0 } { diagram-number }
+  { Invalid~diagram~number~'#1'. }
+  {
+    A~diagram~number~is~a~capital~letter~followed~by~0,~by~digits~
+    from~1~to~9,~or~by~a~hyphen~and~such~digits,~as~in~A0,~A42,~A-0~or~
+    A-12~(rules~R100~to~R102).~No~node~numbers~are~given~to~its~boxes.
+  }
+\msg_new:nnn { tikz-idef0 } { model-abbreviation }
+  {
+    The~model~abbreviation~'#1'~should~be~2~or~3~capital~letters~or~
+    digits~(rule~R111).
+  }
+\msg_new:nnn { tikz-idef0 } { context-title-prefix }
+  {
+    The~title~of~diagram~'#1'~already~starts~with~'#2',~which~the~
+    package~adds~to~the~title~of~a~context~diagram~(rule~R112).~Give~
+    only~the~noun~form~of~the~name~of~its~box.
+  }
+\msg_new:nnn { tikz-idef0 } { context-boxes }
+  { The~context~diagram~'#1'~has~more~than~one~box~(rule~R110). }
+\msg_new:nnn { tikz-idef0 } { context-box-number }
+  {
+    The~box~of~the~context~diagram~'#1'~is~numbered~#2:~it~should~be~0~
+    (rule~R110).
+  }
+\msg_new:nnn { tikz-idef0 } { context-boundary }
+  {
+    The~boundary~arrows~of~the~context~diagram~'#1'~have~no~ICOM~codes~
+    and~no~tunnels~(rule~R085):~the~key~'#2'~is~ignored.
+  }
+\msg_new:nnnn { tikz-idef0 } { page-type-value }
+  { Unknown~page~type~'#1'. }
+  {
+    Use~'diagram'~or~'feo'.~Text~and~glossary~pages~are~planned~for~a~
+    later~version.
+  }
+\msg_new:nnnn { tikz-idef0 } { page-sequence-value }
+  { Invalid~page~sequence~number~'#1'. }
+  { Give~a~positive~integer.~The~key~is~ignored. }
+\msg_new:nnn { tikz-idef0 } { node-unknown }
+  {
+    Unknown~box~'#1'~for~\token_to_str:N \idefnode.~If~the~box~is~
+    drawn~later,~rerun.
+  }
+\msg_new:nnn { tikz-idef0 } { node-ambiguous }
+  {
+    Boxes~named~'#1'~in~different~diagrams~have~different~node~
+    numbers:~give~the~diagram,~as~in~\token_to_str:N \idefnode [A0] {#1},~
+    or~the~page~reference,~as~in~\token_to_str:N \idefnode [BK/A0] {#1}.
+  }
+\msg_new:nnn { tikz-idef0 } { node-rerun }
+  {
+    The~node~number~of~box~'#1'~of~diagram~'#2'~has~changed.~Rerun~to~
+    get~the~references~right.
   }
 \msg_new:nnn { tikz-idef0 } { diagram-rerun }
   {
@@ -1070,8 +1212,10 @@
 %   Every box starts with one arrow on each of its four ICOM sides, no call
 %   arrow, no number and no decomposition.
 %    \begin{macrocode}
+\bool_new:N \l_@@_number_provisional_bool
 \cs_new_protected:Npn \@@_box_reset:
   {
+    \bool_set_false:N \l_@@_number_provisional_bool
     \int_set:Nn \l_@@_inputs_int { 1 }
     \int_set:Nn \l_@@_controls_int { 1 }
     \int_set:Nn \l_@@_outputs_int { 1 }
@@ -1150,8 +1294,8 @@
 %   that has room for |#3| arrows, as a fraction of the length of the side.
 %   Arrow $k$ sits at $k/(n+1)$, so arrows are evenly spaced and never on a
 %   corner (rule R024). Keeping one fraction per anchor (instead of a
-%   formula) lets a later version move a single anchor along its side, to
-%   align arrows between boxes.
+%   formula) lets the key \meta{side}~\meta{k}~\texttt{at} move a single
+%   anchor along its side, to align arrows between boxes.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_set_fractions:Nnn #1#2#3
   {
@@ -2227,6 +2371,7 @@
 \prop_new:N \g_@@_aux_prop
 \tl_new:N \l_@@_dg_number_tl
 \tl_new:N \l_@@_dg_id_tl
+\tl_new:N \l_@@_dg_page_tl
 \tl_new:N \l_@@_dg_box_size_tl
 \tl_set:Nn \l_@@_dg_box_size_tl { uniform }
 \tl_new:N \l_@@_dg_step_x_tl
@@ -2275,13 +2420,17 @@
         \tl_set:Ne \l_@@_dg_id_tl
           { \tl_trim_spaces:V \l_@@_dg_number_tl }
       }
-    \seq_if_in:NVTF \g_@@_dg_ids_seq \l_@@_dg_id_tl
+    \@@_dg_identify:
+    \tl_if_blank:VTF \l_@@_dg_reference_tl
+      { \tl_set_eq:NN \l_@@_dg_page_tl \l_@@_dg_id_tl }
+      { \tl_set_eq:NN \l_@@_dg_page_tl \l_@@_dg_reference_tl }
+    \seq_if_in:NVTF \g_@@_dg_ids_seq \l_@@_dg_page_tl
       {
         \msg_warning:nnV { tikz-idef0 } { diagram-duplicate }
-          \l_@@_dg_id_tl
+          \l_@@_dg_page_tl
       }
-      { \seq_gput_right:NV \g_@@_dg_ids_seq \l_@@_dg_id_tl }
-    \prop_get:NVNF \g_@@_aux_prop \l_@@_dg_id_tl
+      { \seq_gput_right:NV \g_@@_dg_ids_seq \l_@@_dg_page_tl }
+    \prop_get:NVNF \g_@@_aux_prop \l_@@_dg_page_tl
       \l_@@_dg_saved_tl
       { \tl_set:Nn \l_@@_dg_saved_tl { { } { } { } { } { 0 } { } } }
     \int_gzero:N \g_@@_dg_stair_int
@@ -2306,6 +2455,7 @@
 \tl_new:N \l_@@_dg_new_tl
 \cs_new_protected:Npn \@@_diagram_end:
   {
+    \bool_if:NT \l_@@_dg_top_bool { \@@_model_text: }
     \@@_free_order:
     \tl_set:Ne \l_@@_dg_new_tl
       {
@@ -2343,14 +2493,14 @@
     \str_if_eq:VVF \l_@@_dg_new_tl \l_@@_dg_saved_tl
       {
         \msg_warning:nnV { tikz-idef0 } { diagram-rerun }
-          \l_@@_dg_id_tl
+          \l_@@_dg_page_tl
       }
     \legacy_if:nT { @filesw }
       {
         \iow_now:Ne \@auxout
           {
             \c_backslash_str idefz@diagram
-            { \l_@@_dg_id_tl } \exp_not:V \l_@@_dg_new_tl
+            { \l_@@_dg_page_tl } \exp_not:V \l_@@_dg_new_tl
           }
       }
   }
@@ -2540,6 +2690,7 @@
         \msg_error:nnV { tikz-idef0 } { place-value } \l_@@_place_tl
         \@@_box_stair:
       }
+    \bool_if:NT \l_@@_dg_top_bool { \@@_box_context_check: }
   }
 \cs_generate_variant:Nn \str_case:nnF { Vn }
 %    \end{macrocode}
@@ -2572,8 +2723,12 @@
     \tl_set:Ne \l_@@_dg_key_tl { \int_use:N \g_@@_dg_stair_int }
     \tl_if_blank:VT \l_@@_number_tl
       {
-        \tl_set:Ne \l_@@_number_tl
-          { \int_use:N \g_@@_dg_stair_int }
+        \bool_if:NTF \l_@@_dg_top_bool
+          { \tl_set:Nn \l_@@_number_tl { 0 } }
+          {
+            \tl_set:Ne \l_@@_number_tl
+              { \int_use:N \g_@@_dg_stair_int }
+          }
       }
     \tl_if_blank:VTF \l_@@_dg_step_x_tl
       {
@@ -2677,6 +2832,8 @@
             \str_if_eq:nVT {##1} \l_@@_dg_key_tl
               { \int_set_eq:NN \l_tmpa_int \l_tmpb_int }
           }
+        \int_compare:nNnT { \l_tmpa_int } = { 0 }
+          { \bool_set_true:N \l_@@_number_provisional_bool }
         \tl_set:Ne \l_@@_number_tl
           {
             \int_compare:nNnTF { \l_tmpa_int } = { 0 }
@@ -2773,6 +2930,501 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \subsubsection{Diagram numbers, node numbers and the context diagram}
+%
+% \begin{variable}{\l_@@_dg_valid_bool, \l_@@_dg_top_bool}
+%   Whether the diagram has a valid number, and whether it is the
+%   context diagram A-0 (rules R110 to R113). The keys of the diagram that
+%   identify it and its model.
+%    \begin{macrocode}
+\bool_new:N \l_@@_dg_valid_bool
+\bool_new:N \l_@@_dg_top_bool
+\bool_new:N \g_@@_dg_boxes_warned_bool
+\tl_new:N \l_@@_dg_model_tl
+\tl_new:N \l_@@_dg_model_name_tl
+\tl_new:N \l_@@_dg_viewpoint_tl
+\tl_new:N \l_@@_dg_purpose_tl
+\tl_new:N \l_@@_dg_title_tl
+\tl_new:N \l_@@_dg_full_title_tl
+\tl_new:N \l_@@_dg_context_tl
+\tl_new:N \l_@@_dg_page_type_tl
+\tl_set:Nn \l_@@_dg_page_type_tl { diagram }
+\tl_new:N \l_@@_dg_page_seq_tl
+\tl_set:Nn \l_@@_dg_page_seq_tl { 1 }
+\tl_new:N \l_@@_dg_reference_tl
+\tl_new:N \l_@@_context_prefix_tl
+\tl_set:Nn \l_@@_context_prefix_tl { Context~of }
+\tl_new:N \l_@@_label_model_tl
+\tl_set:Nn \l_@@_label_model_tl { Model: }
+\tl_new:N \l_@@_label_viewpoint_tl
+\tl_set:Nn \l_@@_label_viewpoint_tl { Viewpoint: }
+\tl_new:N \l_@@_label_purpose_tl
+\tl_set:Nn \l_@@_label_purpose_tl { Purpose: }
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_dg_identify:}
+%   Called at the beginning of a diagram, once its keys are read. A
+%   diagram number is a capital letter (the node letter, rule R100)
+%   followed by |0|, by digits from 1 to 9, or by a hyphen and such digits
+%   (rule R102 and IEEE 1320.1 Table 1): |A0|, |A42|, |A-0|, |A-1|,
+%   |A-21|. A context diagram A-0 has the context TOP (rule R113) and a
+%   title made of the context prefix and the title given by the user
+%   (rule R112), separated by a space; without a title there is no
+%   prefix either. The contexts A-1 to A-9 are numbered already, but their
+%   other rules are left to a later version.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_dg_identify:
+  {
+    \bool_set_false:N \l_@@_dg_valid_bool
+    \bool_set_false:N \l_@@_dg_top_bool
+    \bool_gset_false:N \g_@@_dg_boxes_warned_bool
+    \tl_clear:N \l_@@_dg_context_tl
+    \tl_clear:N \l_@@_dg_reference_tl
+    \tl_if_blank:VF \l_@@_dg_number_tl
+      {
+        \regex_match:nVTF
+          { \A [A-Z] (?: 0 | [1-9]+ | -0 | -[1-9]+ ) \Z }
+          \l_@@_dg_id_tl
+          {
+            \bool_set_true:N \l_@@_dg_valid_bool
+            \str_if_eq:eeT { \tl_tail:V \l_@@_dg_id_tl } { -0 }
+              {
+                \bool_set_true:N \l_@@_dg_top_bool
+                \tl_set:Nn \l_@@_dg_context_tl { TOP }
+              }
+            \tl_set:Ne \l_@@_dg_reference_tl
+              { \@@_dg_reference: }
+          }
+          {
+            \msg_error:nnV { tikz-idef0 } { diagram-number }
+              \l_@@_dg_id_tl
+          }
+      }
+    \tl_if_blank:VF \l_@@_dg_model_tl
+      {
+        \regex_match:nVF { \A [A-Z0-9]{2,3} \Z } \l_@@_dg_model_tl
+          {
+            \msg_warning:nnV { tikz-idef0 } { model-abbreviation }
+              \l_@@_dg_model_tl
+          }
+      }
+    \tl_set_eq:NN \l_@@_dg_full_title_tl \l_@@_dg_title_tl
+    \bool_lazy_all:nT
+      {
+        { \l_@@_dg_top_bool }
+        { ! \tl_if_blank_p:V \l_@@_context_prefix_tl }
+        { ! \tl_if_blank_p:V \l_@@_dg_title_tl }
+      }
+      {
+        \@@_dg_title_prefix_check:
+        \tl_set:Ne \l_@@_dg_full_title_tl
+          {
+            \exp_not:V \l_@@_context_prefix_tl
+            \c_space_tl
+            \exp_not:V \l_@@_dg_title_tl
+          }
+      }
+    \@@_trace:e
+      {
+        diagram~\l_@@_dg_id_tl :~
+        reference~
+        \tl_if_blank:VTF \l_@@_dg_reference_tl
+          { none } { \l_@@_dg_reference_tl } ,~
+        context~
+        \tl_if_blank:VTF \l_@@_dg_context_tl
+          { unknown } { \l_@@_dg_context_tl } ,~
+        title~'\exp_not:V \l_@@_dg_full_title_tl '
+      }
+  }
+\cs_generate_variant:Nn \regex_match:nnTF { nV }
+\cs_generate_variant:Nn \regex_match:nnF { nV }
+\cs_generate_variant:Nn \tl_tail:n { V }
+\cs_generate_variant:Nn \tl_put_left:Nn { NV }
+%    \end{macrocode}
+% A title that already starts with the prefix would show it twice. The
+% comparison ignores case and the spaces at both ends.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_dg_title_prefix_check:
+  {
+    \str_set:Ne \l_tmpa_str
+      { \tl_trim_spaces:V \l_@@_context_prefix_tl }
+    \str_set:Ne \l_tmpa_str { \str_lowercase:f { \l_tmpa_str } }
+    \str_set:Ne \l_tmpb_str { \tl_trim_spaces:V \l_@@_dg_title_tl }
+    \str_set:Ne \l_tmpb_str { \str_lowercase:f { \l_tmpb_str } }
+    \str_set:Ne \l_tmpb_str
+      { \str_range:Nnn \l_tmpb_str { 1 } { \str_count:N \l_tmpa_str } }
+    \bool_lazy_and:nnT
+      { ! \str_if_empty_p:N \l_tmpa_str }
+      { \str_if_eq_p:NN \l_tmpa_str \l_tmpb_str }
+      {
+        \msg_warning:nnee { tikz-idef0 } { context-title-prefix }
+          { \l_@@_dg_id_tl }
+          { \tl_trim_spaces:V \l_@@_context_prefix_tl }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[EXP]{\@@_dg_reference:}
+%   The reference of the page (rules R104 and R105): the model
+%   abbreviation and a slash, if there is one, the diagram number, and the
+%   letter of the type of page with its sequence number. A diagram page
+%   omits the letter |D| and the number 1, which are understood. A FEO
+%   always shows both, as |F1| (a design choice, not normative: both
+%   forms are valid).
+%    \begin{macrocode}
+\cs_new:Npn \@@_dg_reference:
+  {
+    \tl_if_blank:VF \l_@@_dg_model_tl
+      { \tl_trim_spaces:V \l_@@_dg_model_tl / }
+    \l_@@_dg_id_tl
+    \str_case:Vn \l_@@_dg_page_type_tl
+      {
+        { diagram }
+          {
+            \int_compare:nNnT { \l_@@_dg_page_seq_tl } > { 1 }
+              { D \l_@@_dg_page_seq_tl }
+          }
+        { feo } { F \l_@@_dg_page_seq_tl }
+      }
+  }
+\cs_generate_variant:Nn \str_case:nn { Vn }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[EXP]{\@@_node:nn}
+%   The node number of box |#2| of diagram |#1| (rule R101 and IEEE
+%   1320.1 Table 1): the diagram number followed by the box number, except
+%   that the zero of A0 is left out (A0 and box 3 give A3), box 0 is the
+%   function A0 (rule R103), and a negative box $-k$ is A-$k$.
+%    \begin{macrocode}
+\cs_new:Npn \@@_node:nn #1#2
+  {
+    \str_if_eq:nnTF {#2} { 0 }
+      { \tl_head:n {#1} 0 }
+      {
+        \tl_if_head_eq_charcode:nNTF {#2} -
+          { \tl_head:n {#1} #2 }
+          {
+            \str_if_eq:eeTF { \tl_tail:n {#1} } { 0 }
+              { \tl_head:n {#1} #2 }
+              { #1 #2 }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_node:nn { VV }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_box_context_check:}
+%   The context diagram has a single box, numbered 0 (rule R110). Both
+%   are only warnings here; the phase that validates the rules makes them
+%   errors with the option \texttt{strict}.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_box_context_check:
+  {
+    \bool_lazy_and:nnT
+      {
+        \int_compare_p:nNn
+          { \g_@@_dg_stair_int + \g_@@_dg_free_int } > { 1 }
+      }
+      { ! \g_@@_dg_boxes_warned_bool }
+      {
+        \bool_gset_true:N \g_@@_dg_boxes_warned_bool
+        \msg_warning:nnV { tikz-idef0 } { context-boxes }
+          \l_@@_dg_id_tl
+      }
+    \str_if_eq:VnF \l_@@_number_tl { 0 }
+      {
+        \msg_warning:nnVV { tikz-idef0 } { context-box-number }
+          \l_@@_dg_id_tl \l_@@_number_tl
+      }
+  }
+\cs_generate_variant:Nn \msg_warning:nnnn { nnVV }
+\cs_generate_variant:Nn \str_if_eq:nnF { Vn }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_route_context_boundary:}
+%   In the context diagram the free ends of the boundary arrows have no
+%   ICOM codes and no tunnels (rule R085): the keys are ignored.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_context_boundary:
+  {
+    \tl_if_blank:VF \l_@@_route_icom_tl
+      {
+        \msg_warning:nnVn { tikz-idef0 } { context-boundary }
+          \l_@@_dg_id_tl { icom }
+        \tl_clear:N \l_@@_route_icom_tl
+      }
+    \tl_if_blank:VF \l_@@_route_tunnel_tl
+      {
+        \msg_warning:nnVn { tikz-idef0 } { context-boundary }
+          \l_@@_dg_id_tl { tunnel }
+        \tl_clear:N \l_@@_route_tunnel_tl
+      }
+  }
+\cs_generate_variant:Nn \msg_warning:nnnn { nnVn }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_model_text:}
+%   The context diagram shows the name of the model with its
+%   abbreviation, its viewpoint and its purpose, as plain text and not as
+%   model notes (rule R111). Here they go under the drawing, aligned with
+%   its left side, at least 16em wide (a design choice, not normative): the
+%   name of the model and, in parentheses, its abbreviation (or the
+%   abbreviation alone), the viewpoint and the purpose, each after its
+%   label (keys \texttt{labels/model}, \ldots). A
+%   diagram sheet will put them in its message area. Their size does not
+%   depend on the scale of the picture.
+%    \begin{macrocode}
+\tl_new:N \l_@@_model_text_tl
+\dim_new:N \l_@@_model_width_dim
+\dim_new:N \l_@@_dg_em_dim
+\cs_new_protected:Npn \@@_model_text:
+  {
+    \tl_clear:N \l_@@_model_text_tl
+    \tl_if_blank:VTF \l_@@_dg_model_name_tl
+      {
+        \tl_if_blank:VF \l_@@_dg_model_tl
+          {
+            \@@_model_line:Vn \l_@@_label_model_tl
+              { \exp_not:V \l_@@_dg_model_tl }
+          }
+      }
+      {
+        \@@_model_line:Vn \l_@@_label_model_tl
+          {
+            \exp_not:V \l_@@_dg_model_name_tl
+            \tl_if_blank:VF \l_@@_dg_model_tl
+              { \c_space_tl ( \exp_not:V \l_@@_dg_model_tl ) }
+          }
+      }
+    \tl_if_blank:VF \l_@@_dg_viewpoint_tl
+      {
+        \@@_model_line:Vn \l_@@_label_viewpoint_tl
+          { \exp_not:V \l_@@_dg_viewpoint_tl }
+      }
+    \tl_if_blank:VF \l_@@_dg_purpose_tl
+      {
+        \@@_model_line:Vn \l_@@_label_purpose_tl
+          { \exp_not:V \l_@@_dg_purpose_tl }
+      }
+    \tl_if_empty:NF \l_@@_model_text_tl
+      {
+        \begin { pgfscope }
+          \pgftransformreset
+          \dim_compare:nNnTF { \pgf@picmaxx } < { \pgf@picminx }
+            {
+              \dim_zero:N \l_tmpa_dim
+              \dim_zero:N \l_tmpb_dim
+              \dim_set:Nn \l_@@_model_width_dim
+                { 16 \l_@@_dg_em_dim }
+            }
+            {
+              \dim_set_eq:NN \l_tmpa_dim \pgf@picminx
+              \dim_set_eq:NN \l_tmpb_dim \pgf@picminy
+              \dim_set:Nn \l_@@_model_width_dim
+                {
+                  \dim_max:nn { \pgf@picmaxx - \pgf@picminx }
+                    { 16 \l_@@_dg_em_dim }
+                }
+            }
+          \pgftransformshift
+            {
+              \pgfpoint { \l_tmpa_dim }
+                { \l_tmpb_dim - \l_@@_dg_em_dim }
+            }
+          \pgfsetshapeinnerxsep { 0pt }
+          \pgfsetshapeinnerysep { 0pt }
+          \pgfnode { rectangle } { north~west }
+            {
+              \parbox [ t ] { \l_@@_model_width_dim }
+                {
+                  \raggedright
+                  \l_@@_model_text_tl
+                }
+            }
+            { } { \pgfusepath { discard } }
+        \end { pgfscope }
+      }
+  }
+\cs_new_protected:Npn \@@_model_line:nn #1#2
+  {
+    \@@_trace:e { model~text:~\exp_not:n {#1} ~ #2 }
+    \tl_if_empty:NF \l_@@_model_text_tl
+      { \tl_put_right:Nn \l_@@_model_text_tl { \par } }
+    \tl_put_right:Ne \l_@@_model_text_tl
+      {
+        \tl_if_blank:nF {#1} { \exp_not:n {#1} \c_space_tl }
+        #2
+      }
+  }
+\cs_generate_variant:Nn \@@_model_line:nn { V }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{variable}{\g_@@_nodes_prop, \g_@@_aux_nodes_prop}
+%   The node number of each named box of a numbered diagram, for this run
+%   and from the \texttt{.aux} file of the last one, under three keys:
+%   \meta{page reference}\verb+|+\meta{box name} (the reference, such as
+%   |BK/A0|, identifies the page), \meta{diagram number}\verb+|+\meta{box
+%   name} and \meta{box name}. When two boxes give a key different node
+%   numbers, its value is |*|: the key is ambiguous.
+%    \begin{macrocode}
+\prop_new:N \g_@@_nodes_prop
+\prop_new:N \g_@@_aux_nodes_prop
+\cs_new_protected:cpn { idefz@node } #1#2#3#4
+  {
+    \@@_node_store:Nnnnn \g_@@_aux_nodes_prop
+      {#1} {#2} {#3} {#4}
+  }
+\cs_new_protected:Npn \@@_node_store:Nnnnn #1#2#3#4#5
+  {
+    \@@_node_alias:Nnn #1 { #2 | #4 } {#5}
+    \str_if_eq:nnF {#2} {#3}
+      { \@@_node_alias:Nnn #1 { #3 | #4 } {#5} }
+    \@@_node_alias:Nnn #1 {#4} {#5}
+  }
+\cs_new_protected:Npn \@@_node_alias:Nnn #1#2#3
+  {
+    \prop_get:NnNTF #1 {#2} \l_tmpa_tl
+      {
+        \str_if_eq:VnF \l_tmpa_tl {#3}
+          { \prop_gput:Nnn #1 {#2} { * } }
+      }
+      { \prop_gput:Nnn #1 {#2} {#3} }
+  }
+\cs_generate_variant:Nn \@@_node_store:Nnnnn { NVVeV }
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_register_node:}
+%   Called with \cs{@@_register_box:}, for a named box with a number in a
+%   diagram with a valid number. Writes the node number to the
+%   \texttt{.aux} file and asks for a rerun if it changed since the last
+%   run. The provisional number of a box off the diagonal, given before
+%   its place in the order is known, is not written: it would only ask
+%   for one more run.
+%    \begin{macrocode}
+\tl_new:N \l_@@_node_tl
+\cs_new_protected:Npn \@@_register_node:
+  {
+    \bool_lazy_all:nT
+      {
+        { \l_@@_in_diagram_bool }
+        { \l_@@_dg_valid_bool }
+        { ! \tl_if_blank_p:V \l_@@_sv_number_tl }
+      }
+      {
+        \tl_set:Ne \l_@@_node_tl
+          { \@@_node:VV \l_@@_dg_id_tl \l_@@_sv_number_tl }
+        \@@_trace:e
+          {
+            diagram~\l_@@_dg_page_tl ,~box~\pgf@node@name :~
+            node~\l_@@_node_tl
+          }
+        \@@_node_store:NVVeV \g_@@_nodes_prop
+          \l_@@_dg_page_tl \l_@@_dg_id_tl { \pgf@node@name }
+          \l_@@_node_tl
+        \prop_get:NeNT \g_@@_aux_nodes_prop
+          { \l_@@_dg_page_tl | \pgf@node@name } \l_tmpa_tl
+          {
+            \str_if_eq:VVF \l_tmpa_tl \l_@@_node_tl
+              {
+                \msg_warning:nnee { tikz-idef0 } { node-rerun }
+                  { \pgf@node@name } { \l_@@_dg_page_tl }
+              }
+          }
+        \bool_lazy_and:nnT
+          { \legacy_if_p:n { @filesw } }
+          { ! \l_@@_number_provisional_bool }
+          {
+            \iow_now:Ne \@auxout
+              {
+                \c_backslash_str idefz@node
+                { \l_@@_dg_page_tl } { \l_@@_dg_id_tl }
+                { \pgf@node@name } { \l_@@_node_tl }
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \prop_gput:Nnn { Nee }
+\cs_generate_variant:Nn \prop_get:NnNT { Ne }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\idefnode, \@@_node_ref:nn}
+%   The node number of a box (provisional interface). The optional
+%   argument is a diagram number or a page reference. Without it, the box
+%   is looked for in the current diagram, or, outside a diagram, by its
+%   name alone. A key that the \texttt{.aux} file marks as ambiguous stays
+%   ambiguous even if this run has only seen one of its boxes so far. The values of this
+%   run come first, then those of the \texttt{.aux} file: a box can be
+%   cited before it is drawn. The result is also kept in
+%   \cs{g_@@_last_node_tl}, for the tests.
+%    \begin{macrocode}
+\tl_new:N \l_@@_ref_diagram_tl
+\tl_new:N \l_@@_ref_name_tl
+\NewDocumentCommand \idefnode { o m }
+  { \@@_node_ref:nn {#1} {#2} }
+\cs_new_protected:Npn \@@_node_ref:nn #1#2
+  {
+    \tl_set:Ne \l_@@_ref_name_tl { \tl_trim_spaces:n {#2} }
+    \IfNoValueTF {#1}
+      {
+        \bool_lazy_and:nnTF
+          { \l_@@_in_diagram_bool }
+          { \l_@@_dg_valid_bool }
+          {
+            \tl_set:Ne \l_@@_ref_key_tl
+              { \l_@@_dg_page_tl | \l_@@_ref_name_tl }
+          }
+          { \tl_set_eq:NN \l_@@_ref_key_tl \l_@@_ref_name_tl }
+      }
+      {
+        \tl_set:Ne \l_@@_ref_key_tl
+          { \tl_trim_spaces:n {#1} | \l_@@_ref_name_tl }
+      }
+    \prop_get:NVNF \g_@@_nodes_prop \l_@@_ref_key_tl \l_tmpa_tl
+      { \tl_clear:N \l_tmpa_tl }
+    \prop_get:NVNF \g_@@_aux_nodes_prop \l_@@_ref_key_tl
+      \l_tmpb_tl
+      { \tl_clear:N \l_tmpb_tl }
+    \bool_lazy_or:nnTF
+      { \tl_if_empty_p:N \l_tmpa_tl }
+      { \str_if_eq_p:Vn \l_tmpb_tl { * } }
+      { \tl_set_eq:NN \l_tmpa_tl \l_tmpb_tl }
+      { }
+    \str_case:VnF \l_tmpa_tl
+      {
+        { * }
+          {
+            \msg_warning:nnV { tikz-idef0 } { node-ambiguous }
+              \l_@@_ref_name_tl
+            \tl_set:Nn \l_tmpa_tl { ?? }
+            \textbf { ?? }
+          }
+        { }
+          {
+            \msg_warning:nne { tikz-idef0 } { node-unknown }
+              { \l_@@_ref_name_tl \IfValueT {#1} { ~ in ~ #1 } }
+            \tl_set:Nn \l_tmpa_tl { ?? }
+            \textbf { ?? }
+          }
+      }
+      { \tl_use:N \l_tmpa_tl }
+    \tl_gset_eq:NN \g_@@_last_node_tl \l_tmpa_tl
+  }
+\tl_new:N \g_@@_last_node_tl
+\tl_new:N \l_@@_ref_key_tl
+\cs_generate_variant:Nn \prop_get:NnNF { Ne }
+\cs_generate_variant:Nn \str_if_eq:nnTF { Vn }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsection{Arrows}
 %
 % \subsubsection{Boxes known in a picture}
@@ -2802,6 +3454,7 @@
             { \l_@@_sv_outputs_tl } { \l_@@_sv_mechanisms_tl }
             { \l_@@_sv_has_call_tl }
           }
+        \@@_register_node:
       }
   }
 %    \end{macrocode}
@@ -4252,6 +4905,7 @@
 \cs_new_protected:Npn \@@_route_marks:
   {
     \tl_gclear:N \g_@@_route_marks_tl
+    \bool_if:NT \l_@@_dg_top_bool { \@@_route_context_boundary: }
     \@@_set_page_length:Nn \l_@@_sep_dim {
       \l_@@_label_sep_tl }
     \@@_route_boundary_end:
@@ -5140,6 +5794,43 @@
     /idef0/box/nudge/.code = { \tl_set:Nn \l_@@_nudge_tl {#1} } ,
     /idef0/diagram/number/.code =
       { \tl_set:Nn \l_@@_dg_number_tl {#1} } ,
+    /idef0/diagram/model/.code =
+      { \tl_set:Nn \l_@@_dg_model_tl {#1} } ,
+    /idef0/diagram/model~name/.code =
+      { \tl_set:Nn \l_@@_dg_model_name_tl {#1} } ,
+    /idef0/diagram/viewpoint/.code =
+      { \tl_set:Nn \l_@@_dg_viewpoint_tl {#1} } ,
+    /idef0/diagram/purpose/.code =
+      { \tl_set:Nn \l_@@_dg_purpose_tl {#1} } ,
+    /idef0/diagram/title/.code =
+      { \tl_set:Nn \l_@@_dg_title_tl {#1} } ,
+    /idef0/diagram/page~type/.is~choice ,
+    /idef0/diagram/page~type/diagram/.code =
+      { \tl_set:Nn \l_@@_dg_page_type_tl { diagram } } ,
+    /idef0/diagram/page~type/feo/.code =
+      { \tl_set:Nn \l_@@_dg_page_type_tl { feo } } ,
+    /idef0/diagram/page~type/.unknown/.code =
+      {
+        \msg_error:nne { tikz-idef0 } { page-type-value }
+          { \tl_to_str:N \pgfkeyscurrentname }
+      } ,
+    /idef0/diagram/page~sequence/.code =
+      {
+        \regex_match:nnTF { \A \s* [1-9][0-9]* \s* \Z } {#1}
+          { \tl_set:Ne \l_@@_dg_page_seq_tl { \int_eval:n {#1} } }
+          {
+            \msg_error:nne { tikz-idef0 } { page-sequence-value }
+              { \tl_to_str:n {#1} }
+          }
+      } ,
+    /idef0/context~prefix/.code =
+      { \tl_set:Nn \l_@@_context_prefix_tl {#1} } ,
+    /idef0/labels/model/.code =
+      { \tl_set:Nn \l_@@_label_model_tl {#1} } ,
+    /idef0/labels/viewpoint/.code =
+      { \tl_set:Nn \l_@@_label_viewpoint_tl {#1} } ,
+    /idef0/labels/purpose/.code =
+      { \tl_set:Nn \l_@@_label_purpose_tl {#1} } ,
     /idef0/diagram/box~size/.code =
       { \tl_set:Nn \l_@@_dg_box_size_tl {#1} } ,
     /idef0/diagram/step~x/.code =
@@ -5429,10 +6120,13 @@
 % \begin{environment}{idef0diagram}
 %   A diagram: a \texttt{tikzpicture} whose boxes share a size and are
 %   placed on a staircase. The first optional argument holds the keys of
-%   the diagram, the second the options of the picture.
+%   the diagram, the second the options of the picture. The size of 1em
+%   is taken before the picture starts, while the font of the text is
+%   still selected (a picture uses \cs{nullfont}).
 %    \begin{macrocode}
 \NewDocumentEnvironment { idef0diagram } { O { } O { } }
   {
+    \dim_set:Nn \l_@@_dg_em_dim { 1em }
     \begin { tikzpicture } [ #2 ]
     \@@_diagram_begin:n {#1}
   }

@@ -1,0 +1,69 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R110 to R113 (IEEE 1320.1 §7.1 to §7.5, §10.1a), Phase 4b. The
+% context diagram A-0 has one box, numbered 0 and placed at the origin;
+% its context is TOP; its title is the context prefix ("Context of ") and
+% the title given. It shows the model name with its abbreviation (2 or 3
+% capital letters or digits), the viewpoint and the purpose under the
+% drawing. Texts and prefix can be changed.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\makeatletter
+\newcommand\SAVEDNODE[3]{\csname idefz@node\endcsname{#1}{#2}{#3}}
+\makeatother
+\ExplSyntaxOn
+\cs_new_protected:Npn \NODE #1
+  { \hbox_set:Nn \l_tmpa_box {#1} \TYPE { \exp_not:n {#1}~=~\g__idefz_last_node_tl } }
+\ExplSyntaxOff
+\START
+\TEST{A context diagram}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0, model=BK,
+      model name=Run the Bakery, title=Bakery Operation,
+      viewpoint=Owner of the bakery, purpose=To show how bread is made.]
+      [idef0={trace}]
+    \node [idef0 box] (run) {};
+    \SHOWANCHORS{run}{center}
+  \end{idef0diagram}}
+}
+\TEST{Texts and prefix in another language}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0, model=PN,
+      title=Panaderia, viewpoint=Dueno]
+      [idef0={trace, context prefix=Contexto de, labels/model=Modelo:,
+        labels/viewpoint=Punto de vista:}]
+    \node [idef0 box] (run) {};
+  \end{idef0diagram}}
+}
+\TEST{Without prefix; no title; prefix written twice}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0, title=Bakery]
+      [idef0={trace, context prefix=}]
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0][idef0={trace}]
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0,
+      title=context of the Bakery][idef0={trace}]
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A0, title=Run Bakery]
+      [idef0={trace}]
+  \end{idef0diagram}}
+}
+\TEST{Model abbreviations}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A1, model=B]\end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A2, model=bk]\end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A3, model=BAKE]\end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A4, model=B-K]\end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A5, model=Q2A]\end{idef0diagram}}
+}
+\TEST{More than one box, a box not numbered 0}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0]
+    \node [idef0 box] (a) {};
+    \node [idef0 box] (b) {};
+    \node [idef0 box={place=free}] (c) at (5cm,0) {};
+  \end{idef0diagram}}
+  \setbox0\hbox{\begin{idef0diagram}[number=A-0]
+    \node [idef0 box={number=1}] (a) {};
+  \end{idef0diagram}}
+}
+\END
