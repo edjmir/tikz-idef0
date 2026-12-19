@@ -1,7 +1,7 @@
 % Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
 % LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
 %
-% Gallery of broken rules (Phase 5, deliveries 5a and 5b). Most diagrams
+% Gallery of broken rules (Phase 5, deliveries 5a to 5c). Most diagrams
 % break a rule on purpose, and the messages of the package are printed
 % below them. The messages are caught here, so they do
 % not appear in the log file. Run LaTeX twice.
@@ -46,7 +46,11 @@
         { \gallery_add:nnnnnnn { Error } }
   }
   {
+      % The checks of the end of the document, for the diagrams drawn here.
+      \use:c { __idefz_family_check: }
     \end {center}
+    \prop_gclear:c { g__idefz_family_prop }
+    \seq_gclear:c { g__idefz_family_seq }
     \seq_if_empty:NTF \g_gallery_messages_seq
       { \par \noindent \emph { No~messages. } \par }
       { \seq_map_inline:Nn \g_gallery_messages_seq
@@ -335,6 +339,129 @@ share a fork or a join are one arrow.
   \node [idef0 box={number=0}] (a) {Operate Bakery};
   \node [idef0 box={number=1}] (b) {Supply Flour};
   \IN[tunnel=head]{b.control 1}{0,1.3}{Contracts}
+\end{idef0diagram}
+\end{catch}
+\end{gallerysection}
+
+\clearpage
+\part*{Parent boxes and child diagrams}
+The package compares them at the end of the document; here, at the end of
+each section. All the diagrams of a section are of one model. The first
+diagram of most sections comes from a command, so its arrows have the line
+of that command.
+
+\newcommand\BAKERY[1]{%
+\begin{idef0diagram}[number=A0, model=#1]
+  \node [idef0 box={inputs=2, detailed}] (a) {Mix Dough};
+  \node [idef0 box] (b) {Bake Loaves};
+  \IN[icom=I1]{a.input 1}{-2,0}{Flour}
+  \IN[icom=I2]{a.input 2}{-2,0}{Water}
+  \IN[icom=C1]{a.control 1}{0,1}{Recipes}
+  \IN[icom=C2]{b.control 1}{0,1}{Oven Schedule}
+  \IN[tunnel=head, icom=M1]{a.mechanism 1}{0,-1.3}{Bakers}
+  \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}] (b.input 1);
+  \OUT[icom=O1]{b.output 1}{2,0}{Bread}
+\end{idef0diagram}\par\medskip}
+\bigskip
+
+\begin{gallerysection}{18. A correct pair: no message}
+\emph{Water}, an input of the box, is a control in the child (R070).
+\begin{catch}
+\BAKERY{FB}
+\begin{idef0diagram}[number=A1, model=FB, gap x=7em]
+  \node [idef0 box] (a) {Weigh Flour};
+  \node [idef0 box] (b) {Knead Dough};
+  \IN[icom=I1]{a.input 1}{-2,0}{Flour}
+  \IN[icom=C1]{a.control 1}{0,1}{Recipes}
+  \IN[icom=I2]{b.control 1}{0,1}{Water}
+  \draw [idef0 arrow] (a.output 1)
+    to [idef0 route={label=Weighed Flour}] (b.input 1);
+  \OUT[icom=O1]{b.output 1}{2,0}{Dough}
+\end{idef0diagram}
+\end{catch}
+\end{gallerysection}
+
+\begin{gallerysection}{19. Title and detail reference (R016, R071)}
+\begin{catch}
+\begin{idef0diagram}[number=A0, model=FC, ignore rules={R031,R063}]
+  \node [idef0 box] {Mix Dough};
+  \node [idef0 box] {Bake Loaves};
+\end{idef0diagram}
+\quad
+\begin{idef0diagram}[number=A1, model=FC, title=Dough Mixing,
+    ignore rules={R031,R063}]
+  \node [idef0 box] {Weigh Flour};
+  \node [idef0 box] {Knead Dough};
+\end{idef0diagram}
+\end{catch}
+\end{gallerysection}
+
+\begin{gallerysection}{20. Arrows that do not match (R069)}
+With ICOM codes: another label, a code that the box does not have, and an
+arrow that is missing.
+\begin{catch}
+\BAKERY{FE}
+\begin{idef0diagram}[number=A1, model=FE, gap x=7em]
+  \node [idef0 box] (a) {Weigh Flour};
+  \node [idef0 box] (b) {Knead Dough};
+  \IN[icom=I1]{a.input 1}{-2,0}{Rye}
+  \IN[icom=C1]{a.control 1}{0,1}{Recipes}
+  \IN[icom=C2]{b.control 1}{0,1}{Mixing Times}
+  \draw [idef0 arrow] (a.output 1)
+    to [idef0 route={label=Weighed Flour}] (b.input 1);
+  \OUT[icom=O1]{b.output 1}{2,0}{Dough}
+\end{idef0diagram}
+\end{catch}
+\end{gallerysection}
+
+\begin{gallerysection}{21. Without ICOM codes (R069)}
+The labels are compared.
+\begin{catch}
+\BAKERY{FF}
+\begin{idef0diagram}[number=A1, model=FF, gap x=7em]
+  \node [idef0 box] (a) {Weigh Flour};
+  \node [idef0 box] (b) {Knead Dough};
+  \IN{a.input 1}{-2,0}{Flour}
+  \IN{a.control 1}{0,1}{Recipes}
+  \IN{b.control 1}{0,1}{Mixing Times}
+  \draw [idef0 arrow] (a.output 1)
+    to [idef0 route={label=Weighed Flour}] (b.input 1);
+  \OUT{b.output 1}{2,0}{Dough}
+\end{idef0diagram}
+\end{catch}
+\end{gallerysection}
+
+\begin{gallerysection}{22. Tunnels (R083)}
+\emph{Bakers} has a tunnel at the parent box, so the child does not show
+it. \emph{Recipes} has a tunnel in the child, but the parent box shows it.
+\begin{catch}
+\BAKERY{FG}
+\begin{idef0diagram}[number=A1, model=FG, gap x=7em, ignore rules={R069}]
+  \node [idef0 box] (a) {Weigh Flour};
+  \node [idef0 box] (b) {Knead Dough};
+  \IN{a.control 1}{0,1.3}{Mixing Times}
+  \IN[tunnel=tail]{b.control 1}{0,1.3}{Recipes}
+  \IN{a.mechanism 1}{0,-1.3}{Bakers}
+  \draw [idef0 arrow] (a.output 1)
+    to [idef0 route={label=Weighed Flour}] (b.input 1);
+  \OUT{b.output 1}{2,0}{Dough}
+\end{idef0diagram}
+\end{catch}
+\end{gallerysection}
+
+\begin{gallerysection}{23. Codes: the role (R070) and the complete code
+    at a tunnel (R083, R084)}
+The codes of the diagram A11, from left to right: correct (box 0 of A-0),
+of the parent box, not complete; the output has the code of a control.
+\begin{catch}
+\begin{idef0diagram}[number=A11, model=FD, gap x=7em]
+  \node [idef0 box] (a) {Read Scale};
+  \node [idef0 box={controls=2}] (b) {Fill Scale};
+  \IN[icom=0C2, tunnel=tail]{a.control 1}{0,1.3}{Health Rules}
+  \IN[icom=A1.1C2, tunnel=tail]{b.control 1}{0,2.4}{Limits}
+  \IN[icom=C3, tunnel=tail]{b.control 2}{0,1.3}{Orders}
+  \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Weight}] (b.input 1);
+  \OUT[icom=C1]{b.output 1}{3,0}{Weighed Flour}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}

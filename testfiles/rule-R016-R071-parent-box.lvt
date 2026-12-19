@@ -1,0 +1,62 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Rules R016 (IEEE 1320.1 §5.1) and R071 (§7.1): a box with a child
+% diagram has a detail reference, and the diagram takes the name of the box.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\DIAGRAM[2]{\begin{idef0diagram}[model=BK, #1]#2\end{idef0diagram}}
+\newcommand\IN[4][]{\draw [idef0 arrow] (#2) ++(#3)
+  to [idef0 route={label=#4, #1}] (#2);}
+\newcommand\OUT[4][]{\draw [idef0 arrow] (#2)
+  to [idef0 route={label=#4, #1}] ++(#3);}
+\tikzset{idef0={ignore rules={R031,R063,R069}}}
+\newcommand\PARENT[2][detailed]{\DIAGRAM{#2}{%
+  \node [idef0 box={#1}] (a) {Mix \\ Dough};\node [idef0 box] (b) {Bake Loaves};}}
+\newcommand\CHILD[1]{\DIAGRAM{#1}{%
+  \node [idef0 box] (a) {Weigh Flour};\node [idef0 box] (b) {Knead Dough};}}
+\START
+\TEST{The same name, or no title}{
+  \FAMILY{\PARENT{number=A0}\CHILD{number=A1, title=\textbf{Mix} Dough}}
+  \FAMILY{\CHILD{number=A1}\PARENT{number=A0}}
+}
+\TEST{Another name, no detail reference}{
+  \FAMILY{\PARENT[]{number=A0}\CHILD{number=A1, title=Mixing Dough}}
+  \FAMILY{\PARENT[]{number=A4}\CHILD{number=A41, title=Mixing Dough}}
+}
+\TEST{Box 0 and diagram A0}{
+  \FAMILY{%
+    \DIAGRAM{number=A-0, model name=Bakery, title=Bakery Operation,
+      viewpoint=Owner, purpose=Test}{\node [idef0 box] (r) {Operate Bakery};}%
+    \PARENT{number=A0, title=Run Bakery}}
+}
+\TEST{Not compared: no parent, no such box, other model, FEO, not checked}{
+  \FAMILY{\CHILD{number=A1, title=X}}
+  \FAMILY{\PARENT{number=A0}\CHILD{number=A7, title=X}}
+  \FAMILY{\PARENT[]{number=A0}\CHILD{number=A1, title=X, model=QA}}
+  \FAMILY{\PARENT[]{number=A0}\CHILD{number=A1, title=X, page type=feo}}
+  \FAMILY{\PARENT[]{number=A0}\CHILD{number=A1, title=X, validate=false}}
+}
+\TEST{The rules that a diagram ignores, each for its own messages}{
+  \FAMILY{\PARENT[]{number=A0, ignore rules={R016,R031,R063}}%
+    \CHILD{number=A1, title=X}}
+  \FAMILY{\PARENT[]{number=A0}%
+    \CHILD{number=A1, title=X, ignore rules={R031,R063,R069,R071}}}
+}
+\makeatletter
+\TEST{A chapter left out by includeonly: the record of the last run}{
+  \FORGET
+  \idefz@family{BK/A0}{{A0}{BK/}{}{0}{}{{{1}{Mix Dough}{1}{box 1 'Mix Dough'}}}{}{}}
+  \setbox0\hbox{\CHILD{number=A1, title=X}}
+  \TYPE{without includeonly}
+  \csname __idefz_family_end:\endcsname
+  \@partswtrue
+  \TYPE{with includeonly}
+  \csname __idefz_family_end:\endcsname
+  \@partswfalse
+  \FORGET
+}
+\makeatother
+\END

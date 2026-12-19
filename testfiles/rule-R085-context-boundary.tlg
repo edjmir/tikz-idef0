@@ -66,6 +66,8 @@ idef0 trace: tunnel at the start: centre (0, 75.31), pointing north
 idef0 trace: route straight: (0, 77.31) (0, 20.4) 
 \idefz@boxes{A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'A0': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A0': 'A-0.0O1', the code of the boundary arrow 'Bread' (drawn on line ...), is of its own parent box. An arrow in a tunnel passes at least one diagram before it appears again (rule R083, IEEE 1320.1 section 9.4).
+Package tikz-idef0 Warning: Diagram 'A0': the boundary arrow to box 1, control 1 (drawn on line ...) has a tunnel at its free end but no ICOM code, and other arrows have one. Give it the complete code of the box at the other end of the tunnel, as in A42.3C3 (rule R084, IEEE 1320.1 section 9.4.2).
 idef0 trace: diagram A0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have changed. Rerun to get them right.
 \idefz@diagram{A0}{70pt}{40pt}{70pt}{40pt}{1}{}

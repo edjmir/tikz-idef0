@@ -30,7 +30,7 @@ figuras copiadas. Para el texto exacto hay que consultar la norma citada.
 **Paquete** (cómo la trata tikz-idef0; propuesta, se confirma al aprobar el alcance)
 - **D** — se cumple por construcción: el paquete lo dibuja así.
 - **V** — el paquete lo comprueba: warning, o error con `strict`.
-- **V×** — comprobación entre diagramas (padre ↔ hijo) a través del `.aux`.
+- **V×** — comprobación entre diagramas (padre ↔ hijo) al final del documento.
 - **Vo** — comprobación opcional, desactivada por defecto (depende del idioma de las
   etiquetas). Si se activa, solo da avisos, nunca errores, aunque `strict` esté activo.
 - **M** — no se puede comprobar: solo se explica en el manual.
@@ -58,7 +58,7 @@ figuras copiadas. Para el texto exacto hay que consultar la norma citada.
 | R013 | El nombre de la caja empieza con un verbo en voz activa y dice lo que la función logra. | IEEE §5.1, §5.3a, §6.1a | O | M |
 | R014 | El número de caja va dentro de la caja, en la esquina inferior derecha. | IEEE §5.1, §2.1.20 | O | D + V |
 | R015 | El número de caja es un solo dígito (0–9); el 0 se reserva para la caja de la función A0 en los diagramas A-0 y A-1. | IEEE §2.1.20, §10.1 | O | V |
-| R016 | Si la caja está descompuesta, su número se enmarca con una esquina cerrada (referencia de detalle de la caja). | IEEE §5.1, §2.1.17 | O | D |
+| R016 | Si la caja está descompuesta, su número se enmarca con una esquina cerrada (referencia de detalle de la caja). | IEEE §5.1, §2.1.17 | O | D + V× |
 | R017 | Una caja hoja (no descompuesta) no lleva esa esquina. | IEEE §7.8, §2.1.69 | O | D |
 | R018 | Una caja con flecha de llamada no lleva referencia de detalle. | IEEE §5.5 | O | V |
 | R019 | La DRE es una ayuda opcional durante el desarrollo; un modelo terminado y correcto puede prescindir de ella. | IEEE §5.1 (nota 1); FIPS §3.3.3 regla 6 | R | D |
@@ -241,9 +241,9 @@ todas estas reglas son de estilo.
 4. **Diagramas de contexto A-1…A-9 (R114–R116)**: pasan a v1.1. La numeración de nodos y de
    diagramas de v1.0 ya acepta números negativos (A-1, A-21, caja -1…) para no tener que
    cambiarla después.
-5. **Comprobación caja padre ↔ diagrama hijo (V×)**: entra en v1.0, a través del `.aux`. En la
-   primera compilación solo pide "Rerun", nunca da error. Si en la Fase 5 resulta demasiado
-   compleja, se propondrá moverla a v1.1.
+5. **Comprobación caja padre ↔ diagrama hijo (V×)**: entra en v1.0. Se hace al final del
+   documento, con los datos de la misma compilación; el `.aux` solo se usa para los capítulos
+   que excluye `\includeonly` (Fase 5, entrega 5c, 2026-12-18).
 
 **Dentro de v1.0**
 - Caja de actividad: número, esquina de detalle, DRE opcional y nombre que ajusta el tamaño

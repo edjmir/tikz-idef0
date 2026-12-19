@@ -43,6 +43,8 @@
     \seq_gclear:N \g__idefz_dg_ids_seq
     \prop_gclear:N \g__idefz_letters_prop
     \prop_gclear:N \g__idefz_names_prop
+    \prop_gclear:N \g__idefz_family_prop
+    \seq_gclear:N \g__idefz_family_seq
   }
 % \IGNORE{<rules>}: rules that give no message in the rest of the file.
 % Most diagrams of the tests are incomplete on purpose: rules R031 (a
@@ -63,5 +65,12 @@
       \tikzset { idef0 = { strict } }
       \hbox_set:Nn \l_tmpa_box {#1}
     \group_end:
+  }
+% \FAMILY{<diagrams>}: like \BOTH, and then the checks of the end of the
+% document, which compare the parent boxes with their child diagrams.
+\cs_new_protected:Npn \FAMILY #1
+  {
+    \BOTH { #1 \TYPE { end~of~the~document } \__idefz_family_check: }
+    \FORGET
   }
 \ExplSyntaxOff

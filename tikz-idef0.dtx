@@ -977,7 +977,7 @@
 % The package checks the rules of the standard that can be read from the
 % drawing. Each message gives the diagram, the rule (its identifier in
 % this manual) and the section of the standard. Most checks run at the end
-% of the diagram, so the line number of those messages is that of
+% of the diagram (those of parent boxes, at the end of the document), so the line number of those messages is that of
 % |\end{idef0diagram}| or |\end{idef0sheet}|.
 %
 % The number and the names of the boxes, the texts of the model and the
@@ -1089,7 +1089,60 @@
 %   \item[R086] The optional context diagrams have no tunnels, except at
 %     box 0, where they can come from A-0.
 % \end{description}
-% The package also warns about an arrow that passes closer than
+% \emph{Parent boxes and child diagrams.}\label{sec:family} The diagram that
+% details a box is usually on another page, so both are compared at the end
+% of the document, if they are in the same document and have the same
+% \texttt{model}. Nothing is said about a parent or a child that is not
+% there. These messages name the diagram, the box and the arrows, with the
+% lines where they were drawn. These rules are
+% checked:
+% \begin{description}
+%   \item[R016] A box with a child diagram has the key \texttt{detailed}.
+%   \item[R069] The arrows of the box are the boundary arrows of its child
+%     diagram, one to one, with the same labels. An arrow with a tunnel at
+%     the box is left out.
+%   \item[R070] An output of the box goes out of the child diagram. An
+%     input, a control or a mechanism comes in, but may change its role:
+%     the arrow |C1| may be an input in the child.
+%   \item[R071, R144] The title of a diagram is the name of its parent
+%     box, as it is without the key \texttt{title}.
+%   \item[R083] An arrow with a tunnel at the box does not appear in its
+%     child diagram, only further down; an arrow that comes out of a tunnel
+%     in a diagram is not seen at its parent box. If the code at the tunnel
+%     names a box in the document, that box has the arrow, with a tunnel.
+%   \item[R084] At a tunnel, the code is complete: |A42.3C3| is the third
+%     control of box 3 of diagram A42. For box 0, |A-0.0C2| or |0C2|, or
+%     |0C| if diagram A-0 does not show the arrow. The box contains the
+%     diagram.
+% \end{description}
+% A boundary arrow is matched by its ICOM code, which counts the arrows
+% drawn at that side of the box, those with a tunnel too: from top to bottom,
+% or from left to right. Without a code it is matched by its label; a branch
+% without a label takes that of its trunk. When arrows without code or label
+% are left, only their number is compared. The settings of the child diagram
+% (\texttt{strict}, \texttt{ignore rules}, \texttt{validate}) decide about
+% its messages; those of the parent diagram, about R016. With
+% |\includeonly|, the chapters left out count as they were when they were
+% last typeset.
+%
+% For example, these two diagrams
+% \begin{verbatim}
+% \begin{idef0diagram}[number=A0, model=BK]
+%   \node [idef0 box={detailed}] (mix) {Mix Dough};
+%   ...
+% \end{idef0diagram}
+% \begin{idef0diagram}[number=A1, model=BK, title=Mixing]
+%   ...
+% \end{idef0diagram}
+% \end{verbatim}
+% give the warning
+% \begin{verbatim}
+% Package tikz-idef0 Warning: Diagram 'BK/A1': its title 'Mixing' is
+% not the name of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'.
+% \end{verbatim}
+%
+% \emph{Distance to the boxes.} The package also warns about an arrow that
+% passes closer than
 % \texttt{box clearance} to a box that it is not attached to. That is
 % advice of the package, not a rule, so it is never an error. Its keys,
 % also global or for one diagram:
@@ -1698,6 +1751,102 @@
     \@@_where: the~arrow~#1~has~a~tunnel.~The~optional~context~diagrams~
     have~no~tunnels,~except~those~that~diagram~A-0~shows~at~box~0~(rule~
     R086,~IEEE~1320.1~section~7.6).
+  }
+\msg_new:nnn { tikz-idef0 } { code-role }
+  {
+    \@@_where: the~boundary~arrow~#1~has~the~ICOM~code~'#2',~but~it~
+    #3.~An~output~of~the~parent~box~goes~out~of~the~diagram;~an~input,~a~
+    control~or~a~mechanism~comes~in~(rule~R070,~IEEE~1320.1~section~
+    9.3.2).
+  }
+\msg_new:nnn { tikz-idef0 } { tunnel-no-code }
+  {
+    \@@_where: the~boundary~arrow~#1~has~a~tunnel~at~its~free~end~but~
+    no~ICOM~code,~and~other~arrows~have~one.~Give~it~the~complete~code~of~
+    the~box~at~the~other~end~of~the~tunnel,~as~in~A42.3C3~(rule~R084,~
+    IEEE~1320.1~section~9.4.2).
+  }
+\msg_new:nnn { tikz-idef0 } { tunnel-code-form }
+  {
+    \@@_where: '#2',~the~code~of~the~boundary~arrow~#1,~is~not~a~
+    complete~ICOM~code.~At~a~tunnel~it~is~the~number~of~a~diagram,~a~
+    period,~a~box~number,~an~ICOM~letter~and~a~number,~as~in~A42.3C3;~
+    for~box~0,~A-0.0C2~or~0C2,~or~0C~if~diagram~A-0~does~not~show~the~
+    arrow;~never~A-1~(rule~R084,~IEEE~1320.1~section~9.4.2).
+  }
+\msg_new:nnn { tikz-idef0 } { tunnel-code-box }
+  {
+    \@@_where: '#2',~the~code~of~the~boundary~arrow~#1,~is~not~of~a~box~
+    above~this~diagram.~The~tunnel~joins~the~diagram~to~a~box~that~
+    contains~it~(rule~R084,~IEEE~1320.1~section~9.4.2).
+  }
+\msg_new:nnn { tikz-idef0 } { tunnel-code-parent }
+  {
+    \@@_where: '#2',~the~code~of~the~boundary~arrow~#1,~is~of~its~own~
+    parent~box.~An~arrow~in~a~tunnel~passes~at~least~one~diagram~before~
+    it~appears~again~(rule~R083,~IEEE~1320.1~section~9.4).
+  }
+\msg_new:nnn { tikz-idef0 } { family-title }
+  {
+    \@@_where: its~title~'#1'~is~not~the~name~of~its~parent~box,~#2.~A~
+    child~diagram~takes~the~name~of~the~box~that~it~details~(rule~R071,~
+    IEEE~1320.1~section~7.1).~Without~the~key~'title',~the~package~
+    does~it.
+  }
+\msg_new:nnn { tikz-idef0 } { family-detail }
+  {
+    \@@_where: #1~is~detailed~by~diagram~'#2',~but~it~has~no~detail~
+    reference~(rule~R016,~IEEE~1320.1~section~5.1).~Give~the~box~the~
+    key~'detailed'.
+  }
+\msg_new:nnn { tikz-idef0 } { family-missing }
+  {
+    \@@_where: no~boundary~arrow~for~the~arrow~#1,~which~is~#2~of~its~
+    parent~box,~#3.~Every~arrow~of~a~box~appears~in~its~child~diagram,~
+    unless~it~has~a~tunnel~at~the~box~(rule~R069,~IEEE~1320.1~section~
+    9.2).
+  }
+\msg_new:nnn { tikz-idef0 } { family-extra }
+  {
+    \@@_where: the~boundary~arrow~#1~is~not~an~arrow~of~its~parent~box,~
+    #2.~Draw~it~there~with~the~same~label,~or~give~its~free~end~a~tunnel~
+    (rule~R069,~IEEE~1320.1~section~9.3).
+  }
+\msg_new:nnn { tikz-idef0 } { family-code }
+  {
+    \@@_where: the~boundary~arrow~#1~has~the~ICOM~code~'#2',~but~its~
+    parent~box,~#3,~has~#4~(rule~R069,~IEEE~1320.1~section~9.3).
+  }
+\msg_new:nnn { tikz-idef0 } { family-label }
+  {
+    \@@_where: the~boundary~arrow~#1~has~the~ICOM~code~'#2',~but~that~
+    arrow~of~its~parent~box,~#3,~is~#4.~The~two~labels~have~to~be~the~
+    same~(rule~R069,~IEEE~1320.1~section~9.2).
+  }
+\msg_new:nnn { tikz-idef0 } { family-count }
+  {
+    \@@_where: #1,~without~a~match~in~its~parent~box,~#3,~and~#2~of~
+    the~box~without~a~match~in~the~diagram.~They~correspond~
+    one~to~one~(rule~R069,~IEEE~1320.1~section~9.3).~Labels~or~ICOM~
+    codes~in~all~of~them~would~tell~which~ones.
+  }
+\msg_new:nnn { tikz-idef0 } { family-hidden }
+  {
+    \@@_where: the~boundary~arrow~#1~is~the~arrow~#2~of~its~parent~box,~
+    #3,~which~has~a~tunnel~at~the~box:~the~child~diagram~does~not~show~it~
+    (rule~R083,~IEEE~1320.1~section~9.4).
+  }
+\msg_new:nnn { tikz-idef0 } { family-visible }
+  {
+    \@@_where: the~boundary~arrow~#1~has~a~tunnel~at~its~free~end,~but~
+    its~parent~box,~#3,~shows~it:~the~arrow~#2.~An~arrow~in~a~tunnel~is~
+    not~seen~in~the~parent~diagram~(rule~R083,~IEEE~1320.1~section~9.4).
+  }
+\msg_new:nnn { tikz-idef0 } { family-target }
+  {
+    \@@_where: the~code~'#2'~of~the~boundary~arrow~#1~is~of~#3,~which~
+    #4~(rule~R083,~IEEE~1320.1~section~9.4).~An~arrow~has~a~tunnel~at~both~
+    ends:~at~the~box~and~at~the~diagram.
   }
 \msg_new:nnnn { tikz-idef0 } { box-count-value }
   { Unknown~value~'#1'~for~'box~count'. }
@@ -4894,6 +5043,7 @@
 %    \begin{macrocode}
 \seq_new:N \l_@@_ck_numbers_seq
 \seq_new:N \l_@@_ck_descs_seq
+\seq_new:N \l_@@_ck_boxes_seq
 \tl_new:N \l_@@_ck_number_tl
 \tl_new:N \l_@@_ck_order_tl
 \str_new:N \l_@@_ck_name_str
@@ -4902,6 +5052,7 @@
   {
     \seq_clear:N \l_@@_ck_numbers_seq
     \seq_clear:N \l_@@_ck_descs_seq
+    \seq_clear:N \l_@@_ck_boxes_seq
     \tl_clear:N \l_@@_ck_order_tl
     \bool_set:Nn \l_@@_ck_numbers_bool { ! \l_@@_dg_top_bool }
     \regex_match:nVT { \A [A-Z] - [1-9] \Z } \l_@@_dg_id_tl
@@ -4921,6 +5072,11 @@
       { \tl_set:Nn \l_@@_ck_number_tl {#1} }
     \@@_identifier:Nn \l_@@_ck_name_str {#5}
     \seq_put_right:Ne \l_@@_ck_descs_seq { \@@_check_box_desc: }
+    \seq_put_right:Ne \l_@@_ck_boxes_seq
+      {
+        { \l_@@_ck_number_tl } { \l_@@_ck_name_str } {#4}
+        { \@@_check_box_desc: }
+      }
     \bool_if:NT \l_@@_ck_numbers_bool
       {
         \int_compare:nNnTF { \l_@@_ck_number_tl } < { 1 }
@@ -5117,6 +5273,7 @@
     \@@_ck_labels:
     \@@_ck_codes:
     \@@_ck_over:
+    \@@_family_record:
   }
 \cs_generate_variant:Nn \prop_item:Nn { Ne }
 %    \end{macrocode}
@@ -5147,6 +5304,7 @@
         { \tl_map_function:nN {#4} \@@_ck_icom:n }
         { \tl_map_function:nN {#4} \@@_ck_tunnel:n }
         { \exp_not:n {#5} } { \g_@@_name_ends_tl }
+        {#6} {#2} {#3}
       }
     \tl_clear:N \l_@@_ck_end_tl
     \tl_set:Ne \l_tmpa_tl { \tl_item:nn {#4} { 1 } }
@@ -5679,28 +5837,31 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_ck_codes:}
-%   ICOM codes are all or none (rule R067): if a free end without a tunnel
-%   has a code, the others have one too. Not in the context diagram A-0,
+%   ICOM codes are all or none (rule R067): if a free end has a code, the
+%   others have one too; a free end with a tunnel has the
+%   complete code of a box (rule R084). Not in the context diagram A-0,
 %   which has no codes. In the optional context diagrams A-1 to A-9, no
 %   tunnels except at box 0 (rule R086, IEEE 1320.1 \S 7.6e).
 %    \begin{macrocode}
+\bool_new:N \l_@@_ck_coded_bool
 \cs_new_protected:Npn \@@_ck_codes:
   {
-    \bool_set_false:N \l_tmpa_bool
+    \bool_set_false:N \l_@@_ck_coded_bool
     \seq_clear:N \l_tmpa_seq
     \seq_map_inline:Nn \l_@@_ck_arrows_seq
       {
-        \bool_lazy_and:nnT
-          { \@@_ck_one_free_p:n {##1} }
-          { ! \@@_ck_tunnel_free_p:n {##1} }
+        \bool_if:nT { \@@_ck_one_free_p:n {##1} }
           {
             \tl_if_blank:eTF { \@@_ck_data:nn {##1} { 2 } }
-              { \seq_put_right:Nn \l_tmpa_seq {##1} }
-              { \bool_set_true:N \l_tmpa_bool }
+              {
+                \bool_if:nF { \@@_ck_tunnel_free_p:n {##1} }
+                  { \seq_put_right:Nn \l_tmpa_seq {##1} }
+              }
+              { \bool_set_true:N \l_@@_ck_coded_bool }
           }
       }
     \bool_lazy_and:nnT
-      { \l_tmpa_bool } { ! \l_@@_dg_top_bool }
+      { \l_@@_ck_coded_bool } { ! \l_@@_dg_top_bool }
       {
         \seq_map_inline:Nn \l_tmpa_seq
           {
@@ -5708,12 +5869,160 @@
               { \@@_ck_data:nn {##1} { 1 } } { } { } { }
           }
       }
+    \seq_map_inline:Nn \l_@@_ck_arrows_seq
+      {
+        \bool_if:nT { \@@_ck_one_free_p:n {##1} }
+          { \@@_ck_code:n {##1} }
+      }
     \regex_match:nVT { \A [A-Z] - [1-9] \Z } \l_@@_dg_id_tl
       {
         \seq_map_inline:Nn \l_@@_ck_arrows_seq
           { \@@_ck_context_tunnel:n {##1} }
       }
   }
+%    \end{macrocode}
+% The code of one boundary arrow: its letter agrees with the direction of
+% the arrow (rule R070: only an output keeps its role in the child diagram,
+% and the others may exchange theirs). At a tunnel, the form of the
+% complete code and the box that it names (rules R083 and R084).
+% \cs{l_@@_ck_coded_bool} tells whether the diagram has codes.
+%    \begin{macrocode}
+\tl_new:N \l_@@_code_tl
+\seq_new:N \l_@@_code_seq
+\cs_new_protected:Npn \@@_ck_code:n #1
+  {
+    \tl_set:Ne \l_@@_code_tl
+      { \tl_to_str:e { \@@_ck_data:nn {#1} { 2 } } }
+    \bool_if:nTF { \@@_ck_tunnel_free_p:n {#1} }
+      {
+        \tl_if_blank:VTF \l_@@_code_tl
+          {
+            \bool_lazy_and:nnT
+              { \l_@@_ck_coded_bool } { ! \l_@@_dg_top_bool }
+              {
+                \@@_report:nnneeee { O } { R084 } { tunnel-no-code }
+                  { \@@_ck_data:nn {#1} { 1 } } { } { } { }
+              }
+          }
+          { \@@_ck_full_code:n {#1} }
+      }
+      {
+        \regex_extract_once:nVNT { \A ([ICOM]) [1-9] \d* \Z }
+          \l_@@_code_tl \l_@@_code_seq
+          {
+            \@@_ck_role:nn {#1}
+              { \seq_item:Nn \l_@@_code_seq { 2 } }
+          }
+      }
+  }
+\cs_generate_variant:Nn \tl_to_str:n { e }
+\cs_new_protected:Npn \@@_ck_role:nn #1#2
+  {
+    \@@_ck_kind:nnnTF {#1} { start } { free }
+      {
+        \str_if_eq:eeT {#2} { O }
+          { \@@_ck_role_report:nn {#1} { comes~in } }
+      }
+      {
+        \str_if_eq:eeF {#2} { O }
+          { \@@_ck_role_report:nn {#1} { goes~out } }
+      }
+  }
+\cs_new_protected:Npn \@@_ck_role_report:nn #1#2
+  {
+    \@@_report:nnneeee { O } { R070 } { code-role }
+      { \@@_ck_data:nn {#1} { 1 } } { \l_@@_code_tl } {#2} { }
+  }
+\cs_new_protected:Npn \@@_ck_full_code:n #1
+  {
+    \@@_code_split:VNTF \l_@@_code_tl \l_@@_code_seq
+      {
+        \@@_ck_role:nn {#1} { \seq_item:Nn \l_@@_code_seq { 3 } }
+        \bool_if:NT \l_@@_dg_valid_bool
+          {
+            \tl_set:Ne \l_tmpb_tl
+              {
+                \@@_node:ee
+                  { \seq_item:Nn \l_@@_code_seq { 1 } }
+                  { \seq_item:Nn \l_@@_code_seq { 2 } }
+              }
+            \@@_ck_code_box:n {#1}
+          }
+      }
+      {
+        \@@_report:nnneeee { O } { R084 } { tunnel-code-form }
+          { \@@_ck_data:nn {#1} { 1 } }
+              { \l_@@_code_tl } { } { }
+      }
+  }
+\cs_generate_variant:Nn \@@_node:nn { ee }
+%    \end{macrocode}
+% The box of the code, as a node number in \cs{l_tmpb_tl}: above the
+% diagram, so A0 or a node whose digits start the number of the diagram,
+% but not the node of the diagram itself, which is its parent box. A code
+% without a number, such as 0C, is of an arrow that A-0 does not show: it
+% can enter A0 too.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_code_box:n #1
+  {
+    \str_if_eq:VVTF \l_tmpb_tl \l_@@_dg_id_tl
+      {
+        \tl_if_empty:eF { \seq_item:Nn \l_@@_code_seq { 4 } }
+          {
+            \@@_report:nnneeee { O } { R083 } { tunnel-code-parent }
+              { \@@_ck_data:nn {#1} { 1 } }
+              { \l_@@_code_tl } { } { }
+          }
+      }
+      {
+        \bool_lazy_or:nnF
+          {
+            \str_if_eq_p:ee { \l_tmpb_tl }
+              { \tl_head:V \l_@@_dg_id_tl 0 }
+          }
+          {
+            \str_if_eq_p:ee { \l_tmpb_tl }
+              {
+                \str_range:Nnn \l_@@_dg_id_tl
+                  { 1 } { \tl_count:N \l_tmpb_tl }
+              }
+          }
+          {
+            \@@_report:nnneeee { O } { R084 } { tunnel-code-box }
+              { \@@_ck_data:nn {#1} { 1 } }
+              { \l_@@_code_tl } { } { }
+          }
+      }
+  }
+\cs_generate_variant:Nn \str_range:nnn { V }
+%    \end{macrocode}
+% Splits a complete code into the diagram, the box, the letter and the
+% number, which is empty in a code such as 0C.
+%    \begin{macrocode}
+\prg_new_protected_conditional:Npnn \@@_code_split:nN #1#2 { TF }
+  {
+    \regex_extract_once:nnNTF
+      { \A ([A-Z] (?:0|[1-9]+)) \. ([1-9]) ([ICOM]) ([1-9]\d*) \Z }
+      {#1} #2
+      { \seq_pop_left:NN #2 \l_tmpa_tl \prg_return_true: }
+      {
+        \regex_extract_once:nnNTF
+          { \A (?: ([A-Z]) -0\. )? (0) ([ICOM]) ([1-9]\d*)? \Z }
+          {#1} #2
+          {
+            \seq_pop_left:NN #2 \l_tmpa_tl
+            \seq_pop_left:NN #2 \l_tmpa_tl
+            \tl_if_empty:NT \l_tmpa_tl
+              { \tl_set:Ne \l_tmpa_tl { \tl_head:V \l_@@_dg_id_tl } }
+            \tl_put_right:Nn \l_tmpa_tl { -0 }
+            \seq_put_left:NV #2 \l_tmpa_tl
+            \prg_return_true:
+          }
+          { \prg_return_false: }
+      }
+  }
+\prg_generate_conditional_variant:Nnn \@@_code_split:nN { V } { TF }
+\cs_generate_variant:Nn \seq_put_left:Nn { NV }
 \prg_new_conditional:Npnn \@@_ck_one_free:n #1 { p }
   {
     \bool_xor:nnTF
@@ -5890,6 +6199,739 @@
       }
     \bool_if:NTF \l_tmpa_bool
       { \prg_return_true: } { \prg_return_false: }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{Checking a parent box and its child diagram}
+%
+% \begin{macro}{\@@_family_record:}
+%   A box and the diagram that details it are usually in different pages,
+%   and often in different files, so they are compared at the end of the
+%   document (\cs{@@_family_check:}). Every diagram that is checked leaves
+%   a record in \cs{g_@@_family_prop}, under its page reference: its
+%   number, the start of the references of its model, its title, whether it is
+%   strict and the rules it ignores; its boxes, each as number, name,
+%   whether it has a detail reference, and description; the arrows attached
+%   to the boxes, each as box number, ICOM letter, ordinal number, label,
+%   whether it has a tunnel there, and description; and its boundary
+%   arrows, each as direction (|in| or |out|), code, whether it has a
+%   tunnel at the free end, label and description. Only A-0 and the
+%   decomposition diagrams, and only their first page.
+%    \begin{macrocode}
+\prop_new:N \g_@@_family_prop
+\prop_new:N \g_@@_aux_family_prop
+\seq_new:N \g_@@_family_seq
+\seq_new:N \l_@@_fm_side_seq
+\tl_new:N \l_@@_fm_attached_tl
+\tl_new:N \l_@@_fm_boundary_tl
+\tl_new:N \l_@@_fm_label_tl
+\tl_new:N \l_@@_fm_desc_tl
+\str_new:N \l_@@_fm_title_str
+\cs_new_protected:cpn { idefz@family } #1#2
+  { \prop_gput:Nnn \g_@@_aux_family_prop {#1} {#2} }
+\cs_new_protected:Npn \@@_family_record:
+  {
+    \bool_lazy_all:nT
+      {
+        { \l_@@_dg_valid_bool }
+        { ! \l_@@_dg_again_bool }
+        { \int_compare_p:nNn { \l_@@_dg_page_seq_tl } = { 1 } }
+      }
+      {
+        \regex_match:nVT { \A [A-Z] (?: -0 | 0 | [1-9]+ ) \Z }
+          \l_@@_dg_id_tl
+          { \@@_family_record_aux: }
+      }
+  }
+\cs_new_protected:Npn \@@_family_record_aux:
+  {
+    \tl_clear:N \l_@@_fm_attached_tl
+    \tl_clear:N \l_@@_fm_boundary_tl
+    \int_step_inline:nn { \seq_count:N \l_@@_ck_boxes_seq }
+      {
+        \@@_family_side:nnnn {##1} { end } { input } { I }
+        \@@_family_side:nnnn {##1} { end } { control } { C }
+        \@@_family_side:nnnn {##1} { start } { output } { O }
+        \@@_family_side:nnnn {##1} { end } { mechanism } { M }
+      }
+    \seq_map_inline:Nn \l_@@_ck_arrows_seq
+      {
+        \bool_if:nT { \@@_ck_one_free_p:n {##1} }
+          { \@@_family_boundary:n {##1} }
+      }
+    \@@_identifier:NV \l_@@_fm_title_str \l_@@_dg_title_tl
+    \seq_gput_right:NV \g_@@_family_seq \l_@@_dg_page_tl
+    \prop_gput:NVe \g_@@_family_prop \l_@@_dg_page_tl
+      {
+        { \l_@@_dg_id_tl }
+        {
+          \tl_if_blank:VF \l_@@_dg_model_tl
+            { \tl_trim_spaces:V \l_@@_dg_model_tl / }
+        }
+        { \l_@@_fm_title_str }
+        { \bool_if:NTF \l_@@_strict_bool { 1 } { 0 } }
+        { \exp_not:V \l_@@_ignore_rules_clist }
+        { \seq_map_function:NN \l_@@_ck_boxes_seq \@@_braced:n }
+        { \exp_not:V \l_@@_fm_attached_tl }
+        { \exp_not:V \l_@@_fm_boundary_tl }
+      }
+  }
+\cs_generate_variant:Nn \seq_gput_right:Nn { NV }
+%    \end{macrocode}
+% The arrows at the side |#3| of the box |#1|, which have their end |#2|
+% there, in order: from top to bottom or from left to right (IEEE 1320.1
+% \S 9.3.2). The ordinal number counts the arrows that are drawn, also
+% those with a tunnel. Arrows at the same point are one attachment.
+%    \begin{macrocode}
+\dim_new:N \l_@@_fm_last_dim
+\int_new:N \l_@@_fm_int
+\cs_new_protected:Npn \@@_family_side:nnnn #1#2#3#4
+  {
+    \seq_clear:N \l_@@_fm_side_seq
+    \seq_map_inline:Nn \l_@@_ck_arrows_seq
+      {
+        \str_if_eq:eeT
+          { \prop_item:cn { l_@@_ck_#2_prop } {##1} } { {#3} {#1} }
+          {
+            \seq_put_right:Ne \l_@@_fm_side_seq
+              {
+                {
+                  \exp_args:Ne \@@_family_place:nn
+                    {
+                      \@@_ck_data:nn {##1}
+                        { \str_if_eq:nnTF {#2} { start } { 7 } { 8 } }
+                    }
+                    {#4}
+                }
+                {##1}
+              }
+          }
+      }
+    \seq_sort:Nn \l_@@_fm_side_seq
+      {
+        \dim_compare:nNnTF { \use_i:nn ##1 } > { \use_i:nn ##2 }
+          { \sort_return_swapped: } { \sort_return_same: }
+      }
+    \int_zero:N \l_@@_fm_int
+    \dim_set:Nn \l_@@_fm_last_dim { - \c_max_dim }
+    \seq_map_inline:Nn \l_@@_fm_side_seq
+      { \@@_family_attached:nnnnn ##1 {#1} {#2} {#4} }
+  }
+\cs_new:Npn \@@_family_place:nn #1#2
+  {
+    \str_case:nnTF {#2} { { I } { } { O } { } }
+      { \dim_eval:n { - \use_ii:nn #1 } } { \use_i:nn #1 }
+  }
+\cs_new_protected:Npn \@@_family_attached:nnnnn #1#2#3#4#5
+  {
+    \dim_compare:nNnT {#1} > { \l_@@_fm_last_dim + 0.1pt }
+      {
+        \int_incr:N \l_@@_fm_int
+        \dim_set:Nn \l_@@_fm_last_dim {#1}
+        \@@_family_label:n {#2}
+        \tl_put_right:Ne \l_@@_fm_attached_tl
+          {
+            {
+              {
+                \exp_args:Ne \tl_item:nn
+                  { \seq_item:Nn \l_@@_ck_boxes_seq {#3} } { 1 }
+              }
+              {#5} { \int_use:N \l_@@_fm_int } { \l_@@_fm_label_tl }
+              {
+                \str_if_eq:eeTF { \@@_ck_tunnel_end:n {#2} } {#4}
+                  { 1 } { 0 }
+              }
+              { \l_@@_fm_desc_tl }
+            }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_family_boundary:n #1
+  {
+    \bool_lazy_any:nF
+      {
+        { \@@_ck_kind_p:nnn {#1} { start } { wrong } }
+        { \@@_ck_kind_p:nnn {#1} { end } { wrong } }
+      }
+      {
+        \@@_family_label:n {#1}
+        \tl_put_right:Ne \l_@@_fm_boundary_tl
+          {
+            {
+              {
+                \@@_ck_kind:nnnTF {#1} { start } { free }
+                  { in } { out }
+              }
+              { \tl_to_str:e { \@@_ck_data:nn {#1} { 2 } } }
+              {
+                \bool_if:nTF { \@@_ck_tunnel_free_p:n {#1} }
+                  { 1 } { 0 }
+              }
+              { \l_@@_fm_label_tl } { \l_@@_fm_desc_tl }
+            }
+          }
+      }
+  }
+%    \end{macrocode}
+% The label of an arrow and its description. A branch without a label
+% carries all that its trunk carries, so it takes the label of the trunk:
+% at a fork, of the arrow that ends there; at a join, of the arrow that
+% starts there. The label is empty if there is none to take.
+%    \begin{macrocode}
+\tl_new:N \l_@@_fm_arrow_tl
+\cs_new_protected:Npn \@@_family_label:n #1
+  {
+    \tl_set:Nn \l_@@_fm_arrow_tl {#1}
+    \int_zero:N \l_tmpa_int
+    \@@_family_label_next:
+    \tl_set:Ne \l_@@_fm_desc_tl
+      {
+        \tl_if_empty:NTF \l_@@_fm_label_tl
+          { \@@_ck_data:nn {#1} { 1 } }
+          { '\l_@@_fm_label_tl'~( \@@_ck_data:nn {#1} { 6 } ) }
+      }
+  }
+\cs_new_protected:Npn \@@_family_label_next:
+  {
+    \int_incr:N \l_tmpa_int
+    \tl_set:Ne \l_@@_fm_label_tl
+      {
+        \exp_args:Ne \tl_item:nn
+          { \@@_ck_data:Vn \l_@@_fm_arrow_tl { 4 } } { 1 }
+      }
+    \bool_lazy_and:nnT
+      { \tl_if_empty_p:N \l_@@_fm_label_tl }
+      { \int_compare_p:nNn { \l_tmpa_int } < { 9 } }
+      {
+        \tl_clear:N \l_tmpa_tl
+        \@@_family_trunk:nnn { start } { end } { fork }
+        \@@_family_trunk:nnn { end } { start } { join }
+        \tl_if_empty:NF \l_tmpa_tl
+          {
+            \tl_set_eq:NN \l_@@_fm_arrow_tl \l_tmpa_tl
+            \@@_family_label_next:
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_ck_data:nn { V }
+\cs_new_protected:Npn \@@_family_trunk:nnn #1#2#3
+  {
+    \exp_args:NV \@@_ck_kind:nnnT \l_@@_fm_arrow_tl
+      {#1} { junction }
+      {
+        \tl_set:Ne \l_tmpb_tl
+          {
+            \exp_args:NV \@@_ck_end:nnn \l_@@_fm_arrow_tl
+              {#1} { 2 }
+          }
+        \str_if_eq:eeT
+          { \prop_item:NV \g_@@_junction_roles_prop \l_tmpb_tl } {#3}
+          {
+            \seq_map_inline:Nn \l_@@_ck_arrows_seq
+              {
+                \str_if_eq:eeT
+                  { \prop_item:cn { l_@@_ck_#2_prop } {##1} }
+                  { {junction} { \l_tmpb_tl } }
+                  { \tl_set:Nn \l_tmpa_tl {##1} }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_family_check:}
+%   At the end of the document, every child diagram is compared with its
+%   parent box, if the parent diagram (of the same model) is in the
+%   document too; a parent or a child that is missing gives no message.
+%   Only what was drawn in this run counts, so nothing waits for a second
+%   run. The records also go to the \texttt{.aux} file, for a document
+%   with \cs{includeonly}: the chapters that are left out keep the records
+%   of the last run in which they were typeset.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_family_end:
+  {
+    \legacy_if:nT { @partsw }
+      {
+        \prop_map_inline:Nn \g_@@_aux_family_prop
+          {
+            \prop_if_in:NnF \g_@@_family_prop {##1}
+              {
+                \prop_gput:Nnn \g_@@_family_prop {##1} {##2}
+                \seq_gput_right:Nn \g_@@_family_seq {##1}
+              }
+          }
+      }
+    \legacy_if:nT { @filesw }
+      {
+        \seq_map_inline:Nn \g_@@_family_seq
+          {
+            \prop_get:NnN \g_@@_family_prop {##1} \l_tmpa_tl
+            \iow_now:Ne \@auxout
+              {
+                \c_backslash_str idefz@family {##1}
+                { \exp_not:V \l_tmpa_tl }
+              }
+          }
+      }
+    \@@_family_check:
+  }
+\AtEndDocument { \@@_family_end: }
+\tl_new:N \l_@@_fm_child_tl
+\tl_new:N \l_@@_fm_parent_tl
+\tl_new:N \l_@@_fm_parent_ref_tl
+\tl_new:N \l_@@_fm_box_tl
+\tl_new:N \l_@@_fm_box_desc_tl
+\cs_new_protected:Npn \@@_family_check:
+  {
+    \seq_map_inline:Nn \g_@@_family_seq
+      {
+        \prop_get:NnN \g_@@_family_prop {##1} \l_@@_fm_child_tl
+        \exp_args:Ne \@@_family_parent:n
+          { \tl_item:Nn \l_@@_fm_child_tl { 1 } }
+        \tl_if_empty:NF \l_@@_fm_box_tl
+          {
+            \prop_get:NVNT \g_@@_family_prop \l_@@_fm_parent_ref_tl
+              \l_@@_fm_parent_tl
+              { \@@_family_compare:n {##1} }
+          }
+      }
+  }
+\cs_generate_variant:Nn \prop_get:NnNT { NV }
+%    \end{macrocode}
+% The parent diagram and the parent box of diagram |#1| (rule R101).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_family_parent:n #1
+  {
+    \tl_clear:N \l_@@_fm_box_tl
+    \regex_extract_once:nnNT { \A ([A-Z]) (\d*) (\d) \Z } {#1}
+      \l_tmpa_seq
+      {
+        \tl_set:Ne \l_@@_fm_box_tl { \seq_item:Nn \l_tmpa_seq { 4 } }
+        \tl_set:Ne \l_@@_fm_parent_ref_tl
+          {
+            \tl_item:Nn \l_@@_fm_child_tl { 2 }
+            \seq_item:Nn \l_tmpa_seq { 2 }
+            \str_if_eq:VnTF \l_@@_fm_box_tl { 0 }
+              { -0 }
+              {
+                \tl_if_empty:eTF { \seq_item:Nn \l_tmpa_seq { 3 } }
+                  { 0 } { \seq_item:Nn \l_tmpa_seq { 3 } }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% The message |#4| of class |O|, about the diagram with the page reference
+% |#1| and the record |#2|, with its own settings.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_family_report:nNnnnnnn #1#2#3#4#5#6#7#8
+  {
+    \group_begin:
+      \bool_set_true:N \l_@@_in_diagram_bool
+      \bool_set_true:N \l_@@_validate_bool
+      \bool_set_false:N \l_@@_dg_feo_bool
+      \tl_set:Nn \l_@@_dg_reference_tl {#1}
+      \bool_set:Nn \l_@@_strict_bool
+        { \str_if_eq_p:ee { \tl_item:Nn #2 { 4 } } { 1 } }
+      \clist_set:Ne \l_@@_ignore_rules_clist { \tl_item:Nn #2 { 5 } }
+      \@@_report:nnneeee { O } {#3} {#4} {#5} {#6} {#7} {#8}
+    \group_end:
+  }
+%    \end{macrocode}
+% First the box and the title; then the arrows, in two lists.
+%    \begin{macrocode}
+\seq_new:N \l_@@_fm_parents_seq
+\seq_new:N \l_@@_fm_hidden_seq
+\seq_new:N \l_@@_fm_rest_seq
+\tl_new:N \l_@@_fm_ref_tl
+\tl_new:N \l_@@_fm_found_tl
+\cs_new_protected:Npn \@@_family_compare:n #1
+  {
+    \tl_set:Nn \l_@@_fm_ref_tl {#1}
+    \tl_clear:N \l_@@_fm_box_desc_tl
+    \tl_set:Ne \l_tmpa_tl { \tl_item:Nn \l_@@_fm_parent_tl { 6 } }
+    \tl_map_inline:Nn \l_tmpa_tl { \@@_family_box:nnnn ##1 }
+    \tl_if_empty:NF \l_@@_fm_box_desc_tl
+      {
+        \seq_clear:N \l_@@_fm_parents_seq
+        \seq_clear:N \l_@@_fm_hidden_seq
+        \seq_clear:N \l_@@_fm_rest_seq
+        \tl_set:Ne \l_tmpa_tl { \tl_item:Nn \l_@@_fm_parent_tl { 7 } }
+        \tl_map_inline:Nn \l_tmpa_tl
+          { \@@_family_sort:nnnnnn ##1 }
+        \tl_set:Ne \l_tmpa_tl { \tl_item:Nn \l_@@_fm_child_tl { 8 } }
+        \tl_map_inline:Nn \l_tmpa_tl
+          { \@@_family_by_code:nnnnn ##1 }
+        \seq_set_eq:NN \l_tmpa_seq \l_@@_fm_rest_seq
+        \seq_map_inline:Nn \l_tmpa_seq
+          { \@@_family_by_label:nnnnn ##1 }
+        \@@_family_rest:n { in }
+        \@@_family_rest:n { out }
+      }
+  }
+\cs_new_protected:Npn \@@_family_box:nnnn #1#2#3#4
+  {
+    \str_if_eq:VnT \l_@@_fm_box_tl {#1}
+      {
+        \tl_set:Ne \l_@@_fm_box_desc_tl
+          { #4~of~diagram~'\l_@@_fm_parent_ref_tl' }
+        \str_if_eq:nnF {#3} { 1 }
+          {
+            \exp_args:NV \@@_family_report:nNnnnnnn
+              \l_@@_fm_parent_ref_tl \l_@@_fm_parent_tl
+              { R016 } { family-detail }
+              {#4} { \l_@@_fm_ref_tl } { } { }
+          }
+        \tl_set:Ne \l_tmpb_tl { \tl_item:Nn \l_@@_fm_child_tl { 3 } }
+        \bool_lazy_any:nF
+          {
+            { \tl_if_empty_p:n {#2} }
+            { \tl_if_empty_p:N \l_tmpb_tl }
+            { \str_if_eq_p:Vn \l_tmpb_tl {#2} }
+          }
+          {
+            \@@_family_report:nnnnnn { R071 , R144 } { family-title }
+              { \l_tmpb_tl } { \l_@@_fm_box_desc_tl } { } { }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_family_report:nnnnnn
+  {
+    \exp_args:NV \@@_family_report:nNnnnnnn
+      \l_@@_fm_ref_tl \l_@@_fm_child_tl
+  }
+%    \end{macrocode}
+% The arrows of the parent box, each as letter, number, label and
+% description: those with a tunnel at the box apart.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_family_sort:nnnnnn #1#2#3#4#5#6
+  {
+    \str_if_eq:VnT \l_@@_fm_box_tl {#1}
+      {
+        \str_if_eq:nnTF {#5} { 1 }
+          {
+            \seq_put_right:Nn \l_@@_fm_hidden_seq
+              { {#2} {#3} {#4} {#6} }
+          }
+          {
+            \seq_put_right:Nn \l_@@_fm_parents_seq
+              { {#2} {#3} {#4} {#6} }
+          }
+      }
+  }
+%    \end{macrocode}
+% A boundary arrow with a tunnel: without a code, the parent box must not
+% have an arrow with its label; with one, the box of the code has that
+% arrow, with a tunnel. A boundary arrow with a code and no tunnel is the
+% arrow of the parent box that the code says. The rest is matched by the
+% labels.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_family_by_code:nnnnn #1#2#3#4#5
+  {
+    \str_if_eq:nnTF {#3} { 1 }
+      {
+        \tl_if_blank:nTF {#2}
+          { \@@_family_visible:nn {#4} {#5} }
+          { \@@_family_target:nn {#2} {#5} }
+      }
+      {
+        \regex_match:nnTF { \A [ICOM] [1-9] \d* \Z } {#2}
+          { \@@_family_code:nnnn {#1} {#2} {#4} {#5} }
+          {
+            \seq_put_right:Nn \l_@@_fm_rest_seq
+              { {#1} {#2} {#3} {#4} {#5} }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_family_visible:nn #1#2
+  {
+    \tl_if_empty:nF {#1}
+      {
+        \@@_family_find:NnT \l_@@_fm_parents_seq
+          { \str_if_eq_p:nn {##3} {#1} }
+          {
+            \@@_family_report:nnnnnn { R083 } { family-visible }
+              {#2} { \tl_item:Nn \l_@@_fm_found_tl { 4 } }
+              { \l_@@_fm_box_desc_tl } { }
+          }
+      }
+  }
+%    \end{macrocode}
+% Looks in a list of the arrows of the box for the first one for which a
+% boolean expression in |##1| to |##4| is true.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_family_find:NnT #1#2#3
+  {
+    \tl_clear:N \l_@@_fm_found_tl
+    \cs_set_protected:Npn \@@_family_test:nnnn ##1##2##3##4
+      {
+        \bool_lazy_and:nnT
+          { \tl_if_empty_p:N \l_@@_fm_found_tl } {#2}
+          {
+            \tl_set:Nn \l_@@_fm_found_tl
+              { {##1} {##2} {##3} {##4} }
+          }
+      }
+    \seq_map_inline:Nn #1 { \@@_family_test:nnnn ##1 }
+    \tl_if_empty:NF \l_@@_fm_found_tl {#3}
+  }
+\cs_new_protected:Npn \@@_family_code:nnnn #1#2#3#4
+  {
+    \@@_family_find:NnT \l_@@_fm_hidden_seq
+      { \str_if_eq_p:nn { ##1##2 } {#2} }
+      {
+        \@@_family_report:nnnnnn { R083 } { family-hidden }
+          {#4} { \tl_item:Nn \l_@@_fm_found_tl { 4 } }
+          { \l_@@_fm_box_desc_tl } { }
+      }
+    \tl_if_empty:NT \l_@@_fm_found_tl
+      {
+        \@@_family_find:NnT \l_@@_fm_parents_seq
+          { \str_if_eq_p:nn { ##1##2 } {#2} }
+          {
+            \seq_remove_all:NV \l_@@_fm_parents_seq
+              \l_@@_fm_found_tl
+            \tl_set:Ne \l_tmpb_tl
+              { \tl_item:Nn \l_@@_fm_found_tl { 3 } }
+            \bool_lazy_any:nF
+              {
+                { \tl_if_empty_p:n {#3} }
+                { \tl_if_empty_p:N \l_tmpb_tl }
+                { \str_if_eq_p:Vn \l_tmpb_tl {#3} }
+              }
+              {
+                \@@_family_report:nnnnnn { R069 } { family-label }
+                  {#4} {#2} { \l_@@_fm_box_desc_tl }
+                  { \tl_item:Nn \l_@@_fm_found_tl { 4 } }
+              }
+          }
+        \tl_if_empty:NT \l_@@_fm_found_tl
+          {
+            \@@_family_report:nnnnnn { R069 } { family-code }
+              {#4} {#2} { \l_@@_fm_box_desc_tl }
+              { \@@_family_side_count:e { \str_head:n {#2} } }
+          }
+      }
+  }
+\cs_generate_variant:Nn \seq_remove_all:Nn { NV }
+%    \end{macrocode}
+% How many arrows the parent box has at the side with the letter |#1|, in
+% words.
+%    \begin{macrocode}
+\cs_new:Npn \@@_family_side_count:n #1
+  {
+    \@@_family_side_count:en
+      {
+        \exp_args:Ne \tl_count:n
+          {
+            \exp_args:Ne \tl_map_tokens:nn
+              { \tl_item:Nn \l_@@_fm_parent_tl { 7 } }
+              { \@@_family_side_item:nn {#1} }
+          }
+      }
+      { \@@_family_role:n {#1} }
+  }
+\cs_new:Npn \@@_family_side_count:nn #1#2
+  {
+    \int_compare:nNnTF {#1} = { 0 }
+      { no~#2 } { only~\@@_plural:nnn {#1} {#2} { #2 s } }
+  }
+\cs_generate_variant:Nn \@@_family_side_count:n { e }
+\cs_generate_variant:Nn \@@_family_side_count:nn { e }
+\cs_new:Npn \@@_family_side_item:nn #1#2
+  { \@@_family_item:nnnnnnn {#1} #2 }
+\cs_new:Npn \@@_family_item:nnnnnnn #1#2#3#4#5#6#7
+  {
+    \bool_lazy_and:nnT
+      { \str_if_eq_p:Vn \l_@@_fm_box_tl {#2} }
+      { \str_if_eq_p:nn {#1} {#3} }
+      { * }
+  }
+\cs_new:Npn \@@_family_role:n #1
+  {
+    \str_case:nn {#1}
+      {
+        { I } { input } { C } { control }
+        { O } { output } { M } { mechanism }
+      }
+  }
+\cs_generate_variant:Nn \@@_family_role:n { e }
+%    \end{macrocode}
+% The box named by a complete code, if its diagram is in the document: it
+% has that arrow, with a tunnel. A code without a number is of an arrow
+% that A-0 does not show; a code with a wrong form or box already gave a
+% message.
+%    \begin{macrocode}
+\tl_new:N \l_@@_fm_target_tl
+\tl_new:N \l_@@_fm_target_ref_tl
+\cs_new_protected:Npn \@@_family_target:nn #1#2
+  {
+    \tl_set:Ne \l_@@_dg_id_tl { \tl_item:Nn \l_@@_fm_child_tl { 1 } }
+    \@@_code_split:nNTF {#1} \l_@@_code_seq
+      {
+        \tl_set:Ne \l_@@_fm_target_ref_tl
+          {
+            \tl_item:Nn \l_@@_fm_child_tl { 2 }
+            \seq_item:Nn \l_@@_code_seq { 1 }
+          }
+        \tl_if_empty:eF { \seq_item:Nn \l_@@_code_seq { 4 } }
+          {
+            \prop_get:NVNT \g_@@_family_prop
+              \l_@@_fm_target_ref_tl \l_@@_fm_target_tl
+              { \@@_family_target_aux:nn {#1} {#2} }
+          }
+      }
+      { }
+  }
+\cs_new_protected:Npn \@@_family_target_aux:nn #1#2
+  {
+    \tl_clear:N \l_@@_fm_found_tl
+    \tl_set:Ne \l_tmpa_tl { \tl_item:Nn \l_@@_fm_target_tl { 7 } }
+    \tl_map_inline:Nn \l_tmpa_tl { \@@_family_target:nnnnnn ##1 }
+    \str_if_eq:VnF \l_@@_fm_found_tl { 1 }
+      {
+        \@@_family_report:nnnnnn { R083 } { family-target }
+          {#2} {#1}
+          {
+            box~\seq_item:Nn \l_@@_code_seq { 2 } \c_space_tl
+            of~diagram~'\l_@@_fm_target_ref_tl'
+          }
+          {
+            \tl_if_empty:NTF \l_@@_fm_found_tl
+              { does~not~have~that~arrow }
+              { has~that~arrow~without~a~tunnel }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_family_target:nnnnnn #1#2#3#4#5#6
+  {
+    \str_if_eq:eeT { #1 #2 #3 }
+      {
+        \seq_item:Nn \l_@@_code_seq { 2 }
+        \seq_item:Nn \l_@@_code_seq { 3 }
+        \seq_item:Nn \l_@@_code_seq { 4 }
+      }
+      { \tl_set:Nn \l_@@_fm_found_tl {#5} }
+  }
+%    \end{macrocode}
+% A boundary arrow without a code is the arrow of the box with the same
+% label, if both go in or both go out.
+%    \begin{macrocode}
+\cs_new:Npn \@@_family_direction:n #1
+  { \str_if_eq:nnTF {#1} { O } { out } { in } }
+\cs_new_protected:Npn \@@_family_by_label:nnnnn #1#2#3#4#5
+  {
+    \tl_if_empty:nF {#4}
+      {
+        \@@_family_find:NnT \l_@@_fm_parents_seq
+          {
+            \bool_lazy_and_p:nn
+              { \str_if_eq_p:nn {##3} {#4} }
+              { \str_if_eq_p:ee { \@@_family_direction:n {##1} } {#1} }
+          }
+          {
+            \seq_remove_all:NV \l_@@_fm_parents_seq
+              \l_@@_fm_found_tl
+          }
+        \tl_if_empty:NT \l_@@_fm_found_tl
+          {
+            \@@_family_find:NnT \l_@@_fm_hidden_seq
+              { \str_if_eq_p:nn {##3} {#4} }
+              {
+                \@@_family_report:nnnnnn { R083 } { family-hidden }
+                  {#5} { \tl_item:Nn \l_@@_fm_found_tl { 4 } }
+                  { \l_@@_fm_box_desc_tl } { }
+              }
+          }
+        \tl_if_empty:NF \l_@@_fm_found_tl
+          {
+            \seq_remove_all:Nn \l_@@_fm_rest_seq
+              { {#1} {#2} {#3} {#4} {#5} }
+          }
+      }
+  }
+%    \end{macrocode}
+% What is left in the direction |#1|. If every arrow has a label, or one of
+% the lists is empty, each arrow gives a message. If not, an arrow without
+% a label can be any of the other list: only their numbers are compared.
+%    \begin{macrocode}
+\seq_new:N \l_@@_fm_left_seq
+\seq_new:N \l_@@_fm_right_seq
+\cs_new_protected:Npn \@@_family_rest:n #1
+  {
+    \bool_set_true:N \l_tmpa_bool
+    \seq_clear:N \l_@@_fm_left_seq
+    \seq_clear:N \l_@@_fm_right_seq
+    \seq_map_inline:Nn \l_@@_fm_parents_seq
+      {
+        \str_if_eq:eeT
+          { \exp_args:Ne \@@_family_direction:n { \use_i:nnnn ##1 } }
+          {#1}
+          {
+            \seq_put_right:Nn \l_@@_fm_left_seq {##1}
+            \tl_if_empty:eT { \use_iii:nnnn ##1 }
+              { \bool_set_false:N \l_tmpa_bool }
+          }
+      }
+    \seq_map_inline:Nn \l_@@_fm_rest_seq
+      {
+        \str_if_eq:eeT { \use_i:nnnnn ##1 } {#1}
+          {
+            \seq_put_right:Nn \l_@@_fm_right_seq {##1}
+            \tl_if_empty:eT { \use_iv:nnnnn ##1 }
+              { \bool_set_false:N \l_tmpa_bool }
+          }
+      }
+    \bool_lazy_any:nTF
+      {
+        { \l_tmpa_bool }
+        { \seq_if_empty_p:N \l_@@_fm_left_seq }
+        { \seq_if_empty_p:N \l_@@_fm_right_seq }
+      }
+      {
+        \seq_map_inline:Nn \l_@@_fm_left_seq
+          { \@@_family_missing:nnnn ##1 }
+        \seq_map_inline:Nn \l_@@_fm_right_seq
+          {
+            \@@_family_report:nnnnnn { R069 } { family-extra }
+              { \use_v:nnnnn ##1 } { \l_@@_fm_box_desc_tl } { } { }
+          }
+      }
+      {
+        \int_compare:nNnF
+          { \seq_count:N \l_@@_fm_left_seq }
+          = { \seq_count:N \l_@@_fm_right_seq }
+          {
+            \@@_family_report:nnnnnn { R069 } { family-count }
+              {
+                \exp_args:Ne \@@_plural:nnn
+                  { \seq_count:N \l_@@_fm_right_seq }
+                  { boundary~arrow } { boundary~arrows }
+                \c_space_tl that~
+                \exp_args:Ne \@@_family_go:nn
+                  { \seq_count:N \l_@@_fm_right_seq } {#1}
+              }
+              {
+                \exp_args:Ne \@@_plural:nnn
+                  { \seq_count:N \l_@@_fm_left_seq } { arrow } { arrows }
+              }
+              { \l_@@_fm_box_desc_tl } { }
+          }
+      }
+  }
+\cs_new:Npn \@@_family_go:nn #1#2
+  {
+    \str_if_eq:nnTF {#2} { in }
+      { come \int_compare:nNnT {#1} = { 1 } { s } ~in }
+      { go \int_compare:nNnT {#1} = { 1 } { es } ~out }
+  }
+\cs_new_protected:Npn \@@_family_missing:nnnn #1#2#3#4
+  {
+    \@@_family_report:nnnnnn { R069 } { family-missing }
+      {#4} { \@@_family_role:n {#1}~#2 }
+      { \l_@@_fm_box_desc_tl } { }
   }
 %    \end{macrocode}
 % \end{macro}

@@ -5,9 +5,10 @@
 % moved with 'at' (4a); node numbers and the A-0 diagram (4b); diagram
 % sheets (4c). The model (a bakery) is our own example. Run LaTeX twice:
 % box sizes and the staircase use the .aux file. Sections 1 to 4 repeat the
-% same boxes in separate examples, so they ignore rule R046; sections 3, 4
-% and 6 only show the layout, without all the arrows, so they ignore rules
-% R031 and R063.
+% same boxes in separate examples, so they ignore rule R046, and they are not a
+% parent box and its child diagram, so they ignore R016 and R069. Sections
+% 3, 4 and 6 only show the layout, without all the arrows, so they ignore
+% rules R031 and R063.
 \documentclass{article}
 \usepackage[T1]{fontenc}
 \usepackage[a4paper, margin=2cm]{geometry}
@@ -26,7 +27,7 @@ numbered in that order (rule R062). No box has a position or a number:
 the package computes them. All boxes take the size of the largest one,
 whose name needs three lines.
 \begin{center}
-\begin{idef0diagram}[number=A0]
+\begin{idef0diagram}[number=A0, ignore rules={R016}]
   \node [idef0 box={inputs=2, outputs=2}] (mix) {Mix Dough};
   \node [idef0 box={controls=2}] (bake) {Bake Traditional Sourdough Loaves};
   \node [idef0 box] (cool) {Cool Loaves};
@@ -55,7 +56,7 @@ the side of box~2). The arrow from box~1 to box~3 has a single bend; with
 (\verb|y={([yshift=1em]mix.north)}|). On box~3,
 \verb|control 2 at=0.8| moves a control towards the right corner.
 \begin{center}
-\begin{idef0diagram}[number=A1, step y=0.75cm]
+\begin{idef0diagram}[number=A1, step y=0.75cm, ignore rules={R069}]
   \node [idef0 box={outputs=2, output 2 at=0.7}] (mix) {Mix Dough Manually};
   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
   \node [idef0 box={controls=2, control 2 at=0.8}] (proof) {Proof Loaves};
@@ -79,7 +80,7 @@ Boxes 4 and 5 are off the diagonal (\verb|place=free|, placed with
 counterclockwise (rule R062). Box~2 is moved down a little with
 \verb|nudge|.
 \begin{center}
-\begin{idef0diagram}[number=A2, ignore rules={R031,R046,R063}]
+\begin{idef0diagram}[number=A2, ignore rules={R016,R031,R046,R063,R069}]
   \node [idef0 box] (mix) {Mix Dough};
   \node [idef0 box={nudge={0pt}{-0.5cm}}] (bake) {Bake Loaves};
   \node [idef0 box] (pack) {Pack Bread};
@@ -95,11 +96,11 @@ counterclockwise (rule R062). Box~2 is moved down a little with
 Left: \verb|box size=natural|, each box with its own size. Right: one
 box with a fixed size, \verb|size={9em}{6em}|; the others are uniform.
 \begin{center}
-\begin{idef0diagram}[number=A3, box size=natural, ignore rules={R031,R046,R063}]
+\begin{idef0diagram}[number=A3, box size=natural, ignore rules={R016,R031,R046,R063,R069}]
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Bake Traditional Sourdough Loaves};
 \end{idef0diagram}\qquad
-\begin{idef0diagram}[number=A4, ignore rules={R031,R046,R063}]
+\begin{idef0diagram}[number=A4, ignore rules={R016,R031,R046,R063,R069}]
   \node [idef0 box={size={9em}{6em}}] (a) {Weigh Flour};
   \node [idef0 box] (b) {Bake Traditional Sourdough Loaves};
 \end{idef0diagram}
@@ -146,7 +147,7 @@ before it is drawn (the value comes from the \texttt{.aux} file). There is
 also a box \texttt{shape} in A1, so \verb|\idefnode{shape}| alone would be
 ambiguous: it prints \textbf{??} and a warning.
 \begin{center}
-\begin{idef0diagram}[number=A42, ignore rules={R031,R063}]
+\begin{idef0diagram}[number=A42, ignore rules={R031,R063,R069}]
   \node [idef0 box] {Divide Dough};
   \node [idef0 box] {Weigh Pieces};
   \node [idef0 box] (shape) {Shape Rolls};

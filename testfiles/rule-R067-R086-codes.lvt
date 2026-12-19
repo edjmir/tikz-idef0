@@ -20,7 +20,7 @@
     \draw [idef0 arrow] (b.output 1) to [idef0 route] ++(1,0);}}
   \BOTH{\DIAGRAM{}{
     \draw [idef0 arrow] (a.input 1) ++(-1,0) to [idef0 route={icom=I1}] (a.input 1);
-    \draw [idef0 arrow] (a.control 1) ++(0,1) to [idef0 route={tunnel=tail}] (a.control 1);
+    \draw [idef0 arrow] (a.control 1) ++(0,1) to [idef0 route={tunnel=tail, icom=0C1}] (a.control 1);
     \draw [idef0 arrow] (b.output 1) to [idef0 route={icom=O1}] ++(1,0);}}
 }
 \TEST{Some}{

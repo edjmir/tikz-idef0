@@ -1,0 +1,300 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Codes: all right, also with another role (an input is a control)
+============================================================
+---normal
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+---strict
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+============================================================
+============================================================
+TEST 2: Labels: all right
+============================================================
+---normal
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+---strict
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+============================================================
+============================================================
+TEST 3: Codes: another label, no such arrow, one that is missing
+============================================================
+---normal
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+Package tikz-idef0 Warning: Diagram 'BK/A1': the boundary arrow 'Water' (drawn on line ...) has the ICOM code 'I1', but that arrow of its parent box, box 1 'Mix Dough' of diagram 'BK/A0', is 'Flour' (drawn on line ...). The two labels have to be the same (rule R069, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: Diagram 'BK/A1': the boundary arrow 'Salt' (drawn on line ...) has the ICOM code 'I3', but its parent box, box 1 'Mix Dough' of diagram 'BK/A0', has only 2 inputs (rule R069, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'BK/A1': the boundary arrow 'Bakers' (drawn on line ...) has the ICOM code 'M1', but its parent box, box 1 'Mix Dough' of diagram 'BK/A0', has no mechanism (rule R069, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'BK/A1': no boundary arrow for the arrow 'Water' (drawn on line ...), which is input 2 of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. Every arrow of a box appears in its child diagram, unless it has a tunnel at the box (rule R069, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: Diagram 'BK/A1': no boundary arrow for the arrow 'Dough' (drawn on line ...), which is output 1 of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. Every arrow of a box appears in its child diagram, unless it has a tunnel at the box (rule R069, IEEE 1320.1 section 9.2).
+---strict
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+! Package tikz-idef0 Error: Diagram 'BK/A1': the boundary arrow 'Water' (drawn on line ...) has the ICOM code 'I1', but that arrow of its parent box, box 1 'Mix Dough' of diagram 'BK/A0', is 'Flour' (drawn on line ...). The two labels have to be the same (rule R069, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'BK/A1': the boundary arrow 'Salt' (drawn on line ...) has the ICOM code 'I3', but its parent box, box 1 'Mix Dough' of diagram 'BK/A0', has only 2 inputs (rule R069, IEEE 1320.1 section 9.3).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'BK/A1': the boundary arrow 'Bakers' (drawn on line ...) has the ICOM code 'M1', but its parent box, box 1 'Mix Dough' of diagram 'BK/A0', has no mechanism (rule R069, IEEE 1320.1 section 9.3).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'BK/A1': no boundary arrow for the arrow 'Water' (drawn on line ...), which is input 2 of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. Every arrow of a box appears in its child diagram, unless it has a tunnel at the box (rule R069, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'BK/A1': no boundary arrow for the arrow 'Dough' (drawn on line ...), which is output 1 of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. Every arrow of a box appears in its child diagram, unless it has a tunnel at the box (rule R069, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 4: Labels: another one, one that is missing
+============================================================
+---normal
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+Package tikz-idef0 Warning: Diagram 'BK/A1': no boundary arrow for the arrow 'Water' (drawn on line ...), which is input 2 of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. Every arrow of a box appears in its child diagram, unless it has a tunnel at the box (rule R069, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: Diagram 'BK/A1': no boundary arrow for the arrow 'Recipes' (drawn on line ...), which is control 1 of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. Every arrow of a box appears in its child diagram, unless it has a tunnel at the box (rule R069, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: Diagram 'BK/A1': the boundary arrow 'Orders' (drawn on line ...) is not an arrow of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. Draw it there with the same label, or give its free end a tunnel (rule R069, IEEE 1320.1 section 9.3).
+---strict
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+! Package tikz-idef0 Error: Diagram 'BK/A1': no boundary arrow for the arrow 'Water' (drawn on line ...), which is input 2 of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. Every arrow of a box appears in its child diagram, unless it has a tunnel at the box (rule R069, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'BK/A1': no boundary arrow for the arrow 'Recipes' (drawn on line ...), which is control 1 of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. Every arrow of a box appears in its child diagram, unless it has a tunnel at the box (rule R069, IEEE 1320.1 section 9.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'BK/A1': the boundary arrow 'Orders' (drawn on line ...) is not an arrow of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. Draw it there with the same label, or give its free end a tunnel (rule R069, IEEE 1320.1 section 9.3).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 5: Without some labels: the same number, another number
+============================================================
+---normal
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+---strict
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+---normal
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+Package tikz-idef0 Warning: Diagram 'BK/A1': 1 boundary arrow that comes in, without a match in its parent box, box 1 'Mix Dough' of diagram 'BK/A0', and 2 arrows of the box without a match in the diagram. They correspond one to one (rule R069, IEEE 1320.1 section 9.3). Labels or ICOM codes in all of them would tell which ones.
+---strict
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+! Package tikz-idef0 Error: Diagram 'BK/A1': 1 boundary arrow that comes in, without a match in its parent box, box 1 'Mix Dough' of diagram 'BK/A0', and 2 arrows of the box without a match in the diagram. They correspond one to one (rule R069, IEEE 1320.1 section 9.3). Labels or ICOM codes in all of them would tell which ones.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 6: An output that comes in, an input that goes out (R070)
+============================================================
+---normal
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: Diagram 'BK/A1': the boundary arrow 'Recipes' (drawn on line ...) has the ICOM code 'O1', but it comes in. An output of the parent box goes out of the diagram; an input, a control or a mechanism comes in (rule R070, IEEE 1320.1 section 9.3.2).
+Package tikz-idef0 Warning: Diagram 'BK/A1': the boundary arrow 'Dough' (drawn on line ...) has the ICOM code 'C1', but it goes out. An output of the parent box goes out of the diagram; an input, a control or a mechanism comes in (rule R070, IEEE 1320.1 section 9.3.2).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+---strict
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+! Package tikz-idef0 Error: Diagram 'BK/A1': the boundary arrow 'Recipes' (drawn on line ...) has the ICOM code 'O1', but it comes in. An output of the parent box goes out of the diagram; an input, a control or a mechanism comes in (rule R070, IEEE 1320.1 section 9.3.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'BK/A1': the boundary arrow 'Dough' (drawn on line ...) has the ICOM code 'C1', but it goes out. An output of the parent box goes out of the diagram; an input, a control or a mechanism comes in (rule R070, IEEE 1320.1 section 9.3.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+============================================================
+============================================================
+TEST 7: Turned off
+============================================================
+---normal
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+---strict
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{45pt}{70pt}{45pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Weigh Flour}}{{2}{84.6}{-92.9}{155.4}{-47.1}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{45pt}{70pt}{45pt}{2}{}
+end of the document
+============================================================
