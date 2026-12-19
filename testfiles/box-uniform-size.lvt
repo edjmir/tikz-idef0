@@ -21,10 +21,10 @@
   \node [idef0 box={place=free}] (a) at (0,0) {Mix};
   \node [idef0 box={place=free}] (b) at (4cm,0)
     {Bake Loaves in the Big Oven Today};
-  \node [idef0 box={place=free, size=natural}] (c) at (8cm,0) {Pack};
+  \node [idef0 box={place=free, size=natural}] (z) at (8cm,0) {Pack};
   \node [idef0 box={place=free, size={10em}{3em}}] (d) at (12cm,0) {Sell};
   \SHOWANCHORS{a}{north east}\SHOWANCHORS{b}{north east}%
-  \SHOWANCHORS{c}{north east}\SHOWANCHORS{d}{north east}}
+  \SHOWANCHORS{z}{north east}\SHOWANCHORS{d}{north east}}
 \START
 \TEST{First run: natural sizes and a rerun}{
   \setbox0\hbox{\begin{idef0diagram}[number=A1][idef0={trace}]

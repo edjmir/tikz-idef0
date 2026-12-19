@@ -10,7 +10,7 @@ idef0 trace: text colour: default
 idef0 trace: route bend: (35.4, 0) (142.26, 0) (142.26, -64.96) 
 idef0 trace: route over: (35.4, 0) (50.4, 0) (50.4, -28.45) (142.26, -28.45) (142.26, -64.96) 
 idef0 trace: route over: (35.4, 0) (56.91, 0) (56.91, -49.96) (142.26, -49.96) (142.26, -64.96) 
-Package tikz-idef0 Info: The bends of the arrow from box 1, output 1, to box 2, control 1 (drawn on line ...) were drawn with radius 3.64pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow from box 1, anchor O1, to box 2, anchor C1 (drawn on line ...) were drawn with radius 3.64pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 idef0 trace: route over: (35.4, 0) (42.68, 0) (42.68, -34.14) (142.26, -34.14) (142.26, -64.96) 
 ============================================================
 ============================================================
@@ -33,9 +33,9 @@ idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
-Package tikz-idef0 Warning: With its key 'y', the arrow from box 1, output 1, to box 2, control 1 (drawn on line ...) enters box 2 from the wrong side (rule R030). Give a 'y' beyond the end of the arrow.
+Package tikz-idef0 Warning: With its key 'y', the arrow from box 1, anchor O1, to box 2, anchor C1 (drawn on line ...) enters box 2 from the wrong side (rule R030). Give a 'y' beyond the end of the arrow.
 idef0 trace: route over: (35.4, 0) (50.4, 0) (50.4, -113.81) (142.26, -113.81) (142.26, -64.96) 
-Package tikz-idef0 Warning: With its key 'y', the arrow from box 1, output 1, to box 3, mechanism 1 (drawn on line ...) enters box 3 from the wrong side (rule R030). Give a 'y' beyond the end of the arrow.
+Package tikz-idef0 Warning: With its key 'y', the arrow from box 1, anchor O1, to box 3, anchor M1 (drawn on line ...) enters box 3 from the wrong side (rule R030). Give a 'y' beyond the end of the arrow.
 idef0 trace: route under: (35.4, 0) (50.4, 0) (50.4, 113.81) (142.26, 113.81) (142.26, 64.96) 
 ============================================================
 ============================================================

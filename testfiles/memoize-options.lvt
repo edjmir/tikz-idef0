@@ -84,6 +84,8 @@
   \KEY{crossing gap color}{red}
   \KEY{crossing warnings}{false}
   \KEY{trace}{true}
+  \KEY{boundary length x}{2em}
+  \KEY{boundary length y}{2em}
   \KEY{box/text width}{2em}
   \KEY{box/inner sep}{2pt}
   \KEY{box/minimum width}{2em}

@@ -1,0 +1,35 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Read again for every language of babel-shorthands.lvt, so that its
+% characters have the meaning of that language.
+\TYPE{--- commands}
+  \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}%
+    \idefbox[number=1, at={(0,0)}, outputs=2, O1 at=0.3]{mix}{Mix\\Dough}
+    \idefbox[number=2, at={(5,-3)}]{bake}{Bake Loaves}
+    \idefarrow{I1}{mix.I1}{Flour: <<fine>>}
+    \idefarrow{M1}{mix.M1={Bakers, Helpers}, bake.M1[label pos=0.4]=Cooks}{Staff}
+    \idefarrow[icom=A42.3C3, tunnel=tail]{C}{mix.C1}{Rules}
+    \idefarrow{mix.O1}{bake.I1}{Dough}
+    \idefarrow{mix.O2}{O1}{Waste}}
+\TYPE{--- styles}
+  \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}%
+    \node [idef0 box={number=1, outputs=2, O1 at=0.3}] (mix) at (0,0) {Mix\\Dough};
+    \node [idef0 box={number=2}] (bake) at (5,-3) {Bake Loaves};
+    \draw [idef0 arrow={label={Flour: <<fine>>}, icom=I1}] (mix.I1 free) to (mix.I1);
+    \coordinate [idef0 fork=east] (crew) at (-1,-6);
+    \draw [idef0 arrow={label=Staff, icom=M1}] (crew) ++(-2,0) to (crew);
+    \draw [idef0 arrow={label={Bakers, Helpers}}] (crew) to (mix.M1);
+    \draw [idef0 arrow={label=Cooks, label pos=0.4}] (crew) to (bake.M1);
+    \draw [idef0 arrow={label=Dough}] (mix.O1) to (bake.I1);}
+\TYPE{--- both}
+  \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}%
+    \node [idef0 box={number=1}] (mix) at (0,0) {Mix};
+    \idefbox[number=2, tikz={right=4cm of mix}]{bake}{Bake}
+    \idefarrow{mix.O1}{bake.I1}{Dough}
+    \draw [idef0 arrow={label=Bread, icom=O1}] (bake.O1) to (bake.O1 free);
+    \coordinate [idef0 fork=east] (crew) at (-1,-3);
+    \idefarrow{M1}{crew}{Staff}
+    \draw [idef0 arrow={label=Bakers}] (crew) to (mix.M1);
+    \idefarrow{crew}{bake.M1}{Cooks}}
+\endinput

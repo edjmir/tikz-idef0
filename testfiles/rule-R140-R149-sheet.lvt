@@ -34,7 +34,7 @@
       author=EJ, project=Bakery, date=2026-12-17, rev=2, status=draft,
       notes used={2,5}, reader=AB, reader date=2026-12-18, c number=EJ12,
       kit page=4a, used at=QA/A2, title=Mix Dough]
-    \node [idef0 box] (m) {};
+    \node [idef0 box] (zm) {};
   \end{idef0sheet}}
   \setbox0\hbox{\begin{idef0sheet}[number=A12, size={10cm}{6cm},
       status=final, notes used={3,12}]
@@ -61,7 +61,7 @@
   \setbox0\hbox{\begin{idef0sheet}[number=A41, size={6cm}{4cm}]
     \node [idef0 box] (a) {};
     \node [idef0 box] (b) {};
-    \node [idef0 box] (c) {};
+    \node [idef0 box] (z) {};
   \end{idef0sheet}}
 }
 \TEST{The print margin of the paper sizes}{
@@ -80,7 +80,7 @@
 \newcommand\THREE{%
   \node [idef0 box] (a) {};
   \node [idef0 box] (b) {};
-  \node [idef0 box] (c) {};}
+  \node [idef0 box] (z) {};}
 \TEST{The largest step of the staircase}{
   % The box plus 6em and 5em, with or without a measured room.
   \DG{A51}{70pt}{40pt}{70pt}{40pt}{3}{}
@@ -118,14 +118,14 @@
   \EXTENT{A56}{101pt}{1pt}
   \setbox0\hbox{\begin{idef0sheet}[number=A56, size=letter-landscape]
     \THREE
-    \draw [idef0 arrow] (a.input 1) ++(-100pt,0) -- (a.input 1);
+    \draw [idef0 arrow] (a.I1) ++(-100pt,0) -- (a.I1);
   \end{idef0sheet}}
   % ... unless the drawing would come nearer than 2em to the edge.
   \DG{A57}{70pt}{40pt}{70pt}{40pt}{3}{}
   \EXTENT{A57}{101pt}{1pt}
   \setbox0\hbox{\begin{idef0sheet}[number=A57, size={15cm}{10cm}]
     \THREE
-    \draw [idef0 arrow] (a.input 1) ++(-100pt,0) -- (a.input 1);
+    \draw [idef0 arrow] (a.I1) ++(-100pt,0) -- (a.I1);
   \end{idef0sheet}}
 }
 \TEST{Room for the reader notes on a narrow sheet}{

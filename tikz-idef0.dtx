@@ -87,7 +87,165 @@
 % \texttt{strict}, turns the warnings about mandatory rules of the standard
 % into errors (section~\ref{sec:rules}).
 %
-% \section{Activity boxes (provisional interface)}
+% \section{Drawing with commands}\label{sec:commands}
+%
+% Two commands draw most diagrams: \cs{idefbox} and \cs{idefarrow}. They work
+% in the environments \texttt{idef0sheet} and \texttt{idef0diagram}, and in
+% any \texttt{tikzpicture}. This is a complete diagram:
+% \begin{verbatim}
+% \begin{idef0diagram}[number=A0]
+%   \idefbox{mix}{Mix\\Dough}
+%   \idefbox{bake}{Bake\\Loaves}
+%   \idefbox[outputs=2, C1 at=0.3]{check}{Check\\Quality}
+%   \idefarrow{I1}{mix.I1}{Ingredients}
+%   \idefarrow{C1}{mix.C1}{Recipe}
+%   \idefarrow{C2}{check.C1}{Rules}
+%   \idefarrow{mix.O1}{bake.I1}{Dough}
+%   \idefarrow{bake.O1}{check.I1}{Loaves}
+%   \idefarrow{check.O1}{bake.C1}{Corrections}
+%   \idefarrow{check.O2}{O1}{Bread}
+%   \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
+% \end{idef0diagram}
+% \end{verbatim}
+% \begin{center}
+%   \begin{idef0diagram}[number=A0, validate=false, gap x=2.4em]
+%     \idefbox{mix}{Mix\\Dough}
+%     \idefbox{bake}{Bake\\Loaves}
+%     \idefbox[outputs=2, C1 at=0.3]{check}{Check\\Quality}
+%     \idefarrow{I1}{mix.I1}{Ingredients}
+%     \idefarrow{C1}{mix.C1}{Recipe}
+%     \idefarrow{C2}{check.C1}{Rules}
+%     \idefarrow{mix.O1}{bake.I1}{Dough}
+%     \idefarrow{bake.O1}{check.I1}{Loaves}
+%     \idefarrow{check.O1}{bake.C1}{Corrections}
+%     \idefarrow{check.O2}{O1}{Bread}
+%     \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
+%   \end{idef0diagram}
+% \end{center}
+%
+% The commands write the TikZ styles of the next sections, so both can be
+% used in the same diagram: a special arrow can be drawn with \cs{draw}.
+%
+% \begin{function}{\idefbox}
+%   \begin{syntax}
+%     \cs{idefbox} \oarg{keys} \marg{name} \marg{text}
+%   \end{syntax}
+%   A box. The keys are those of a box (section~\ref{sec:boxes}) and also
+%   \texttt{at=}\meta{point}, for a box outside of the staircase, and
+%   \texttt{tikz=}\marg{options}, for options of the TikZ node, such as
+%   \texttt{tikz=\{fill=yellow\}}. The anchors \texttt{I1}, \texttt{C1},
+%   \texttt{O1} and \texttt{M1}, and so on, are the places for the inputs,
+%   controls, outputs and mechanisms.
+% \end{function}
+%
+% \begin{function}{\idefarrow}
+%   \begin{syntax}
+%     \cs{idefarrow} \oarg{keys} \marg{origin} \marg{target} \marg{label}
+%   \end{syntax}
+%   An arrow; the label can be empty. The keys are those of a route
+%   (section~\ref{sec:routes}) and the ones below.
+% \end{function}
+%
+% \subsection{The ends of an arrow}\label{sec:ends}
+%
+% What an end is follows only from how it is written:
+% \begin{center}
+%   \small
+%   \begin{tabular}{@{}lll@{}}
+%     \hline
+%     Form & Examples & Meaning \\ \hline
+%     \meta{box}\texttt{.}\meta{anchor} & \texttt{mix.I1}, \texttt{bake.O2}
+%       & An anchor of a box \\
+%     A letter & \texttt{I}, \texttt{C}, \texttt{O}, \texttt{M}
+%       & A boundary end without an ICOM code \\
+%     A letter and a number & \texttt{I1}, \texttt{C2}, \texttt{O1}
+%       & A boundary end with that ICOM code \\
+%     Another name & \texttt{crew}
+%       & A fork, a join or a TikZ coordinate \\ \hline
+%   \end{tabular}
+% \end{center}
+% A letter without a number is for the arrows of A-0, which have no codes
+% (rule R085), and for models without codes. These rules go with the table;
+% breaking one gives an error, and the arrow is not drawn:
+% \begin{center}
+%   \small
+%   \begin{tabular}{@{}p{0.44\textwidth}p{0.45\textwidth}@{}}
+%     \hline
+%     Rule & Example \\ \hline
+%     The names \texttt{I}, \texttt{C}, \texttt{O}, \texttt{M}, alone or with
+%       a number, in upper or lower case, are reserved. No box, fork, join or
+%       note can have one, nor a coordinate used as an end.
+%       & \verb|\idefbox{c2}{Bake}| is wrong: rename the box \\[2pt]
+%     \texttt{O} is always a target; \texttt{I}, \texttt{C} and \texttt{M}
+%       are always origins.
+%       & \verb|\idefarrow{mix.O1}{O1}{Dough}| \\[2pt]
+%     The letters are in upper case.
+%       & \texttt{i1} is wrong: write \texttt{I1} \\[2pt]
+%     The letter is the role of the arrow at the parent box, which can be
+%       another one here (rule R070).
+%       & \verb|\idefarrow{I2}{mix.C1}{Water}| \\[2pt]
+%     A complete code, for a tunnel (rule R084), goes in the key
+%       \texttt{icom}, and the end is its letter.
+%       & \verb|\idefarrow[icom=A42.3C3,| \newline
+%         \verb|  tunnel=tail]{C}{mix.C1}{Rules}| \\[2pt]
+%     At least one end is not at the boundary (rule R065).
+%       & \verb|\idefarrow{I1}{O1}{Flour}| is wrong \\ \hline
+%   \end{tabular}
+% \end{center}
+%
+% The boundary end is placed straight before or after the other one, at
+% \texttt{boundary length x} (5.5em) or \texttt{boundary length y} (3em),
+% two global keys. A horizontal one is longer if its label needs it. The key
+% \texttt{length=}\meta{length} sets the length for one arrow.
+%
+% \subsection{Forks and joins}
+%
+% With several targets, the arrow has a fork; with several origins, a join
+% (rule R027):
+% \begin{verbatim}
+% \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
+% \idefarrow{mix.O2, bake.O2, check.O2}{O2}{Waste}
+% \end{verbatim}
+% \begin{center}
+%   \begin{tikzpicture}
+%     \tikzset{idef0={crossing warnings=false}}
+%     \idefbox[number=1, outputs=2]{mix}{Mix Dough}
+%     \idefbox[number=2, outputs=2, at={(3.4,-2)}]{bake}{Bake Loaves}
+%     \idefbox[number=3, outputs=2, at={(6.8,-4)}]{check}{Check Quality}
+%     \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
+%     \idefarrow{mix.O2, bake.O2, check.O2}{O2}{Waste}
+%   \end{tikzpicture}
+% \end{center}
+% The last argument is the label of the trunk. Each end of the list can have
+% its own keys and label, \meta{end}\texttt{[}\meta{keys}\texttt{]=}\meta{label},
+% and its label goes on the segment that no other branch shares. The keys of
+% the command are for the trunk.
+%
+% \textbf{A label with a comma, an equals sign or a bracket goes in braces}, so
+% that it is not taken for another end or for keys:
+% \begin{verbatim}
+% \idefarrow{M1}{mix.M1={Bakers, Helpers}, bake.M1[label pos=0.3]=Cooks}{Staff}
+% \end{verbatim}
+% In the last argument, braces are not needed.
+%
+% The package chooses the place of the fork or join: near the box, when the
+% trunk is at a box; before the first branch, when it is at the boundary. It
+% does not look for other boxes or arrows on the way. These keys change it:
+% \begin{description}
+%   \item[\texttt{at=}\meta{point}] The place of the fork or join, as in
+%     \texttt{at=\{(1,-3)\}}.
+%   \item[\texttt{direction=east\textbar north\textbar south\textbar west}]
+%     Where the trunk flows there (section~\ref{sec:junctions}). For
+%     instance, with \texttt{direction=east} the trunk of some mechanisms
+%     comes from the left.
+%   \item[\texttt{name=}\meta{name}] Its name, for other arrows:
+%     after \texttt{name=crew}, this adds a
+%     branch:\\ \verb|\idefarrow{crew}{pack.M1}{Packers}|.
+%   \item[\texttt{tikz=}\marg{options}] TikZ options of the whole arrow
+%     (also of an arrow with two ends), such as \texttt{tikz=red}.
+% \end{description}
+%
+% \section{Activity boxes (provisional interface)}\label{sec:boxes}
 %
 % An activity box is a TikZ node with the key \texttt{idef0 box}. All the
 % settings of the box go inside the value of that single key, so they never
@@ -97,12 +255,12 @@
 %     \node [idef0 box={number=2, inputs=2, controls=1, outputs=1,
 %                       mechanisms=1, call={A42, QA/A3}}]
 %       (brew) {Brew Coffee};
-%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.input 1) -- (brew.input 1);
-%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.input 2) -- (brew.input 2);
-%     \draw [idef0 arrow] ([yshift=1cm] brew.control 1) -- (brew.control 1);
-%     \draw [idef0 arrow] (brew.output 1) -- ([xshift=1.5cm] brew.output 1);
-%     \draw [idef0 arrow] ([yshift=-1cm] brew.mechanism 1)
-%       -- (brew.mechanism 1);
+%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.I1) -- (brew.I1);
+%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.I2) -- (brew.I2);
+%     \draw [idef0 arrow] ([yshift=1cm] brew.C1) -- (brew.C1);
+%     \draw [idef0 arrow] (brew.O1) -- ([xshift=1.5cm] brew.O1);
+%     \draw [idef0 arrow] ([yshift=-1cm] brew.M1)
+%       -- (brew.M1);
 %   \end{tikzpicture}
 % \end{verbatim}
 % \begin{center}
@@ -110,12 +268,12 @@
 %     \node [idef0 box={number=2, inputs=2, controls=1, outputs=1,
 %                       mechanisms=1, call={A42, QA/A3}}]
 %       (brew) {Brew Coffee};
-%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.input 1) -- (brew.input 1);
-%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.input 2) -- (brew.input 2);
-%     \draw [idef0 arrow] ([yshift=1cm] brew.control 1) -- (brew.control 1);
-%     \draw [idef0 arrow] (brew.output 1) -- ([xshift=1.5cm] brew.output 1);
-%     \draw [idef0 arrow] ([yshift=-1cm] brew.mechanism 1)
-%       -- (brew.mechanism 1);
+%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.I1) -- (brew.I1);
+%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.I2) -- (brew.I2);
+%     \draw [idef0 arrow] ([yshift=1cm] brew.C1) -- (brew.C1);
+%     \draw [idef0 arrow] (brew.O1) -- ([xshift=1.5cm] brew.O1);
+%     \draw [idef0 arrow] ([yshift=-1cm] brew.M1)
+%       -- (brew.M1);
 %   \end{tikzpicture}
 % \end{center}
 %
@@ -136,10 +294,10 @@
 %   \item[\texttt{inputs=}, \texttt{controls=}, \texttt{outputs=},
 %     \texttt{mechanisms=}\meta{n}] Number of arrows on each side, from 0
 %     to 9 (default~1). They define the anchors
-%     \texttt{input 1}\ldots\texttt{input }\meta{n} (left side, top to
-%     bottom), \texttt{control 1}\ldots (top side, left to right),
-%     \texttt{output 1}\ldots (right side, top to bottom) and
-%     \texttt{mechanism 1}\ldots (bottom side, left to right). The anchors
+%     \texttt{I1}\ldots\texttt{I}\meta{n} (left side, top to
+%     bottom), \texttt{C1}\ldots (top side, left to right),
+%     \texttt{O1}\ldots (right side, top to bottom) and
+%     \texttt{M1}\ldots (bottom side, left to right). The anchors
 %     are evenly spaced and never fall on a corner.
 %   \item[\texttt{call=}\meta{list of references}] Draws the call arrow: a
 %     straight arrow pointing down from the bottom side, to the right of all
@@ -156,15 +314,15 @@
 %     \texttt{detailed}. Whether it is drawn depends on
 %     \texttt{detail marker}.
 %   \item[\meta{side}~\meta{k}~\texttt{at=}\meta{position}] Moves
-%     an anchor along its side (for instance, \texttt{input 2 at=0.3}). The
+%     an anchor along its side (for instance, \texttt{I2 at=0.3}). The
 %     position is a fraction of the side, strictly between 0 and 1, counted
 %     like the arrows (rule R038): from top to bottom for inputs and
 %     outputs, from left to right for controls and mechanisms. It can also
 %     be a point in parentheses, as in
-%     \texttt{input 1 at=(mix.output 2)}. Then the anchor takes the height of the point (on the left and right
+%     \texttt{I1 at=(mix.O2)}. Then the anchor takes the height of the point (on the left and right
 %     sides) or its abscissa (on the top and bottom sides), so that the
 %     arrow between the two anchors is straight. A point with a comma
-%     goes in braces: \verb|mechanism 1 at={(2,-3)}|. The point must exist when
+%     goes in braces: \verb|M1 at={(2,-3)}|. The point must exist when
 %     the box is drawn. Warnings: a point beyond the side (the anchor stays
 %     1em from the corner), anchors in the wrong order, anchors less than
 %     1em apart.
@@ -230,6 +388,9 @@
 %     sheet, such as \texttt{sheet/author=EJ}.
 %   \item[\texttt{strict}, \texttt{validate}, \ldots] The checks of the
 %     rules: see section~\ref{sec:rules}.
+%   \item[\texttt{boundary length x}, \texttt{boundary length y}] Length of a
+%     boundary arrow, horizontal (5.5em) and vertical (3em); see
+%     section~\ref{sec:ends}.
 %   \item[\texttt{trace}] Writes to the log file what is drawn for each box
 %     and the points of each route (for debugging and for the regression
 %     tests).
@@ -252,15 +413,27 @@
 % segment, or a curve that is not a 90\textdegree{} bend, gives a warning
 % (rules R020 and R021). This also covers arrows drawn by hand, as in
 % \begin{verbatim}
-% \draw [idef0 arrow] (mix.output 1) -| ++(1,-1) |- (bake.input 1);
+% \draw [idef0 arrow] (mix.O1) -| ++(1,-1) |- (bake.I1);
 % \end{verbatim}
+%
+% The value of \texttt{idef0 arrow} takes the keys of a route
+% (section~\ref{sec:routes}), and \texttt{to} draws the route. The anchor
+% \texttt{I1 free} of a box, and the same for the other ones, is the free end
+% of a boundary arrow attached to \texttt{I1}:
+% \begin{verbatim}
+% \draw [idef0 arrow={label=Flour, icom=I1}] (mix.I1 free) to (mix.I1);
+% \draw [idef0 arrow={label=Dough}] (mix.O1) to (bake.I1);
+% \end{verbatim}
+% These keys are for every \texttt{to} of the path. A path with several
+% ones, or with keys of its own for one of them, uses
+% \texttt{to [idef0 route=}\marg{keys}\texttt{]}.
 %
 % \subsection{Routes}\label{sec:routes}
 %
 % A route computes the path of an arrow from the sides of the box that its
 % ends are attached to, so that most arrows need no coordinates at all:
 % \begin{verbatim}
-% \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
+% \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
 % \end{verbatim}
 % Each end is either an ICOM anchor of a named \texttt{idef0 box} of the
 % same picture, a junction (section~\ref{sec:junctions}), or a free point
@@ -324,7 +497,7 @@
 % the larger clearance to the loopback that is outside the others:
 % \begin{itemize}
 %   \item down and under: the higher output takes the larger clearance
-%     (output 1 outside, output 2 inside), and goes to the target farther
+%     (O1 outside, O2 inside), and goes to the target farther
 %     out: an input before a mechanism, the higher input, the mechanism
 %     farther left;
 %   \item up and over: the lower output takes the larger clearance and
@@ -352,20 +525,20 @@
 % \begin{tikzpicture}
 %   \node [idef0 box={number=1}] (mix) {Mix Dough};
 %   \node [idef0 box={number=2}] (bake) at (4,-2) {Bake Loaves};
-%   \draw [idef0 arrow] (-2,0) to [idef0 route] (mix.input 1);
-%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
-%   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (mix.control 1);
-%   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (7,-2);
+%   \draw [idef0 arrow] (-2,0) to [idef0 route] (mix.I1);
+%   \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
+%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (mix.C1);
+%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (7,-2);
 % \end{tikzpicture}
 % \end{verbatim}
 % \begin{center}
 % \begin{tikzpicture}
 %   \node [idef0 box={number=1}] (mix) {Mix Dough};
 %   \node [idef0 box={number=2}] (bake) at (4,-2) {Bake Loaves};
-%   \draw [idef0 arrow] (-2,0) to [idef0 route] (mix.input 1);
-%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
-%   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (mix.control 1);
-%   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (7,-2);
+%   \draw [idef0 arrow] (-2,0) to [idef0 route] (mix.I1);
+%   \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
+%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (mix.C1);
+%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (7,-2);
 % \end{tikzpicture}
 % \end{center}
 %
@@ -424,8 +597,8 @@
 % \begin{verbatim}
 % \coordinate [idef0 fork=east] (bakers) at (-1,-3);
 % \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
-% \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
-% \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
+% \draw [idef0 arrow] (bakers) to [idef0 route] (mix.M1);
+% \draw [idef0 arrow] (bakers) to [idef0 route] (bake.M1);
 % \end{verbatim}
 % A route that ends at a junction has no arrowhead: the arrow goes on
 % along the trunk. Where a branch turns, its bend is an arc tangent to the
@@ -454,11 +627,11 @@
 %   \node [idef0 box={number=2}] (bake) at (4,-1.5) {Bake Loaves};
 %   \coordinate [idef0 fork=east] (bakers) at (-1,-3);
 %   \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
-%   \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
-%   \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
+%   \draw [idef0 arrow] (bakers) to [idef0 route] (mix.M1);
+%   \draw [idef0 arrow] (bakers) to [idef0 route] (bake.M1);
 %   \coordinate [idef0 join=south] (waste) at (6.5,-2.5);
-%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (waste);
-%   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (waste);
+%   \draw [idef0 arrow] (mix.O1) to [idef0 route] (waste);
+%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (waste);
 %   \draw [idef0 arrow] (waste) to [idef0 route] (6.5,-3.5);
 % \end{tikzpicture}
 % \end{verbatim}
@@ -468,11 +641,11 @@
 %   \node [idef0 box={number=2}] (bake) at (4,-1.5) {Bake Loaves};
 %   \coordinate [idef0 fork=east] (bakers) at (-1,-3);
 %   \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
-%   \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
-%   \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
+%   \draw [idef0 arrow] (bakers) to [idef0 route] (mix.M1);
+%   \draw [idef0 arrow] (bakers) to [idef0 route] (bake.M1);
 %   \coordinate [idef0 join=south] (waste) at (6.5,-2.5);
-%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (waste);
-%   \draw [idef0 arrow] (bake.output 1) to [idef0 route] (waste);
+%   \draw [idef0 arrow] (mix.O1) to [idef0 route] (waste);
+%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (waste);
 %   \draw [idef0 arrow] (waste) to [idef0 route] (6.5,-3.5);
 % \end{tikzpicture}
 % \end{center}
@@ -524,13 +697,13 @@
 % \begin{tikzpicture}
 %   \node [idef0 box={number=1}] (mix) {Mix Dough};
 %   \node [idef0 box={number=2}] (bake) at (5,-2) {Bake Loaves};
-%   \draw [idef0 arrow] (mix.input 1) ++(-2.5,0)
-%     to [idef0 route={label=Flour, icom=I1}] (mix.input 1);
-%   \draw [idef0 arrow] (mix.control 1) ++(0,1.2)
-%     to [idef0 route={label=Recipe, icom=C1}] (mix.control 1);
-%   \draw [idef0 arrow] (mix.output 1)
-%     to [idef0 route={label=Dough, squiggle}] (bake.input 1);
-%   \draw [idef0 arrow] (bake.output 1)
+%   \draw [idef0 arrow] (mix.I1) ++(-2.5,0)
+%     to [idef0 route={label=Flour, icom=I1}] (mix.I1);
+%   \draw [idef0 arrow] (mix.C1) ++(0,1.2)
+%     to [idef0 route={label=Recipe, icom=C1}] (mix.C1);
+%   \draw [idef0 arrow] (mix.O1)
+%     to [idef0 route={label=Dough, squiggle}] (bake.I1);
+%   \draw [idef0 arrow] (bake.O1)
 %     to [idef0 route={label=Loaves, icom=O1}] ++(2.5,0);
 % \end{tikzpicture}
 % \end{verbatim}
@@ -538,13 +711,13 @@
 % \begin{tikzpicture}
 %   \node [idef0 box={number=1}] (mix) {Mix Dough};
 %   \node [idef0 box={number=2}] (bake) at (5,-2) {Bake Loaves};
-%   \draw [idef0 arrow] (mix.input 1) ++(-2.5,0)
-%     to [idef0 route={label=Flour, icom=I1}] (mix.input 1);
-%   \draw [idef0 arrow] (mix.control 1) ++(0,1.2)
-%     to [idef0 route={label=Recipe, icom=C1}] (mix.control 1);
-%   \draw [idef0 arrow] (mix.output 1)
-%     to [idef0 route={label=Dough, squiggle}] (bake.input 1);
-%   \draw [idef0 arrow] (bake.output 1)
+%   \draw [idef0 arrow] (mix.I1) ++(-2.5,0)
+%     to [idef0 route={label=Flour, icom=I1}] (mix.I1);
+%   \draw [idef0 arrow] (mix.C1) ++(0,1.2)
+%     to [idef0 route={label=Recipe, icom=C1}] (mix.C1);
+%   \draw [idef0 arrow] (mix.O1)
+%     to [idef0 route={label=Dough, squiggle}] (bake.I1);
+%   \draw [idef0 arrow] (bake.O1)
 %     to [idef0 route={label=Loaves, icom=O1}] ++(2.5,0);
 % \end{tikzpicture}
 % \end{center}
@@ -571,9 +744,9 @@
 % \begin{verbatim}
 % \begin{tikzpicture}
 %   \node [idef0 box={number=3}] (pack) {Pack Bread};
-%   \draw [idef0 arrow] (pack.mechanism 1) ++(0,-1.2)
-%     to [idef0 route={label=Bags, tunnel=head}] (pack.mechanism 1);
-%   \draw [idef0 arrow] (pack.output 1)
+%   \draw [idef0 arrow] (pack.M1) ++(0,-1.2)
+%     to [idef0 route={label=Bags, tunnel=head}] (pack.M1);
+%   \draw [idef0 arrow] (pack.O1)
 %     to [idef0 route={label=Receipts, icom=A0.3O2, tunnel=head}]
 %     ++(2.8,0);
 % \end{tikzpicture}
@@ -581,9 +754,9 @@
 % \begin{center}
 % \begin{tikzpicture}
 %   \node [idef0 box={number=3}] (pack) {Pack Bread};
-%   \draw [idef0 arrow] (pack.mechanism 1) ++(0,-1.2)
-%     to [idef0 route={label=Bags, tunnel=head}] (pack.mechanism 1);
-%   \draw [idef0 arrow] (pack.output 1)
+%   \draw [idef0 arrow] (pack.M1) ++(0,-1.2)
+%     to [idef0 route={label=Bags, tunnel=head}] (pack.M1);
+%   \draw [idef0 arrow] (pack.O1)
 %     to [idef0 route={label=Receipts, icom=A0.3O2, tunnel=head}]
 %     ++(2.8,0);
 % \end{tikzpicture}
@@ -634,10 +807,10 @@
 % \begin{verbatim}
 % \begin{tikzpicture}
 %   \node [idef0 box={number=1}] (bake) {Bake Loaves};
-%   \draw [idef0 arrow] (bake.control 1) ++(0,1.6)
+%   \draw [idef0 arrow] (bake.C1) ++(0,1.6)
 %     to [idef0 route={label=Health Rules, tunnel=tail, note=rules}]
-%     (bake.control 1);
-%   \draw [idef0 arrow] (bake.output 1)
+%     (bake.C1);
+%   \draw [idef0 arrow] (bake.O1)
 %     to [idef0 route={label=Crumbs, tunnel=tail, note=crumbs}] ++(3,0);
 %   \node [idef0 model note] (rules) at (7,1) {See A-0.0C2.};
 %   \node [idef0 model note] (crumbs) at (7,0.3) {From diagram A34.};
@@ -648,10 +821,10 @@
 % \begin{center}
 % \begin{tikzpicture}
 %   \node [idef0 box={number=1}] (bake) {Bake Loaves};
-%   \draw [idef0 arrow] (bake.control 1) ++(0,1.6)
+%   \draw [idef0 arrow] (bake.C1) ++(0,1.6)
 %     to [idef0 route={label=Health Rules, tunnel=tail, note=rules}]
-%     (bake.control 1);
-%   \draw [idef0 arrow] (bake.output 1)
+%     (bake.C1);
+%   \draw [idef0 arrow] (bake.O1)
 %     to [idef0 route={label=Crumbs, tunnel=tail, note=crumbs}] ++(3,0);
 %   \node [idef0 model note] (rules) at (7,1) {See A-0.0C2.};
 %   \node [idef0 model note] (crumbs) at (7,0.3) {From diagram A34.};
@@ -660,9 +833,9 @@
 % \end{tikzpicture}
 % \end{center}
 %
-% \begin{function}{\idefnote}
+% \begin{function}{\idefnoteref}
 %   \begin{syntax}
-%     \cs{idefnote} \oarg{diagram} \marg{note}
+%     \cs{idefnoteref} \oarg{diagram} \marg{note}
 %   \end{syntax}
 %   Cites a note in the text by the name of its node (provisional
 %   interface).
@@ -670,7 +843,7 @@
 % A model note is cited between bars, \textbar2\textbar{} (rule R091:
 % only in a text, never as the number in the diagram), a reader note in
 % parentheses, (2). With the optional argument, the diagram goes before it:
-% A42.\textbar2\textbar. The note is found as \cs{idefnode} finds a box,
+% A42.\textbar2\textbar. The note is found as \cs{idefnoderef} finds a box,
 % also with the \texttt{.aux} file, in \texttt{idef0diagram} and
 % \texttt{idef0sheet} with a number.
 %
@@ -699,8 +872,8 @@
 % \begin{tikzpicture}[idef0={crossings=gap, crossing warnings=false}]
 %   \node [idef0 box={number=1}] (mix) {Mix Dough};
 %   \node [idef0 box={number=2}] (bake) at (5.5,-1.5) {Bake Loaves};
-%   \draw [idef0 arrow] (mix.output 1) to [idef0 route={x=3.4cm}]
-%     (bake.input 1);
+%   \draw [idef0 arrow] (mix.O1) to [idef0 route={x=3.4cm}]
+%     (bake.I1);
 %   \draw [idef0 arrow, idef0 mid tip] (2.1,1) -- (2.1,-2.5);
 % \end{tikzpicture}
 % \end{verbatim}
@@ -708,8 +881,8 @@
 % \begin{tikzpicture}[idef0={crossings=gap, crossing warnings=false}]
 %   \node [idef0 box={number=1}] (mix) {Mix Dough};
 %   \node [idef0 box={number=2}] (bake) at (5.5,-1.5) {Bake Loaves};
-%   \draw [idef0 arrow] (mix.output 1) to [idef0 route={x=3.4cm}]
-%     (bake.input 1);
+%   \draw [idef0 arrow] (mix.O1) to [idef0 route={x=3.4cm}]
+%     (bake.I1);
 %   \draw [idef0 arrow, idef0 mid tip] (2.1,1) -- (2.1,-2.5);
 % \end{tikzpicture}
 % \end{center}
@@ -729,7 +902,7 @@
 % \begin{idef0diagram}[number=A0][scale=0.9]
 %   \node [idef0 box] (mix) {Mix Dough};
 %   \node [idef0 box] (bake) {Bake Loaves};
-%   \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
+%   \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
 % \end{idef0diagram}
 % \end{verbatim}
 %
@@ -777,14 +950,14 @@
 % the boxes of A0 are A1, A2\ldots, box 0 is the function A0 (rule R103),
 % and a negative box $-k$ is A-$k$.
 %
-% \begin{function}{\idefnode}
+% \begin{function}{\idefnoderef}
 %   \begin{syntax}
-%     \cs{idefnode} \oarg{diagram} \marg{box name}
+%     \cs{idefnoderef} \oarg{diagram} \marg{box name}
 %   \end{syntax}
 %   Writes the node number of a named box (provisional interface):
 % \end{function}
 % \begin{verbatim}
-% Box \idefnode{bake} bakes the bread; its parent is \idefnode[A0]{run}.
+% Box \idefnoderef{bake} bakes the bread; its parent is \idefnoderef[A0]{run}.
 % \end{verbatim}
 % Without the optional argument the box is looked for in the current
 % diagram, or, outside a diagram, by its name alone; the optional argument
@@ -823,11 +996,11 @@
 %     title=Bakery Operation, viewpoint=Owner of the bakery,
 %     purpose=To show how bread is made and sold.]
 %   \node [idef0 box] (run) {Operate Bakery};
-%   \draw [idef0 arrow] (run.input 1) ++(-2,0)
-%     to [idef0 route={label=Flour}] (run.input 1);
-%   \draw [idef0 arrow] (run.control 1) ++(0,1)
-%     to [idef0 route={label=Recipes}] (run.control 1);
-%   \draw [idef0 arrow] (run.output 1)
+%   \draw [idef0 arrow] (run.I1) ++(-2,0)
+%     to [idef0 route={label=Flour}] (run.I1);
+%   \draw [idef0 arrow] (run.C1) ++(0,1)
+%     to [idef0 route={label=Recipes}] (run.C1);
+%   \draw [idef0 arrow] (run.O1)
 %     to [idef0 route={label=Bread}] ++(2,0);
 % \end{idef0diagram}
 % \end{verbatim}
@@ -836,11 +1009,11 @@
 %     title=Bakery Operation, viewpoint=Owner of the bakery,
 %     purpose=To show how bread is made and sold.]
 %   \node [idef0 box] (run) {Operate Bakery};
-%   \draw [idef0 arrow] (run.input 1) ++(-2,0)
-%     to [idef0 route={label=Flour}] (run.input 1);
-%   \draw [idef0 arrow] (run.control 1) ++(0,1)
-%     to [idef0 route={label=Recipes}] (run.control 1);
-%   \draw [idef0 arrow] (run.output 1)
+%   \draw [idef0 arrow] (run.I1) ++(-2,0)
+%     to [idef0 route={label=Flour}] (run.I1);
+%   \draw [idef0 arrow] (run.C1) ++(0,1)
+%     to [idef0 route={label=Recipes}] (run.C1);
+%   \draw [idef0 arrow] (run.O1)
 %     to [idef0 route={label=Bread}] ++(2,0);
 % \end{idef0diagram}
 % \end{center}
@@ -869,36 +1042,36 @@
 %
 % \begin{verbatim}
 % \begin{idef0diagram}[number=A1, step y=0.75cm]
-%   \node [idef0 box={outputs=2, output 2 at=0.7}] (mix)
+%   \node [idef0 box={outputs=2, O2 at=0.7}] (mix)
 %     {Mix Dough Manually};
-%   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
+%   \node [idef0 box={I1 at=(mix.O2)}] (shape) {Shape Loaves};
 %   \node [idef0 box] (proof) {Proof Loaves};
-%   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
-%   \draw [idef0 arrow] (mix.output 1)
-%     to [idef0 route={y={([yshift=1em]mix.north)}}] (proof.control 1);
-%   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (proof.input 1);
-%   \draw [idef0 arrow] (shape.control 1) ++(0,0.8)
-%     to [idef0 route] (shape.control 1);
-%   \draw [idef0 arrow] (mix.control 1) ++(0,1.4)
-%     to [idef0 route] (mix.control 1);
-%   \draw [idef0 arrow] (proof.output 1) to [idef0 route] ++(1.5,0);
+%   \draw [idef0 arrow] (mix.O2) to [idef0 route] (shape.I1);
+%   \draw [idef0 arrow] (mix.O1)
+%     to [idef0 route={y={([yshift=1em]mix.north)}}] (proof.C1);
+%   \draw [idef0 arrow] (shape.O1) to [idef0 route] (proof.I1);
+%   \draw [idef0 arrow] (shape.C1) ++(0,0.8)
+%     to [idef0 route] (shape.C1);
+%   \draw [idef0 arrow] (mix.C1) ++(0,1.4)
+%     to [idef0 route] (mix.C1);
+%   \draw [idef0 arrow] (proof.O1) to [idef0 route] ++(1.5,0);
 % \end{idef0diagram}
 % \end{verbatim}
 % \begin{center}
 % \begin{idef0diagram}[number=A1, step y=0.75cm]
-%   \node [idef0 box={outputs=2, output 2 at=0.7}] (mix)
+%   \node [idef0 box={outputs=2, O2 at=0.7}] (mix)
 %     {Mix Dough Manually};
-%   \node [idef0 box={input 1 at=(mix.output 2)}] (shape) {Shape Loaves};
+%   \node [idef0 box={I1 at=(mix.O2)}] (shape) {Shape Loaves};
 %   \node [idef0 box] (proof) {Proof Loaves};
-%   \draw [idef0 arrow] (mix.output 2) to [idef0 route] (shape.input 1);
-%   \draw [idef0 arrow] (mix.output 1)
-%     to [idef0 route={y={([yshift=1em]mix.north)}}] (proof.control 1);
-%   \draw [idef0 arrow] (shape.output 1) to [idef0 route] (proof.input 1);
-%   \draw [idef0 arrow] (shape.control 1) ++(0,0.8)
-%     to [idef0 route] (shape.control 1);
-%   \draw [idef0 arrow] (mix.control 1) ++(0,1.4)
-%     to [idef0 route] (mix.control 1);
-%   \draw [idef0 arrow] (proof.output 1) to [idef0 route] ++(1.5,0);
+%   \draw [idef0 arrow] (mix.O2) to [idef0 route] (shape.I1);
+%   \draw [idef0 arrow] (mix.O1)
+%     to [idef0 route={y={([yshift=1em]mix.north)}}] (proof.C1);
+%   \draw [idef0 arrow] (shape.O1) to [idef0 route] (proof.I1);
+%   \draw [idef0 arrow] (shape.C1) ++(0,0.8)
+%     to [idef0 route] (shape.C1);
+%   \draw [idef0 arrow] (mix.C1) ++(0,1.4)
+%     to [idef0 route] (mix.C1);
+%   \draw [idef0 arrow] (proof.O1) to [idef0 route] ++(1.5,0);
 % \end{idef0diagram}
 % \end{center}
 %
@@ -1047,12 +1220,12 @@
 %     notes used={1}, c number=EJ9, title=Finish Loaves]
 %   \node [idef0 box] (cool) {Cool Loaves};
 %   \node [idef0 box] (pack) {Pack Bread};
-%   \draw [idef0 arrow] (cool.output 1) to [idef0 route] (pack.input 1);
-%   \draw [idef0 arrow] (cool.control 1) ++(0,0.8)
-%     to [idef0 route={label=Cooling Time}] (cool.control 1);
-%   \draw [idef0 arrow] (pack.control 1) ++(0,0.8)
-%     to [idef0 route={label=Orders}] (pack.control 1);
-%   \draw [idef0 arrow] (pack.output 1)
+%   \draw [idef0 arrow] (cool.O1) to [idef0 route] (pack.I1);
+%   \draw [idef0 arrow] (cool.C1) ++(0,0.8)
+%     to [idef0 route={label=Cooling Time}] (cool.C1);
+%   \draw [idef0 arrow] (pack.C1) ++(0,0.8)
+%     to [idef0 route={label=Orders}] (pack.C1);
+%   \draw [idef0 arrow] (pack.O1)
 %     to [idef0 route={label=Packed Bread}] ++(2.5,0);
 % \end{idef0sheet}
 % \end{verbatim}
@@ -1061,12 +1234,12 @@
 %     notes used={1}, c number=EJ9, title=Finish Loaves]
 %   \node [idef0 box] (cool) {Cool Loaves};
 %   \node [idef0 box] (pack) {Pack Bread};
-%   \draw [idef0 arrow] (cool.output 1) to [idef0 route] (pack.input 1);
-%   \draw [idef0 arrow] (cool.control 1) ++(0,0.8)
-%     to [idef0 route={label=Cooling Time}] (cool.control 1);
-%   \draw [idef0 arrow] (pack.control 1) ++(0,0.8)
-%     to [idef0 route={label=Orders}] (pack.control 1);
-%   \draw [idef0 arrow] (pack.output 1)
+%   \draw [idef0 arrow] (cool.O1) to [idef0 route] (pack.I1);
+%   \draw [idef0 arrow] (cool.C1) ++(0,0.8)
+%     to [idef0 route={label=Cooling Time}] (cool.C1);
+%   \draw [idef0 arrow] (pack.C1) ++(0,0.8)
+%     to [idef0 route={label=Orders}] (pack.C1);
+%   \draw [idef0 arrow] (pack.O1)
 %     to [idef0 route={label=Packed Bread}] ++(2.5,0);
 % \end{idef0sheet}
 %
@@ -1163,8 +1336,8 @@
 %
 % A message names an arrow by its label; without a label, by its ICOM
 % code; without a code, by the boxes and anchors at its ends, as in
-% \emph{the arrow from box 1 'Mix Dough', output 1, to box 2 'Bake
-% Loaves', input 1}. Only an arrow with none of these is named by
+% \emph{the arrow from box 1 'Mix Dough', O1, to box 2 'Bake
+% Loaves', I1}. Only an arrow with none of these is named by
 % coordinates. The line of the file where the arrow was drawn always
 % follows, and the name of the file if it is not the main one. If the
 % whole diagram is the argument of a command, such as |\resizebox|,
@@ -1352,7 +1525,7 @@
 % this package are therefore drawn in every compilation, and the other
 % pictures of the document are externalized as always; the key
 % \texttt{externalize} does not matter here. A picture that is not a diagram
-% can be externalized although it cites a box with \cs{idefnode}, but the
+% can be externalized although it cites a box with \cs{idefnoderef}, but the
 % library does not see when the number changes.
 %
 % \section{License}
@@ -1460,7 +1633,7 @@
 \msg_new:nnnn { tikz-idef0 } { anchor-not-available }
   {
     This~box~has~\@@_plural:nnn {#3} { #1~arrow } { #1~arrows } :~
-    anchor~'#1~#2'~does~not~exist.
+    anchor~'\@@_anchor:nn {#1} {#2}'~does~not~exist.
   }
   {
     Set~the~number~of~#1~arrows~with~'#1s=<n>'~in~the~options~of~the~
@@ -1555,17 +1728,141 @@
 \msg_new:nnnn { tikz-idef0 } { crossings-value }
   { Unknown~value~'#1'~for~'crossings'. }
   { Use~'crossings=gap'~or~'crossings=none'. }
+%    \end{macrocode}
+% Errors of the commands. An arrow with an error is not drawn.
+%    \begin{macrocode}
+\msg_new:nnnn { tikz-idef0 } { name-reserved }
+  { '#1'~is~reserved~for~boundary~arrows;~rename~the~#2. }
+  {
+    A~letter~I,~C,~O~or~M,~alone~or~with~a~number,~in~upper~or~lower~case,~
+    is~a~boundary~end~in~\token_to_str:N \idefarrow ,~so~it~cannot~name~
+    a~box,~a~fork,~a~join,~a~note~or~a~coordinate~used~as~an~end.
+  }
+\msg_new:nnnn { tikz-idef0 } { outside-picture }
+  { #1 only~works~inside~a~diagram. }
+  {
+    Use~it~in~an~'idef0sheet',~an~'idef0diagram'~or~a~'tikzpicture'~
+    environment.
+  }
+\msg_new:nnnn { tikz-idef0 } { end-empty }
+  {
+    \token_to_str:N \idefarrow\c_space_tl has~no~
+    \str_if_eq:nnTF {#1} { from } { origin } { target } .
+  }
+  { \@@_msg_ends: }
+\msg_new:nnnn { tikz-idef0 } { end-bracket }
+  { Missing~']'~in~the~ends~'#1'. }
+  { \@@_msg_ends: }
+\msg_new:nnnn { tikz-idef0 } { end-label }
+  { Cannot~tell~the~label~in~'#1'. }
+  {
+    A~label~with~a~comma,~an~equals~sign~or~a~bracket~goes~in~braces:~
+    mix.M1=\{Bakers,~Helpers\}.~Perhaps~a~comma~is~missing~between~two~
+    ends.~\@@_msg_skipped:
+  }
+\msg_new:nnnn { tikz-idef0 } { end-unknown }
+  { Nothing~in~this~drawing~has~the~name~'#1'. }
+  {
+    An~end~without~a~dot~is~the~name~of~a~fork,~a~join~or~a~coordinate,~
+    without~parentheses,~defined~before~the~arrow.~If~'#1'~is~part~of~a~
+    label~with~a~comma,~put~the~label~in~braces:~
+    mix.M1=\{Bakers,~Helpers\}.~\@@_msg_skipped:
+  }
+\msg_new:nnnn { tikz-idef0 } { end-no-box }
+  { There~is~no~box~'#1'~in~this~drawing,~for~the~end~'#2'. }
+  {
+    An~end~with~a~dot~is~the~anchor~of~a~box,~which~is~defined~before~the~
+    arrow.~\@@_msg_skipped:
+  }
+\msg_new:nnnn { tikz-idef0 } { end-box-alone }
+  { '#1'~is~a~box:~the~end~of~an~arrow~needs~its~anchor. }
+  { For~example,~'#1.#2'.~\@@_msg_skipped: }
+\msg_new:nnnn { tikz-idef0 } { end-anchor }
+  { No~arrow~can~be~attached~to~the~anchor~'#1'~of~the~box~'#2'. }
+  {
+    Arrows~are~attached~to~the~inputs~(#2.I1,~#2.I2...),~controls~(#2.C1),~
+    outputs~(#2.O1)~and~mechanisms~(#2.M1)~of~a~box.~A~call~arrow~is~given~
+    with~the~key~'call'~of~the~box.~\@@_msg_skipped:
+  }
+\msg_new:nnnn { tikz-idef0 } { end-no-anchor }
+  { There~is~no~anchor~'#1':~the~box~has~only~#2. }
+  {
+    Give~the~number~of~arrows~in~the~keys~of~the~box,~as~in~'inputs=2',~
+    'controls=2',~'outputs=2'~or~'mechanisms=2'.~\@@_msg_skipped:
+  }
+\msg_new:nnnn { tikz-idef0 } { end-lower-case }
+  { '#1'~is~not~an~end:~write~'#2'. }
+  { The~letters~I,~C,~O~and~M~are~in~upper~case.~\@@_msg_skipped: }
+\msg_new:nnnn { tikz-idef0 } { end-number }
+  { '#1'~is~not~an~end. }
+  {
+    ICOM~codes~are~numbered~from~1,~without~leading~zeros.~
+    \@@_msg_skipped:
+  }
+\msg_new:nnnn { tikz-idef0 } { end-full-code }
+  {
+    '#1'~is~a~complete~ICOM~code,~not~an~end:~write~the~end~'#2'~and~
+    give~the~code~with~'icom=#1'.
+  }
+  {
+    Complete~codes~are~for~arrows~with~a~tunnel,~as~in~
+    \token_to_str:N \idefarrow
+    [icom=A42.3C3,~tunnel=tail]\{C\}\{mix.C1\}\{Rules\}.~\@@_msg_skipped:
+  }
+\msg_new:nnnn { tikz-idef0 } { end-two-codes }
+  { The~end~'#1'~already~has~a~code:~the~key~'icom'~gives~another~one. }
+  { With~the~key~'icom',~write~the~end~as~'#2'.~\@@_msg_skipped: }
+\msg_new:nnnn { tikz-idef0 } { end-role }
+  {
+    \str_if_eq:nnTF {#2} { from }
+      { '#1'~cannot~be~the~origin~of~an~arrow. }
+      { '#1'~cannot~be~the~target~of~an~arrow. }
+  }
+  {
+    Boundary~outputs~(O)~leave~the~diagram,~so~they~are~always~targets;~
+    boundary~inputs,~controls~and~mechanisms~(I,~C,~M)~enter~it,~so~they~are~
+    always~origins.~\@@_msg_skipped:
+  }
+\msg_new:nnnn { tikz-idef0 } { ends-boundary }
+  { All~the~ends~of~this~arrow~are~at~the~boundary. }
+  {
+    An~arrow~is~attached~to~at~least~one~box~(rule~R065,~IEEE~1320.1~
+    section~9.3).~\@@_msg_skipped:
+  }
+\msg_new:nnnn { tikz-idef0 } { ends-many }
+  { This~arrow~has~several~origins~and~several~targets. }
+  {
+    Use~two~arrows:~a~join~from~the~origins~to~a~named~fork,~or~the~fork~
+    from~a~named~join~(key~'name').~\@@_msg_skipped:
+  }
+\msg_new:nnnn { tikz-idef0 } { ends-labels }
+  { This~arrow~has~two~labels,~'#1'~and~'#2'. }
+  {
+    Give~the~label~as~the~last~argument~or~at~the~end~of~the~arrow,~not~in~
+    both~places.~\@@_msg_skipped:
+  }
+\msg_new:nnn { tikz-idef0 } { arrow-key-unused }
+  {
+    The~key~'#1'~is~for~the~fork~or~join~of~an~arrow~with~several~ends;~
+    here~it~has~no~effect.
+  }
+\cs_new:Npn \@@_msg_skipped: { The~arrow~is~not~drawn. }
+\cs_new:Npn \@@_msg_ends:
+  {
+    Each~end~is~written~<end>[<keys>]=<label>,~where~the~keys~and~the~label~
+    are~optional;~commas~separate~the~ends.~\@@_msg_skipped:
+  }
 \msg_new:nnnn { tikz-idef0 } { at-no-arrow }
   {
-    The~box~has~no~anchor~'#1~#2':~it~has~
+    The~box~has~no~anchor~'\@@_anchor:nn {#1} {#2}':~it~has~
     \@@_plural:nnn {#3} { #1~arrow } { #1~arrows } .
   }
-  { The~key~'#1~#2~at'~is~ignored. }
+  { The~key~'\@@_anchor:nn {#1} {#2}~at'~is~ignored. }
 \msg_new:nnnn { tikz-idef0 } { at-value }
-  { Invalid~position~'#3'~for~anchor~'#1~#2'. }
+  { Invalid~position~'#3'~for~anchor~'\@@_anchor:nn {#1} {#2}'. }
   {
     Give~a~fraction~of~the~side~strictly~between~0~and~1,~or~a~point~
-    in~parentheses~such~as~(mix.output~1).~The~key~is~ignored.
+    in~parentheses~such~as~(mix.O1).~The~key~is~ignored.
   }
 \msg_new:nnn { tikz-idef0 } { at-clamped }
   {
@@ -1636,14 +1933,14 @@
   { Give~a~positive~integer.~The~key~is~ignored. }
 \msg_new:nnn { tikz-idef0 } { node-unknown }
   {
-    Unknown~box~'#1'~for~\token_to_str:N \idefnode.~If~the~box~is~
+    Unknown~box~'#1'~for~\token_to_str:N \idefnoderef.~If~the~box~is~
     drawn~later,~rerun.
   }
 \msg_new:nnn { tikz-idef0 } { node-ambiguous }
   {
     Boxes~named~'#1'~in~different~diagrams~have~different~node~
-    numbers:~give~the~diagram,~as~in~\token_to_str:N \idefnode [A0] {#1},~
-    or~the~page~reference,~as~in~\token_to_str:N \idefnode [BK/A0] {#1}.
+    numbers:~give~the~diagram,~as~in~\token_to_str:N \idefnoderef [A0] {#1},~
+    or~the~page~reference,~as~in~\token_to_str:N \idefnoderef [BK/A0] {#1}.
   }
 \msg_new:nnn { tikz-idef0 } { sheet-size-value }
   {
@@ -1988,7 +2285,7 @@
 \msg_new:nnn { tikz-idef0 } { note-ambiguous }
   {
     Several~diagrams~have~a~note~'#1'.~Give~the~diagram,~as~in~
-    \token_to_str:N \idefnote [A0] {#1}.
+    \token_to_str:N \idefnoteref [A0] {#1}.
   }
 \msg_new:nnn { tikz-idef0 } { note-rerun }
   {
@@ -2878,6 +3175,48 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}{\@@_free_anchor:nnn, \@@_free_length:n}
+%   The anchor |I1 free|, and so on: where the free end of a boundary arrow
+%   attached to the anchor |I1| goes, at the default length of a boundary
+%   arrow. |#1| is the letter, |#2| the number, |#3| the side of the box.
+%    \begin{macrocode}
+\tl_new:N \l_@@_boundary_x_tl
+\tl_set:Nn \l_@@_boundary_x_tl { 5.5em }
+\tl_new:N \l_@@_boundary_y_tl
+\tl_set:Nn \l_@@_boundary_y_tl { 3em }
+\cs_new:Npn \@@_free_length:n #1
+  {
+    \int_compare:nNnTF { \@@_dir_h:n {#1} } = { 1 }
+      { \l_@@_boundary_x_tl } { \l_@@_boundary_y_tl }
+  }
+\cs_new_protected:Npn \@@_free_anchor:nnn #1#2#3
+  {
+    \use:c { pgf@anchor@idef0~box@#1#2 }
+    \exp_args:NNe \@@_set_length:Nn \l_@@_tmp_dim
+      { \@@_free_length:n {#3} }
+    \dim_gset:Nn \pgf@x
+      { \pgf@x + \@@_dir_dx:n {#3} \l_@@_tmp_dim }
+    \dim_gset:Nn \pgf@y
+      { \pgf@y + \@@_dir_dy:n {#3} \l_@@_tmp_dim }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_anchor:nn}
+%   The name of the anchor number |#2| of the side |#1|: |I1| for
+%   |input| and |1|.
+%    \begin{macrocode}
+\cs_new:Npn \@@_anchor:nn #1#2
+  {
+    \str_case:nn {#1}
+      {
+        { input } { I } { control } { C } { output } { O } { mechanism } { M }
+      }
+    #2
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}{\@@_call_anchor:n}
 %   Anchors of the call arrow: its tail on the bottom side (|0|), its tip
 %   (|1|) and the lower left corner of its references (|2|), just above the
@@ -3081,12 +3420,14 @@
       }
     \int_step_inline:nn { \c_@@_max_arrows_int }
       {
-        \anchor { input~#1 } { \@@_slot_anchor:nn { input } {#1} }
-        \anchor { control~#1 }
-          { \@@_slot_anchor:nn { control } {#1} }
-        \anchor { output~#1 } { \@@_slot_anchor:nn { output } {#1} }
-        \anchor { mechanism~#1 }
-          { \@@_slot_anchor:nn { mechanism } {#1} }
+        \anchor { I#1 } { \@@_slot_anchor:nn { input } {#1} }
+        \anchor { C#1 } { \@@_slot_anchor:nn { control } {#1} }
+        \anchor { O#1 } { \@@_slot_anchor:nn { output } {#1} }
+        \anchor { M#1 } { \@@_slot_anchor:nn { mechanism } {#1} }
+        \anchor { I#1~free } { \@@_free_anchor:nnn { I } {#1} { west } }
+        \anchor { C#1~free } { \@@_free_anchor:nnn { C } {#1} { north } }
+        \anchor { O#1~free } { \@@_free_anchor:nnn { O } {#1} { east } }
+        \anchor { M#1~free } { \@@_free_anchor:nnn { M } {#1} { south } }
       }
     \anchor { call } { \@@_call_anchor:n { 0 } }
     \anchor { call~end } { \@@_call_anchor:n { 1 } }
@@ -3334,28 +3675,8 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_at_anchor_point:
   {
-    \bool_lazy_or:nnTF
-      { \tl_if_blank_p:V \l_@@_sv_at_anchor_tl }
-      {
-        \bool_lazy_any_p:n
-          {
-            {
-              \@@_str_prefix_p:Vn \l_@@_sv_at_anchor_tl { input }
-            }
-            {
-              \@@_str_prefix_p:Vn \l_@@_sv_at_anchor_tl
-                { output }
-            }
-            {
-              \@@_str_prefix_p:Vn \l_@@_sv_at_anchor_tl
-                { control }
-            }
-            {
-              \@@_str_prefix_p:Vn \l_@@_sv_at_anchor_tl
-                { mechanism }
-            }
-          }
-      }
+    \regex_match:nVTF { \A (?: [ICOM] [1-9] .* )? \Z }
+      \l_@@_sv_at_anchor_tl
       { \@@_center_point: }
       {
         \cs_if_exist:cTF
@@ -3364,13 +3685,6 @@
           { \@@_center_point: }
       }
   }
-\prg_new_conditional:Npnn \@@_str_prefix:nn #1#2 { p }
-  {
-    \str_if_eq:eeTF { \str_range:nnn {#1} { 1 } { \str_count:n {#2} } }
-      {#2}
-      { \prg_return_true: } { \prg_return_false: }
-  }
-\prg_generate_conditional_variant:Nnn \@@_str_prefix:nn { Vn } { p }
 \cs_new:Npn \@@_clamp:n #1
   {
     \dim_eval:n
@@ -3421,7 +3735,7 @@
         \@@_slot_anchor:nn {#1} {##1}
         \seq_put_right:Ne \l_@@_at_positions_seq
           {
-            { #1~##1 }
+            { \@@_anchor:nn {#1} {##1} }
             {
               \str_if_eq:nnTF {#2} { y }
                 { \dim_eval:n { - \pgf@y } } { \dim_use:N \pgf@x }
@@ -3431,7 +3745,7 @@
           {
             \@@_uncached:
             \msg_warning:nnee { tikz-idef0 } { at-clamped }
-              { \l_@@_at_box_tl } { #1~##1 }
+              { \l_@@_at_box_tl } { \@@_anchor:nn {#1} {##1} }
           }
       }
     \bool_lazy_and:nnT
@@ -5079,7 +5393,7 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\idefnode, \@@_node_ref:nn}
+% \begin{macro}{\idefnoderef, \@@_node_ref:nn}
 %   The node number of a box (provisional interface). The optional
 %   argument is a diagram number or a page reference. Without it, the box
 %   is looked for in the current diagram, or, outside a diagram, by its
@@ -5091,7 +5405,7 @@
 %    \begin{macrocode}
 \tl_new:N \l_@@_ref_diagram_tl
 \tl_new:N \l_@@_ref_name_tl
-\NewDocumentCommand \idefnode { o m }
+\NewDocumentCommand \idefnoderef { o m }
   { \@@_node_ref:nn {#1} {#2} }
 \cs_new_protected:Npn \@@_node_ref:nn #1#2
   {
@@ -5121,7 +5435,7 @@
     \tl_gset_eq:NN \g_@@_last_node_tl \l_tmpa_tl
   }
 %    \end{macrocode}
-% The search, also for the notes (\cs{idefnote}): in the values |#1| of
+% The search, also for the notes (\cs{idefnoteref}): in the values |#1| of
 % this run and |#2| of the last one. The result is in \cs{l_tmpa_tl}:
 % empty if it is not known, |*| if it is ambiguous.
 %    \begin{macrocode}
@@ -8730,6 +9044,7 @@
   {
     \tl_if_empty:NF \pgf@node@name
       {
+        \@@_reserved:en { \pgf@node@name } { box }
         \prop_gput:Nee \g_@@_boxes_prop { \pgf@node@name }
           {
             { \l_@@_sv_inputs_tl } { \l_@@_sv_controls_tl }
@@ -8898,7 +9213,11 @@
 \cs_new_protected:Npn \@@_match_side:nnn #1#2#3
   {
     \int_step_inline:nn {#3}
-      { \@@_match_anchor:nnnn {#1} { #2 ~ ##1 } {#2} {##1} }
+      {
+        \use:e
+          { \@@_match_anchor:nnnn {#1} { \@@_anchor:nn {#2} {##1} } }
+          {#2} {##1}
+      }
   }
 \cs_new_protected:Npn \@@_match_anchor:nnnn #1#2#3#4
   {
@@ -8944,6 +9263,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_register_junction:nn #1#2
   {
+    \@@_reserved:en { \tikzlastnode } {#2}
     \prop_gput:Nen \g_@@_junction_roles_prop { \tikzlastnode } {#2}
     \str_case:nnF {#1}
       {
@@ -9581,7 +9901,8 @@
           = { \@@_dir_h:V \l_@@_dir_e_tl }
           { \@@_route_u_turn: }
           {
-            \@@_route_keys_blank:TF
+            \bool_lazy_and:nnTF
+              { \@@_route_keys_blank_p: } { \@@_route_bend_p: }
               {
                 \tl_set:Nn \l_@@_route_kind_tl { bend }
                 \int_compare:nNnTF
@@ -9599,8 +9920,29 @@
           }
       }
   }
+\prg_new_conditional:Npnn \@@_route_bend: { p }
+  {
+    \bool_lazy_and:nnTF
+      { \@@_route_ahead_p:V \l_@@_dir_a_tl }
+      { \@@_route_ahead_p:V \l_@@_dir_e_tl }
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\prg_new_conditional:Npnn \@@_route_ahead:n #1 { p }
+  {
+    \dim_compare:nNnTF
+      {
+        \@@_dir_dx:n {#1} \l_@@_xe_dim - \@@_dir_dx:n {#1}
+          \l_@@_xs_dim
+        + \@@_dir_dy:n {#1} \l_@@_ye_dim
+        - \@@_dir_dy:n {#1} \l_@@_ys_dim
+      }
+      > { 0.01pt }
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\prg_generate_conditional_variant:Nnn \@@_route_ahead:n { V } { p }
 %    \end{macrocode}
-% Perpendicular directions with \texttt{x} or \texttt{y}: instead of one
+% Perpendicular directions with \texttt{x} or \texttt{y}, or an end that
+% is behind the start, as in a loopback from a fork: instead of one
 % bend, a \texttt{detour} of four segments, whose two middle segments are
 % where the keys say. By default the first middle segment is at the
 % clearance after the start, and the second at the clearance before the
@@ -10869,6 +11211,8 @@
 \fp_new:N \l_@@_label_pos_fp
 \cs_new_protected:Npn \@@_route_segment_label:
   {
+    \str_if_eq:VnT \l_@@_route_label_segment_tl { own }
+      { \@@_own_segment: }
     \tl_if_blank:VTF \l_@@_route_label_segment_tl
       { \@@_longest_segment: }
       {
@@ -10890,6 +11234,46 @@
           { 0.5 } { \l_@@_route_label_pos_tl }
       }
     \exp_last_unbraced:NV \@@_segment_label:nnnn \l_@@_seg_tl
+  }
+%    \end{macrocode}
+% \texttt{label segment=own} is what \cs{idefarrow} gives to the branches
+% of a fork or a join: the segment that no other branch shares, which is
+% the one at the box. Horizontal, it must be long enough for the label;
+% otherwise the label goes on the longest segment.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_own_segment:
+  {
+    \int_set:Nn \l_tmpa_int
+      {
+        \str_if_eq:VnTF \l_@@_start_side_tl { junction }
+          { \seq_count:N \l_@@_route_seq - 1 } { 1 }
+      }
+    \tl_set:Ne \l_@@_seg_tl
+      {
+        \seq_item:Nn \l_@@_route_seq { \l_tmpa_int }
+        \seq_item:Nn \l_@@_route_seq { \l_tmpa_int + 1 }
+      }
+    \exp_args:NV \@@_cmd_label_width:n \l_@@_route_label_tl
+    \tl_set:Ne \l_@@_route_label_segment_tl
+      {
+        \exp_last_unbraced:NV \@@_own_segment:nnnn \l_@@_seg_tl
+          { \int_use:N \l_tmpa_int }
+      }
+  }
+\cs_new:Npn \@@_own_segment:nnnn #1#2#3#4
+  {
+    \bool_lazy_and:nnF
+      {
+        \dim_compare_p:n
+          { \dim_abs:n { #2 - #4 } < \dim_abs:n { #1 - #3 } }
+      }
+      {
+        \dim_compare_p:n
+          {
+            \dim_abs:n { #1 - #3 }
+            < \l_@@_cmd_width_dim + 3 \l_@@_sep_dim
+          }
+      }
   }
 \cs_new_protected:Npn \@@_longest_segment:
   {
@@ -11256,6 +11640,7 @@
   }
 \cs_new_protected:Npn \@@_note_register:nn #1#2
   {
+    \@@_reserved:en { \tikzlastnode } { note }
     \@@_identifier:NV \l_@@_note_text_str \g_@@_note_text_tl
     \seq_gput_right:Ne \g_@@_notes_seq
       {
@@ -11516,12 +11901,12 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_notes_write:, \idefnote}
-%   The number of every note with a name, for \cs{idefnote}, which writes
+% \begin{macro}{\@@_notes_write:, \idefnoteref}
+%   The number of every note with a name, for \cs{idefnoteref}, which writes
 %   it as a reference in the text: 2 between vertical bars for a model note
 %   (rule R091) and in parentheses for a reader note, after the diagram and
 %   a period if the diagram is given. Notes are found like the boxes of
-%   \cs{idefnode}. The result is kept in \cs{g_@@_last_note_tl} too, for
+%   \cs{idefnoderef}. The result is kept in \cs{g_@@_last_note_tl} too, for
 %   the tests.
 %    \begin{macrocode}
 \prop_new:N \g_@@_note_refs_prop
@@ -11564,7 +11949,7 @@
           }
       }
   }
-\NewDocumentCommand \idefnote { o m }
+\NewDocumentCommand \idefnoteref { o m }
   {
     \@@_ref_find:NNnn \g_@@_note_refs_prop
       \g_@@_aux_note_refs_prop {#1} {#2}
@@ -11732,8 +12117,13 @@
           {
             \tl_gset:Ne \g_@@_name_end_tl
               {
-                \prop_item:Nn \g_@@_junction_roles_prop {#1} \c_space_tl
-                '#1'
+                \str_if_eq:eeT { \str_range:nnn {#1} { 1 } { 6 } }
+                  { idef0~ }
+                  { its~ }
+                \prop_item:Nn \g_@@_junction_roles_prop {#1}
+                \str_if_eq:eeF { \str_range:nnn {#1} { 1 } { 6 } }
+                  { idef0~ }
+                  { ~'#1' }
               }
           }
       }
@@ -11752,7 +12142,7 @@
                   }
                   {#2}
               }
-              { #2~#3 }
+              { anchor~\@@_anchor:nn {#2} {#3} }
           }
       }
   }
@@ -11929,7 +12319,7 @@
       }
     \int_step_inline:nn { \l_tmpa_tl }
       {
-        \pgfpointanchor {#2} { #1 ~ ##1 }
+        \pgfpointanchor {#2} { \@@_anchor:nn {#1} {##1} }
         \use:e
           {
             \@@_ck_if_same:nnnnT {#3} {#4}
@@ -12404,6 +12794,1113 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \subsection{Commands}
+%
+% The commands are a layer over the styles: every one of them writes the
+% \cs{node}, \cs{coordinate} and \cs{draw} that the user could write, so
+% the rules are checked in one place only.
+%
+% \begin{macro}{\@@_reserved:nn}
+%   The names of the boundary ends (a letter |I|, |C|, |O| or |M|, with or
+%   without a number) cannot name a box, a fork, a join or a note, in upper
+%   or lower case. |#1| is the name, |#2| what has it.
+%    \begin{macrocode}
+\regex_const:Nn \c_@@_reserved_regex { \A [ICOMicom] [0-9]* \Z }
+\cs_new_protected:Npn \@@_reserved:nn #1#2
+  {
+    \regex_match:NnT \c_@@_reserved_regex {#1}
+      {
+        \@@_uncached:
+        \msg_error:nnnn { tikz-idef0 } { name-reserved } {#1} {#2}
+      }
+  }
+\cs_generate_variant:Nn \@@_reserved:nn { e }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_plain:n}
+%   A number as plain characters: a package such as \pkg{babel} can make the
+%   point an active character. A point in parentheses is left as it is.
+%    \begin{macrocode}
+\cs_new:Npn \@@_plain:n #1
+  {
+    \tl_if_head_eq_charcode:nNTF {#1} (
+      { \exp_not:n {#1} } { \tl_to_str:n {#1} }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\idefbox}
+%   The keys are those of \texttt{idef0 box}, with \texttt{at} and
+%   \texttt{tikz} for the node.
+%    \begin{macrocode}
+\tl_new:N \l_@@_cmd_keys_tl
+\tl_new:N \l_@@_cmd_at_tl
+\tl_new:N \l_@@_cmd_tikz_tl
+\cs_new_protected:Npn \@@_in_picture:Nn #1#2
+  {
+    \cs_if_exist:NTF \node {#2}
+      { \msg_error:nnn { tikz-idef0 } { outside-picture } {#1} }
+  }
+\NewDocumentCommand \idefbox { O{} m m }
+  { \@@_in_picture:Nn \idefbox { \@@_cmd_box:nnn {#1} {#2} {#3} } }
+\cs_new_protected:Npn \@@_cmd_box:nnn #1#2#3
+  {
+    \@@_cmd_reset:
+    \keyval_parse:NNn \@@_cmd_key:n \@@_cmd_key:nn {#1}
+    \use:e
+      {
+        \exp_not:N \node
+          [
+            idef0~box = { \exp_not:V \l_@@_cmd_keys_tl } ,
+            \tl_if_empty:NF \l_@@_cmd_at_tl
+              { at = { \exp_not:V \l_@@_cmd_at_tl } , }
+            \exp_not:V \l_@@_cmd_tikz_tl
+          ]
+          \tl_if_blank:nF {#2} { ( \tl_trim_spaces:n {#2} ) }
+          { \exp_not:n {#3} } ;
+      }
+  }
+\cs_new_protected:Npn \@@_cmd_reset:
+  {
+    \tl_clear:N \l_@@_cmd_keys_tl
+    \tl_clear:N \l_@@_cmd_at_tl
+    \tl_clear:N \l_@@_cmd_tikz_tl
+  }
+\cs_new_protected:Npn \@@_cmd_key:n #1
+  { \tl_put_right:Nn \l_@@_cmd_keys_tl { #1 , } }
+\cs_new_protected:Npn \@@_cmd_key:nn #1#2
+  {
+    \str_case:nnF {#1}
+      {
+        { at } { \tl_set:Nn \l_@@_cmd_at_tl {#2} }
+        { tikz } { \tl_put_right:Nn \l_@@_cmd_tikz_tl { #2 , } }
+      }
+      { \tl_put_right:Nn \l_@@_cmd_keys_tl { #1 = {#2} , } }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\idefarrow}
+%   Keys for the arrow as a whole: \texttt{at}, \texttt{direction} and
+%   \texttt{name} of its fork or join, \texttt{length} of its boundary end
+%   and \texttt{tikz}. The others are those of a route. The ends are read
+%   into two sequences, each item as kind (|box|, |boundary|, |junction| or
+%   |point|), name or letter, code, keys, label, direction in which the
+%   arrow flows there, and its place |x| and |y| (empty for a boundary
+%   end). After any error nothing is drawn.
+%    \begin{macrocode}
+\tl_new:N \l_@@_cmd_dir_tl
+\tl_new:N \l_@@_cmd_name_tl
+\tl_new:N \l_@@_cmd_length_tl
+\bool_new:N \l_@@_cmd_icom_bool
+\bool_new:N \l_@@_cmd_ok_bool
+\seq_new:N \l_@@_cmd_from_seq
+\seq_new:N \l_@@_cmd_to_seq
+\NewDocumentCommand \idefarrow { O{} m m m }
+  {
+    \@@_in_picture:Nn \idefarrow
+      { \@@_cmd_arrow:nnnn {#1} {#2} {#3} {#4} }
+  }
+\cs_new_protected:Npn \@@_cmd_arrow:nnnn #1#2#3#4
+  {
+    \bool_set_true:N \l_@@_cmd_ok_bool
+    \bool_set_false:N \l_@@_cmd_icom_bool
+    \@@_cmd_reset:
+    \tl_clear:N \l_@@_cmd_dir_tl
+    \tl_clear:N \l_@@_cmd_name_tl
+    \tl_clear:N \l_@@_cmd_length_tl
+    \keyval_parse:NNn \@@_cmd_key:n \@@_cmd_arrow_key:nn {#1}
+    \@@_ends_read:nnN {#2} { from } \l_@@_cmd_from_seq
+    \@@_ends_read:nnN {#3} { to } \l_@@_cmd_to_seq
+    \bool_if:NT \l_@@_cmd_ok_bool
+      {
+        \@@_current_scale:
+        \int_case:nnF
+          {
+            \int_min:nn { 2 } { \seq_count:N \l_@@_cmd_from_seq }
+            * 2 + \int_min:nn { 2 } { \seq_count:N \l_@@_cmd_to_seq }
+          }
+          {
+            { 3 } { \@@_cmd_single:n {#4} }
+            { 4 }
+              {
+                \@@_cmd_junction:nNNn { fork }
+                  \l_@@_cmd_from_seq \l_@@_cmd_to_seq {#4}
+              }
+            { 5 }
+              {
+                \@@_cmd_junction:nNNn { join }
+                  \l_@@_cmd_to_seq \l_@@_cmd_from_seq {#4}
+              }
+          }
+          { \@@_end_error:nnn { ends-many } { } { } }
+      }
+  }
+\cs_new_protected:Npn \@@_cmd_arrow_key:nn #1#2
+  {
+    \str_case:nnF {#1}
+      {
+        { direction } { \tl_set:Nn \l_@@_cmd_dir_tl {#2} }
+        { name } { \tl_set:Nn \l_@@_cmd_name_tl {#2} }
+        { length } { \tl_set:Nn \l_@@_cmd_length_tl {#2} }
+        { icom }
+          {
+            \bool_set_true:N \l_@@_cmd_icom_bool
+            \@@_cmd_key:nn {#1} {#2}
+          }
+      }
+      { \@@_cmd_key:nn {#1} {#2} }
+  }
+\cs_new_protected:Npn \@@_end_error:nnn #1#2#3
+  {
+    \bool_set_false:N \l_@@_cmd_ok_bool
+    \@@_uncached:
+    \msg_error:nnnn { tikz-idef0 } {#1} {#2} {#3}
+  }
+\cs_generate_variant:Nn \@@_end_error:nnn { nV , nVV , nVe , nVn }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_ends_read:nnN, \@@_end_split:w, \@@_end:nnn}
+%   A list of ends, separated by commas, each
+%   \meta{end}\texttt{[}\meta{keys}\texttt{]=}\meta{label}. First the keys
+%   go into a brace group, behind a mark, so that their commas and equals
+%   signs do not count; a label with one of them must be in braces.
+%    \begin{macrocode}
+\tl_new:N \l_@@_ends_tl
+\clist_new:N \l_@@_ends_clist
+\seq_new:N \l_@@_ends_part_seq
+\tl_new:N \l_@@_end_role_tl
+\tl_new:N \l_@@_end_item_tl
+\tl_new:N \l_@@_end_label_tl
+\tl_new:N \l_@@_end_keys_tl
+\str_new:N \l_@@_end_str
+\str_new:N \l_@@_end_box_str
+\str_new:N \l_@@_end_anchor_str
+\cs_new_eq:NN \@@_end_mark: \prg_do_nothing:
+\cs_new_protected:Npn \@@_ends_read:nnN #1#2#3
+  {
+    \seq_clear:N #3
+    \tl_set:Nn \l_@@_end_role_tl {#2}
+    \tl_clear:N \l_@@_ends_tl
+    \seq_set_split:Nnn \l_@@_ends_part_seq { [ } {#1}
+    \seq_map_indexed_inline:Nn \l_@@_ends_part_seq
+      {
+        \int_compare:nNnTF {##1} = { 1 }
+          { \tl_set:Nn \l_@@_ends_tl {##2} }
+          {
+            \tl_if_in:nnTF {##2} { ] }
+              { \@@_end_keys:w ##2 \s_@@_stop }
+              { \@@_end_error:nnn { end-bracket } {#1} { } }
+          }
+      }
+    \clist_set:NV \l_@@_ends_clist \l_@@_ends_tl
+    \clist_if_empty:NT \l_@@_ends_clist
+      { \@@_end_error:nnn { end-empty } {#2} { } }
+    \bool_if:NT \l_@@_cmd_ok_bool
+      {
+        \clist_map_inline:Nn \l_@@_ends_clist
+          { \@@_end_read:nN {##1} #3 }
+      }
+  }
+\scan_new:N \s_@@_stop
+\cs_new_protected:Npn \@@_end_keys:w #1 ] #2 \s_@@_stop
+  { \tl_put_right:Nn \l_@@_ends_tl { \@@_end_mark: {#1} #2 } }
+\cs_new_protected:Npn \@@_end_read:nN #1#2
+  {
+    \seq_set_split:Nnn \l_@@_ends_part_seq { = } {#1}
+    \seq_pop_left:NN \l_@@_ends_part_seq \l_@@_end_item_tl
+    \tl_clear:N \l_@@_end_label_tl
+    \int_compare:nNnT { \seq_count:N \l_@@_ends_part_seq } > { 1 }
+      { \@@_end_label_error:n {#1} }
+    \seq_if_empty:NF \l_@@_ends_part_seq
+      {
+        \tl_set:Ne \l_@@_end_label_tl
+          { \seq_item:Nn \l_@@_ends_part_seq { 1 } }
+        \tl_if_in:NnT \l_@@_end_label_tl { \@@_end_mark: }
+          { \@@_end_label_error:n {#1} }
+      }
+    \tl_clear:N \l_@@_end_keys_tl
+    \exp_after:wN \@@_end_split:w \l_@@_end_item_tl
+      \@@_end_mark: \@@_end_mark: \s_@@_stop
+    \bool_if:NT \l_@@_cmd_ok_bool { \@@_end:N #2 }
+  }
+\cs_new_protected:Npn \@@_end_label_error:n #1
+  {
+    \group_begin:
+      \cs_set:Npn \@@_end_mark: ##1 { [ ##1 ] }
+      \tl_set:Ne \l_tmpa_tl { \text_purify:n {#1} }
+      \exp_args:NNnV \group_end:
+    \@@_end_error:nnn { end-label } \l_tmpa_tl { }
+  }
+\cs_new_protected:Npn \@@_end_split:w
+    #1 \@@_end_mark: #2 \@@_end_mark: #3 \s_@@_stop
+  {
+    \str_set:Ne \l_@@_end_str { \tl_trim_spaces:n {#1} }
+    \tl_if_empty:nF {#3}
+      { \tl_set:Ne \l_@@_end_keys_tl { \tl_trim_spaces:n {#2} } }
+  }
+%    \end{macrocode}
+% What an end is follows from how it is written, without looking at what
+% exists: a letter |I|, |C|, |O| or |M|, with or without a number, is a
+% boundary end; a name with a dot, the anchor of a box; any other name, a
+% fork, a join or a coordinate. The other forms that look like one of
+% these give an error that tells how to write them. The usual end, an anchor
+% of a box, is tried first, without regular expressions, which are slow.
+%    \begin{macrocode}
+\regex_const:Nn \c_@@_end_boundary_regex
+  { \A [ICOM] (?: [1-9] [0-9]* )? \Z }
+\regex_const:Nn \c_@@_end_full_regex
+  { \A (?: .* \. )? [0-9]+ [ICOMicom] [0-9]* \Z }
+\regex_const:Nn \c_@@_end_anchor_regex { \A [ICOM] [1-9] \Z }
+\regex_const:Nn \c_@@_end_lower_regex { \A [icom] [0-9]* \Z }
+\regex_const:Nn \c_@@_end_dot_regex { \A (.*) \. ([^.]*) \Z }
+\cs_generate_variant:Nn \regex_extract_once:NnN { NV }
+\prg_new_protected_conditional:Npnn \@@_if_here:n #1 { TF }
+  {
+    \cs_if_exist:cTF { pgf@sh@pi@ #1 }
+      {
+        \str_if_eq:eeTF { \use:c { pgf@sh@pi@ #1 } } { \pgfpictureid }
+          { \prg_return_true: } { \prg_return_false: }
+      }
+      { \prg_return_false: }
+  }
+\prg_generate_conditional_variant:Nnn \@@_if_here:n { e } { TF }
+\cs_new_protected:Npn \@@_end:N #1
+  {
+    \str_set:Ne \l_@@_end_anchor_str
+      { \str_range:Nnn \l_@@_end_str { -3 } { -1 } }
+    \str_set:Ne \l_@@_end_box_str
+      { \str_range:Nnn \l_@@_end_str { 1 } { -4 } }
+    \@@_if_anchor:VTF \l_@@_end_anchor_str
+      {
+        \@@_if_box:eTF { \tikz@pp@name { \l_@@_end_box_str } }
+          {
+            \str_set:Ne \l_@@_end_anchor_str
+              { \str_tail:N \l_@@_end_anchor_str }
+            \@@_end_anchor:N #1
+          }
+          { \@@_end_other:N #1 }
+      }
+      { \@@_end_other:N #1 }
+  }
+\prg_new_protected_conditional:Npnn \@@_if_anchor:n #1 { TF }
+  {
+    \cs_if_exist:cTF { pgf@anchor@idef0~box@ \str_tail:n {#1} }
+      {
+        \str_if_eq:eeTF { \str_head:n {#1} } { . }
+          { \prg_return_true: } { \prg_return_false: }
+      }
+      { \prg_return_false: }
+  }
+\prg_generate_conditional_variant:Nnn \@@_if_anchor:n { V } { TF }
+\cs_new_protected:Npn \@@_end_other:N #1
+  {
+    \regex_match:NVTF \c_@@_end_boundary_regex \l_@@_end_str
+      { \@@_end_boundary:N #1 }
+      {
+        \regex_match:NVTF \c_@@_reserved_regex \l_@@_end_str
+          { \@@_end_letter: }
+          {
+            \@@_if_here:eTF { \tikz@pp@name { \l_@@_end_str } }
+              { \@@_end_point:N #1 }
+              {
+                \regex_match:NVTF \c_@@_end_full_regex \l_@@_end_str
+                  {
+                    \@@_end_error:nVe { end-full-code } \l_@@_end_str
+                      { \@@_end_code_letter: }
+                  }
+                  {
+                    \str_if_in:NnTF \l_@@_end_str { . }
+                      { \@@_end_box:N #1 }
+                      {
+                        \@@_end_error:nVn { end-unknown }
+                          \l_@@_end_str { }
+                      }
+                  }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% A letter in lower case, or with the number 0. A coordinate can have such
+% a name without \cs{@@_reserved:nn} knowing it: then it must be renamed.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_end_letter:
+  {
+    \@@_if_here:eTF { \tikz@pp@name { \l_@@_end_str } }
+      {
+        \@@_end_error:nVn { name-reserved } \l_@@_end_str
+          { coordinate }
+      }
+      {
+        \regex_match:NVTF \c_@@_end_lower_regex \l_@@_end_str
+          {
+            \@@_end_error:nVe { end-lower-case } \l_@@_end_str
+              { \str_uppercase:e { \l_@@_end_str } }
+          }
+          { \@@_end_error:nVn { end-number } \l_@@_end_str { } }
+      }
+  }
+\cs_generate_variant:Nn \str_uppercase:n { e }
+%    \end{macrocode}
+% The letter of a full code, which is its last one.
+%    \begin{macrocode}
+\cs_new:Npn \@@_end_code_letter:
+  {
+    \str_uppercase:e
+      {
+        \str_map_function:NN \l_@@_end_str \@@_end_code_letter:n
+      }
+  }
+\cs_new:Npn \@@_end_code_letter:n #1
+  {
+    \str_case:nn {#1}
+      {
+        { I } { I } { C } { C } { O } { O } { M } { M }
+        { i } { I } { c } { C } { o } { O } { m } { M }
+      }
+  }
+%    \end{macrocode}
+% A boundary end: |O| only as a target, the others only as an origin. The
+% letter is the role of the arrow at the parent box, not the side of the
+% box where it ends here (rule R070).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_end_boundary:N #1
+  {
+    \@@_if_here:eTF { \tikz@pp@name { \l_@@_end_str } }
+      {
+        \@@_end_error:nVn { name-reserved } \l_@@_end_str
+          { coordinate }
+      }
+      {
+        \str_if_eq:eeTF
+          {
+            \str_if_eq:eeTF { \str_head:N \l_@@_end_str } { O } { to }
+              { from }
+          }
+          { \l_@@_end_role_tl }
+          {
+            \@@_end_put:Nneennn #1 { boundary }
+              { \str_head:N \l_@@_end_str }
+              {
+                \int_compare:nNnT { \str_count:N \l_@@_end_str } > { 1 }
+                  { \l_@@_end_str }
+              }
+              { } { } { }
+          }
+          {
+            \@@_end_error:nVV { end-role } \l_@@_end_str
+              \l_@@_end_role_tl
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_end_put:Nnnnnnn #1#2#3#4#5#6#7
+  {
+    \seq_put_right:Ne #1
+      {
+        {#2} {#3} {#4} { \exp_not:V \l_@@_end_keys_tl }
+        { \exp_not:V \l_@@_end_label_tl } {#5} {#6} {#7}
+      }
+  }
+\cs_generate_variant:Nn \@@_end_put:Nnnnnnn { Nnee }
+\cs_new_protected:Npn \@@_end_placed:NnN #1#2#3
+  {
+    \tikz@scan@one@point \pgf@process ( \l_@@_end_str )
+    \use:e
+      {
+        \exp_not:N \@@_end_put:Nnnnnnn \exp_not:N #1 {#2}
+          { \l_@@_end_str } { } {#3}
+          { \dim_use:N \pgf@x } { \dim_use:N \pgf@y }
+      }
+  }
+%    \end{macrocode}
+% The anchor of a box of this picture: only |I1| to |M9|, up to the number
+% of arrows of that side.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_end_box:N #1
+  {
+    \regex_extract_once:NVN \c_@@_end_dot_regex \l_@@_end_str
+      \l_@@_ends_part_seq
+    \str_set:Ne \l_@@_end_box_str
+      { \seq_item:Nn \l_@@_ends_part_seq { 2 } }
+    \str_set:Ne \l_@@_end_anchor_str
+      { \seq_item:Nn \l_@@_ends_part_seq { 3 } }
+    \@@_if_box:eTF { \tikz@pp@name { \l_@@_end_box_str } }
+      {
+        \regex_match:NVTF \c_@@_end_anchor_regex \l_@@_end_anchor_str
+          { \@@_end_anchor:N #1 }
+          {
+            \regex_match:NVTF \c_@@_end_lower_regex
+              \l_@@_end_anchor_str
+              {
+                \@@_end_error:nVe { end-lower-case } \l_@@_end_str
+                  {
+                    \l_@@_end_box_str .
+                    \str_uppercase:e { \l_@@_end_anchor_str }
+                  }
+              }
+              {
+                \@@_end_error:nVV { end-anchor } \l_@@_end_anchor_str
+                  \l_@@_end_box_str
+              }
+          }
+      }
+      {
+        \@@_end_error:nVV { end-no-box } \l_@@_end_box_str
+          \l_@@_end_str
+      }
+  }
+\prg_new_protected_conditional:Npnn \@@_if_box:n #1 { TF }
+  {
+    \prop_if_in:NnTF \g_@@_boxes_prop {#1}
+      {
+        \@@_if_here:nTF {#1} { \prg_return_true: } { \prg_return_false: }
+      }
+      { \prg_return_false: }
+  }
+\prg_generate_conditional_variant:Nnn \@@_if_box:n { e } { TF }
+\cs_new_protected:Npn \@@_end_anchor:N #1
+  {
+    \prop_get:NeN \g_@@_boxes_prop
+      { \tikz@pp@name { \l_@@_end_box_str } } \l_tmpa_tl
+    \str_case:enT { \str_head:N \l_@@_end_anchor_str }
+      {
+        { I } { \@@_end_side:nnn { 1 } { input } { east } }
+        { C } { \@@_end_side:nnn { 2 } { control } { south } }
+        { O } { \@@_end_side:nnn { 3 } { output } { east } }
+        { M } { \@@_end_side:nnn { 4 } { mechanism } { north } }
+      }
+      {
+        \int_compare:nNnTF
+          { \str_item:Nn \l_@@_end_anchor_str { 2 } } > { \l_tmpa_int }
+          {
+            \@@_end_error:nVe { end-no-anchor } \l_@@_end_str
+              {
+                \exp_args:Ne \@@_plural:nnn { \int_use:N \l_tmpa_int }
+                  { \l_tmpa_tl } { \l_tmpa_tl s }
+              }
+          }
+          { \@@_end_placed:NnN #1 { box } \l_tmpb_tl }
+      }
+  }
+\cs_generate_variant:Nn \prop_get:NnN { Ne }
+\cs_new_protected:Npn \@@_end_side:nnn #1#2#3
+  {
+    \int_set:Nn \l_tmpa_int { \tl_item:Nn \l_tmpa_tl {#1} }
+    \tl_set:Nn \l_tmpa_tl {#2}
+    \tl_set:Nn \l_tmpb_tl {#3}
+  }
+%    \end{macrocode}
+% A name without a dot that exists in this picture.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_end_point:N #1
+  {
+    \@@_if_box:eTF { \tikz@pp@name { \l_@@_end_str } }
+      {
+        \@@_end_error:nVe { end-box-alone } \l_@@_end_str
+          { \str_if_eq:VnTF \l_@@_end_role_tl { from } { O1 } { I1 } }
+      }
+      {
+        \prop_get:NeNTF \g_@@_junctions_prop
+          { \tikz@pp@name { \l_@@_end_str } } \l_tmpb_tl
+          { \@@_end_placed:NnN #1 { junction } \l_tmpb_tl }
+          {
+            \tl_clear:N \l_tmpb_tl
+            \@@_end_placed:NnN #1 { point } \l_tmpb_tl
+          }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_cmd_single:n, \@@_cmd_draw:nnnnn}
+%   An arrow with two ends, and the \cs{draw} of one arrow or branch:
+%   |#1| and |#2| are the points (without parentheses), |#3| the end at the
+%   outside, |#4| the keys and |#5| the label.
+%    \begin{macrocode}
+\tl_new:N \l_@@_cmd_s_tl
+\tl_new:N \l_@@_cmd_t_tl
+\tl_new:N \l_@@_cmd_label_tl
+\dim_new:N \l_@@_cmd_len_dim
+\dim_new:N \l_@@_cmd_width_dim
+\box_new:N \l_@@_cmd_label_box
+\cs_new_protected:Npn \@@_cmd_single:n #1
+  {
+    \tl_set:Ne \l_@@_cmd_s_tl
+      { \seq_item:Nn \l_@@_cmd_from_seq { 1 } }
+    \tl_set:Ne \l_@@_cmd_t_tl { \seq_item:Nn \l_@@_cmd_to_seq { 1 } }
+    \@@_cmd_unused:Nn \l_@@_cmd_at_tl { at }
+    \@@_cmd_unused:Nn \l_@@_cmd_dir_tl { direction }
+    \@@_cmd_unused:Nn \l_@@_cmd_name_tl { name }
+    \tl_set:Nn \l_@@_cmd_label_tl {#1}
+    \@@_cmd_check:N \l_@@_cmd_s_tl
+    \@@_cmd_check:N \l_@@_cmd_t_tl
+    \bool_lazy_and:nnTF
+      { \@@_cmd_is_p:Nn \l_@@_cmd_s_tl { boundary } }
+      { \@@_cmd_is_p:Nn \l_@@_cmd_t_tl { boundary } }
+      { \@@_end_error:nnn { ends-boundary } { } { } }
+      {
+        \bool_if:NT \l_@@_cmd_ok_bool { \@@_cmd_single_draw: }
+      }
+  }
+\cs_new_protected:Npn \@@_cmd_unused:Nn #1#2
+  {
+    \tl_if_empty:NF #1
+      {
+        \@@_uncached:
+        \msg_warning:nnn { tikz-idef0 } { arrow-key-unused } {#2}
+      }
+  }
+\cs_new_protected:Npn \@@_cmd_single_draw:
+  {
+    \@@_cmd_free:NNn \l_@@_cmd_s_tl \l_@@_cmd_t_tl { - }
+    \@@_cmd_free:NNn \l_@@_cmd_t_tl \l_@@_cmd_s_tl { }
+    \@@_cmd_draw:eeeV
+      { \@@_cmd_coord:N \l_@@_cmd_s_tl }
+      { \@@_cmd_coord:N \l_@@_cmd_t_tl }
+      {
+        \exp_not:V \l_@@_cmd_keys_tl
+        \@@_cmd_end_keys:N \l_@@_cmd_s_tl
+        \@@_cmd_end_keys:N \l_@@_cmd_t_tl
+      }
+      \l_@@_cmd_label_tl
+  }
+\prg_new_conditional:Npnn \@@_cmd_is:Nn #1#2 { p , F , TF }
+  {
+    \str_if_eq:eeTF { \tl_item:Nn #1 { 1 } } {#2}
+      { \prg_return_true: } { \prg_return_false: }
+  }
+%    \end{macrocode}
+% The label can be given as the last argument or at the end, not at both;
+% and an end such as |C1| already has its code, so it takes no key
+% \texttt{icom}, neither of the end nor of the arrow.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_cmd_check:N #1
+  {
+    \@@_cmd_check_code:N #1
+    \tl_set:Ne \l_tmpa_tl { \tl_item:Nn #1 { 5 } }
+    \tl_if_blank:VF \l_tmpa_tl
+      {
+        \tl_if_blank:VTF \l_@@_cmd_label_tl
+          { \tl_set_eq:NN \l_@@_cmd_label_tl \l_tmpa_tl }
+          {
+            \@@_end_error:nee { ends-labels }
+              { \text_purify:n { \exp_not:V \l_@@_cmd_label_tl } }
+              { \text_purify:n { \exp_not:V \l_tmpa_tl } }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_cmd_check_code:N #1
+  {
+    \exp_args:Ne \tl_if_blank:nF { \tl_item:Nn #1 { 3 } }
+      {
+        \exp_args:NNNe \keyval_parse:NNn \use_none:n
+          \@@_cmd_check_key:nn { \tl_item:Nn #1 { 4 } }
+        \bool_if:NT \l_@@_cmd_icom_bool
+          {
+            \@@_end_error:nee { end-two-codes }
+              { \tl_item:Nn #1 { 3 } } { \tl_item:Nn #1 { 2 } }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_cmd_check_key:nn #1#2
+  {
+    \str_if_eq:nnT {#1} { icom }
+      { \bool_set_true:N \l_@@_cmd_icom_bool }
+  }
+\cs_generate_variant:Nn \@@_end_error:nnn { nee }
+\cs_new:Npn \@@_cmd_coord:N #1
+  {
+    \@@_cmd_is:NnTF #1 { boundary }
+      { \tl_item:Nn #1 { 7 } , \tl_item:Nn #1 { 8 } }
+      { \tl_item:Nn #1 { 2 } }
+  }
+\cs_new:Npn \@@_cmd_end_keys:N #1
+  {
+    \exp_args:Ne \tl_if_blank:nF { \tl_item:Nn #1 { 3 } }
+      { icom = \tl_item:Nn #1 { 3 } , }
+    \tl_item:Nn #1 { 4 } ,
+  }
+\cs_new_protected:Npn \@@_cmd_draw:nnnn #1#2#3#4
+  {
+    \use:e
+      {
+        \exp_not:N \draw
+          [
+            idef0~arrow =
+              {
+                \tl_if_blank:nF {#4} { label = { \exp_not:n {#4} } , }
+                \exp_not:n {#3}
+              } ,
+            \exp_not:V \l_@@_cmd_tikz_tl
+          ]
+          (#1) to (#2) ;
+      }
+  }
+\cs_generate_variant:Nn \@@_cmd_draw:nnnn { eeeV , eeee }
+%    \end{macrocode}
+% Places the boundary end |#1| at the other end |#2|: straight before it
+% (|#3| is |-|) or after it, in the direction of the arrow there. At a
+% coordinate, which has no direction, the letter gives it.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_cmd_free:NNn #1#2#3
+  {
+    \@@_cmd_is:NnTF #1 { boundary }
+      {
+        \tl_set:Ne \l_tmpb_tl { \tl_item:Nn #2 { 6 } }
+        \tl_if_empty:NT \l_tmpb_tl
+          {
+            \tl_set:Ne \l_tmpb_tl
+              { \@@_cmd_letter_dir:e { \tl_item:Nn #1 { 2 } } }
+          }
+        \@@_cmd_length:VV \l_tmpb_tl \l_@@_cmd_label_tl
+        \@@_cmd_place:Nee #1
+          {
+            \dim_eval:n
+              {
+                \tl_item:Nn #2 { 7 }
+                + #3 \@@_dir_dx:V \l_tmpb_tl \l_@@_cmd_len_dim
+              }
+          }
+          {
+            \dim_eval:n
+              {
+                \tl_item:Nn #2 { 8 }
+                + #3 \@@_dir_dy:V \l_tmpb_tl \l_@@_cmd_len_dim
+              }
+          }
+      }
+      { }
+  }
+\cs_new:Npn \@@_cmd_letter_dir:n #1
+  {
+    \str_case:nnF {#1} { { C } { south } { M } { north } } { east }
+  }
+\cs_generate_variant:Nn \@@_cmd_letter_dir:n { e }
+\cs_new_protected:Npn \@@_cmd_place:Nnn #1#2#3
+  {
+    \tl_set:Ne #1
+      {
+        \@@_cmd_item:Nn #1 { 1 } \@@_cmd_item:Nn #1 { 2 }
+        \@@_cmd_item:Nn #1 { 3 } \@@_cmd_item:Nn #1 { 4 }
+        \@@_cmd_item:Nn #1 { 5 } \@@_cmd_item:Nn #1 { 6 }
+        {#2} {#3}
+      }
+  }
+\cs_generate_variant:Nn \@@_cmd_place:Nnn { Nee }
+\cs_new:Npn \@@_cmd_item:Nn #1#2 { { \tl_item:Nn #1 {#2} } }
+%    \end{macrocode}
+% The length of a boundary end in the direction |#1| with the label |#2|, in
+% \cs{l_@@_cmd_len_dim}: the key \texttt{length}, or the default,
+% but a horizontal one is never shorter than its label. Lengths are
+% measured on the page. A design choice, not normative.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_cmd_length:nn #1#2
+  {
+    \tl_if_blank:VTF \l_@@_cmd_length_tl
+      {
+        \exp_args:NNe \@@_set_page_length:Nn \l_@@_cmd_len_dim
+          { \@@_free_length:n {#1} }
+        \int_compare:nNnT { \@@_dir_h:n {#1} } = { 1 }
+          {
+            \@@_cmd_label_width:n {#2}
+            \@@_set_page_length:Nn \l_@@_tmp_dim { 1.5em }
+            \dim_set:Nn \l_@@_cmd_len_dim
+              {
+                \dim_max:nn { \l_@@_cmd_len_dim }
+                  { \l_@@_cmd_width_dim + \l_@@_tmp_dim }
+              }
+          }
+      }
+      {
+        \@@_set_page_length:Nn \l_@@_cmd_len_dim
+          { \l_@@_cmd_length_tl }
+      }
+  }
+\cs_generate_variant:Nn \@@_cmd_length:nn { VV }
+\cs_new_protected:Npn \@@_cmd_label_width:n #1
+  {
+    \dim_zero:N \l_@@_cmd_width_dim
+    \tl_if_blank:nF {#1}
+      {
+        \hbox_set:Nn \l_@@_cmd_label_box
+          {
+            \pgfinterruptpicture
+              \shortstack {#1}
+            \endpgfinterruptpicture
+          }
+        \dim_set:Nn \l_@@_cmd_width_dim
+          { \box_wd:N \l_@@_cmd_label_box }
+        \legacy_if:nF { tikz@fullytransformed }
+          {
+            \dim_set:Nn \l_@@_cmd_width_dim
+              {
+                \fp_to_dim:n { \l_@@_cmd_width_dim / \l_@@_scale_fp }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_cmd_junction:nNNn}
+%   A fork (one origin, several targets) or a join (several origins, one
+%   target): |#1| is the role, |#2| the sequence with the single end |S|,
+%   |#3| the one with the branches and |#4| the label of the trunk. The
+%   place of the junction is a design choice, not normative:
+%   \begin{itemize}
+%     \item with \texttt{at}, that point;
+%     \item if |S| is not at the boundary, on the arrow there, at the loop
+%       clearance or at the width of the label, but before the nearest box;
+%     \item if |S| is at the boundary, at the loop clearance before the
+%       first branch (after the last one, in a join), with room for the
+%       label of that branch, and aligned with it.
+%   \end{itemize}
+%   Its direction is the one of the arrow at |S|, or that of the first
+%   branch at a box.
+%    \begin{macrocode}
+\int_new:N \g_@@_cmd_junction_int
+\int_new:N \l_@@_cmd_side_int
+\dim_new:N \l_@@_cmd_x_dim
+\dim_new:N \l_@@_cmd_y_dim
+\dim_new:N \l_@@_cmd_clear_dim
+\dim_new:N \l_@@_cmd_limit_dim
+\dim_new:N \l_@@_cmd_a_dim
+\dim_new:N \l_@@_cmd_b_dim
+\tl_new:N \l_@@_cmd_sign_tl
+\tl_new:N \l_@@_cmd_first_tl
+\cs_new_protected:Npn \@@_cmd_junction:nNNn #1#2#3#4
+  {
+    \tl_set:Ne \l_@@_cmd_s_tl { \seq_item:Nn #2 { 1 } }
+    \tl_set:Nn \l_@@_cmd_label_tl {#4}
+    \@@_cmd_check:N \l_@@_cmd_s_tl
+    \tl_set:Ne \l_@@_cmd_sign_tl
+      { \str_if_eq:nnF {#1} { fork } { - } }
+    \seq_map_inline:Nn #3
+      {
+        \bool_set_false:N \l_@@_cmd_icom_bool
+        \tl_set:Nn \l_@@_cmd_t_tl {##1}
+        \@@_cmd_check_code:N \l_@@_cmd_t_tl
+      }
+    \tl_clear:N \l_@@_cmd_first_tl
+    \seq_map_inline:Nn #3
+      {
+        \exp_args:Ne \tl_if_empty:nF { \tl_item:nn {##1} { 7 } }
+          { \tl_set:Nn \l_@@_cmd_first_tl {##1} \seq_map_break: }
+      }
+    \bool_lazy_and:nnT
+      { \tl_if_empty_p:N \l_@@_cmd_first_tl }
+      { \@@_cmd_is_p:Nn \l_@@_cmd_s_tl { boundary } }
+      { \@@_end_error:nnn { ends-boundary } { } { } }
+    \bool_if:NT \l_@@_cmd_ok_bool
+      {
+        \@@_set_page_length:Nn \l_@@_cmd_clear_dim
+          { \l_@@_loop_clearance_tl }
+        \@@_cmd_direction:
+        \tl_if_empty:NTF \l_@@_cmd_at_tl
+          {
+            \@@_cmd_is:NnTF \l_@@_cmd_s_tl { boundary }
+              { \@@_cmd_at_branches:N #3 }
+              { \@@_cmd_at_single:N #3 }
+          }
+          {
+            \exp_after:wN \tikz@scan@one@point \exp_after:wN \pgf@process
+              \l_@@_cmd_at_tl
+            \dim_set_eq:NN \l_@@_cmd_x_dim \pgf@x
+            \dim_set_eq:NN \l_@@_cmd_y_dim \pgf@y
+          }
+        \@@_cmd_junction_draw:nN {#1} #3
+      }
+  }
+\cs_new_protected:Npn \@@_cmd_direction:
+  {
+    \tl_if_empty:NT \l_@@_cmd_dir_tl
+      {
+        \tl_set:Ne \l_@@_cmd_dir_tl
+          { \tl_item:Nn \l_@@_cmd_s_tl { 6 } }
+        \tl_if_empty:NT \l_@@_cmd_dir_tl
+          {
+            \tl_set:Ne \l_@@_cmd_dir_tl
+              { \tl_item:Nn \l_@@_cmd_first_tl { 6 } }
+          }
+        \tl_if_empty:NT \l_@@_cmd_dir_tl
+          { \tl_set:Nn \l_@@_cmd_dir_tl { east } }
+      }
+  }
+%    \end{macrocode}
+% How far the point |{|\meta{x}|}{|\meta{y}|}| is in the direction |#1|.
+%    \begin{macrocode}
+\cs_new:Npn \@@_cmd_along:nnn #1#2#3
+  {
+    \dim_eval:n
+      { \@@_dir_dx:n {#1} \dimexpr #2 \relax
+        + \@@_dir_dy:n {#1} \dimexpr #3 \relax }
+  }
+\cs_generate_variant:Nn \@@_cmd_along:nnn { Vee , eee }
+\cs_new:Npn \@@_cmd_item_along:nn #1#2
+  {
+    \@@_cmd_along:eee {#1}
+      { \tl_item:nn {#2} { 7 } } { \tl_item:nn {#2} { 8 } }
+  }
+\cs_new_protected:Npn \@@_cmd_at_single:N #1
+  {
+    \dim_set:Nn \l_@@_cmd_a_dim { \l_@@_cmd_clear_dim }
+    \int_compare:nNnT { \@@_dir_h:V \l_@@_cmd_dir_tl } = { 1 }
+      {
+        \exp_args:NV \@@_cmd_label_width:n \l_@@_cmd_label_tl
+        \dim_set:Nn \l_@@_cmd_a_dim
+          {
+            \dim_max:nn { \l_@@_cmd_a_dim }
+              { \l_@@_cmd_width_dim + \l_@@_cmd_clear_dim }
+          }
+      }
+    \dim_set_eq:NN \l_@@_cmd_limit_dim \c_max_dim
+    \seq_map_inline:Nn #1
+      {
+        \exp_args:Ne \tl_if_empty:nF { \tl_item:nn {##1} { 7 } }
+          {
+            \dim_set:Nn \l_@@_cmd_b_dim
+              {
+                \l_@@_cmd_sign_tl
+                \dimexpr
+                  \@@_cmd_item_along:nn { \l_@@_cmd_dir_tl } {##1}
+                  - \exp_args:NnV \@@_cmd_item_along:nn
+                    { \l_@@_cmd_dir_tl } \l_@@_cmd_s_tl
+                \relax
+              }
+            \dim_compare:nNnT { \l_@@_cmd_b_dim } > { 0.01pt }
+              {
+                \dim_set:Nn \l_@@_cmd_limit_dim
+                  {
+                    \dim_min:nn { \l_@@_cmd_limit_dim }
+                      { \l_@@_cmd_b_dim }
+                  }
+              }
+          }
+      }
+    \dim_set:Nn \l_@@_cmd_a_dim
+      {
+        \dim_min:nn { \l_@@_cmd_a_dim }
+          {
+            \dim_max:nn { 0.5 \l_@@_cmd_limit_dim }
+              { \l_@@_cmd_limit_dim - \l_@@_cmd_clear_dim }
+          }
+      }
+    \dim_set:Nn \l_@@_cmd_x_dim
+      {
+        \tl_item:Nn \l_@@_cmd_s_tl { 7 }
+        + \l_@@_cmd_sign_tl
+          \@@_dir_dx:V \l_@@_cmd_dir_tl \l_@@_cmd_a_dim
+      }
+    \dim_set:Nn \l_@@_cmd_y_dim
+      {
+        \tl_item:Nn \l_@@_cmd_s_tl { 8 }
+        + \l_@@_cmd_sign_tl
+          \@@_dir_dy:V \l_@@_cmd_dir_tl \l_@@_cmd_a_dim
+      }
+  }
+%    \end{macrocode}
+% |S| at the boundary: the first branch in the direction of the junction, or,
+% when no branch has it (with the key \texttt{direction}), a point
+% before all the branches in both directions.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_cmd_at_branches:N #1
+  {
+    \tl_clear:N \l_tmpa_tl
+    \seq_map_inline:Nn #1
+      {
+        \str_if_eq:eeT { \tl_item:nn {##1} { 6 } } { \l_@@_cmd_dir_tl }
+          { \@@_cmd_nearest:nnN {##1} \l_@@_cmd_dir_tl \l_tmpa_tl }
+      }
+    \tl_if_empty:NTF \l_tmpa_tl
+      {
+        \seq_map_inline:Nn #1
+          {
+            \exp_args:Ne \tl_if_empty:nF { \tl_item:nn {##1} { 7 } }
+              {
+                \@@_cmd_nearest:nnN {##1} \l_@@_cmd_dir_tl \l_tmpa_tl
+              }
+          }
+        \tl_set:Ne \l_@@_seg_dir_tl
+          { \tl_item:Nn \l_@@_cmd_first_tl { 6 } }
+        \tl_if_empty:NT \l_@@_seg_dir_tl
+          { \tl_set:Nn \l_@@_seg_dir_tl { south } }
+        \tl_clear:N \l_tmpb_tl
+        \seq_map_inline:Nn #1
+          {
+            \exp_args:Ne \tl_if_empty:nF { \tl_item:nn {##1} { 7 } }
+              {
+                \@@_cmd_nearest:nnN {##1} \l_@@_seg_dir_tl \l_tmpb_tl
+              }
+          }
+        \@@_cmd_before:NN \l_tmpb_tl \l_@@_seg_dir_tl
+        \int_compare:nNnTF { \@@_dir_h:V \l_@@_cmd_dir_tl } = { 1 }
+          {
+            \dim_set_eq:NN \l_@@_cmd_a_dim \l_@@_cmd_y_dim
+            \@@_cmd_before:NN \l_tmpa_tl \l_@@_cmd_dir_tl
+            \dim_set_eq:NN \l_@@_cmd_y_dim \l_@@_cmd_a_dim
+          }
+          {
+            \dim_set_eq:NN \l_@@_cmd_a_dim \l_@@_cmd_x_dim
+            \@@_cmd_before:NN \l_tmpa_tl \l_@@_cmd_dir_tl
+            \dim_set_eq:NN \l_@@_cmd_x_dim \l_@@_cmd_a_dim
+          }
+      }
+      {
+        \int_compare:nNnT { \@@_dir_h:V \l_@@_cmd_dir_tl } = { 1 }
+          {
+            \exp_args:Ne \@@_cmd_label_width:n
+              { \tl_item:Nn \l_tmpa_tl { 5 } }
+            \dim_add:Nn \l_@@_cmd_clear_dim { \l_@@_cmd_width_dim }
+          }
+        \@@_cmd_before:NN \l_tmpa_tl \l_@@_cmd_dir_tl
+      }
+  }
+\cs_new_protected:Npn \@@_cmd_nearest:nnN #1#2#3
+  {
+    \tl_if_empty:NTF #3
+      { \tl_set:Nn #3 {#1} }
+      {
+        \dim_compare:nNnT
+          {
+            \l_@@_cmd_sign_tl \dimexpr
+              \@@_cmd_item_along:nn {#2} {#1}
+              - \exp_args:NnV \@@_cmd_item_along:nn {#2} #3 \relax
+          }
+          < { 0pt }
+          { \tl_set:Nn #3 {#1} }
+      }
+  }
+\cs_new_protected:Npn \@@_cmd_before:NN #1#2
+  {
+    \dim_set:Nn \l_@@_cmd_x_dim
+      {
+        \tl_item:Nn #1 { 7 }
+        - \l_@@_cmd_sign_tl \@@_dir_dx:V #2 \l_@@_cmd_clear_dim
+      }
+    \dim_set:Nn \l_@@_cmd_y_dim
+      {
+        \tl_item:Nn #1 { 8 }
+        - \l_@@_cmd_sign_tl \@@_dir_dy:V #2 \l_@@_cmd_clear_dim
+      }
+  }
+%    \end{macrocode}
+% The junction and its arrows. The branches that end at the boundary are
+% side by side: the first one is straight, unless it would cover the branch
+% with which the junction is aligned.
+% The label of such a branch goes at its free end (rule R042), the others on
+% the segment of their own.
+%    \begin{macrocode}
+\tl_new:N \l_@@_cmd_junction_tl
+\cs_new_protected:Npn \@@_cmd_junction_draw:nN #1#2
+  {
+    \tl_if_blank:VTF \l_@@_cmd_name_tl
+      {
+        \int_gincr:N \g_@@_cmd_junction_int
+        \tl_set:Ne \l_@@_cmd_name_tl
+          { idef0~#1~\int_use:N \g_@@_cmd_junction_int }
+      }
+      {
+        \tl_set:Ne \l_@@_cmd_name_tl
+          { \tl_trim_spaces:V \l_@@_cmd_name_tl }
+      }
+    \use:e
+      {
+        \exp_not:N \coordinate
+          [ idef0~#1 = \exp_not:V \l_@@_cmd_dir_tl ]
+          ( \l_@@_cmd_name_tl )
+          at ( \dim_use:N \l_@@_cmd_x_dim , \dim_use:N
+            \l_@@_cmd_y_dim ) ;
+      }
+    \tl_set:Ne \l_@@_cmd_junction_tl
+      {
+        { junction } { \l_@@_cmd_name_tl } { } { } { }
+        { \l_@@_cmd_dir_tl }
+        { \dim_use:N \l_@@_cmd_x_dim } { \dim_use:N \l_@@_cmd_y_dim }
+      }
+    \int_set:Nn \l_@@_cmd_side_int
+      { \@@_cmd_is:NnTF \l_@@_cmd_s_tl { boundary } { 1 } { 0 } }
+    \@@_cmd_branch:nNNe {#1} \l_@@_cmd_s_tl \l_@@_cmd_label_tl
+      { \exp_not:V \l_@@_cmd_keys_tl }
+    \seq_map_inline:Nn #2
+      {
+        \tl_set:Nn \l_@@_cmd_t_tl {##1}
+        \tl_set:Ne \l_@@_cmd_label_tl { \tl_item:nn {##1} { 5 } }
+        \use:e
+          {
+            \@@_cmd_branch:nNNn
+              { \str_if_eq:nnTF {#1} { fork } { join } { fork } }
+              \exp_not:N \l_@@_cmd_t_tl \exp_not:N \l_@@_cmd_label_tl
+              {
+                \@@_cmd_is:NnF \l_@@_cmd_t_tl { boundary }
+                  { label~segment = own , }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% One arrow between the junction and the end |#2|, which is its origin if
+% |#1| is |fork|, as for the trunk of a fork.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_cmd_branch:nNNn #1#2#3#4
+  {
+    \str_if_eq:nnTF {#1} { fork }
+      { \@@_cmd_free:NNn #2 \l_@@_cmd_junction_tl { - } }
+      { \@@_cmd_free:NNn #2 \l_@@_cmd_junction_tl { } }
+    \bool_lazy_and:nnT
+      { \@@_cmd_is_p:Nn #2 { boundary } }
+      { ! \tl_if_eq_p:NN #2 \l_@@_cmd_s_tl }
+      {
+        \@@_cmd_aside:N #2
+        \int_incr:N \l_@@_cmd_side_int
+      }
+    \str_if_eq:nnTF {#1} { fork }
+      {
+        \@@_cmd_draw:eeeV { \@@_cmd_coord:N #2 }
+          { \l_@@_cmd_name_tl }
+      }
+      {
+        \@@_cmd_draw:eeeV { \l_@@_cmd_name_tl }
+          { \@@_cmd_coord:N #2 }
+      }
+      { \exp_not:n {#4} \@@_cmd_end_keys:N #2 } #3
+  }
+\cs_generate_variant:Nn \@@_cmd_branch:nNNn { nNNe }
+\cs_new_protected:Npn \@@_cmd_aside:N #1
+  {
+    \int_compare:nNnTF { \@@_dir_h:V \l_@@_cmd_dir_tl } = { 1 }
+      {
+        \@@_set_page_length:Nn \l_@@_tmp_dim
+          { - \l_@@_boundary_y_tl }
+        \@@_cmd_place:Nee #1
+          { \tl_item:Nn #1 { 7 } }
+          {
+            \dim_eval:n
+              {
+                \tl_item:Nn #1 { 8 }
+                + \l_@@_cmd_side_int \l_@@_tmp_dim
+              }
+          }
+      }
+      {
+        \@@_set_page_length:Nn \l_@@_tmp_dim
+          { \l_@@_boundary_x_tl }
+        \@@_cmd_place:Nee #1
+          {
+            \dim_eval:n
+              {
+                \tl_item:Nn #1 { 7 }
+                + \l_@@_cmd_side_int \l_@@_tmp_dim
+              }
+          }
+          { \tl_item:Nn #1 { 8 } }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsection{Keys and styles}
 %
 %    \begin{macrocode}
@@ -12640,7 +14137,7 @@
     /idef0/route/label/.code = { \tl_set:Nn \l_@@_route_label_tl
       {#1} } ,
     /idef0/route/label~pos/.code =
-      { \tl_set:Nn \l_@@_route_label_pos_tl {#1} } ,
+      { \tl_set:Ne \l_@@_route_label_pos_tl { \@@_plain:n {#1} } } ,
     /idef0/route/label~segment/.code =
       { \tl_set:Nn \l_@@_route_label_segment_tl {#1} } ,
     /idef0/route/label~side/.code =
@@ -12658,7 +14155,7 @@
     /idef0/route/note~side/.code =
       { \tl_set:Nn \l_@@_route_note_side_tl {#1} } ,
     /idef0/route/note~pos/.code =
-      { \tl_set:Nn \l_@@_route_note_pos_tl {#1} } ,
+      { \tl_set:Ne \l_@@_route_note_pos_tl { \@@_plain:n {#1} } } ,
     /idef0/note/number/.code =
       { \tl_set:Nn \l_@@_note_number_tl {#1} } ,
     /idef0/note/width/.code = { \pgfkeysalso { /tikz/text~width = {#1} } } ,
@@ -12691,6 +14188,10 @@
           \l_@@_crossing_warn_bool {#1}
       } ,
     /idef0/crossing~warnings/.default = true ,
+    /idef0/boundary~length~x/.code =
+      { \tl_set:Nn \l_@@_boundary_x_tl {#1} } ,
+    /idef0/boundary~length~y/.code =
+      { \tl_set:Nn \l_@@_boundary_y_tl {#1} } ,
     /idef0/trace/.code =
       { \@@_set_bool:nNn { trace } \l_@@_trace_bool {#1} } ,
     /idef0/trace/.default = true
@@ -12719,10 +14220,10 @@
       {
         \pgfkeys
           {
-            /idef0/box/#1~##1~at/.code =
+            /idef0/box/\@@_anchor:nn {#1} {##1}~at/.code =
               {
-                \prop_put:Nnn \l_@@_at_prop { #1~##1 }
-                  { {#1} {##1} {####1} }
+                \prop_put:Nne \l_@@_at_prop { #1~##1 }
+                  { {#1} {##1} { \@@_plain:n {####1} } }
               }
           }
       }
@@ -12736,8 +14237,10 @@
 %    \begin{macrocode}
 \tikzset
   {
+    idef0~arrow/.default = { } ,
     idef0~arrow/.style =
       {
+        idef0~route = {#1} ,
         draw ,
         line~width = \l_@@_arrow_line_width_dim ,
         idef0~arrow~lock ,
@@ -13336,7 +14839,7 @@
     loop_clearance_tl , label_sep_tl , label_distance_tl ,
     tunnel_height_tl , tunnel_depth_tl , tunnel_gap_tl ,
     crossing_gap_bool , crossing_gap_tl , crossing_color_tl ,
-    crossing_warn_bool , trace_bool ,
+    crossing_warn_bool , trace_bool , boundary_x_tl , boundary_y_tl ,
     dg_number_tl , dg_model_tl , dg_model_name_tl , dg_viewpoint_tl ,
     dg_purpose_tl , dg_title_tl , dg_page_type_tl , dg_page_seq_tl ,
     dg_box_size_tl , dg_step_x_tl , dg_step_y_tl , dg_gap_x_tl ,

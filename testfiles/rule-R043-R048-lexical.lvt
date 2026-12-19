@@ -11,10 +11,10 @@
 \newcommand\BAD{%
   \node [idef0 box] (a) {Mix \& Bake};
   \node [idef0 box] (b) {Control the Process};
-  \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Data}] (b.input 1);
-  \draw [idef0 arrow] (a.control 1) ++(0,1)
-    to [idef0 route={label=Control Data}] (a.control 1);
-  \draw [idef0 arrow] (b.output 1)
+  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Data}] (b.I1);
+  \draw [idef0 arrow] (a.C1) ++(0,1)
+    to [idef0 route={label=Control Data}] (a.C1);
+  \draw [idef0 arrow] (b.O1)
     to [idef0 route={label=Bread 2.0}] ++(3,0);}
 \START
 \TEST{Off by default}{ \BOTH{\DIAGRAM{}{\BAD}} }
@@ -29,8 +29,8 @@
   \BOTH{\DIAGRAM{lexical checks}{
     \node [idef0 box] (a) {Mix Well-defined\\Dough 2};
     \node [idef0 box] (b) {Operar Panadería};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Input Data Sheet}]
-      (b.input 1);}}
+    \draw [idef0 arrow] (a.O1) to [idef0 route={label=Input Data Sheet}]
+      (b.I1);}}
 }
 \TEST{Lists in another language}{
   \BOTH{\DIAGRAM{lexical checks, forbidden words={el,y},
@@ -38,8 +38,8 @@
       forbidden labels={datos}}{
     \node [idef0 box] (a) {Definir Función};
     \node [idef0 box] (b) {Seguir el Proceso};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Datos}]
-      (b.input 1);}}
+    \draw [idef0 arrow] (a.O1) to [idef0 route={label=Datos}]
+      (b.I1);}}
 }
 \TEST{The name of the model}{
   \BOTH{\begin{idef0diagram}[number=A-0, lexical checks, model=BK,

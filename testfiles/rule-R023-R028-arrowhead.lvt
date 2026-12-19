@@ -26,7 +26,7 @@
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
     \loggingtrue
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);}
 }
 \TEST{The tip of the arrowhead is the end point}{
   \PICTURE{\draw [idef0 arrow] (0,0) -- (2cm,0);
@@ -42,9 +42,9 @@
     \TYPE{trunk}
     \draw [idef0 arrow] (-3cm,0) to [idef0 route] (j);
     \TYPE{branches}
-    \draw [idef0 arrow] (j) to [idef0 route] (a.input 1);
-    \draw [idef0 arrow] (j) to [idef0 route] (b.input 1);
+    \draw [idef0 arrow] (j) to [idef0 route] (a.I1);
+    \draw [idef0 arrow] (j) to [idef0 route] (b.I1);
     \TYPE{next arrow}
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.control 1);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.C1);}
 }
 \END

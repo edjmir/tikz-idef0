@@ -2,7 +2,7 @@
 % LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
 %
 % Rules R090, R092 and R094 (IEEE 1320.1 §9.5), R093: the numbers of the
-% notes, their marks, and the references of \idefnote (R091).
+% notes, their marks, and the references of \idefnoteref (R091).
 \documentclass{article}
 \input{regression-test}
 \usepackage{tikz-idef0}
@@ -22,7 +22,7 @@
     \node [idef0 reader note] at (4,-3) {Eight.};
     \SHOWEXISTS{a number}\SHOWEXISTS{r number}
     \SHOWANCHORS{a number}{center, north, east}}
-  \PICTURE{\N{c}{-2}}
+  \PICTURE{\N{z}{-2}}
 }
 \TEST{The size on the page does not change with scale}{
   \PICTURE{\begin{scope}[scale=0.5]\N{a}{-4}\end{scope}
@@ -30,10 +30,10 @@
 }
 \TEST{Marks: by name, by number, before the note}{
   \PICTURE{\node [idef0 model note mark=a] at (2,0) {};
-    \node [idef0 reader note mark=r] (m) at (3,0) {};
+    \node [idef0 reader note mark=r] (zm) at (3,0) {};
     \N{a}{-2}\N{b}{-3}\node [idef0 reader note] (r) at (4,0) {Why?};
     \node [idef0 model note mark={ 2 }] at (2,1) {};
-    \draw (m) to [idef0 squiggle] (a);}
+    \draw (zm) to [idef0 squiggle] (a);}
 }
 \TEST{A mark without its note (R094), also of the other kind}{
   \BOTH{\DIAGRAM{number=A1}{\node [idef0 box] {Mix};\node [idef0 box] {Bake};
@@ -53,11 +53,11 @@
 }
 \TEST{Marks of a route, a side, a position}{
   \PICTURE{\node [idef0 box={number=1}] (x) {Mix};\N{a}{-3}
-    \draw [idef0 arrow] (x.control 1) ++(0,2) to [idef0 route={note=a}] (x.control 1);
-    \draw [idef0 arrow] (x.control 1) ++(0,2) to [idef0 route={note=a, note side=right, note pos=0.2}] (x.control 1);
-    \draw [idef0 arrow] (x.mechanism 1) ++(0,-2) to [idef0 route={note=a, tunnel=head}] (x.mechanism 1);
-    \draw [idef0 arrow] (x.output 1) to [idef0 route={note=a, tunnel=head}] ++(3,0);
-    \draw [idef0 arrow] (x.output 1) to [idef0 route={note=a, note side=over}] ++(3,0);}
+    \draw [idef0 arrow] (x.C1) ++(0,2) to [idef0 route={note=a}] (x.C1);
+    \draw [idef0 arrow] (x.C1) ++(0,2) to [idef0 route={note=a, note side=right, note pos=0.2}] (x.C1);
+    \draw [idef0 arrow] (x.M1) ++(0,-2) to [idef0 route={note=a, tunnel=head}] (x.M1);
+    \draw [idef0 arrow] (x.O1) to [idef0 route={note=a, tunnel=head}] ++(3,0);
+    \draw [idef0 arrow] (x.O1) to [idef0 route={note=a, note side=over}] ++(3,0);}
 }
 \TEST{The reader notes are crossed out on the sheet (R148)}{
   \setbox0\hbox{\begin{idef0sheet}[number=A3, size={500pt}{350pt}, notes used=2,
@@ -73,10 +73,10 @@
   \setbox0\hbox{\DIAGRAM{number=A1, model=BK}{\node [idef0 box] {Mix};
     \node [idef0 box] {Bake};\N{a}{-4}}}
   \setbox0\hbox{\DIAGRAM{number=A2, model=BK}{\node [idef0 box] {Cut};
-    \node [idef0 box] {Pack};\N{c}{-4}\N{a}{-5}}}
-  \setbox0\hbox{\idefnote{none}}
-  \setbox0\hbox{\idefnote{a}}
-  \CITES{\idefnote[A2]{a}}\CITES{\idefnote[BK/A1]{a}}\CITES{\idefnote{late}}
+    \node [idef0 box] {Pack};\N{z}{-4}\N{a}{-5}}}
+  \setbox0\hbox{\idefnoteref{none}}
+  \setbox0\hbox{\idefnoteref{a}}
+  \CITES{\idefnoteref[A2]{a}}\CITES{\idefnoteref[BK/A1]{a}}\CITES{\idefnoteref{late}}
 }
 \makeatother
 \END

@@ -22,8 +22,8 @@
   \setbox0\hbox{\begin{idef0diagram}[number=A0][idef0={trace}]
     \node [idef0 box] (a) {};
     \node [idef0 box] (b) {};
-    \node [idef0 box={nudge={0pt}{-1em}}] (c) {};
-    \SHOWANCHORS{a}{center}\SHOWANCHORS{b}{center}\SHOWANCHORS{c}{center}
+    \node [idef0 box={nudge={0pt}{-1em}}] (z) {};
+    \SHOWANCHORS{a}{center}\SHOWANCHORS{b}{center}\SHOWANCHORS{z}{center}
   \end{idef0diagram}}
 }
 \TEST{Saved size of the largest box; step x}{
@@ -39,7 +39,7 @@
   \setbox0\hbox{\begin{idef0diagram}[number=A2][idef0={trace}]
     \node [idef0 box] (a) {};
     \node [idef0 box] (b) {};
-    \node [idef0 box] (c) {};
+    \node [idef0 box] (z) {};
     \node [idef0 box={place=free}] (d) at (-1cm,-4cm) {};
     \node [idef0 box={place=free}] (e) at (6cm,-1cm) {};
     \node [idef0 box={place=free}] (f) at (6cm,1cm) {};
@@ -49,7 +49,7 @@
   \setbox0\hbox{\begin{idef0diagram}[number=A3][idef0={trace}]
     \node [idef0 box] (a) {};
     \node [idef0 box] (b) {};
-    \node [idef0 box] (c) {};
+    \node [idef0 box] (z) {};
     \node [idef0 box={place=free}] (d) at (-1cm,-4cm) {};
     \node [idef0 box={place=free}] (e) at (6cm,-1cm) {};
     \node [idef0 box={place=free}] (f) at (6cm,1cm) {};

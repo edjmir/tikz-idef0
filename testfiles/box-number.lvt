@@ -28,9 +28,9 @@
 }
 \TEST{Box 0 and box -1 are accepted (R015)}{
   \PICTURE{\tikzset{idef0={trace}}
-    \node [idef0 box={number=0}] (c) {};
+    \node [idef0 box={number=0}] (z) {};
     \node [idef0 box={number=-1}] (d) at (4cm,0) {};
-    \SHOWANCHORS{c}{number}\SHOWANCHORS{d}{number}}
+    \SHOWANCHORS{z}{number}\SHOWANCHORS{d}{number}}
 }
 \TEST{The number takes the colour of the text}{
   \PICTURE{\tikzset{idef0={trace}}\logcolortrue

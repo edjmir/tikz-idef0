@@ -6,7 +6,7 @@
 % 9, or by a hyphen and such digits. The node number of a box is the
 % diagram number followed by the box number, except that A0 drops its
 % zero, box 0 is the function A0 and a negative box -k is A-k.
-% \idefnode gives the node number of a named box; it also uses the values
+% \idefnoderef gives the node number of a named box; it also uses the values
 % of the .aux file (given here by hand), so a box can be cited before it
 % is drawn. Its optional argument is a diagram number or a page
 % reference; a name used by boxes with different node numbers is
@@ -44,34 +44,34 @@
   \end{idef0diagram}}
   \tikzset{idef0={trace=false}}
 }
-\TEST{idefnode after the boxes}{
-  \NODE{\idefnode{bake}}
-  \NODE{\idefnode{shape}}
-  \NODE{\idefnode[A-1]{one}}
-  \NODE{\idefnode{minus}}
-  \NODE{\idefnode[ A0 ]{ mix }}
+\TEST{idefnoderef after the boxes}{
+  \NODE{\idefnoderef{bake}}
+  \NODE{\idefnoderef{shape}}
+  \NODE{\idefnoderef[A-1]{one}}
+  \NODE{\idefnoderef{minus}}
+  \NODE{\idefnoderef[ A0 ]{ mix }}
 }
-\TEST{idefnode inside a diagram looks in it first}{
+\TEST{idefnoderef inside a diagram looks in it first}{
   \setbox0\hbox{\begin{idef0diagram}[number=A1]
     \node [idef0 box] (mix) {};
     \node [idef0 box] (knead) {};
-    \path (0,0) node {\NODE{\idefnode{mix}}};
+    \path (0,0) node {\NODE{\idefnoderef{mix}}};
   \end{idef0diagram}}
 }
 \TEST{Unknown and ambiguous names}{
-  \NODE{\idefnode{mix}}
-  \NODE{\idefnode{oven}}
-  \NODE{\idefnode[A7]{mix}}
+  \NODE{\idefnoderef{mix}}
+  \NODE{\idefnoderef{oven}}
+  \NODE{\idefnoderef[A7]{mix}}
 }
 \TEST{Values of the last run: cite before drawing, rerun when changed}{
   \SAVEDNODE{A3}{A3}{cool}{A31}
   \SAVEDNODE{A3}{A3}{wrap}{A31}
-  \NODE{\idefnode{cool}}
+  \NODE{\idefnoderef{cool}}
   \setbox0\hbox{\begin{idef0diagram}[number=A3]
     \node [idef0 box] (cool) {};
     \node [idef0 box] (wrap) {};
   \end{idef0diagram}}
-  \NODE{\idefnode{wrap}}
+  \NODE{\idefnoderef{wrap}}
 }
 \TEST{Page references and ambiguity}{
   \setbox0\hbox{\begin{idef0diagram}[number=A0, model=BK]
@@ -80,42 +80,42 @@
   \setbox0\hbox{\begin{idef0diagram}[number=A0, model=PN]
     \node [idef0 box] (shelf) {}; \node [idef0 box] (oven) {};
   \end{idef0diagram}}
-  \NODE{\idefnode[BK/A0]{oven}}
-  \NODE{\idefnode[PN/A0]{oven}}
-  \NODE{\idefnode[A0]{oven}}
-  \NODE{\idefnode{oven}}
+  \NODE{\idefnoderef[BK/A0]{oven}}
+  \NODE{\idefnoderef[PN/A0]{oven}}
+  \NODE{\idefnoderef[A0]{oven}}
+  \NODE{\idefnoderef{oven}}
   \SAVEDNODE{A5}{A5}{tray}{A51}
   \SAVEDNODE{A6}{A6}{tray}{A61}
   \setbox0\hbox{\begin{idef0diagram}[number=A5]
     \node [idef0 box] (tray) {};
   \end{idef0diagram}}
-  \NODE{\idefnode{tray}}
-  \NODE{\idefnode[A6]{tray}}
+  \NODE{\idefnoderef{tray}}
+  \NODE{\idefnoderef[A6]{tray}}
 }
 \TEST{A box off the diagonal cited before its diagram: two runs}{
   % First run, no .aux file: the box shows a provisional number (3), but
   % its final one (2) is written at the end of the diagram.
-  \NODE{\idefnode[A8]{bake}}
+  \NODE{\idefnoderef[A8]{bake}}
   \setbox0\hbox{\begin{idef0diagram}[number=A8]
     \node [idef0 box] (mix) {};
     \node [idef0 box={place=free}] (cool) at (-2cm,-3cm) {};
     \node [idef0 box={place=free}] (bake) at (4cm,-3cm) {};
-    \node [idef0 box={place=free, number=7}] (c) at (-2cm,3cm) {};
+    \node [idef0 box={place=free, number=7}] (z) at (-2cm,3cm) {};
   \end{idef0diagram}}
-  \NODE{\idefnode[A8]{bake}}
+  \NODE{\idefnoderef[A8]{bake}}
   % Second run, with what the first one wrote: the citation is right and
   % nothing asks for a third run.
   \DG{A9}{70pt}{40pt}{70pt}{40pt}{1}{free 2,free 3,free 1}
   \SAVEDNODE{A9}{A9}{mix}{A91}
-  \SAVEDNODE{A9}{A9}{c}{A97}
+  \SAVEDNODE{A9}{A9}{z}{A97}
   \SAVEDNODE{A9}{A9}{bake}{A92}
   \SAVEDNODE{A9}{A9}{cool}{A94}
-  \NODE{\idefnode[A9]{bake}}
+  \NODE{\idefnoderef[A9]{bake}}
   \setbox0\hbox{\begin{idef0diagram}[number=A9]
     \node [idef0 box] (mix) {};
     \node [idef0 box={place=free}] (cool) at (-2cm,-3cm) {};
     \node [idef0 box={place=free}] (bake) at (4cm,-3cm) {};
-    \node [idef0 box={place=free, number=7}] (c) at (-2cm,3cm) {};
+    \node [idef0 box={place=free, number=7}] (z) at (-2cm,3cm) {};
   \end{idef0diagram}}
 }
 \TEST{Invalid diagram numbers: no node numbers}{
@@ -126,6 +126,6 @@
   \setbox0\hbox{\begin{idef0diagram}[number=A-]\end{idef0diagram}}
   \setbox0\hbox{\begin{idef0diagram}[number=AB1]\end{idef0diagram}}
   \setbox0\hbox{\begin{idef0diagram}[number=A4-2]\end{idef0diagram}}
-  \NODE{\idefnode{p}}
+  \NODE{\idefnoderef{p}}
 }
 \END

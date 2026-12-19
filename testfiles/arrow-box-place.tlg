@@ -16,10 +16,10 @@ ends: a, output, 2; b, input, 1
 ============================================================
 TEST 3: A rotated box
 ============================================================
-a.output 1: a, output, 1
-b.input 1: b, input, 1
-b.output 2: b, output, 2
-b.control 2: b, control, 2
+a.O1: a, output, 1
+b.I1: b, input, 1
+b.O2: b, output, 2
+b.C2: b, control, 2
 ============================================================
 ============================================================
 TEST 4: Boxes that touch at a corner

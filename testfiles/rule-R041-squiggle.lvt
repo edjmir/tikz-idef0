@@ -24,28 +24,28 @@
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,0) {};
     \loggingtrue
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}]
-      (b.input 1);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}]
+      (b.I1);}
 }
 \TEST{squiggle: label at 1em, S-shaped curve}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,0) {};
-    \node [idef0 box={number=3}] (c) at (5cm,-4cm) {};
+    \node [idef0 box={number=3}] (z) at (5cm,-4cm) {};
     \loggingtrue
-    \draw [idef0 arrow] (a.output 1)
-      to [idef0 route={label=Dough, squiggle}] (b.input 1);
-    \draw [idef0 arrow] (a.output 1)
-      to [idef0 route={label=Crumbs, squiggle}] (c.input 1);
-    \draw [idef0 arrow] (a.output 1)
+    \draw [idef0 arrow] (a.O1)
+      to [idef0 route={label=Dough, squiggle}] (b.I1);
+    \draw [idef0 arrow] (a.O1)
+      to [idef0 route={label=Crumbs, squiggle}] (z.I1);
+    \draw [idef0 arrow] (a.O1)
       to [idef0 route={label=Dough, squiggle, label side=below,
-        label pos=0.3}] (b.input 1);}
+        label pos=0.3}] (b.I1);}
 }
 \TEST{Global label distance}{
   \PICTURE{\tikzset{idef0={trace, label distance=2em}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,0) {};
-    \draw [idef0 arrow] (a.output 1)
-      to [idef0 route={label=Dough, squiggle}] (b.input 1);}
+    \draw [idef0 arrow] (a.O1)
+      to [idef0 route={label=Dough, squiggle}] (b.I1);}
 }
 \END

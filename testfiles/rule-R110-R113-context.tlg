@@ -112,7 +112,7 @@ Package tikz-idef0 Warning: Two diagrams have the reference 'A-0': the values sa
 Package tikz-idef0 Warning: The context diagram 'A-0' has more than one box (rule R110, IEEE 1320.1 section 7.2).
 \idefz@node{A-0}{A-0}{b}{A0}
 Package tikz-idef0 Warning: The box of the context diagram 'A-0' is numbered 3: it should be 0 (rule R110, IEEE 1320.1 section 7.2).
-\idefz@node{A-0}{A-0}{c}{A-03}
+\idefz@node{A-0}{A-0}{z}{A-03}
 \idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}{{0}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{106.86}{-20.4}{177.66}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'A-0': the context diagram lacks 'model name', 'model' (the abbreviation), 'viewpoint' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).
 Package tikz-idef0 Warning: Diagram 'A-0': the context diagram has no 'title'. Give the noun form of the name of its box (rule R112, IEEE 1320.1 section 7.1).

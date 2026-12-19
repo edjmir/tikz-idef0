@@ -18,14 +18,14 @@ idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
 a.north east = (35.4, 20.4)
 b.north east = (149.21, 28.64)
-c.north east = (263.02, 20.4)
+z.north east = (263.02, 20.4)
 d.north east = (391.83, 20.4)
 idef0 trace: diagram A1, box a: node A13
 \idefz@node{A1}{A1}{a}{A13}
 idef0 trace: diagram A1, box b: node A14
 \idefz@node{A1}{A1}{b}{A14}
-idef0 trace: diagram A1, box c: node A11
-\idefz@node{A1}{A1}{c}{A11}
+idef0 trace: diagram A1, box z: node A11
+\idefz@node{A1}{A1}{z}{A11}
 idef0 trace: diagram A1, box d: node A12
 \idefz@node{A1}{A1}{d}{A12}
 \idefz@boxes{A1}{{{3}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{4}{78.41}{-28.64}{149.21}{28.64}{Bake Loaves in the Big Oven Today}}{{1}{192.22}{-20.4}{263.02}{20.4}{Pack}}{{2}{291.03}{-20.4}{391.83}{20.4}{Sell}}}
@@ -78,11 +78,11 @@ TEST 5: box size=natural for the whole diagram
 ============================================================
 a.north east = (35.4, 20.4)
 b.north east = (149.21, 28.64)
-c.north east = (263.02, 20.4)
+z.north east = (263.02, 20.4)
 d.north east = (391.83, 20.4)
 \idefz@node{A5}{A5}{a}{A53}
 \idefz@node{A5}{A5}{b}{A54}
-\idefz@node{A5}{A5}{c}{A51}
+\idefz@node{A5}{A5}{z}{A51}
 \idefz@node{A5}{A5}{d}{A52}
 \idefz@boxes{A5}{{{3}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{4}{78.41}{-28.64}{149.21}{28.64}{Bake Loaves in the Big Oven Today}}{{1}{192.22}{-20.4}{263.02}{20.4}{Pack}}{{2}{291.03}{-20.4}{391.83}{20.4}{Sell}}}
 Package tikz-idef0 Warning: Diagram 'A5': box 3 'Mix' has the same name as box 3 of diagram 'A1'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its 'model'.

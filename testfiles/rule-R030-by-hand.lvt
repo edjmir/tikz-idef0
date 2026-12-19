@@ -15,7 +15,7 @@
 \START
 \TEST{Good sides, with anchors, borders and corners}{
   \BOTH{\DIAGRAM{}{
-    \draw [idef0 arrow] (a.output 1) -| (b.control 1);
+    \draw [idef0 arrow] (a.O1) -| (b.C1);
     \draw [idef0 arrow] (a.east) -| ([xshift=2mm]b.north west);
     \draw [idef0 arrow] (a.west) ++(-1,0) -- (a.west);
     \draw [idef0 arrow] (b.south) ++(0,-1) -- (b.south);
@@ -24,16 +24,16 @@
 \TEST{Out of the left, the top and the bottom}{
   \BOTH{\DIAGRAM{}{
     \draw [idef0 arrow] (a.west) -- ++(-1,0);
-    \draw [idef0 arrow] (a.control 1) -- ++(0,1);
+    \draw [idef0 arrow] (a.C1) -- ++(0,1);
     \draw [idef0 arrow] (b.south) -- ++(0,-1);}}
 }
 \TEST{Into the right side, also after a route}{
   \BOTH{\DIAGRAM{}{
-    \draw [idef0 arrow] (b.output 1) ++(1,0) -- (b.output 1);
-    \draw [idef0 arrow] (8,-1) to [idef0 route] (6,-1) |- (b.output 2);}}
+    \draw [idef0 arrow] (b.O1) ++(1,0) -- (b.O1);
+    \draw [idef0 arrow] (8,-1) to [idef0 route] (6,-1) |- (b.O2);}}
 }
 \TEST{A route gives its own error, once}{
   \BOTH{\DIAGRAM{}{
-    \draw [idef0 arrow] (a.input 1) to [idef0 route] ++(-2,0);}}
+    \draw [idef0 arrow] (a.I1) to [idef0 route] ++(-2,0);}}
 }
 \END

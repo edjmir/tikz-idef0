@@ -1,0 +1,221 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: English
+============================================================
+(babel-commands.tex
+--- commands
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-111.04, 0) anchor east
+idef0 trace: label 'Flour: <<fine>>': (-105.04, 3) anchor south west
+idef0 trace: route straight: (-108.04, 0) (-35.39, 0) 
+idef0 trace: label 'M1': (142.26, -153.74) anchor north
+idef0 trace: label 'Staff': after the ICOM code anchor base west
+idef0 trace: route straight: (142.26, -150.74) (142.26, -125.75) 
+idef0 trace: label 'Bakers, Helpers': (3, -71.82) anchor west
+idef0 trace: route vertical-z: (142.26, -125.75) (142.26, -120.75) (0, -120.75) (0, -22.89) 
+idef0 trace: label 'Cooks': (145.26, -117.75) anchor west
+idef0 trace: route straight: (142.26, -125.75) (142.26, -105.75) 
+idef0 trace: tunnel at the start: centre (0, 50.89), pointing north
+idef0 trace: label 'A42.3C3': (0, 58.39) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 52.89) (0, 22.89) 
+idef0 trace: label 'Dough': (74.13, -38.1) anchor west
+idef0 trace: route z: (35.39, 9.16) (71.13, 9.16) (71.13, -85.36) (106.87, -85.36) 
+idef0 trace: label 'O1': (93.38, -7.63) anchor west
+idef0 trace: label 'Waste': (87.38, -4.63) anchor south east
+idef0 trace: route straight: (35.39, -7.63) (90.38, -7.63) 
+--- styles
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-93.38, 0) anchor east
+idef0 trace: label 'Flour: <<fine>>': (-87.38, 3) anchor south west
+idef0 trace: route straight: (-90.38, 0) (-35.39, 0) 
+idef0 trace: label 'M1': (-88.36, -170.72) anchor east
+idef0 trace: label 'Staff': (-82.36, -167.72) anchor south west
+idef0 trace: route straight: (-85.36, -170.72) (-33.45, -170.72) 
+idef0 trace: label 'Bakers, Helpers': (3, -96.81) anchor west
+idef0 trace: route bend: (-33.45, -170.72) (0, -170.72) (0, -22.89) 
+idef0 trace: label 'Cooks': (36.83, -167.72) anchor south
+idef0 trace: route bend: (-33.45, -170.72) (142.26, -170.72) (142.26, -105.75) 
+idef0 trace: label 'Dough': (74.13, -38.1) anchor west
+idef0 trace: route z: (35.39, 9.16) (71.13, 9.16) (71.13, -85.36) (106.87, -85.36) 
+Package tikz-idef0 Warning: Label 'Flour: <<fine>>' (drawn on line ... of babel-commands.tex) overlaps box 1 'Mix Dough'. Labels keep a reasonable distance from boxes (rule R150, FIPS 183 section B.2.4.2).
+--- both
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (92.3, 3) anchor south
+idef0 trace: route straight: (35.39, 0) (149.2, 0) 
+idef0 trace: label 'O1': (277.97, 0) anchor west
+idef0 trace: label 'Bread': (271.97, 3) anchor south east
+idef0 trace: route straight: (219.99, 0) (274.97, 0) 
+idef0 trace: label 'M1': (-86.44, -85.36) anchor east
+idef0 trace: label 'Staff': (-80.44, -82.36) anchor south west
+idef0 trace: route straight: (-83.44, -85.36) (-33.45, -85.36) 
+idef0 trace: label 'Bakers': (3, -52.88) anchor west
+idef0 trace: route bend: (-33.45, -85.36) (0, -85.36) (0, -20.4) 
+idef0 trace: label 'Cooks': (75.57, -82.36) anchor south
+idef0 trace: route bend: (-33.45, -85.36) (184.59, -85.36) (184.59, -20.4) 
+)
+============================================================
+============================================================
+TEST 2: Spanish
+============================================================
+LaTeX Info: Redefining \. on input line ....
+LaTeX Info: Redefining \% on input line ....
+Package babel Info: 'spanish' activates 'spanish' shorthands.
+(babel)             Reported on input line ....
+active: less semicolon
+(babel-commands.tex
+--- commands
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-109.93, 0) anchor east
+idef0 trace: label 'Flour: <<fine>>': (-103.93, 3) anchor south west
+idef0 trace: route straight: (-106.93, 0) (-35.39, 0) 
+idef0 trace: label 'M1': (142.26, -153.74) anchor north
+idef0 trace: label 'Staff': after the ICOM code anchor base west
+idef0 trace: route straight: (142.26, -150.74) (142.26, -125.75) 
+idef0 trace: label 'Bakers, Helpers': (3, -71.82) anchor west
+idef0 trace: route vertical-z: (142.26, -125.75) (142.26, -120.75) (0, -120.75) (0, -22.89) 
+idef0 trace: label 'Cooks': (145.26, -117.75) anchor west
+idef0 trace: route straight: (142.26, -125.75) (142.26, -105.75) 
+idef0 trace: tunnel at the start: centre (0, 50.89), pointing north
+idef0 trace: label 'A42.3C3': (0, 58.39) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 52.89) (0, 22.89) 
+idef0 trace: label 'Dough': (74.13, -38.1) anchor west
+idef0 trace: route z: (35.39, 9.16) (71.13, 9.16) (71.13, -85.36) (106.87, -85.36) 
+idef0 trace: label 'O1': (93.38, -7.63) anchor west
+idef0 trace: label 'Waste': (87.38, -4.63) anchor south east
+idef0 trace: route straight: (35.39, -7.63) (90.38, -7.63) 
+--- styles
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-93.38, 0) anchor east
+idef0 trace: label 'Flour: <<fine>>': (-87.38, 3) anchor south west
+idef0 trace: route straight: (-90.38, 0) (-35.39, 0) 
+idef0 trace: label 'M1': (-88.36, -170.72) anchor east
+idef0 trace: label 'Staff': (-82.36, -167.72) anchor south west
+idef0 trace: route straight: (-85.36, -170.72) (-33.45, -170.72) 
+idef0 trace: label 'Bakers, Helpers': (3, -96.81) anchor west
+idef0 trace: route bend: (-33.45, -170.72) (0, -170.72) (0, -22.89) 
+idef0 trace: label 'Cooks': (36.83, -167.72) anchor south
+idef0 trace: route bend: (-33.45, -170.72) (142.26, -170.72) (142.26, -105.75) 
+idef0 trace: label 'Dough': (74.13, -38.1) anchor west
+idef0 trace: route z: (35.39, 9.16) (71.13, 9.16) (71.13, -85.36) (106.87, -85.36) 
+Package tikz-idef0 Warning: Label 'Flour: <<fine>>' (drawn on line ... of babel-commands.tex) overlaps box 1 'Mix Dough'. Labels keep a reasonable distance from boxes (rule R150, FIPS 183 section B.2.4.2).
+--- both
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (92.3, 3) anchor south
+idef0 trace: route straight: (35.39, 0) (149.2, 0) 
+idef0 trace: label 'O1': (277.97, 0) anchor west
+idef0 trace: label 'Bread': (271.97, 3) anchor south east
+idef0 trace: route straight: (219.99, 0) (274.97, 0) 
+idef0 trace: label 'M1': (-86.44, -85.36) anchor east
+idef0 trace: label 'Staff': (-80.44, -82.36) anchor south west
+idef0 trace: route straight: (-83.44, -85.36) (-33.45, -85.36) 
+idef0 trace: label 'Bakers': (3, -52.88) anchor west
+idef0 trace: route bend: (-33.45, -85.36) (0, -85.36) (0, -20.4) 
+idef0 trace: label 'Cooks': (75.57, -82.36) anchor south
+idef0 trace: route bend: (-33.45, -85.36) (184.59, -85.36) (184.59, -20.4) 
+)
+============================================================
+============================================================
+TEST 3: French
+============================================================
+Package babel Info: 'french' activates 'french' shorthands.
+(babel)             Reported on input line ....
+active: less semicolon
+(babel-commands.tex
+--- commands
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-109.93, 0) anchor east
+idef0 trace: label 'Flour: <<fine>>': (-103.93, 3) anchor south west
+idef0 trace: route straight: (-106.93, 0) (-35.39, 0) 
+idef0 trace: label 'M1': (142.26, -153.74) anchor north
+idef0 trace: label 'Staff': after the ICOM code anchor base west
+idef0 trace: route straight: (142.26, -150.74) (142.26, -125.75) 
+idef0 trace: label 'Bakers, Helpers': (3, -71.82) anchor west
+idef0 trace: route vertical-z: (142.26, -125.75) (142.26, -120.75) (0, -120.75) (0, -22.89) 
+idef0 trace: label 'Cooks': (145.26, -117.75) anchor west
+idef0 trace: route straight: (142.26, -125.75) (142.26, -105.75) 
+idef0 trace: tunnel at the start: centre (0, 50.89), pointing north
+idef0 trace: label 'A42.3C3': (0, 58.39) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 52.89) (0, 22.89) 
+idef0 trace: label 'Dough': (74.13, -38.1) anchor west
+idef0 trace: route z: (35.39, 9.16) (71.13, 9.16) (71.13, -85.36) (106.87, -85.36) 
+idef0 trace: label 'O1': (93.38, -7.63) anchor west
+idef0 trace: label 'Waste': (87.38, -4.63) anchor south east
+idef0 trace: route straight: (35.39, -7.63) (90.38, -7.63) 
+--- styles
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-93.38, 0) anchor east
+idef0 trace: label 'Flour: <<fine>>': (-87.38, 3) anchor south west
+idef0 trace: route straight: (-90.38, 0) (-35.39, 0) 
+idef0 trace: label 'M1': (-88.36, -170.72) anchor east
+idef0 trace: label 'Staff': (-82.36, -167.72) anchor south west
+idef0 trace: route straight: (-85.36, -170.72) (-33.45, -170.72) 
+idef0 trace: label 'Bakers, Helpers': (3, -96.81) anchor west
+idef0 trace: route bend: (-33.45, -170.72) (0, -170.72) (0, -22.89) 
+idef0 trace: label 'Cooks': (36.83, -167.72) anchor south
+idef0 trace: route bend: (-33.45, -170.72) (142.26, -170.72) (142.26, -105.75) 
+idef0 trace: label 'Dough': (74.13, -38.1) anchor west
+idef0 trace: route z: (35.39, 9.16) (71.13, 9.16) (71.13, -85.36) (106.87, -85.36) 
+Package tikz-idef0 Warning: Label 'Flour: <<fine>>' (drawn on line ... of babel-commands.tex) overlaps box 1 'Mix Dough'. Labels keep a reasonable distance from boxes (rule R150, FIPS 183 section B.2.4.2).
+--- both
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (92.3, 3) anchor south
+idef0 trace: route straight: (35.39, 0) (149.2, 0) 
+idef0 trace: label 'O1': (277.97, 0) anchor west
+idef0 trace: label 'Bread': (271.97, 3) anchor south east
+idef0 trace: route straight: (219.99, 0) (274.97, 0) 
+idef0 trace: label 'M1': (-86.44, -85.36) anchor east
+idef0 trace: label 'Staff': (-80.44, -82.36) anchor south west
+idef0 trace: route straight: (-83.44, -85.36) (-33.45, -85.36) 
+idef0 trace: label 'Bakers': (3, -52.88) anchor west
+idef0 trace: route bend: (-33.45, -85.36) (0, -85.36) (0, -20.4) 
+idef0 trace: label 'Cooks': (75.57, -82.36) anchor south
+idef0 trace: route bend: (-33.45, -85.36) (184.59, -85.36) (184.59, -20.4) 
+)
+============================================================
+============================================================
+TEST 4: The point as an active character
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (74.13, -38.6) anchor west
+idef0 trace: route z: (35.39, 8.16) (71.13, 8.16) (71.13, -85.36) (106.87, -85.36) 
+idef0 trace: tunnel at the start: centre (0, 48.39), pointing north
+idef0 trace: label 'A42.3C3': (0, 55.89) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 50.39) (0, 20.4) 
+idef0 trace: label 'Crew': (3, -38.39) anchor west
+idef0 trace: route straight: (0, -50.39) (0, -20.4) 
+============================================================

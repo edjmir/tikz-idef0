@@ -16,7 +16,7 @@ Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' hav
 Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'tunnel' of the arrow 'Bread' (drawn on line ...) is ignored.
 idef0 trace: label 'Bread': (89.31, 3) anchor south east
 idef0 trace: route straight: (35.4, 0) (92.31, 0) 
-Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'tunnel' of the arrow to box 0, control 1 (drawn on line ...) is ignored.
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'tunnel' of the arrow to box 0, anchor C1 (drawn on line ...) is ignored.
 idef0 trace: route straight: (0, 77.31) (0, 20.4) 
 \idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'A-0': the context diagram lacks 'model name', 'model' (the abbreviation), 'viewpoint' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).
@@ -42,7 +42,7 @@ idef0 trace: route straight: (35.4, 0) (92.31, 0)
 \idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'A-0': the context diagram lacks 'model name', 'model' (the abbreviation), 'viewpoint' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).
 Package tikz-idef0 Warning: Diagram 'A-0': the context diagram has no 'title'. Give the noun form of the name of its box (rule R112, IEEE 1320.1 section 7.1).
-Package tikz-idef0 Warning: Diagram 'A-0': the arrow from box 0, output 1 (drawn on line ...) comes out of a tunnel at its box, but it has no note. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
+Package tikz-idef0 Warning: Diagram 'A-0': the arrow from box 0, anchor O1 (drawn on line ...) comes out of a tunnel at its box, but it has no note. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
 idef0 trace: diagram A-0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
 \idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
@@ -68,7 +68,7 @@ idef0 trace: route straight: (0, 77.31) (0, 20.4)
 \idefz@boxes{A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'A0': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
 Package tikz-idef0 Warning: Diagram 'A0': 'A-0.0O1', the code of the boundary arrow 'Bread' (drawn on line ...), is of its own parent box. An arrow in a tunnel passes at least one diagram before it appears again (rule R083, IEEE 1320.1 section 9.4).
-Package tikz-idef0 Warning: Diagram 'A0': the boundary arrow to box 1, control 1 (drawn on line ...) has a tunnel at its free end but no ICOM code, and other arrows have one. Give it the complete code of the box at the other end of the tunnel, as in A42.3C3 (rule R084, IEEE 1320.1 section 9.4.2).
+Package tikz-idef0 Warning: Diagram 'A0': the boundary arrow to box 1, anchor C1 (drawn on line ...) has a tunnel at its free end but no ICOM code, and other arrows have one. Give it the complete code of the box at the other end of the tunnel, as in A42.3C3 (rule R084, IEEE 1320.1 section 9.4.2).
 idef0 trace: diagram A0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have changed. Rerun to get them right.
 \idefz@diagram{A0}{70pt}{40pt}{70pt}{40pt}{1}{}

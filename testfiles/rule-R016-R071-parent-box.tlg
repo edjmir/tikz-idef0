@@ -375,3 +375,103 @@ with includeonly
 \idefz@family{BK/A0}{{A0}{BK/}{}{0}{}{{{1}{Mix Dough}{1}{box 1 'Mix Dough'}}}{}{}}
 Package tikz-idef0 Warning: Diagram 'BK/A1': its title 'X' is not the name of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
 ============================================================
+============================================================
+TEST 7: A line break in the title or in the name of the box
+============================================================
+---normal
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.59}{35.4}{22.59}{Mix \\ Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{44.38pt}{70pt}{44.38pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Weigh Flour}}{{2}{64.6}{-87.64}{135.4}{-42.36}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
+end of the document
+---strict
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.59}{35.4}{22.59}{Mix \\ Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{44.38pt}{70pt}{44.38pt}{2}{}
+\idefz@node{BK/A1}{A1}{a}{A11}
+\idefz@node{BK/A1}{A1}{b}{A12}
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Weigh Flour}}{{2}{64.6}{-87.64}{135.4}{-42.36}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
+end of the document
+---normal
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.59}{35.4}{22.59}{Mix \\ Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{44.38pt}{70pt}{44.38pt}{2}{}
+\idefz@node{BK/A2}{A2}{a}{A21}
+\idefz@node{BK/A2}{A2}{b}{A22}
+\idefz@boxes{BK/A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Weigh Flour}}{{2}{64.6}{-87.64}{135.4}{-42.36}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A2' have changed. Rerun to get them right.
+\idefz@diagram{BK/A2}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
+end of the document
+Package tikz-idef0 Warning: Diagram 'BK/A0': box 2 'Bake Loaves' is detailed by diagram 'BK/A2', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
+---strict
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.59}{35.4}{22.59}{Mix \\ Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{44.38pt}{70pt}{44.38pt}{2}{}
+\idefz@node{BK/A2}{A2}{a}{A21}
+\idefz@node{BK/A2}{A2}{b}{A22}
+\idefz@boxes{BK/A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Weigh Flour}}{{2}{64.6}{-87.64}{135.4}{-42.36}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A2' have changed. Rerun to get them right.
+\idefz@diagram{BK/A2}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
+end of the document
+! Package tikz-idef0 Error: Diagram 'BK/A0': box 2 'Bake Loaves' is detailed by diagram 'BK/A2', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+---normal
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.59}{35.4}{22.59}{Mix \\ Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{44.38pt}{70pt}{44.38pt}{2}{}
+\idefz@node{BK/A2}{A2}{a}{A21}
+\idefz@node{BK/A2}{A2}{b}{A22}
+\idefz@boxes{BK/A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Weigh Flour}}{{2}{64.6}{-87.64}{135.4}{-42.36}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A2' have changed. Rerun to get them right.
+\idefz@diagram{BK/A2}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
+end of the document
+Package tikz-idef0 Warning: Diagram 'BK/A0': box 2 'Bake Loaves' is detailed by diagram 'BK/A2', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
+Package tikz-idef0 Warning: Diagram 'BK/A2': its title 'Bake Rolls' is not the name of its parent box, box 2 'Bake Loaves' of diagram 'BK/A0'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
+---strict
+\idefz@node{BK/A0}{A0}{a}{A1}
+\idefz@node{BK/A0}{A0}{b}{A2}
+\idefz@boxes{BK/A0}{{{1}{-35.4}{-22.59}{35.4}{22.59}{Mix \\ Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake Loaves}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A0}{70pt}{44.38pt}{70pt}{44.38pt}{2}{}
+\idefz@node{BK/A2}{A2}{a}{A21}
+\idefz@node{BK/A2}{A2}{b}{A22}
+\idefz@boxes{BK/A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Weigh Flour}}{{2}{64.6}{-87.64}{135.4}{-42.36}{Knead Dough}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A2' have changed. Rerun to get them right.
+\idefz@diagram{BK/A2}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
+end of the document
+! Package tikz-idef0 Error: Diagram 'BK/A0': box 2 'Bake Loaves' is detailed by diagram 'BK/A2', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'BK/A2': its title 'Bake Rolls' is not the name of its parent box, box 2 'Bake Loaves' of diagram 'BK/A0'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================

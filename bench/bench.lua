@@ -90,20 +90,20 @@ local function sheet(d, keys)
     add("\\node [idef0 box={%s}] (b%d) {%s};", known[child] and "detailed" or "",
       k, boxname(d, k))
   end
-  add("\\coordinate [idef0 fork=east] (c) at ([shift={(-0.6,0.8)}]b1.north west);")
-  add("\\coordinate [idef0 fork=east] (m) at ([shift={(-1,-0.8)}]b6.south -| b1.west);")
-  add("\\draw [idef0 arrow] (b1.input 1) ++(-1.4,0) to [idef0 route={label=%s, icom=I1}] (b1.input 1);", i)
-  add("\\draw [idef0 arrow] (c) ++(-0.8,0) to [idef0 route={label=%s, icom=C1}] (c);", c)
-  add("\\draw [idef0 arrow] (m) ++(-0.8,0) to [idef0 route={label=%s, icom=M1}] (m);", m)
+  add("\\coordinate [idef0 fork=east] (cc) at ([shift={(-0.6,0.8)}]b1.north west);")
+  add("\\coordinate [idef0 fork=east] (mm) at ([shift={(-1,-0.8)}]b6.south -| b1.west);")
+  add("\\draw [idef0 arrow] (b1.I1) ++(-1.4,0) to [idef0 route={label=%s, icom=I1}] (b1.I1);", i)
+  add("\\draw [idef0 arrow] (cc) ++(-0.8,0) to [idef0 route={label=%s, icom=C1}] (cc);", c)
+  add("\\draw [idef0 arrow] (mm) ++(-0.8,0) to [idef0 route={label=%s, icom=M1}] (mm);", m)
   for k = 1, 6 do
-    add("\\draw [idef0 arrow] (c) to [idef0 route] (b%d.control 1);", k)
-    add("\\draw [idef0 arrow] (m) to [idef0 route] (b%d.mechanism 1);", k)
+    add("\\draw [idef0 arrow] (cc) to [idef0 route] (b%d.C1);", k)
+    add("\\draw [idef0 arrow] (mm) to [idef0 route] (b%d.M1);", k)
   end
   for k = 1, 5 do
-    add("\\draw [idef0 arrow] (b%d.output 1) to [idef0 route={label=Part %s%s}] (b%d.input 1);",
+    add("\\draw [idef0 arrow] (b%d.O1) to [idef0 route={label=Part %s%s}] (b%d.I1);",
       k, letters(d), AB[k], k + 1)
   end
-  add("\\draw [idef0 arrow] (b6.output 1) to [idef0 route={label=%s, icom=O1}] ++(1.2,0);", o)
+  add("\\draw [idef0 arrow] (b6.O1) to [idef0 route={label=%s, icom=O1}] ++(1.2,0);", o)
   add("\\end{idef0sheet}")
   return table.concat(r, "\n")
 end
@@ -176,7 +176,9 @@ local function nine(keys)
     add("\\node [idef0 box={inputs=3, controls=3, outputs=3, mechanisms=3}] (b%d) {Do %s};",
       k, string.char(64 + k))
   end
-  local function at(p) return ("b%d.%s %d"):format(p[1], p[2], p[3]) end
+  local function at(p)
+    return ("b%d.%s%d"):format(p[1], p[2]:sub(1, 1):upper(), p[3])
+  end
   for j, a in ipairs(dense) do
     local l = "L" .. string.char(65 + math.floor(j / 10), 65 + j % 10)
     if not a[1] then
@@ -244,6 +246,14 @@ if not quick then
     all(sheet, 30, ", validate=false"), all(plainsheet, 30) }
 end
 
+-- versions before phase 6 have long names for the anchors
+local LONG = { I = "input", C = "control", O = "output", M = "mechanism" }
+local function for_old(body)
+  return (body:gsub("(%(b%d)%.([ICOM])(%d%))", function(b, l, n)
+    return b .. "." .. LONG[l] .. " " .. n
+  end))
+end
+
 local jobs = {}
 local function job(d, name, pre, body)
   sh("mkdir -p " .. d)
@@ -265,6 +275,11 @@ end
 sh("rm -rf " .. dir)
 unpack_to(dir .. "/new")
 if rev then unpack_to(dir .. "/old", rev) end
+local long = false
+if rev then
+  local f = assert(io.open(dir .. "/old/tikz-idef0.sty"))
+  long = not f:read("a"):find("idefarrow", 1, true); f:close()
+end
 local base = { tikz = job(dir .. "/tikz", "load", TIKZ, "x"),
   new = job(dir .. "/new", "load", PKG, "x"),
   old = rev and job(dir .. "/old", "load", PKG, "x") }
@@ -272,8 +287,9 @@ for k, c in ipairs(cases) do
   c.jobs = { tikz = job(dir .. "/tikz", "c" .. k, TIKZ, c[5]) }
   for _, w in ipairs { "old", "new" } do
     if w == "new" or rev then
-      c.jobs[w] = job(dir .. "/" .. w, "c" .. k, PKG, c[3])
-      c.jobs[w .. "x"] = job(dir .. "/" .. w, "x" .. k, PKG, c[4])
+      local conv = w == "old" and long and for_old or function(b) return b end
+      c.jobs[w] = job(dir .. "/" .. w, "c" .. k, PKG, conv(c[3]))
+      c.jobs[w .. "x"] = job(dir .. "/" .. w, "x" .. k, PKG, conv(c[4]))
     end
   end
 end

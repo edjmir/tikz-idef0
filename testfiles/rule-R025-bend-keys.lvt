@@ -17,40 +17,40 @@
   \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,-3cm) {};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.control 1);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={y=-1cm}] (b.control 1);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={x=2cm}] (b.control 1);
-    \draw [idef0 arrow] (a.output 1)
-      to [idef0 route={x=1.5cm, y={(0,-1.2cm)}}] (b.control 1);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.C1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route={y=-1cm}] (b.C1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route={x=2cm}] (b.C1);
+    \draw [idef0 arrow] (a.O1)
+      to [idef0 route={x=1.5cm, y={(0,-1.2cm)}}] (b.C1);}
 }
 \TEST{Output to mechanism: one bend, then 'y' or 'x'}{
   \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,3cm) {};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.mechanism 1);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={y=1cm}] (b.mechanism 1);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={x=2cm}] (b.mechanism 1);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.M1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route={y=1cm}] (b.M1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route={x=2cm}] (b.M1);}
 }
 \TEST{A 'y' on the wrong side of the end}{
   \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,-3cm) {};
-    \node [idef0 box={number=3}] (c) at (5cm,3cm) {};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={y=-4cm}] (b.control 1);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={y=4cm}] (c.mechanism 1);}
+    \node [idef0 box={number=3}] (z) at (5cm,3cm) {};
+    \draw [idef0 arrow] (a.O1) to [idef0 route={y=-4cm}] (b.C1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route={y=4cm}] (z.M1);}
 }
 \TEST{Junction with perpendicular directions: bend, then detour}{
   \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (6cm,-4cm) {};
     \coordinate [idef0 fork=east] (f) at (2cm,0);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (f);
-    \draw [idef0 arrow] (f) to [idef0 route] (b.control 1);
-    \draw [idef0 arrow] (f) to [idef0 route={y=-2cm}] (b.control 1);
-    \draw [idef0 arrow] (f) to [idef0 route={x=4cm, y=-1cm}] (b.control 1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (f);
+    \draw [idef0 arrow] (f) to [idef0 route] (b.C1);
+    \draw [idef0 arrow] (f) to [idef0 route={y=-2cm}] (b.C1);
+    \draw [idef0 arrow] (f) to [idef0 route={x=4cm, y=-1cm}] (b.C1);
     \coordinate [idef0 fork=south] (g) at (2cm,-2cm);
     \draw [idef0 arrow] (2cm,-1cm) to [idef0 route] (g);
-    \draw [idef0 arrow] (g) to [idef0 route] (b.input 1);
-    \draw [idef0 arrow] (g) to [idef0 route={x=3cm}] (b.input 1);}
+    \draw [idef0 arrow] (g) to [idef0 route] (b.I1);
+    \draw [idef0 arrow] (g) to [idef0 route={x=3cm}] (b.I1);}
 }
 \END

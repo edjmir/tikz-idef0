@@ -22,8 +22,8 @@
     \SHOWANCHORS{b}{north east, south west}}
 }
 \TEST{Many inputs make the box taller; many controls make it wider}{
-  \PICTURE{\node [idef0 box={number=1, inputs=5, controls=6}] (c) {};
-    \SHOWANCHORS{c}{north east, south west}}
+  \PICTURE{\node [idef0 box={number=1, inputs=5, controls=6}] (z) {};
+    \SHOWANCHORS{z}{north east, south west}}
 }
 \TEST{Mechanisms and call together set the width}{
   \PICTURE{\node [idef0 box={number=1, mechanisms=4, call={A1}}] (d) {};

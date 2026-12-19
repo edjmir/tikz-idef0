@@ -77,16 +77,16 @@
 }
 \TEST{No call arrow}{
   \PICTURE{\tikzset{idef0={trace}}
-    \node [idef0 box={number=4}] (c) {};
-    \SHOWEXISTS{c call references}}
+    \node [idef0 box={number=4}] (z) {};
+    \SHOWEXISTS{z call references}}
 }
 \TEST{Each reference on its own line, away from the box}{
   \PICTURE{\node [idef0 box={number=4, call={A5332}}] (a) {};
     \CHECKREFS{a}{A5332}
     \node [idef0 box={number=4, call={A5332, QA/A3}}] (b) at (4cm,0) {};
     \CHECKREFS{b}{A5332, QA/A3}
-    \node [idef0 box={number=4, call={A5332, QA/A3, MFG/A21}}] (c)
+    \node [idef0 box={number=4, call={A5332, QA/A3, MFG/A21}}] (z)
       at (8cm,0) {};
-    \CHECKREFS{c}{A5332, QA/A3, MFG/A21}}
+    \CHECKREFS{z}{A5332, QA/A3, MFG/A21}}
 }
 \END

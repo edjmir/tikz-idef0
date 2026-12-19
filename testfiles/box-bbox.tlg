@@ -25,8 +25,8 @@ TEST 3: Decomposed box with dashed and rounded corners
 ============================================================
 current bounding box.south west = (-63.85, 64.96)
 current bounding box.north east = (6.95, 105.76)
-c.south west = (-63.85, 64.96)
-c.north east = (6.95, 105.76)
+z.south west = (-63.85, 64.96)
+z.north east = (6.95, 105.76)
 south west matches: true
 north east matches: true
 ============================================================

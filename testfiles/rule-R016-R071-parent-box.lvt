@@ -59,4 +59,10 @@
   \FORGET
 }
 \makeatother
+\makeatother
+\TEST{A line break in the title or in the name of the box}{
+  \FAMILY{\PARENT{number=A0}\CHILD{number=A1, title=Mix\\Dough}}
+  \FAMILY{\PARENT{number=A0}\CHILD{number=A2, title=Bake\\Loaves}}
+  \FAMILY{\PARENT{number=A0}\CHILD{number=A2, title=Bake\\Rolls}}
+}
 \END

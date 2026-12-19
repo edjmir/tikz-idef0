@@ -23,18 +23,18 @@
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
     \loggingtrue
-    \draw [idef0 arrow] (a.input 1) ++(-3cm,0)
-      to [idef0 route={tunnel=head}] (a.input 1);
+    \draw [idef0 arrow] (a.I1) ++(-3cm,0)
+      to [idef0 route={tunnel=head}] (a.I1);
     \loggingfalse
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={tunnel=tail}]
+    \draw [idef0 arrow] (a.O1) to [idef0 route={tunnel=tail}]
       ++(3cm,0);}
 }
 \TEST{At a free end, with a full ICOM code}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
-    \draw [idef0 arrow] (a.control 1) ++(0,2cm)
-      to [idef0 route={tunnel=tail, icom=A0.3C1}] (a.control 1);
-    \draw [idef0 arrow] (a.output 1)
+    \draw [idef0 arrow] (a.C1) ++(0,2cm)
+      to [idef0 route={tunnel=tail, icom=A0.3C1}] (a.C1);
+    \draw [idef0 arrow] (a.O1)
       to [idef0 route={tunnel=head, icom=A3.4O1, label=Loaves}] ++(3cm,0);}
 }
 \TEST{Errors}{

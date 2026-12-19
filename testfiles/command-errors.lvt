@@ -1,0 +1,89 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The errors of \idefarrow (issue 8): every one says how to write the arrow,
+% and the arrow is not drawn (no line of the trace).
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\BOXES{%
+  \idefbox[number=1, inputs=2, outputs=2, at={(0,0)}]{mix}{Mix Dough}
+  \idefbox[number=2, controls=2, outputs=2, at={(5,-3)}]{bake}{Bake Loaves}
+  \idefbox[number=3, controls=2, outputs=2, at={(10,-6)}]{check}{Check Quality}}
+\tikzset{idef0={crossing warnings=false}}
+\tikzset{idef0={trace}}
+\START
+\TEST{No such box}{
+  \PICTURE{\BOXES\idefarrow{nix.O1}{bake.I1}{Dough}}
+}
+\TEST{A box without an anchor}{
+  \PICTURE{\BOXES\idefarrow{mix}{bake.I1}{Dough}}
+  \PICTURE{\BOXES\idefarrow{mix.O1}{bake}{Dough}}
+}
+\TEST{Anchors that are not for arrows}{
+  \PICTURE{\BOXES\idefarrow{mix.east}{bake.I1}{Dough}}
+  \PICTURE{\BOXES\idefarrow{mix.O1}{bake.I0}{Dough}}
+}
+\TEST{More anchors than the box has}{
+  \PICTURE{\BOXES\idefarrow{mix.O3}{bake.I1}{Dough}}
+  \PICTURE{\BOXES\idefarrow{mix.O1}{bake.M2}{Dough}}
+}
+\TEST{No such name}{
+  \PICTURE{\BOXES\idefarrow{mix.O1}{nowhere}{Dough}}
+}
+\TEST{Lower case (rule d)}{
+  \PICTURE{\BOXES\idefarrow{i1}{mix.I1}{Flour}}
+  \PICTURE{\BOXES\idefarrow{c}{mix.C1}{Rules}}
+  \PICTURE{\BOXES\idefarrow{mix.o1}{bake.I1}{Dough}}
+}
+\TEST{Numbers that are not ICOM numbers}{
+  \PICTURE{\BOXES\idefarrow{I0}{mix.I1}{Flour}}
+  \PICTURE{\BOXES\idefarrow{I01}{mix.I1}{Flour}}
+}
+\TEST{A complete code as an end (rule b)}{
+  \PICTURE{\BOXES\idefarrow{A42.3C3}{mix.C1}{Rules}}
+  \PICTURE{\BOXES\idefarrow{A-0.0C2}{mix.C1}{Rules}}
+  \PICTURE{\BOXES\idefarrow{0C2}{mix.C1}{Rules}}
+  \PICTURE{\BOXES\idefarrow{0C}{mix.C1}{Rules}}
+  \PICTURE{\BOXES\idefarrow{QA/A42.3I1}{mix.C1}{Rules}}
+  \PICTURE{\BOXES\idefarrow{mix.O1}{A42.3O1}{Dough}}
+}
+\TEST{Origins and targets (rule c)}{
+  \PICTURE{\BOXES\idefarrow{O1}{mix.I1}{Flour}}
+  \PICTURE{\BOXES\idefarrow{O}{mix.I1}{Flour}}
+  \PICTURE{\BOXES\idefarrow{mix.O1}{I1}{Dough}}
+  \PICTURE{\BOXES\idefarrow{mix.O1}{C}{Dough}}
+  \PICTURE{\BOXES\idefarrow{mix.O1}{M2}{Dough}}
+}
+\TEST{A code in the end and in the key}{
+  \PICTURE{\BOXES\idefarrow[icom=C1]{C1}{mix.C1}{Rules}}
+  \PICTURE{\BOXES\idefarrow{M}{mix.M1, bake.M1}{Crew}\idefarrow{bake.O1}{O1[icom=O2], mix.I2}{}}
+}
+\TEST{All the ends at the boundary (R065)}{
+  \PICTURE{\BOXES\idefarrow{I1}{O1}{Flour}}
+  \PICTURE{\BOXES\idefarrow{I1, I2}{O1}{Flour}}
+}
+\TEST{Several origins and several targets}{
+  \PICTURE{\BOXES\idefarrow{mix.O1, bake.O1}{check.I1, O1}{Dough}}
+}
+\TEST{Labels with a comma, an equals sign or brackets without braces}{
+  \PICTURE{\BOXES\idefarrow{M1}{mix.M1=Bakers, Helpers, bake.M1}{Crew}}
+  \PICTURE{\BOXES\idefarrow{M1}{mix.M1=Ratio=2, bake.M1}{Crew}}
+  \PICTURE{\BOXES\idefarrow{M1}{mix.M1=Bakers [two], bake.M1}{Crew}}
+  \PICTURE{\BOXES\idefarrow{M1}{mix.M1=Bakers bake.M1=Cooks}{Crew}}
+  \PICTURE{\BOXES\idefarrow{M1}{mix.M1[label pos=0.5=Bakers, bake.M1}{Crew}}
+}
+\TEST{Two labels}{
+  \PICTURE{\BOXES\idefarrow{mix.O1}{bake.I1=Dough}{Wet Dough}}
+}
+\TEST{No end}{
+  \PICTURE{\BOXES\idefarrow{}{mix.I1}{Flour}}
+  \PICTURE{\BOXES\idefarrow{mix.O1}{ }{Dough}}
+}
+\TEST{Keys of a fork without a fork}{
+  \PICTURE{\BOXES\idefarrow[at={(0,0)}, direction=north, name=fk]{mix.O1}{bake.I1}{Dough}}
+}
+\makeatletter
+\TEST{Outside of a drawing}{\idefbox{a}{A}\idefarrow{a.O1}{O1}{B}}
+\END

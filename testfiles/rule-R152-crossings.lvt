@@ -32,7 +32,7 @@
   \PICTURE{\tikzset{idef0={crossings=gap, crossing warnings=false, trace}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
     \draw [idef0 arrow] (2cm,1cm) -- (2cm,-3cm);}
 }
 \TEST{Unknown value}{

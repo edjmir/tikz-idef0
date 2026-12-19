@@ -1,0 +1,31 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The commands, the styles and both together, with the characters that babel
+% makes active in Spanish (< > . ~ ") and in French (: ; ! ?). The drawings
+% must be the same as without babel (TEST 1), except for the labels.
+\documentclass{article}
+\input{regression-test}
+\usepackage[T1]{fontenc}
+\usepackage[french,spanish,english,shorthands=:;!?<>.~"]{babel}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\newcommand\SHOWACTIVE{\TYPE{active: \ifnum\catcode`\.=13 dot \fi
+  \ifnum\catcode`\<=13 less \fi \ifnum\catcode`\;=13 semicolon\fi}}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\begin{document}
+\START
+\TEST{English}{\selectlanguage{english}\input{babel-commands}}
+\TEST{Spanish}{\selectlanguage{spanish}\SHOWACTIVE\input{babel-commands}}
+\TEST{French}{\selectlanguage{french}\SHOWACTIVE\input{babel-commands}}
+\catcode`\.=\active \def.{\string.}
+\TEST{The point as an active character}{%
+  \PICTURE{\tikzset{idef0={trace}}%
+    \idefbox[number=1, O1 at=0.3]{mix}{}
+    \idefbox[number=2, at={(5,-3)}]{bake}{}
+    \idefarrow{mix.O1}{bake.I1}{Dough}
+    \idefarrow[icom=A42.3C3, tunnel=tail]{C}{mix.C1}{Rules}
+    \draw [idef0 arrow={label=Crew, label pos=0.4}] (mix.M1 free) to (mix.M1);}
+}
+\END

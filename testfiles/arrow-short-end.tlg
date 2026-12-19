@@ -3,23 +3,23 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Middle segment almost at the box: warning
 ============================================================
-Package tikz-idef0 Warning: The last segment of the arrow from box 1, output 1, to box 2, input 1 (drawn on line ...) is only 1.59pt long, less than its arrowhead and 0.2em (6.8pt): the arrowhead hides the bend. Move the segment before it with the route keys 'x' or 'y', or move the box.
-Package tikz-idef0 Info: The bends of the arrow from box 1, output 1, to box 2, input 1 (drawn on line ...) were drawn with radius 0pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Warning: The last segment of the arrow from box 1, anchor O1, to box 2, anchor I1 (drawn on line ...) is only 1.59pt long, less than its arrowhead and 0.2em (6.8pt): the arrowhead hides the bend. Move the segment before it with the route keys 'x' or 'y', or move the box.
+Package tikz-idef0 Info: The bends of the arrow from box 1, anchor O1, to box 2, anchor I1 (drawn on line ...) were drawn with radius 0pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 ============================================================
 ============================================================
 TEST 2: Reduced radius, long enough: no warning
 ============================================================
-Package tikz-idef0 Info: The bends of the arrow from box 1, output 1, to box 2, input 1 (drawn on line ...) were drawn with radius 4.08pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow from box 1, anchor O1, to box 2, anchor I1 (drawn on line ...) were drawn with radius 4.08pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 ============================================================
 ============================================================
 TEST 3: Bend over a control: warning
 ============================================================
-Package tikz-idef0 Warning: The last segment of the arrow from box 1, output 1, to box 2, control 1 (drawn on line ...) is only 5.21pt long, less than its arrowhead and 0.2em (6.8pt): the arrowhead hides the bend. Move the segment before it with the route keys 'x' or 'y', or move the box.
-Package tikz-idef0 Info: The bends of the arrow from box 1, output 1, to box 2, control 1 (drawn on line ...) were drawn with radius 0.2pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Warning: The last segment of the arrow from box 1, anchor O1, to box 2, anchor C1 (drawn on line ...) is only 5.21pt long, less than its arrowhead and 0.2em (6.8pt): the arrowhead hides the bend. Move the segment before it with the route keys 'x' or 'y', or move the box.
+Package tikz-idef0 Info: The bends of the arrow from box 1, anchor O1, to box 2, anchor C1 (drawn on line ...) were drawn with radius 0.2pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 ============================================================
 ============================================================
 TEST 4: Free end, junction, straight: no warning
 ============================================================
-Package tikz-idef0 Info: The bends of the arrow from box 1, output 1 (drawn on line ...) were drawn with radius 0.71pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
-Package tikz-idef0 Info: The bends of the arrow from box 1, output 1, to join 'j' (drawn on line ...) were drawn with radius 0.79pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow from box 1, anchor O1 (drawn on line ...) were drawn with radius 0.71pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow from box 1, anchor O1, to join 'j' (drawn on line ...) were drawn with radius 0.79pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 ============================================================

@@ -75,12 +75,12 @@ are in the second part.
 \begin{idef0diagram}[number=A1, model=BK]
   \node [idef0 box] (mix) {Mix Dough};
   \node [idef0 box] (bake) {Bake Loaves};
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
-  \draw [idef0 arrow] (mix.control 1) ++(0,1)
-    to [idef0 route={label=Recipes}] (mix.control 1);
-  \draw [idef0 arrow] (bake.control 1) ++(0,1)
-    to [idef0 route={label=Oven Schedule}] (bake.control 1);
-  \draw [idef0 arrow] (bake.output 1)
+  \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
+  \draw [idef0 arrow] (mix.C1) ++(0,1)
+    to [idef0 route={label=Recipes}] (mix.C1);
+  \draw [idef0 arrow] (bake.C1) ++(0,1)
+    to [idef0 route={label=Oven Schedule}] (bake.C1);
+  \draw [idef0 arrow] (bake.O1)
     to [idef0 route={label=Bread}] ++(2,0);
 \end{idef0diagram}
 \end{catch}
@@ -167,7 +167,7 @@ drawn.
 \begin{idef0diagram}[number=A-0, model=CX, viewpoint=Baker]
   \node [idef0 box] {Operate Bakery};
   \node [idef0 box] (sell) {Operate Shop};
-  \draw [idef0 arrow] (sell.output 1)
+  \draw [idef0 arrow] (sell.O1)
     to [idef0 route={icom=O1, label=Bread}] ++(1.5,0);
 \end{idef0diagram}
 \end{catch}
@@ -190,8 +190,8 @@ Only warnings, also with \verb|strict|, which is active here.
 \begin{idef0diagram}[number=A8, model=BK, strict, lexical checks]
   \node [idef0 box] (a) {Mix \& knead};
   \node [idef0 box] (b) {Control the Process};
-  \draw [idef0 arrow] (a.output 1)
-    to [idef0 route={label=Data}] (b.input 1);
+  \draw [idef0 arrow] (a.O1)
+    to [idef0 route={label=Data}] (b.I1);
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -230,17 +230,17 @@ The first is against the rule; the second is only advice.
 \begin{idef0diagram}[number=A1, model=FA, ignore rules={R031,R063}]
   \node [idef0 box] (a) {Mix Dough};
   \node [idef0 box] (b) {Shape Loaves};
-  \node [idef0 box] (c) {Bake Loaves};
-  \draw [idef0 arrow] (a.output 1)
-    to [idef0 route={x={(b.center)}}] (c.input 1);
+  \node [idef0 box] (z) {Bake Loaves};
+  \draw [idef0 arrow] (a.O1)
+    to [idef0 route={x={(b.center)}}] (z.I1);
 \end{idef0diagram}
 \quad
 \begin{idef0diagram}[number=A2, model=FA, ignore rules={R031,R063}]
   \node [idef0 box] (a) {Cool Loaves};
   \node [idef0 box] (b) {Slice Loaves};
-  \node [idef0 box] (c) {Pack Loaves};
-  \draw [idef0 arrow] (a.output 1)
-    to [idef0 route={x={([xshift=-2pt]b.west)}}] (c.input 1);
+  \node [idef0 box] (z) {Pack Loaves};
+  \draw [idef0 arrow] (a.O1)
+    to [idef0 route={x={([xshift=-2pt]b.west)}}] (z.I1);
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -250,7 +250,7 @@ The first is against the rule; the second is only advice.
 \begin{idef0diagram}[number=A3, model=FA, ignore rules={R031,R063}]
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Sift Flour};
-  \draw [idef0 arrow] (a.south) |- ++(1,-0.5) -| (b.control 1);
+  \draw [idef0 arrow] (a.south) |- ++(1,-0.5) -| (b.C1);
   \draw [idef0 arrow] (b.east) ++(1.5,0) -- (b.east);
 \end{idef0diagram}
 \end{catch}
@@ -264,14 +264,14 @@ The control of box~2 is drawn with \verb|\draw [->]|, without the style
 \begin{idef0diagram}[number=A4, model=FA, gap y=1.5em]
   \node [idef0 box] (a) {Buy Flour};
   \node [idef0 box] (b) {Store Flour};
-  \node [idef0 box] (c) {Clean Ovens};
+  \node [idef0 box] (z) {Clean Ovens};
   \node [idef0 box] (d) {Heat Ovens};
-  \IN{a.control 1}{0,1}{Orders}
-  \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
-  \draw [->] (b.control 1) ++(0,1) -- (b.control 1);
-  \OUT{b.output 1}{2,0}{Flour}
-  \draw [idef0 arrow] (c.output 1) to [idef0 route] (d.control 1);
-  \draw [idef0 arrow] (d.output 1) to [idef0 route] (c.control 1);
+  \IN{a.C1}{0,1}{Orders}
+  \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
+  \draw [->] (b.C1) ++(0,1) -- (b.C1);
+  \OUT{b.O1}{2,0}{Flour}
+  \draw [idef0 arrow] (z.O1) to [idef0 route] (d.C1);
+  \draw [idef0 arrow] (d.O1) to [idef0 route] (z.C1);
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -294,11 +294,11 @@ Two boundary mechanisms are \emph{Bakers}, and two arrows are
 \begin{idef0diagram}[number=A6, model=FA, gap x=5em, ignore rules={R031,R063}]
   \node [idef0 box] (a) {Knead Dough};
   \node [idef0 box] (b) {Divide Dough};
-  \node [idef0 box] (c) {Rest Dough};
-  \IN{a.mechanism 1}{0,-1.5}{Bakers}
-  \IN{b.mechanism 1}{0,-1.5}{Bakers}
-  \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}] (b.input 1);
-  \draw [idef0 arrow] (b.output 1) to [idef0 route={label=Dough}] (c.input 1);
+  \node [idef0 box] (z) {Rest Dough};
+  \IN{a.M1}{0,-1.5}{Bakers}
+  \IN{b.M1}{0,-1.5}{Bakers}
+  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}] (b.I1);
+  \draw [idef0 arrow] (b.O1) to [idef0 route={label=Dough}] (z.I1);
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -310,17 +310,17 @@ share a fork or a join are one arrow.
 \begin{idef0diagram}[number=A7, model=FA, gap x=5em]
   \node [idef0 box] (a) {Mix Filling};
   \node [idef0 box] (b) {Fill Pastries};
-  \IN[icom=C1]{a.control 1}{0,1}{Recipes}
-  \IN[icom=C2]{b.control 1}{0,1}{Pastry Orders}
-  \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Filling}] (b.input 1);
-  \OUT[icom=O1]{b.output 1}{2,0}{Pastries}
+  \IN[icom=C1]{a.C1}{0,1}{Recipes}
+  \IN[icom=C2]{b.C1}{0,1}{Pastry Orders}
+  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Filling}] (b.I1);
+  \OUT[icom=O1]{b.O1}{2,0}{Pastries}
   \coordinate [idef0 fork=east] (j) at (-1.2,-4);
   \draw [idef0 arrow] (j) ++(-1.5,0)
     to [idef0 route={label=Bakers, icom=M1}] (j);
   \draw [idef0 arrow] (j)
-    to [idef0 route={label=Bakers, label segment=2}] (a.mechanism 1);
+    to [idef0 route={label=Bakers, label segment=2}] (a.M1);
   \draw [idef0 arrow] (j)
-    to [idef0 route={label=Bakers, label segment=2}] (b.mechanism 1);
+    to [idef0 route={label=Bakers, label segment=2}] (b.M1);
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -331,14 +331,14 @@ share a fork or a join are one arrow.
 \begin{idef0diagram}[number=A8, model=FA, ignore rules={R031,R063}]
   \node [idef0 box] (a) {Take Orders};
   \node [idef0 box] (b) {Serve Customers};
-  \IN[icom=C1]{a.control 1}{0,1}{Prices}
-  \OUT{b.output 1}{2,0}{Sales}
+  \IN[icom=C1]{a.C1}{0,1}{Prices}
+  \OUT{b.O1}{2,0}{Sales}
 \end{idef0diagram}
 \quad
 \begin{idef0diagram}[number=A-1, model=FA, ignore rules={R031,R063}]
   \node [idef0 box={number=0}] (a) {Operate Bakery};
   \node [idef0 box={number=1}] (b) {Supply Flour};
-  \IN[tunnel=head]{b.control 1}{0,1.3}{Contracts}
+  \IN[tunnel=head]{b.C1}{0,1.3}{Contracts}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -354,13 +354,13 @@ of that command.
 \begin{idef0diagram}[number=A0, model=#1]
   \node [idef0 box={inputs=2, detailed}] (a) {Mix Dough};
   \node [idef0 box] (b) {Bake Loaves};
-  \IN[icom=I1]{a.input 1}{-2,0}{Flour}
-  \IN[icom=I2]{a.input 2}{-2,0}{Water}
-  \IN[icom=C1]{a.control 1}{0,1}{Recipes}
-  \IN[icom=C2]{b.control 1}{0,1}{Oven Schedule}
-  \IN[tunnel=head, icom=M1]{a.mechanism 1}{0,-1.3}{Bakers}
-  \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}] (b.input 1);
-  \OUT[icom=O1]{b.output 1}{2,0}{Bread}
+  \IN[icom=I1]{a.I1}{-2,0}{Flour}
+  \IN[icom=I2]{a.I2}{-2,0}{Water}
+  \IN[icom=C1]{a.C1}{0,1}{Recipes}
+  \IN[icom=C2]{b.C1}{0,1}{Oven Schedule}
+  \IN[tunnel=head, icom=M1]{a.M1}{0,-1.3}{Bakers}
+  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}] (b.I1);
+  \OUT[icom=O1]{b.O1}{2,0}{Bread}
 \end{idef0diagram}\par\medskip}
 \bigskip
 
@@ -371,12 +371,12 @@ of that command.
 \begin{idef0diagram}[number=A1, model=FB, gap x=7em]
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Knead Dough};
-  \IN[icom=I1]{a.input 1}{-2,0}{Flour}
-  \IN[icom=C1]{a.control 1}{0,1}{Recipes}
-  \IN[icom=I2]{b.control 1}{0,1}{Water}
-  \draw [idef0 arrow] (a.output 1)
-    to [idef0 route={label=Weighed Flour}] (b.input 1);
-  \OUT[icom=O1]{b.output 1}{2,0}{Dough}
+  \IN[icom=I1]{a.I1}{-2,0}{Flour}
+  \IN[icom=C1]{a.C1}{0,1}{Recipes}
+  \IN[icom=I2]{b.C1}{0,1}{Water}
+  \draw [idef0 arrow] (a.O1)
+    to [idef0 route={label=Weighed Flour}] (b.I1);
+  \OUT[icom=O1]{b.O1}{2,0}{Dough}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -404,12 +404,12 @@ arrow that is missing.
 \begin{idef0diagram}[number=A1, model=FE, gap x=7em]
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Knead Dough};
-  \IN[icom=I1]{a.input 1}{-2,0}{Rye}
-  \IN[icom=C1]{a.control 1}{0,1}{Recipes}
-  \IN[icom=C2]{b.control 1}{0,1}{Mixing Times}
-  \draw [idef0 arrow] (a.output 1)
-    to [idef0 route={label=Weighed Flour}] (b.input 1);
-  \OUT[icom=O1]{b.output 1}{2,0}{Dough}
+  \IN[icom=I1]{a.I1}{-2,0}{Rye}
+  \IN[icom=C1]{a.C1}{0,1}{Recipes}
+  \IN[icom=C2]{b.C1}{0,1}{Mixing Times}
+  \draw [idef0 arrow] (a.O1)
+    to [idef0 route={label=Weighed Flour}] (b.I1);
+  \OUT[icom=O1]{b.O1}{2,0}{Dough}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -421,12 +421,12 @@ The labels are compared.
 \begin{idef0diagram}[number=A1, model=FF, gap x=7em]
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Knead Dough};
-  \IN{a.input 1}{-2,0}{Flour}
-  \IN{a.control 1}{0,1}{Recipes}
-  \IN{b.control 1}{0,1}{Mixing Times}
-  \draw [idef0 arrow] (a.output 1)
-    to [idef0 route={label=Weighed Flour}] (b.input 1);
-  \OUT{b.output 1}{2,0}{Dough}
+  \IN{a.I1}{-2,0}{Flour}
+  \IN{a.C1}{0,1}{Recipes}
+  \IN{b.C1}{0,1}{Mixing Times}
+  \draw [idef0 arrow] (a.O1)
+    to [idef0 route={label=Weighed Flour}] (b.I1);
+  \OUT{b.O1}{2,0}{Dough}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -439,12 +439,12 @@ it. \emph{Recipes} has a tunnel in the child, but the parent box shows it.
 \begin{idef0diagram}[number=A1, model=FG, gap x=7em, ignore rules={R069,R081}]
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Knead Dough};
-  \IN{a.control 1}{0,1.3}{Mixing Times}
-  \IN[tunnel=tail]{b.control 1}{0,1.3}{Recipes}
-  \IN{a.mechanism 1}{0,-1.3}{Bakers}
-  \draw [idef0 arrow] (a.output 1)
-    to [idef0 route={label=Weighed Flour}] (b.input 1);
-  \OUT{b.output 1}{2,0}{Dough}
+  \IN{a.C1}{0,1.3}{Mixing Times}
+  \IN[tunnel=tail]{b.C1}{0,1.3}{Recipes}
+  \IN{a.M1}{0,-1.3}{Bakers}
+  \draw [idef0 arrow] (a.O1)
+    to [idef0 route={label=Weighed Flour}] (b.I1);
+  \OUT{b.O1}{2,0}{Dough}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -457,11 +457,11 @@ of the parent box, not complete; the output has the code of a control.
 \begin{idef0diagram}[number=A11, model=FD, gap x=7em]
   \node [idef0 box] (a) {Read Scale};
   \node [idef0 box={controls=2}] (b) {Fill Scale};
-  \IN[icom=0C2, tunnel=tail]{a.control 1}{0,1.3}{Health Rules}
-  \IN[icom=A1.1C2, tunnel=tail]{b.control 1}{0,2.4}{Limits}
-  \IN[icom=C3, tunnel=tail]{b.control 2}{0,1.3}{Orders}
-  \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Weight}] (b.input 1);
-  \OUT[icom=C1]{b.output 1}{3,0}{Weighed Flour}
+  \IN[icom=0C2, tunnel=tail]{a.C1}{0,1.3}{Health Rules}
+  \IN[icom=A1.1C2, tunnel=tail]{b.C1}{0,2.4}{Limits}
+  \IN[icom=C3, tunnel=tail]{b.C2}{0,1.3}{Orders}
+  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Weight}] (b.I1);
+  \OUT[icom=C1]{b.O1}{3,0}{Weighed Flour}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -489,11 +489,11 @@ Without ICOM codes, the notes say where the arrows go on.
 \begin{idef0diagram}[number=A12, model=FI, gap x=7em]
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Knead Dough};
-  \IN[tunnel=tail, note=rules]{a.control 1}{0,1.6}{Health Rules}
-  \IN{b.control 1}{0,1}{Mixing Times}
-  \draw [idef0 arrow] (a.output 1)
-    to [idef0 route={label=Weighed Flour}] (b.input 1);
-  \OUT[tunnel=tail, note=dough]{b.output 1}{3,0}{Dough}
+  \IN[tunnel=tail, note=rules]{a.C1}{0,1.6}{Health Rules}
+  \IN{b.C1}{0,1}{Mixing Times}
+  \draw [idef0 arrow] (a.O1)
+    to [idef0 route={label=Weighed Flour}] (b.I1);
+  \OUT[tunnel=tail, note=dough]{b.O1}{3,0}{Dough}
   \node [idef0 model note] (rules) at (-0.5,-2) {See A-0.0C2.};
   \node [idef0 model note] (dough) at (-0.3,-2.7) {From diagram A122.};
 \end{idef0diagram}
@@ -506,11 +506,11 @@ Without ICOM codes, the notes say where the arrows go on.
 \begin{idef0diagram}[number=A12, model=FJ, gap x=7em]
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Knead Dough};
-  \IN[tunnel=tail]{a.control 1}{0,1.6}{Health Rules}
-  \IN{b.control 1}{0,1}{Mixing Times}
-  \draw [idef0 arrow] (a.output 1)
-    to [idef0 route={label=Weighed Flour}] (b.input 1);
-  \OUT[tunnel=tail, note=dough]{b.output 1}{3,0}{Dough}
+  \IN[tunnel=tail]{a.C1}{0,1.6}{Health Rules}
+  \IN{b.C1}{0,1}{Mixing Times}
+  \draw [idef0 arrow] (a.O1)
+    to [idef0 route={label=Weighed Flour}] (b.I1);
+  \OUT[tunnel=tail, note=dough]{b.O1}{3,0}{Dough}
   \node [idef0 model note] (dough) at (-0.3,-2.5) {It comes from below.};
 \end{idef0diagram}
 \end{catch}

@@ -1,0 +1,502 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: No such box
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: There is no box 'nix' in this drawing, for the end 'nix.O1'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An end with a dot is the anchor of a box, which is defined before the arrow. The arrow is not drawn.
+============================================================
+============================================================
+TEST 2: A box without an anchor
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'mix' is a box: the end of an arrow needs its anchor.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+For example, 'mix.O1'. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'bake' is a box: the end of an arrow needs its anchor.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+For example, 'bake.I1'. The arrow is not drawn.
+============================================================
+============================================================
+TEST 3: Anchors that are not for arrows
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: No arrow can be attached to the anchor 'east' of the box 'mix'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Arrows are attached to the inputs (mix.I1, mix.I2...), controls (mix.C1), outputs (mix.O1) and mechanisms (mix.M1) of a box. A call arrow is given with the key 'call' of the box. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: No arrow can be attached to the anchor 'I0' of the box 'bake'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Arrows are attached to the inputs (bake.I1, bake.I2...), controls (bake.C1), outputs (bake.O1) and mechanisms (bake.M1) of a box. A call arrow is given with the key 'call' of the box. The arrow is not drawn.
+============================================================
+============================================================
+TEST 4: More anchors than the box has
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: There is no anchor 'mix.O3': the box has only 2 outputs.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Give the number of arrows in the keys of the box, as in 'inputs=2', 'controls=2', 'outputs=2' or 'mechanisms=2'. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: There is no anchor 'bake.M2': the box has only 1 mechanism.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Give the number of arrows in the keys of the box, as in 'inputs=2', 'controls=2', 'outputs=2' or 'mechanisms=2'. The arrow is not drawn.
+============================================================
+============================================================
+TEST 5: No such name
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: Nothing in this drawing has the name 'nowhere'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An end without a dot is the name of a fork, a join or a coordinate, without parentheses, defined before the arrow. If 'nowhere' is part of a label with a comma, put the label in braces: mix.M1={Bakers, Helpers}. The arrow is not drawn.
+============================================================
+============================================================
+TEST 6: Lower case (rule d)
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'i1' is not an end: write 'I1'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+The letters I, C, O and M are in upper case. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'c' is not an end: write 'C'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+The letters I, C, O and M are in upper case. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'mix.o1' is not an end: write 'mix.O1'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+The letters I, C, O and M are in upper case. The arrow is not drawn.
+============================================================
+============================================================
+TEST 7: Numbers that are not ICOM numbers
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'I0' is not an end.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+ICOM codes are numbered from 1, without leading zeros. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'I01' is not an end.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+ICOM codes are numbered from 1, without leading zeros. The arrow is not drawn.
+============================================================
+============================================================
+TEST 8: A complete code as an end (rule b)
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'A42.3C3' is a complete ICOM code, not an end: write the end 'C' and give the code with 'icom=A42.3C3'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Complete codes are for arrows with a tunnel, as in \idefarrow[icom=A42.3C3, tunnel=tail]{C}{mix.C1}{Rules}. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'A-0.0C2' is a complete ICOM code, not an end: write the end 'C' and give the code with 'icom=A-0.0C2'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Complete codes are for arrows with a tunnel, as in \idefarrow[icom=A42.3C3, tunnel=tail]{C}{mix.C1}{Rules}. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: '0C2' is a complete ICOM code, not an end: write the end 'C' and give the code with 'icom=0C2'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Complete codes are for arrows with a tunnel, as in \idefarrow[icom=A42.3C3, tunnel=tail]{C}{mix.C1}{Rules}. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: '0C' is a complete ICOM code, not an end: write the end 'C' and give the code with 'icom=0C'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Complete codes are for arrows with a tunnel, as in \idefarrow[icom=A42.3C3, tunnel=tail]{C}{mix.C1}{Rules}. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'QA/A42.3I1' is a complete ICOM code, not an end: write the end 'I' and give the code with 'icom=QA/A42.3I1'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Complete codes are for arrows with a tunnel, as in \idefarrow[icom=A42.3C3, tunnel=tail]{C}{mix.C1}{Rules}. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'A42.3O1' is a complete ICOM code, not an end: write the end 'O' and give the code with 'icom=A42.3O1'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Complete codes are for arrows with a tunnel, as in \idefarrow[icom=A42.3C3, tunnel=tail]{C}{mix.C1}{Rules}. The arrow is not drawn.
+============================================================
+============================================================
+TEST 9: Origins and targets (rule c)
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'O1' cannot be the origin of an arrow.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Boundary outputs (O) leave the diagram, so they are always targets; boundary inputs, controls and mechanisms (I, C, M) enter it, so they are always origins. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'O' cannot be the origin of an arrow.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Boundary outputs (O) leave the diagram, so they are always targets; boundary inputs, controls and mechanisms (I, C, M) enter it, so they are always origins. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'I1' cannot be the target of an arrow.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Boundary outputs (O) leave the diagram, so they are always targets; boundary inputs, controls and mechanisms (I, C, M) enter it, so they are always origins. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'C' cannot be the target of an arrow.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Boundary outputs (O) leave the diagram, so they are always targets; boundary inputs, controls and mechanisms (I, C, M) enter it, so they are always origins. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: 'M2' cannot be the target of an arrow.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Boundary outputs (O) leave the diagram, so they are always targets; boundary inputs, controls and mechanisms (I, C, M) enter it, so they are always origins. The arrow is not drawn.
+============================================================
+============================================================
+TEST 10: A code in the end and in the key
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: The end 'C1' already has a code: the key 'icom' gives another one.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+With the key 'icom', write the end as 'C'. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Crew': (142.26, -156.26) anchor north
+idef0 trace: route straight: (142.26, -153.26) (142.26, -128.26) 
+idef0 trace: route vertical-z: (142.26, -128.26) (142.26, -123.26) (0, -123.26) (0, -22.9) 
+idef0 trace: route straight: (142.26, -128.26) (142.26, -108.26) 
+! Package tikz-idef0 Error: The end 'O1' already has a code: the key 'icom' gives another one.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+With the key 'icom', write the end as 'O'. The arrow is not drawn.
+============================================================
+============================================================
+TEST 11: All the ends at the boundary (R065)
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: All the ends of this arrow are at the boundary.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An arrow is attached to at least one box (rule R065, IEEE 1320.1 section 9.3). The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: All the ends of this arrow are at the boundary.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An arrow is attached to at least one box (rule R065, IEEE 1320.1 section 9.3). The arrow is not drawn.
+============================================================
+============================================================
+TEST 12: Several origins and several targets
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: This arrow has several origins and several targets.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use two arrows: a join from the origins to a named fork, or the fork from a named join (key 'name'). The arrow is not drawn.
+============================================================
+============================================================
+TEST 13: Labels with a comma, an equals sign or brackets without braces
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: Nothing in this drawing has the name 'Helpers'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An end without a dot is the name of a fork, a join or a coordinate, without parentheses, defined before the arrow. If 'Helpers' is part of a label with a comma, put the label in braces: mix.M1={Bakers, Helpers}. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: Cannot tell the label in 'mix.M1=Ratio=2'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A label with a comma, an equals sign or a bracket goes in braces: mix.M1={Bakers, Helpers}. Perhaps a comma is missing between two ends. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: Cannot tell the label in 'mix.M1=Bakers[two]'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A label with a comma, an equals sign or a bracket goes in braces: mix.M1={Bakers, Helpers}. Perhaps a comma is missing between two ends. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: Cannot tell the label in 'mix.M1=Bakers bake.M1=Cooks'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A label with a comma, an equals sign or a bracket goes in braces: mix.M1={Bakers, Helpers}. Perhaps a comma is missing between two ends. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: Missing ']' in the ends 'mix.M1[label pos=0.5=Bakers, bake.M1'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Each end is written <end>[<keys>]=<label>, where the keys and the label are optional; commas separate the ends. The arrow is not drawn.
+============================================================
+============================================================
+TEST 14: Two labels
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: This arrow has two labels, 'Wet Dough' and 'Dough'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Give the label as the last argument or at the end of the arrow, not in both places. The arrow is not drawn.
+============================================================
+============================================================
+TEST 15: No end
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: \idefarrow has no origin.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Each end is written <end>[<keys>]=<label>, where the keys and the label are optional; commas separate the ends. The arrow is not drawn.
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: \idefarrow has no target.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Each end is written <end>[<keys>]=<label>, where the keys and the label are optional; commas separate the ends. The arrow is not drawn.
+============================================================
+============================================================
+TEST 16: Keys of a fork without a fork
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+Package tikz-idef0 Warning: The key 'at' is for the fork or join of an arrow with several ends; here it has no effect.
+Package tikz-idef0 Warning: The key 'direction' is for the fork or join of an arrow with several ends; here it has no effect.
+Package tikz-idef0 Warning: The key 'name' is for the fork or join of an arrow with several ends; here it has no effect.
+idef0 trace: label 'Dough': (74.13, -38.86) anchor west
+idef0 trace: route z: (35.4, 7.63) (71.13, 7.63) (71.13, -85.36) (106.86, -85.36) 
+============================================================
+============================================================
+TEST 17: Outside of a drawing
+============================================================
+! Package tikz-idef0 Error: \idefbox only works inside a diagram.
+For immediate help type H <return>.
+ ...                                              
+l. ......ng}{\idefbox{a}{A}\idefarrow{a.O1}{O1}{B}}
+Use it in an 'idef0sheet', an 'idef0diagram' or a 'tikzpicture' environment.
+! Package tikz-idef0 Error: \idefarrow only works inside a diagram.
+For immediate help type H <return>.
+ ...                                              
+l. ......ng}{\idefbox{a}{A}\idefarrow{a.O1}{O1}{B}}
+Use it in an 'idef0sheet', an 'idef0diagram' or a 'tikzpicture' environment.
+============================================================

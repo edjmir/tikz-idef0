@@ -17,7 +17,7 @@
   \end{idef0diagram}}
 \newcommand\KEY[1]{\begin{idef0diagram}[number=A-0, #1]
     \node [idef0 box] (a) {};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={icom=O1}] ++(1,0);
+    \draw [idef0 arrow] (a.O1) to [idef0 route={icom=O1}] ++(1,0);
   \end{idef0diagram}}
 \START
 \TEST{Mandatory rules (R060, R020) and style (R152)}{ \BOTH{\BAD{}} }

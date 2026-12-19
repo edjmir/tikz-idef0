@@ -13,7 +13,7 @@ node 'r number': exists
 a number.center = (-25.06, -56.97)
 a number.north = (-25.06, -50.97)
 a number.east = (-19.06, -56.97)
-idef0 trace: model note 1: 'Text c.'
+idef0 trace: model note 1: 'Text z.'
 ============================================================
 ============================================================
 TEST 2: The size on the page does not change with scale
@@ -304,16 +304,16 @@ idef0 trace: text colour: default
 idef0 trace: diagram A2, box 2: staircase 2 at (100, -65), steps 100, 65
 idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
-idef0 trace: model note 1: 'Text c.'
+idef0 trace: model note 1: 'Text z.'
 idef0 trace: model note 2: 'Text a.'
 \idefz@boxes{BK/A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Cut}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Pack}}}
-\idefz@note{BK/A2}{A2}{c}{{model}{1}}
+\idefz@note{BK/A2}{A2}{z}{{model}{1}}
 \idefz@note{BK/A2}{A2}{a}{{model}{2}}
 idef0 trace: diagram A2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A2' have changed. Rerun to get them right.
 \idefz@diagram{BK/A2}{70pt}{40pt}{70pt}{40pt}{2}{}
 Package tikz-idef0 Warning: The note 'none' is not known. It may need another run, or the note has no name.
-Package tikz-idef0 Warning: Several diagrams have a note 'a'. Give the diagram, as in \idefnote[A0]{a}.
+Package tikz-idef0 Warning: Several diagrams have a note 'a'. Give the diagram, as in \idefnoteref[A0]{a}.
 A2.{model}{2}
 BK/A1.{model}{1}
 {reader}{4}

@@ -1,0 +1,36 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Names kept for the boundary ends (issue 8): a letter I, C, O or M, alone or
+% with a number, in upper or lower case. The error comes when a box, a fork,
+% a join or a note gets the name, with the commands and with the styles; for
+% a coordinate, when it is the end of an arrow.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\TEST{A box}{
+  \PICTURE{\idefbox[number=1]{C1}{Mix}}
+  \PICTURE{\node [idef0 box={number=1}] (c2) {Mix};}
+  \PICTURE{\idefbox[number=1]{M}{Mix}}
+}
+\TEST{A fork, a join, notes}{
+  \PICTURE{\coordinate [idef0 fork=east] (i) at (0,0);}
+  \PICTURE{\coordinate [idef0 join=east] (O12) at (0,0);}
+  \PICTURE{\node [idef0 model note] (m1) {Text};}
+  \PICTURE{\node [idef0 reader note] (I1) {Text};}
+  \PICTURE{\idefbox[number=1]{mix}{}\idefbox[number=2, at={(5,0)}]{bake}{}
+    \idefarrow[name=m]{M1}{mix.M1, bake.M1}{Crew}}
+}
+\TEST{A coordinate as an end}{
+  \PICTURE{\idefbox[number=1]{mix}{}\coordinate (c2) at (-3,0);
+    \coordinate (I1) at (-3,0);
+    \idefarrow{c2}{mix.I1}{Flour}\idefarrow{I1}{mix.I1}{Flour}}
+}
+\TEST{Other names, also the one of another picture; a coordinate not used}{
+  \PICTURE{\idefbox[number=1]{mix}{}\idefbox[number=2, at={(5,0)}]{c1a}{}
+    \idefbox[number=3, at={(9,0)}]{ic}{}\coordinate (C1) at (0,0);}
+  \PICTURE{\idefbox[number=1]{mix}{}\idefarrow{C1}{mix.C1}{Rules}}
+}
+\END

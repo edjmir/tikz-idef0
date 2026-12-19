@@ -41,37 +41,37 @@
 \newcommand\BOXES{%
     \node [idef0 box={number=1, outputs=2, call=A4}] (a) {Mix \\ Dough};
     \node [idef0 box={number=2}] (b) at (5,-2) {\textbf{Bake} Loaves};
-    \node [idef0 box={number=3}] (c) at (9,-4) {};}
+    \node [idef0 box={number=3}] (zy) at (9,-4) {};}
 \tikzset{idef0={crossing warnings=false}}
 \START
 \typeout{--- the line of the command, not of the end of the diagram}
 \setbox0\hbox{\begin{idef0diagram}[number=A1, validate=false]
     \BOXES\HERE
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
     \LINE{one line}
     \draw [idef0 arrow]
-      (b.output 1)
+      (b.O1)
       to [idef0 route]
-      (c.input 1);
+      (zy.I1);
     \LINE{four lines}
 \end{idef0diagram}}
 \tikzset{idef0={crossing warnings}}
 \TEST{Label, ICOM code, boxes}{
   \PICTURE{\BOXES\PROBE
-    \draw [idef0 arrow] (a.control 1) ++(0,5)
-      to [idef0 route={label=\emph{Old}\\Recipes, icom=C1}] (a.control 1);
-    \draw [idef0 arrow] (b.control 1) ++(0,6)
-      to [idef0 route={icom=C2}] (b.control 1);
-    \draw [idef0 arrow] (c.control 1) ++(0,8) to [idef0 route] (c.control 1);
-    \draw [idef0 arrow] (a.output 2) to [idef0 route={y=4cm}] (b.control 1);
-    \draw [idef0 arrow] (b.output 1) to [idef0 route={y=4cm}] ++(1,0);
+    \draw [idef0 arrow] (a.C1) ++(0,5)
+      to [idef0 route={label=\emph{Old}\\Recipes, icom=C1}] (a.C1);
+    \draw [idef0 arrow] (b.C1) ++(0,6)
+      to [idef0 route={icom=C2}] (b.C1);
+    \draw [idef0 arrow] (zy.C1) ++(0,8) to [idef0 route] (zy.C1);
+    \draw [idef0 arrow] (a.O2) to [idef0 route={y=4cm}] (b.C1);
+    \draw [idef0 arrow] (b.O1) to [idef0 route={y=4cm}] ++(1,0);
   }
 }
 \TEST{By hand: an anchor, a side, a fork, nothing, scaled, another file}{
   \PICTURE{\BOXES\PROBE
     \coordinate [idef0 fork=south] (j) at (12,2);
-    \draw [idef0 arrow] (a.output 2) -- ++(1,0) |- ++(1,4) -| (b.control 1);
-    \draw [idef0 arrow] (b.east) -- ++(1,0) |- ++(1,6.5) -| (c.north east);
+    \draw [idef0 arrow] (a.O2) -- ++(1,0) |- ++(1,4) -| (b.C1);
+    \draw [idef0 arrow] (b.east) -- ++(1,0) |- ++(1,6.5) -| (zy.north east);
     \draw [idef0 arrow] (12,4) -- (j);
     \draw [idef0 arrow] (13,4) -- (13,2);
     \begin{scope}[scale=2]
@@ -83,9 +83,9 @@
 \TEST{A box off the diagonal has its final number; a box drawn later}{
   \PICTURE{\begin{scope}\end{scope}}
   \setbox0\hbox{\begin{idef0diagram}[number=A2, ignore rules={R063}]
-    \node [idef0 box={place=free}] (z) at (0,-4) {Clean Tools};
+    \node [idef0 box={place=free}] (w) at (0,-4) {Clean Tools};
     \node [idef0 box] (x) {Mix Dough};
-    \draw [idef0 arrow] (z.west) -- ++(-1,0);
+    \draw [idef0 arrow] (w.west) -- ++(-1,0);
     \draw [idef0 arrow] (9,0) -- (9,-2);
     \node [idef0 box] (y) at (9,-3) {Bake Loaves};
     \draw [idef0 arrow] (y.north) ++(0,1) -- (y.north);
@@ -93,13 +93,13 @@
 }
 \TEST{Messages of the route keys}{
   \PICTURE{\BOXES
-    \draw [idef0 arrow] (a.input 1) to [idef0 route={label=Waste}] ++(-2,0);
-    \draw [idef0 arrow] (-2,1) to [idef0 route] (b.output 1);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={icom=O1}] (b.input 1);
-    \draw [idef0 arrow] (a.output 2) to [idef0 route={icom=X1, y=0}] ++(9,0);
-    \draw [idef0 arrow] (c.output 1) to [idef0 route={tunnel=middle}] ++(2,0);
-    \draw [idef0 arrow] (c.output 1) to [idef0 route={y=-8cm}] (c.control 1);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={y=-5cm}] (b.control 1);
+    \draw [idef0 arrow] (a.I1) to [idef0 route={label=Waste}] ++(-2,0);
+    \draw [idef0 arrow] (-2,1) to [idef0 route] (b.O1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route={icom=O1}] (b.I1);
+    \draw [idef0 arrow] (a.O2) to [idef0 route={icom=X1, y=0}] ++(9,0);
+    \draw [idef0 arrow] (zy.O1) to [idef0 route={tunnel=middle}] ++(2,0);
+    \draw [idef0 arrow] (zy.O1) to [idef0 route={y=-8cm}] (zy.C1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route={y=-5cm}] (b.C1);
   }
 }
 \END

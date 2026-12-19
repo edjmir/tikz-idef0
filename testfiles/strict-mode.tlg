@@ -221,13 +221,13 @@ TEST 6: An ignored key always has its message (R085)
 ============================================================
 ---normal
 \idefz@node{A-0}{A-0}{a}{A0}
-Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'icom' of the arrow from box 0, output 1 (drawn on line ...) is ignored.
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'icom' of the arrow from box 0, anchor O1 (drawn on line ...) is ignored.
 \idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
 \idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
 ---strict
 \idefz@node{A-0}{A-0}{a}{A0}
-! Package tikz-idef0 Error: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'icom' of the arrow from box 0, output 1 (drawn on line ...) is ignored.
+! Package tikz-idef0 Error: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'icom' of the arrow from box 0, anchor O1 (drawn on line ...) is ignored.
 Type <return> to continue.
  ...                                              
 l. ...}

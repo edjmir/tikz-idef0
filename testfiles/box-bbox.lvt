@@ -44,6 +44,6 @@
 }
 \TEST{Decomposed box with dashed and rounded corners}{
   \PICTURE{\node [idef0 box={number=1, detailed}, dashed,
-      rounded corners] (c) at (-1cm,3cm) {}; \CHECKBBOX{c}}
+      rounded corners] (z) at (-1cm,3cm) {}; \CHECKBBOX{z}}
 }
 \END

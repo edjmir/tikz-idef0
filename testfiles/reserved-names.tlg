@@ -1,0 +1,70 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: A box
+============================================================
+! Package tikz-idef0 Error: 'C1' is reserved for boundary arrows; rename the box.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+! Package tikz-idef0 Error: 'c2' is reserved for boundary arrows; rename the box.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+! Package tikz-idef0 Error: 'M' is reserved for boundary arrows; rename the box.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+============================================================
+============================================================
+TEST 2: A fork, a join, notes
+============================================================
+! Package tikz-idef0 Error: 'i' is reserved for boundary arrows; rename the fork.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+Package tikz-idef0 Warning: Junction 'i' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
+! Package tikz-idef0 Error: 'O12' is reserved for boundary arrows; rename the join.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+Package tikz-idef0 Warning: Junction 'O12' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
+! Package tikz-idef0 Error: 'm1' is reserved for boundary arrows; rename the note.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+! Package tikz-idef0 Error: 'I1' is reserved for boundary arrows; rename the note.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+! Package tikz-idef0 Error: 'm' is reserved for boundary arrows; rename the fork.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+============================================================
+============================================================
+TEST 3: A coordinate as an end
+============================================================
+! Package tikz-idef0 Error: 'c2' is reserved for boundary arrows; rename the coordinate.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+! Package tikz-idef0 Error: 'I1' is reserved for boundary arrows; rename the coordinate.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+============================================================
+============================================================
+TEST 4: Other names, also the one of another picture; a coordinate not used
+============================================================
+============================================================

@@ -13,7 +13,7 @@
 \START
 \TEST{Ten inputs: error, nine are used}{
   \PICTURE{\node [idef0 box={number=1, inputs=10}] (a) {};
-    \SHOWANCHORS{a}{input 9}}
+    \SHOWANCHORS{a}{I9}}
 }
 \TEST{Count that is not a number}{
   \PICTURE{\node [idef0 box={number=1, controls=two}] (b) {};}
@@ -27,8 +27,8 @@
   \PICTURE{\node [idef0 box] {};}
 }
 \TEST{Anchor that does not exist}{
-  \PICTURE{\node [idef0 box={number=1, inputs=2}] (c) {};
-    \SHOWANCHORS{c}{input 3}}
+  \PICTURE{\node [idef0 box={number=1, inputs=2}] (z) {};
+    \SHOWANCHORS{z}{I3}}
 }
 \TEST{Call anchor of a box without call arrow}{
   \PICTURE{\node [idef0 box={number=1}] (d) {};

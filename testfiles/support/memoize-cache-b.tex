@@ -4,21 +4,21 @@
 \begin{idef0sheet}[number=A0, size={440pt}{300pt}]
   \node [idef0 box={detailed}] (make) {Take\\Dough};
   \node [idef0 box={detailed}] (bake) {Bake\\Loaves};
-  \IN{make.control 1}{(0,1)}{label=Recipe, icom=C1}
-  \draw [idef0 arrow] (make.output 1) to [idef0 route={label=Dough}]
-    (bake.input 1);
-  \IN{bake.control 1}{(0,1)}{label=Oven Plan, icom=C2}
-  \OUT{bake.output 1}{label=Bread, icom=O1}
+  \IN{make.C1}{(0,1)}{label=Recipe, icom=C1}
+  \draw [idef0 arrow] (make.O1) to [idef0 route={label=Dough}]
+    (bake.I1);
+  \IN{bake.C1}{(0,1)}{label=Oven Plan, icom=C2}
+  \OUT{bake.O1}{label=Bread, icom=O1}
 \end{idef0sheet}
 
 \begin{idef0sheet}[number=A1, size={440pt}{300pt}]
   \node [idef0 box] (mix) {Mix\\Flour};
   \node [idef0 box] (knead) {Knead\\Mass};
-  \IN{mix.control 1}{(0,1)}{label=Recipe, icom=C1}
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route={label=Mass}]
-    (knead.input 1);
-  \IN{knead.control 1}{(0,1)}{label=Times, icom=C2}
-  \OUT{knead.output 1}{label=Dough, icom=O1}
+  \IN{mix.C1}{(0,1)}{label=Recipe, icom=C1}
+  \draw [idef0 arrow] (mix.O1) to [idef0 route={label=Mass}]
+    (knead.I1);
+  \IN{knead.C1}{(0,1)}{label=Times, icom=C2}
+  \OUT{knead.O1}{label=Dough, icom=O1}
 \end{idef0sheet}
 
 \begin{idef0sheet}[number=A2, title=Other Name, size={440pt}{300pt}]
@@ -26,10 +26,10 @@
 
   \node [idef0 box] (cut) {Cut\\Dough};
   \node [idef0 box] (toast) {Toast\\Pieces};
-  \IN{cut.input 1}{(-1.8,0)}{label=Dough, icom=I1}
-  \IN{cut.control 1}{(0,1)}{label=Oven Plan, icom=C1}
-  \draw [idef0 arrow] (cut.output 1) to [idef0 route={label=Pieces}]
-    (toast.input 1);
-  \IN{toast.control 1}{(0,1)}{label=Colour, icom=C2}
-  \OUT{toast.output 1}{label=Bread, icom=O1}
+  \IN{cut.I1}{(-1.8,0)}{label=Dough, icom=I1}
+  \IN{cut.C1}{(0,1)}{label=Oven Plan, icom=C1}
+  \draw [idef0 arrow] (cut.O1) to [idef0 route={label=Pieces}]
+    (toast.I1);
+  \IN{toast.C1}{(0,1)}{label=Colour, icom=C2}
+  \OUT{toast.O1}{label=Bread, icom=O1}
 \end{idef0sheet}

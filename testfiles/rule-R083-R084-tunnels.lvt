@@ -16,16 +16,16 @@
 \newcommand\TOP{\DIAGRAM{number=A-0, model name=Bakery, title=Bakery Operation,
     viewpoint=Owner, purpose=Test}{
   \node [idef0 box={detailed, controls=2}] (r) {Operate Bakery};
-  \IN{r.control 1}{0,1}{Recipes}
-  \IN[tunnel=head]{r.control 2}{0,1.6}{Health Rules}
-  \OUT{r.output 1}{2,0}{Bread}}}
+  \IN{r.C1}{0,1}{Recipes}
+  \IN[tunnel=head]{r.C2}{0,1.6}{Health Rules}
+  \OUT{r.O1}{2,0}{Bread}}}
 \newcommand\MAIN{\DIAGRAM{number=A0}{%
   \node [idef0 box={detailed}] (a) {Mix Dough};
   \node [idef0 box={controls=2}] (b) {Bake Loaves};
-  \IN[icom=C1]{a.control 1}{0,1}{Recipes}
-  \IN[tunnel=head]{a.mechanism 1}{0,-1}{Bakers}
-  \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}] (b.control 1);
-  \OUT[icom=O1]{b.output 1}{2,0}{Bread}}}
+  \IN[icom=C1]{a.C1}{0,1}{Recipes}
+  \IN[tunnel=head]{a.M1}{0,-1}{Bakers}
+  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}] (b.C1);
+  \OUT[icom=O1]{b.O1}{2,0}{Bread}}}
 \newcommand\CHILD[2][A1]{\DIAGRAM{number=#1, gap x=5em}{%
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Knead Dough};
@@ -34,42 +34,42 @@
 \START
 \TEST{The forms of the complete code}{
   \FAMILY{\CHILD[A42]{
-    \IN[tunnel=tail, icom=A0.4C3]{a.control 1}{0,1}{A}
-    \IN[tunnel=tail, icom=A-0.0C2]{b.control 1}{0,1}{B}
-    \IN[tunnel=tail, icom=0I2]{a.input 1}{-2,0}{C}
-    \IN[tunnel=tail, icom=0M]{a.mechanism 1}{0,-1}{D}
-    \OUT[tunnel=head, icom=A-0.0O]{b.output 1}{2,0}{E}}}
+    \IN[tunnel=tail, icom=A0.4C3]{a.C1}{0,1}{A}
+    \IN[tunnel=tail, icom=A-0.0C2]{b.C1}{0,1}{B}
+    \IN[tunnel=tail, icom=0I2]{a.I1}{-2,0}{C}
+    \IN[tunnel=tail, icom=0M]{a.M1}{0,-1}{D}
+    \OUT[tunnel=head, icom=A-0.0O]{b.O1}{2,0}{E}}}
 }
 \TEST{Wrong forms, and no code}{
   \FAMILY{\CHILD[A42]{
-    \IN[tunnel=tail, icom=C3]{a.control 1}{0,1}{A}
-    \IN[tunnel=tail, icom=A-1.0C2]{b.control 1}{0,1}{B}
-    \IN[tunnel=tail, icom=A0.4C]{a.input 1}{-2,0}{C}
-    \IN[tunnel=tail]{a.mechanism 1}{0,-1}{D}
-    \OUT[tunnel=head, icom=A0.0O1]{b.output 1}{2,0}{E}}}
+    \IN[tunnel=tail, icom=C3]{a.C1}{0,1}{A}
+    \IN[tunnel=tail, icom=A-1.0C2]{b.C1}{0,1}{B}
+    \IN[tunnel=tail, icom=A0.4C]{a.I1}{-2,0}{C}
+    \IN[tunnel=tail]{a.M1}{0,-1}{D}
+    \OUT[tunnel=head, icom=A0.0O1]{b.O1}{2,0}{E}}}
 }
 \TEST{The parent box, a box elsewhere, the wrong letter}{
   \FAMILY{\CHILD[A42]{
-    \IN[tunnel=tail, icom=A4.2C3]{a.control 1}{0,1}{A}
-    \IN[tunnel=tail, icom=A0.3C1]{b.control 1}{0,1}{B}
-    \IN[tunnel=tail, icom=A0.4O1]{a.input 1}{-2,0}{C}}}
+    \IN[tunnel=tail, icom=A4.2C3]{a.C1}{0,1}{A}
+    \IN[tunnel=tail, icom=A0.3C1]{b.C1}{0,1}{B}
+    \IN[tunnel=tail, icom=A0.4O1]{a.I1}{-2,0}{C}}}
 }
 \TEST{An arrow of box 0 in a tunnel: right in A1, not in A0}{
   \FAMILY{\TOP\MAIN\CHILD{
-    \IN[tunnel=tail, icom=A-0.0C2]{a.control 1}{0,1}{Health Rules}}}
+    \IN[tunnel=tail, icom=A-0.0C2]{a.C1}{0,1}{Health Rules}}}
   \FAMILY{\TOP\CHILD[A0]{
-    \IN[tunnel=tail, icom=0C2]{a.control 1}{0,1}{Health Rules}}}
+    \IN[tunnel=tail, icom=0C2]{a.C1}{0,1}{Health Rules}}}
 }
 \TEST{The box of the code has no such arrow, or has no tunnel}{
   \FAMILY{\TOP\MAIN\CHILD{
-    \IN[tunnel=tail, icom=0C5]{a.control 1}{0,1}{Orders}
-    \IN[tunnel=tail, icom=0C1]{b.control 1}{0,1}{Recipes}}}
+    \IN[tunnel=tail, icom=0C5]{a.C1}{0,1}{Orders}
+    \IN[tunnel=tail, icom=0C1]{b.C1}{0,1}{Recipes}}}
 }
 \TEST{Seen in the child, with a code and with a label}{
-  \FAMILY{\MAIN\CHILD{\IN[icom=M1]{a.mechanism 1}{0,-1}{Bakers}}}
-  \FAMILY{\MAIN\CHILD{\IN{a.mechanism 1}{0,-1}{Bakers}}}
+  \FAMILY{\MAIN\CHILD{\IN[icom=M1]{a.M1}{0,-1}{Bakers}}}
+  \FAMILY{\MAIN\CHILD{\IN{a.M1}{0,-1}{Bakers}}}
 }
 \TEST{A tunnel in the child of an arrow that the parent shows}{
-  \FAMILY{\MAIN\CHILD{\IN[tunnel=tail]{a.control 1}{0,1}{Recipes}}}
+  \FAMILY{\MAIN\CHILD{\IN[tunnel=tail]{a.C1}{0,1}{Recipes}}}
 }
 \END

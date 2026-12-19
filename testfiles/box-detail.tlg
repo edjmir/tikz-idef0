@@ -23,7 +23,7 @@ TEST 3: detail marker=both, set for the whole picture
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=drawn
 idef0 trace: detail reference: A3
 idef0 trace: text colour: default
-node 'c detail reference': exists
+node 'z detail reference': exists
 ============================================================
 ============================================================
 TEST 4: detailed without a reference draws only the corner

@@ -51,7 +51,7 @@
   }
 \cs_new_protected:Npn \CITE #1#2
   {
-    \hbox_set:Nn \l_tmpa_box { \idefnode[#1]{#2} }
+    \hbox_set:Nn \l_tmpa_box { \idefnoderef[#1]{#2} }
     \TIMO
     \TYPE { #2~of~#1:~\g__idefz_last_node_tl }
     \OMIT
@@ -63,12 +63,12 @@
 \newcommand\BOXES[2]{%
   \node [idef0 box] (one) {#1};
   \node [idef0 box] (two) {#2};
-  \draw [idef0 arrow] (one.control 1) ++(0,1) to [idef0 route]
-    (one.control 1);
-  \draw [idef0 arrow] (one.output 1) to [idef0 route] (two.input 1);
-  \draw [idef0 arrow] (two.control 1) ++(0,1) to [idef0 route]
-    (two.control 1);
-  \draw [idef0 arrow] (two.output 1) to [idef0 route] ++(1,0);}
+  \draw [idef0 arrow] (one.C1) ++(0,1) to [idef0 route]
+    (one.C1);
+  \draw [idef0 arrow] (one.O1) to [idef0 route] (two.I1);
+  \draw [idef0 arrow] (two.C1) ++(0,1) to [idef0 route]
+    (two.C1);
+  \draw [idef0 arrow] (two.O1) to [idef0 route] ++(1,0);}
 \begin{document}
 \START
 \CITE{A5}{two}

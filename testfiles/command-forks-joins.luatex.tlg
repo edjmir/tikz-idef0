@@ -1,0 +1,223 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Forks from the boundary: mechanisms, controls, inputs
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'M1': (284.53, -241.86) anchor north
+idef0 trace: label 'Staff': after the ICOM code anchor base west
+idef0 trace: route straight: (284.53, -238.86) (284.53, -213.86) 
+idef0 trace: label 'Bakers': (3, -115.88) anchor west
+idef0 trace: route vertical-z: (284.53, -213.86) (284.53, -208.86) (0, -208.86) (0, -22.9) 
+idef0 trace: route vertical-z: (284.53, -213.86) (284.53, -208.86) (142.26, -208.86) (142.26, -108.26) 
+idef0 trace: label 'Inspector': (287.53, -203.86) anchor west
+idef0 trace: route straight: (284.53, -213.86) (284.53, -193.86) 
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'C1': (0, 70.9) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 67.9) (0, 42.9) 
+idef0 trace: route straight: (0, 42.9) (0, 22.9) 
+idef0 trace: route vertical-z: (0, 42.9) (0, 37.9) (130.46, 37.9) (130.46, -62.46) 
+idef0 trace: route vertical-z: (0, 42.9) (0, 37.9) (272.73, 37.9) (272.73, -147.57) 
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-140.61, 7.63) anchor east
+idef0 trace: label 'Ingredients': (-134.61, 10.63) anchor south west
+idef0 trace: route straight: (-137.61, 7.63) (-79.19, 7.63) 
+idef0 trace: label 'Flour': (-57.29, 10.63) anchor south
+idef0 trace: route straight: (-79.19, 7.63) (-35.4, 7.63) 
+idef0 trace: label 'Salt': (16.34, -82.36) anchor south
+idef0 trace: route z: (-79.19, 7.63) (-74.19, 7.63) (-74.19, -85.36) (106.86, -85.36) 
+============================================================
+============================================================
+TEST 2: Forks from a box: to boxes, to the boundary, with a loopback
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route straight: (35.4, 7.63) (45.4, 7.63) 
+idef0 trace: route z: (45.4, 7.63) (50.4, 7.63) (50.4, -85.36) (106.86, -85.36) 
+idef0 trace: route z: (45.4, 7.63) (50.4, 7.63) (50.4, -170.72) (249.13, -170.72) 
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route straight: (319.93, -163) (329.93, -163) 
+idef0 trace: label 'O1': (392.93, -163) anchor west
+idef0 trace: label 'Bread': (386.93, -160) anchor south east
+idef0 trace: route straight: (329.93, -163) (389.93, -163) 
+idef0 trace: label 'Corrections': (157.06, -54.96) anchor west
+idef0 trace: route detour: (329.93, -163) (349.93, -163) (349.93, -47.46) (154.06, -47.46) (154.06, -62.46) 
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (54.78, 10.63) anchor south
+idef0 trace: route straight: (35.4, 7.63) (74.16, 7.63) 
+idef0 trace: label 'O1': (137.16, 7.63) anchor west
+idef0 trace: route straight: (74.16, 7.63) (134.16, 7.63) 
+idef0 trace: label 'O2': (137.16, -22.37) anchor west
+idef0 trace: route z: (74.16, 7.63) (79.16, 7.63) (79.16, -22.37) (134.16, -22.37) 
+============================================================
+============================================================
+TEST 3: Joins
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'O2': (392.93, -178.43) anchor west
+idef0 trace: label 'Waste': (386.93, -175.43) anchor south east
+idef0 trace: route straight: (339.93, -178.43) (389.93, -178.43) 
+idef0 trace: route z: (35.4, -7.63) (334.93, -7.63) (334.93, -178.43) (339.93, -178.43) 
+idef0 trace: route z: (177.66, -92.99) (334.93, -92.99) (334.93, -178.43) (339.93, -178.43) 
+idef0 trace: route straight: (319.93, -178.43) (339.93, -178.43) 
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Data': (275.73, -142.57) anchor west
+idef0 trace: route straight: (272.73, -137.57) (272.73, -147.57) 
+idef0 trace: label 'Reports': (154.06, 10.63) anchor south
+idef0 trace: route bend: (35.4, 7.63) (272.73, 7.63) (272.73, -137.57) 
+idef0 trace: route bend: (177.66, -77.72) (272.73, -77.72) (272.73, -137.57) 
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route straight: (96.86, -85.36) (106.86, -85.36) 
+idef0 trace: label 'I1': (33.86, -85.36) anchor east
+idef0 trace: label 'Water': (39.86, -82.36) anchor south west
+idef0 trace: route straight: (36.86, -85.36) (96.86, -85.36) 
+idef0 trace: route z: (35.4, 7.63) (91.86, 7.63) (91.86, -85.36) (96.86, -85.36) 
+============================================================
+============================================================
+TEST 4: Labels with a comma, an equals sign and brackets in braces
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'M1': (284.53, -241.86) anchor north
+idef0 trace: label 'Staff': after the ICOM code anchor base west
+idef0 trace: route straight: (284.53, -238.86) (284.53, -213.86) 
+idef0 trace: label 'Bakers, Helpers': (3, -115.88) anchor west
+idef0 trace: route vertical-z: (284.53, -213.86) (284.53, -208.86) (0, -208.86) (0, -22.9) 
+idef0 trace: label 'Ratio=2': (145.26, -158.56) anchor west
+idef0 trace: route vertical-z: (284.53, -213.86) (284.53, -208.86) (142.26, -208.86) (142.26, -108.26) 
+idef0 trace: label 'Crew [two]': (287.53, -203.86) anchor west
+idef0 trace: route straight: (284.53, -213.86) (284.53, -193.86) 
+============================================================
+============================================================
+TEST 5: Keys of one end
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'M1': (284.53, -241.86) anchor north
+idef0 trace: label 'Staff': after the ICOM code anchor base west
+idef0 trace: route straight: (284.53, -238.86) (284.53, -213.86) 
+idef0 trace: squiggle: (0, -171.67) to (7, -168.67)
+idef0 trace: label 'Bakers': (10, -168.67) anchor west
+idef0 trace: route vertical-z: (284.53, -213.86) (284.53, -208.86) (0, -208.86) (0, -22.9) 
+idef0 trace: label 'Inspector': (287.53, -203.86) anchor west
+idef0 trace: route straight: (284.53, -213.86) (284.53, -193.86) 
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: route straight: (35.4, -7.63) (45.4, -7.63) 
+idef0 trace: route z: (45.4, -7.63) (50.4, -7.63) (50.4, -85.36) (106.86, -85.36) 
+idef0 trace: tunnel at the end: centre (110.99, -7.63), pointing east
+idef0 trace: label 'A42.3O1': (118.49, -7.63) anchor west
+idef0 trace: label 'Waste, dry': (103.49, -4.63) anchor south east
+idef0 trace: route straight: (45.4, -7.63) (112.99, -7.63) 
+============================================================
+============================================================
+TEST 6: Keys of the arrow: at, direction, name, length, tikz
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'M1': (-116.81, -227.62) anchor east
+idef0 trace: label 'Staff': (-110.81, -224.62) anchor south west
+idef0 trace: route straight: (-113.81, -227.62) (-61.91, -227.62) 
+idef0 trace: route bend: (-61.91, -227.62) (0, -227.62) (0, -22.9) 
+idef0 trace: route bend: (-61.91, -227.62) (142.26, -227.62) (142.26, -108.26) 
+idef0 trace: label 'Inspector': (111.31, -224.62) anchor south
+idef0 trace: route bend: (-61.91, -227.62) (284.53, -227.62) (284.53, -193.86) 
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'M1': (-73, -208.86) anchor east
+idef0 trace: label 'Staff': (-67, -205.86) anchor south west
+idef0 trace: route straight: (-70, -208.86) (-20, -208.86) 
+idef0 trace: route bend: (-20, -208.86) (0, -208.86) (0, -22.9) 
+idef0 trace: route bend: (-20, -208.86) (284.53, -208.86) (284.53, -193.86) 
+============================================================
+============================================================
+TEST 7: Branches with the same label are one arrow (R046, R066)
+============================================================
+idef0 trace: diagram A1: reference A1, context unknown, title ''
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A1, box mix: node A11
+\idefz@node{A1}{A1}{mix}{A11}
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram A1, box bake: node A12
+\idefz@node{A1}{A1}{bake}{A12}
+idef0 trace: text colour: default
+idef0 trace: label 'C1': (0, 68.4) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 65.4) (0, 40.4) 
+idef0 trace: label 'Rules': (3, 30.4) anchor west
+idef0 trace: route straight: (0, 40.4) (0, 20.4) 
+idef0 trace: label 'Rules': (103, -4.6) anchor west
+idef0 trace: route vertical-z: (0, 40.4) (0, 35.4) (100, 35.4) (100, -44.6) 
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================

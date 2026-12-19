@@ -16,49 +16,49 @@
 \START
 \TEST{Fractions}{
   \PICTURE{\node [idef0 box={number=1, inputs=2, controls=2,
-      input 1 at=0.25, control 2 at=.9}] (a) {};
-    \SHOWANCHORS{a}{input 1,input 2,control 1,control 2,north west,
+      I1 at=0.25, C2 at=.9}] (a) {};
+    \SHOWANCHORS{a}{I1,I2,C1,C2,north west,
       south west,north east}}
 }
 \TEST{Aligned with a point: a straight arrow; anchor of the node}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1, outputs=2}] (a) {};
-    \node [idef0 box={number=2, input 1 at=(a.output 2)}] (b)
+    \node [idef0 box={number=2, I1 at=(a.O2)}] (b)
       at (4cm,-0.6cm) {};
-    \SHOWANCHORS{a}{output 2}\SHOWANCHORS{b}{input 1}
-    \draw [idef0 arrow] (a.output 2) to [idef0 route] (b.input 1);
-    \node [idef0 box={number=3, mechanism 1 at={(1cm,-4cm)}}] (c)
+    \SHOWANCHORS{a}{O2}\SHOWANCHORS{b}{I1}
+    \draw [idef0 arrow] (a.O2) to [idef0 route] (b.I1);
+    \node [idef0 box={number=3, M1 at={(1cm,-4cm)}}] (z)
       at (0,-3cm) {};
-    \SHOWANCHORS{c}{mechanism 1}
-    \node [idef0 box={number=4, input 1 at=(a.output 1)}, anchor=north west]
+    \SHOWANCHORS{z}{M1}
+    \node [idef0 box={number=4, I1 at=(a.O1)}, anchor=north west]
       (d) at (5cm,1cm) {Bake};
-    \SHOWANCHORS{d}{input 1}}
+    \SHOWANCHORS{d}{I1}}
 }
 \TEST{Scaled picture}{
   \PICTURE{\begin{scope}[scale=0.5]
     \node [idef0 box={number=1, outputs=2}] (a) {};
-    \node [idef0 box={number=2, input 1 at=(a.output 2)}] (b)
+    \node [idef0 box={number=2, I1 at=(a.O2)}] (b)
       at (8cm,-1.2cm) {};
-    \SHOWANCHORS{a}{output 2}\SHOWANCHORS{b}{input 1}
+    \SHOWANCHORS{a}{O2}\SHOWANCHORS{b}{I1}
     \end{scope}}
 }
 \TEST{Point beyond the side: clamped}{
   \PICTURE{\node [idef0 box={number=1}] (a) {};
-    \node [idef0 box={number=2, input 1 at=(a.output 1)}] (b)
+    \node [idef0 box={number=2, I1 at=(a.O1)}] (b)
       at (4cm,-3cm) {};
-    \SHOWANCHORS{b}{input 1,north west}}
+    \SHOWANCHORS{b}{I1,north west}}
 }
 \TEST{Wrong order (R038) and anchors too close}{
-  \PICTURE{\node [idef0 box={number=1, inputs=2, input 1 at=0.8,
-      input 2 at=0.2}] (a) {};
-    \node [idef0 box={number=2, outputs=2, output 1 at=0.45,
-      output 2 at=0.5}] (b) at (4cm,0) {};
-    \node [idef0 box={number=3, mechanism 1 at=0.95, call=A5}] (c)
+  \PICTURE{\node [idef0 box={number=1, inputs=2, I1 at=0.8,
+      I2 at=0.2}] (a) {};
+    \node [idef0 box={number=2, outputs=2, O1 at=0.45,
+      O2 at=0.5}] (b) at (4cm,0) {};
+    \node [idef0 box={number=3, M1 at=0.95, call=A5}] (z)
       at (8cm,0) {};}
 }
 \TEST{Errors}{
-  \PICTURE{\node [idef0 box={number=1, inputs=2, input 3 at=0.5,
-      output 1 at=1.5, control 1 at=abc, mechanism 1 at=0}] (a) {};
-    \SHOWANCHORS{a}{output 1,control 1,mechanism 1}}
+  \PICTURE{\node [idef0 box={number=1, inputs=2, I3 at=0.5,
+      O1 at=1.5, C1 at=abc, M1 at=0}] (a) {};
+    \SHOWANCHORS{a}{O1,C1,M1}}
 }
 \END

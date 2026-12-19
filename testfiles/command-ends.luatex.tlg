@@ -1,0 +1,186 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: With a dot: the anchor of a box
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (74.13, -38.86) anchor west
+idef0 trace: route z: (35.4, 7.63) (71.13, 7.63) (71.13, -85.36) (106.86, -85.36) 
+============================================================
+============================================================
+TEST 2: A letter: a boundary end without a code
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Flour': (-87.4, 10.63) anchor south west
+idef0 trace: route straight: (-90.4, 7.63) (-35.4, 7.63) 
+idef0 trace: label 'Rules': (0, 55.9) anchor south
+idef0 trace: route straight: (0, 52.9) (0, 22.9) 
+idef0 trace: label 'Crew': (0, -55.9) anchor north
+idef0 trace: route straight: (0, -52.9) (0, -22.9) 
+idef0 trace: label 'Dough': (87.4, 10.63) anchor south east
+idef0 trace: route straight: (35.4, 7.63) (90.4, 7.63) 
+============================================================
+============================================================
+TEST 3: A letter and a number: a boundary end with that code
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-93.4, 7.63) anchor east
+idef0 trace: label 'Flour': (-87.4, 10.63) anchor south west
+idef0 trace: route straight: (-90.4, 7.63) (-35.4, 7.63) 
+idef0 trace: label 'C12': (0, 55.9) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 52.9) (0, 22.9) 
+idef0 trace: label 'M3': (0, -55.9) anchor north
+idef0 trace: label 'Crew': after the ICOM code anchor base west
+idef0 trace: route straight: (0, -52.9) (0, -22.9) 
+idef0 trace: label 'O2': (93.4, 7.63) anchor west
+idef0 trace: label 'Dough': (87.4, 10.63) anchor south east
+idef0 trace: route straight: (35.4, 7.63) (90.4, 7.63) 
+============================================================
+============================================================
+TEST 4: The letter is the role at the parent box, not the side (R070)
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I2': (0, 55.9) anchor south
+idef0 trace: label 'Water': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 52.9) (0, 22.9) 
+idef0 trace: label 'C1': (-93.4, 7.63) anchor east
+idef0 trace: label 'Plan': (-87.4, 10.63) anchor south west
+idef0 trace: route straight: (-90.4, 7.63) (-35.4, 7.63) 
+============================================================
+============================================================
+TEST 5: A complete code: the letter as the end and the key icom
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the start: centre (0, 50.9), pointing north
+idef0 trace: label 'A42.3C3': (0, 58.4) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 52.9) (0, 22.9) 
+idef0 trace: tunnel at the end: centre (88.4, 7.63), pointing east
+idef0 trace: label 'A42.3O3': (95.9, 7.63) anchor west
+idef0 trace: label 'Waste': (80.9, 10.63) anchor south east
+idef0 trace: route straight: (35.4, 7.63) (90.4, 7.63) 
+============================================================
+============================================================
+TEST 6: Another name: a fork, a join or a coordinate
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'M1': (-114.91, -227.62) anchor east
+idef0 trace: label 'Staff': (-108.91, -224.62) anchor south west
+idef0 trace: route straight: (-111.91, -227.62) (-61.91, -227.62) 
+idef0 trace: label 'Bakers': (3, -125.26) anchor west
+idef0 trace: route bend: (-61.91, -227.62) (0, -227.62) (0, -22.9) 
+idef0 trace: route bend: (-61.91, -227.62) (284.53, -227.62) (284.53, -193.86) 
+idef0 trace: label 'Water': (-110.81, 59.91) anchor south west
+idef0 trace: route z: (-113.81, 56.91) (-74.61, 56.91) (-74.61, 7.63) (-35.4, 7.63) 
+idef0 trace: label 'Steam': (395.34, 59.91) anchor south east
+idef0 trace: route z: (35.4, 7.63) (216.87, 7.63) (216.87, 56.91) (398.34, 56.91) 
+idef0 trace: label 'I2': (-171.81, 56.91) anchor east
+idef0 trace: label 'Rain': (-165.81, 59.91) anchor south west
+idef0 trace: route straight: (-168.81, 56.91) (-113.81, 56.91) 
+============================================================
+============================================================
+TEST 7: Length of a boundary arrow
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-191.63, 7.63) anchor east
+idef0 trace: label 'A very long label for this arrow': (-185.63, 10.63) anchor south west
+idef0 trace: route straight: (-188.63, 7.63) (-35.4, 7.63) 
+idef0 trace: label 'C1': (0, 111.26) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 108.26) (0, 22.9) 
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-95.31, 7.63) anchor east
+idef0 trace: label 'Flour': (-89.31, 10.63) anchor south west
+idef0 trace: route straight: (-92.31, 7.63) (-35.4, 7.63) 
+idef0 trace: label 'C1': (0, 54.35) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 51.35) (0, 22.9) 
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-247.52, 15.27) anchor east
+idef0 trace: label 'Flour': (-235.52, 21.27) anchor south west
+idef0 trace: route straight: (-241.52, 15.27) (-70.8, 15.27) 
+idef0 trace: label 'C1': (0, 111.8) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 105.8) (0, 45.8) 
+============================================================
+============================================================
+TEST 8: Keys of the route and of TikZ; spaces around an end
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: squiggle: (85.36, -20.26) to (92.36, -23.26)
+idef0 trace: label 'Dough': (95.36, -23.26) anchor west
+idef0 trace: route z: (35.4, 7.63) (85.36, 7.63) (85.36, -85.36) (106.86, -85.36) 
+============================================================
+============================================================
+TEST 9: Commands and styles together
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-93.4, 0) anchor east
+idef0 trace: label 'Flour': (-87.4, 3) anchor south west
+idef0 trace: route straight: (-90.4, 0) (-35.4, 0) 
+idef0 trace: label 'C1': (0, 53.4) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 50.4) (0, 20.4) 
+idef0 trace: label 'M1': (0, -53.4) anchor north
+idef0 trace: label 'Crew': after the ICOM code anchor base west
+idef0 trace: route straight: (0, -50.4) (0, -20.4) 
+idef0 trace: label 'Dough': (92.31, 3) anchor south
+idef0 trace: route straight: (35.4, 0) (149.21, 0) 
+idef0 trace: label 'O1': (278.01, 0) anchor west
+idef0 trace: label 'Bread': (272.01, 3) anchor south east
+idef0 trace: route straight: (220.01, 0) (275.01, 0) 
+============================================================

@@ -22,8 +22,8 @@
 }
 \TEST{detail marker=both, set for the whole picture}{
   \PICTURE{\tikzset{idef0={trace, detail marker=both}}
-    \node [idef0 box={number=3, detail ref=A3}] (c) {};
-    \SHOWEXISTS{c detail reference}}
+    \node [idef0 box={number=3, detail ref=A3}] (z) {};
+    \SHOWEXISTS{z detail reference}}
 }
 \TEST{detailed without a reference draws only the corner}{
   \PICTURE{\tikzset{idef0={trace, detail marker=both}}

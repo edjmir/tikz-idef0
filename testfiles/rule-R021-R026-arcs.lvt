@@ -40,7 +40,7 @@
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
     \loggingtrue
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);}
 }
 \TEST{sharp corners from the user is ignored}{
   \PICTURE{\loggingtrue
@@ -55,20 +55,20 @@
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (3cm,-0.2cm) {};
     \loggingtrue
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);}
 }
 \TEST{Short first and last segments: half of each straight}{
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (3cm,-1cm) {};
     \loggingtrue
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);}
 }
 \TEST{Scaled picture: lengths are compared on the page}{
   \PICTURE{\begin{scope}[scale=0.5]
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (6cm,-0.8cm) {};
     \loggingtrue
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
     \end{scope}}
 }
 % R026: at a branch point the branches start one radius before the

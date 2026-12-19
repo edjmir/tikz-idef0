@@ -29,6 +29,8 @@ crossing gap: seen
 crossing gap color: seen
 crossing warnings: seen
 trace: seen
+boundary length x: seen
+boundary length y: seen
 box/text width: seen
 box/inner sep: seen
 box/minimum width: seen
@@ -96,7 +98,7 @@ labels/kit page: seen
 ============================================================
 TEST 2: Keys of the code that are not in the list
 ============================================================
-keys found: 94
+keys found: 96
 ============================================================
 ============================================================
 TEST 3: Styles

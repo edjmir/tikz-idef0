@@ -70,7 +70,7 @@
   \setbox0\hbox{\begin{idef0diagram}[number=A-0]
     \node [idef0 box] (a) {};
     \node [idef0 box] (b) {};
-    \node [idef0 box={place=free}] (c) at (5cm,0) {};
+    \node [idef0 box={place=free}] (z) at (5cm,0) {};
   \end{idef0diagram}}
   \setbox0\hbox{\begin{idef0diagram}[number=A-0]
     \node [idef0 box={number=1}] (a) {};

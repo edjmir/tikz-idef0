@@ -25,21 +25,21 @@ of the boundary arrows.
   \node [idef0 box={number=2, controls=2}] (bake) at (4.5,-2.2) {Bake Loaves};
   \node [idef0 box={number=3, inputs=1}] (pack) at (9,-4.4) {Pack Bread};
   % Boundary arrows: the free end is placed relative to the anchor.
-  \draw [idef0 arrow] (mix.input 1) ++(-1.5,0) to [idef0 route] (mix.input 1);
-  \draw [idef0 arrow] (mix.input 2) ++(-1.5,0) to [idef0 route] (mix.input 2);
-  \draw [idef0 arrow] (mix.control 1) ++(0,1) to [idef0 route] (mix.control 1);
-  \draw [idef0 arrow] (bake.control 2) ++(0,2.8)
-    to [idef0 route] (bake.control 2);
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.control 1);
-  \draw [idef0 arrow] (mix.output 2) to [idef0 route] (bake.input 1);
+  \draw [idef0 arrow] (mix.I1) ++(-1.5,0) to [idef0 route] (mix.I1);
+  \draw [idef0 arrow] (mix.I2) ++(-1.5,0) to [idef0 route] (mix.I2);
+  \draw [idef0 arrow] (mix.C1) ++(0,1) to [idef0 route] (mix.C1);
+  \draw [idef0 arrow] (bake.C2) ++(0,2.8)
+    to [idef0 route] (bake.C2);
+  \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.C1);
+  \draw [idef0 arrow] (mix.O2) to [idef0 route] (bake.I1);
   % One output to two arrows: a branch point (3b).
   \coordinate [idef0 fork=east] (loaves) at (6.6,-2.2);
-  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (loaves);
-  \draw [idef0 arrow] (loaves) to [idef0 route] (pack.input 1);
-  \draw [idef0 arrow] (loaves) to [idef0 route] (pack.control 1);
-  \draw [idef0 arrow] (pack.output 1) to [idef0 route] (11.5,-4.4);
+  \draw [idef0 arrow] (bake.O1) to [idef0 route] (loaves);
+  \draw [idef0 arrow] (loaves) to [idef0 route] (pack.I1);
+  \draw [idef0 arrow] (loaves) to [idef0 route] (pack.C1);
+  \draw [idef0 arrow] (pack.O1) to [idef0 route] (11.5,-4.4);
   % A free end that is not aligned: a vertical z route.
-  \draw [idef0 arrow] (2.5,-4.6) to [idef0 route] (bake.mechanism 1);
+  \draw [idef0 arrow] (2.5,-4.6) to [idef0 route] (bake.M1);
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -53,13 +53,13 @@ the package warns that they overlap.
   \node [idef0 box={number=1, controls=2}] (mix) {Mix Dough};
   \node [idef0 box={number=2, outputs=2}] (bake) at (4.5,-2.2) {Bake Loaves};
   \node [idef0 box={number=3}] (pack) at (9,-4.4) {Pack Bread};
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
+  \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
   % The higher output takes the loopback that goes up; the lower one, the
   % arrow that goes down: no crossing.
-  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (mix.control 2);
-  \draw [idef0 arrow] (bake.output 2) to [idef0 route] (pack.input 1);
-  \draw [idef0 arrow] (pack.output 1)
-    to [idef0 route={loop clearance=3em}] (mix.control 1);
+  \draw [idef0 arrow] (bake.O1) to [idef0 route] (mix.C2);
+  \draw [idef0 arrow] (bake.O2) to [idef0 route] (pack.I1);
+  \draw [idef0 arrow] (pack.O1)
+    to [idef0 route={loop clearance=3em}] (mix.C1);
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -72,10 +72,10 @@ clearance and goes to the target farther out (here the input).
 \begin{tikzpicture}
   \node [idef0 box={number=1, inputs=2}] (mix) {Mix Dough};
   \node [idef0 box={number=2, outputs=2}] (bake) at (4.5,-2.2) {Bake Loaves};
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
-  \draw [idef0 arrow] (bake.output 1)
-    to [idef0 route={loop clearance=3em}] (mix.input 2);
-  \draw [idef0 arrow] (bake.output 2) to [idef0 route] (mix.mechanism 1);
+  \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
+  \draw [idef0 arrow] (bake.O1)
+    to [idef0 route={loop clearance=3em}] (mix.I2);
+  \draw [idef0 arrow] (bake.O2) to [idef0 route] (mix.M1);
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -87,9 +87,9 @@ over the target; when its mechanism is lower, under it.
 \begin{tikzpicture}
   \node [idef0 box={number=1, outputs=2}] (a) {Weigh Flour};
   \node [idef0 box={number=2}] (b) at (5,1.5) {Sift Flour};
-  \node [idef0 box={number=3}] (c) at (5,-2) {Store Flour};
-  \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.control 1);
-  \draw [idef0 arrow] (a.output 2) to [idef0 route] (c.mechanism 1);
+  \node [idef0 box={number=3}] (z) at (5,-2) {Store Flour};
+  \draw [idef0 arrow] (a.O1) to [idef0 route] (b.C1);
+  \draw [idef0 arrow] (a.O2) to [idef0 route] (z.M1);
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -102,7 +102,7 @@ anchors would give a straight arrow.
 \begin{tikzpicture}
   \node [idef0 box={number=1}] (a) {Knead Dough};
   \node [idef0 box={number=2}] (b) at (3,-0.3) {Shape Loaves};
-  \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
+  \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -114,9 +114,9 @@ the user: the arrow stays solid with rounded bends.
 \begin{tikzpicture}
   \node [idef0 box={number=1}] (a) {Proof Dough};
   \node [idef0 box={number=2}] (b) at (5,-2) {Bake Loaves};
-  \draw [idef0 arrow] (a.output 1) -| ++(1,-1) |- (b.input 1);
+  \draw [idef0 arrow] (a.O1) -| ++(1,-1) |- (b.I1);
   \draw [idef0 arrow, dashed, sharp corners] (2,-3.6)
-    node [left, font=\small] {hand-drawn} -| (b.mechanism 1);
+    node [left, font=\small] {hand-drawn} -| (b.M1);
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -131,22 +131,22 @@ arrowhead.
   \node [idef0 box={number=1}] (mix) {Mix Dough};
   \node [idef0 box={number=2}] (bake) at (4.5,-2.2) {Bake Loaves};
   \node [idef0 box={number=3}] (pack) at (9,-4.4) {Pack Bread};
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
-  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.input 1);
-  \draw [idef0 arrow] (pack.output 1) to [idef0 route] (11.5,-4.4);
+  \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
+  \draw [idef0 arrow] (bake.O1) to [idef0 route] (pack.I1);
+  \draw [idef0 arrow] (pack.O1) to [idef0 route] (11.5,-4.4);
   % The trunk flows east under the boxes.
   \coordinate [idef0 fork=east] (bakers) at (-1,-6);
   \draw [idef0 arrow] (-2.5,-6) node [left, font=\small] {Bakers}
     to [idef0 route] (bakers);
-  \draw [idef0 arrow] (bakers) to [idef0 route] (mix.mechanism 1);
-  \draw [idef0 arrow] (bakers) to [idef0 route] (bake.mechanism 1);
-  \draw [idef0 arrow] (bakers) to [idef0 route] (pack.mechanism 1);
+  \draw [idef0 arrow] (bakers) to [idef0 route] (mix.M1);
+  \draw [idef0 arrow] (bakers) to [idef0 route] (bake.M1);
+  \draw [idef0 arrow] (bakers) to [idef0 route] (pack.M1);
   % A T: both branches turn.
   \coordinate [idef0 fork=south] (recipe) at (2.3,1.6);
   \draw [idef0 arrow] (2.3,2.4) node [above, font=\small] {Recipe}
     to [idef0 route] (recipe);
-  \draw [idef0 arrow] (recipe) to [idef0 route] (mix.control 1);
-  \draw [idef0 arrow] (recipe) to [idef0 route] (bake.control 1);
+  \draw [idef0 arrow] (recipe) to [idef0 route] (mix.C1);
+  \draw [idef0 arrow] (recipe) to [idef0 route] (bake.C1);
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -160,15 +160,15 @@ the lower output of each box is the one that goes down.
   \node [idef0 box={number=1, outputs=2}] (mix) {Mix Dough};
   \node [idef0 box={number=2, outputs=2}] (bake) at (4.5,-2.2) {Bake Loaves};
   \node [idef0 box={number=3, outputs=2}] (pack) at (9,-4.4) {Pack Bread};
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route] (bake.input 1);
-  \draw [idef0 arrow] (bake.output 1) to [idef0 route] (pack.input 1);
-  \draw [idef0 arrow] (pack.output 1) to [idef0 route] ++(1.8,0);
+  \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
+  \draw [idef0 arrow] (bake.O1) to [idef0 route] (pack.I1);
+  \draw [idef0 arrow] (pack.O1) to [idef0 route] ++(1.8,0);
   \coordinate [idef0 join=east] (w2) at (6.1,-6);
   \coordinate [idef0 join=east] (w3) at (10.6,-6);
   % The middle segment of the z goes down right after box 1.
-  \draw [idef0 arrow] (mix.output 2) to [idef0 route={x=1.6cm}] (w2);
-  \draw [idef0 arrow] (bake.output 2) to [idef0 route] (w2);
-  \draw [idef0 arrow] (pack.output 2) to [idef0 route] (w3);
+  \draw [idef0 arrow] (mix.O2) to [idef0 route={x=1.6cm}] (w2);
+  \draw [idef0 arrow] (bake.O2) to [idef0 route] (w2);
+  \draw [idef0 arrow] (pack.O2) to [idef0 route] (w3);
   \draw [idef0 arrow] (w2) to [idef0 route] (w3);
   \draw [idef0 arrow] (w3) to [idef0 route={label=Waste, icom=O2}] (12,-6);
 \end{tikzpicture}
@@ -185,21 +185,21 @@ segment.
 \begin{tikzpicture}
   \node [idef0 box={number=1, inputs=2, controls=2}] (mix) {Mix Dough};
   \node [idef0 box={number=2}] (bake) at (5,-2.4) {Bake Loaves};
-  \draw [idef0 arrow] (mix.input 1) ++(-2.6,0)
-    to [idef0 route={label=Flour, icom=I1}] (mix.input 1);
-  \draw [idef0 arrow] (mix.input 2) ++(-2.6,0)
-    to [idef0 route={label=Water, icom=I2}] (mix.input 2);
-  \draw [idef0 arrow] (mix.control 1) ++(0,1.6)
-    to [idef0 route={label=Recipe, icom=C1}] (mix.control 1);
-  \draw [idef0 arrow] (mix.control 2) ++(0,0.9)
-    to [idef0 route={label=Batch Size, icom=C2}] (mix.control 2);
-  \draw [idef0 arrow] (mix.mechanism 1) ++(0,-1.4)
-    to [idef0 route={label=Mixer, icom=M1}] (mix.mechanism 1);
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route={label=Dough}]
-    (bake.input 1);
-  \draw [idef0 arrow] (bake.mechanism 1) ++(0,-1.4)
-    to [idef0 route={label=Oven, icom=M2}] (bake.mechanism 1);
-  \draw [idef0 arrow] (bake.output 1)
+  \draw [idef0 arrow] (mix.I1) ++(-2.6,0)
+    to [idef0 route={label=Flour, icom=I1}] (mix.I1);
+  \draw [idef0 arrow] (mix.I2) ++(-2.6,0)
+    to [idef0 route={label=Water, icom=I2}] (mix.I2);
+  \draw [idef0 arrow] (mix.C1) ++(0,1.6)
+    to [idef0 route={label=Recipe, icom=C1}] (mix.C1);
+  \draw [idef0 arrow] (mix.C2) ++(0,0.9)
+    to [idef0 route={label=Batch Size, icom=C2}] (mix.C2);
+  \draw [idef0 arrow] (mix.M1) ++(0,-1.4)
+    to [idef0 route={label=Mixer, icom=M1}] (mix.M1);
+  \draw [idef0 arrow] (mix.O1) to [idef0 route={label=Dough}]
+    (bake.I1);
+  \draw [idef0 arrow] (bake.M1) ++(0,-1.4)
+    to [idef0 route={label=Oven, icom=M2}] (bake.M1);
+  \draw [idef0 arrow] (bake.O1)
     to [idef0 route={label=Loaves, icom=O1}] ++(2.6,0);
 \end{tikzpicture}
 \end{center}
@@ -215,28 +215,28 @@ R041).
   \node [idef0 box={number=1}] (mix) {Mix Dough};
   \node [idef0 box={number=2}] (bake) at (4.5,-2.2) {Bake Loaves};
   \node [idef0 box={number=3}] (pack) at (9,-4.4) {Pack Bread};
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route={label=Dough}]
-    (bake.input 1);
-  \draw [idef0 arrow] (bake.output 1) to [idef0 route={label=Loaves}]
-    (pack.input 1);
+  \draw [idef0 arrow] (mix.O1) to [idef0 route={label=Dough}]
+    (bake.I1);
+  \draw [idef0 arrow] (bake.O1) to [idef0 route={label=Loaves}]
+    (pack.I1);
   \coordinate [idef0 fork=east] (staff) at (-1.6,-6);
   \draw [idef0 arrow] (-3,-6) to [idef0 route={label=Staff, icom=M1}]
     (staff);
   \draw [idef0 arrow] (staff) to [idef0 route={label=Bakers,
-    label segment=2, label side=left}] (mix.mechanism 1);
+    label segment=2, label side=left}] (mix.M1);
   \draw [idef0 arrow] (staff) to [idef0 route={label=Bakers,
-    label segment=2}] (bake.mechanism 1);
+    label segment=2}] (bake.M1);
   \draw [idef0 arrow] (staff) to [idef0 route={label=Packers,
-    label segment=2}] (pack.mechanism 1);
-  \draw [idef0 arrow] (pack.output 1)
+    label segment=2}] (pack.M1);
+  \draw [idef0 arrow] (pack.O1)
     to [idef0 route={label=Bread, icom=O1}] ++(2,0);
   \coordinate [idef0 fork=east] (orders) at (2,1.6);
   \draw [idef0 arrow] (-3,1.6) to [idef0 route={label=Orders, icom=C1}]
     (orders);
   \draw [idef0 arrow] (orders) to [idef0 route={label=Bake List,
-    squiggle, label segment=2, label pos=0.3}] (bake.control 1);
+    squiggle, label segment=2, label pos=0.3}] (bake.C1);
   \draw [idef0 arrow] (orders) to [idef0 route={label=Delivery List,
-    squiggle, label segment=2, label pos=0.3}] (pack.control 1);
+    squiggle, label segment=2, label pos=0.3}] (pack.C1);
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -255,18 +255,18 @@ note with the number of the diagram below (key \verb|note|).
 \begin{tikzpicture}
   \node [idef0 box={number=1, outputs=2}] (mix) {Mix Dough};
   \node [idef0 box={number=2}] (bake) at (5,-2.2) {Bake Loaves};
-  \draw [idef0 arrow] (mix.input 1) ++(-2.6,0)
-    to [idef0 route={label=Flour, icom=I1}] (mix.input 1);
-  \draw [idef0 arrow] (mix.mechanism 1) ++(0,-1.4)
-    to [idef0 route={label=Mixer, icom=M1, tunnel=head}] (mix.mechanism 1);
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route={label=Dough}]
-    (bake.input 1);
-  \draw [idef0 arrow] (mix.output 2) to [idef0 route={x=1.8cm,
+  \draw [idef0 arrow] (mix.I1) ++(-2.6,0)
+    to [idef0 route={label=Flour, icom=I1}] (mix.I1);
+  \draw [idef0 arrow] (mix.M1) ++(0,-1.4)
+    to [idef0 route={label=Mixer, icom=M1, tunnel=head}] (mix.M1);
+  \draw [idef0 arrow] (mix.O1) to [idef0 route={label=Dough}]
+    (bake.I1);
+  \draw [idef0 arrow] (mix.O2) to [idef0 route={x=1.8cm,
     label=Scraps, icom=A0.1O2, tunnel=head}] (3.6,-3.6);
-  \draw [idef0 arrow] (bake.control 1) ++(0,1.6)
+  \draw [idef0 arrow] (bake.C1) ++(0,1.6)
     to [idef0 route={label=Oven Log, icom=A3.2C1, tunnel=tail}]
-    (bake.control 1);
-  \draw [idef0 arrow] (bake.output 1)
+    (bake.C1);
+  \draw [idef0 arrow] (bake.O1)
     to [idef0 route={label=Loaves, icom=O1, tunnel=tail, note=loaves}] ++(2.6,0);
   \node [idef0 model note] (loaves) at (7,-4.2) {From diagram A23.};
 \end{tikzpicture}
@@ -282,16 +282,16 @@ arrowhead in the middle (rule R156, \verb|idef0 mid tip|).
 \begin{tikzpicture}[idef0={crossing warnings=false}]
   \node [idef0 box={number=1}] (mix) {Mix};
   \node [idef0 box={number=2}] (bake) at (5.4,-2) {Bake};
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route={x=3.3cm}]
-    (bake.input 1);
+  \draw [idef0 arrow] (mix.O1) to [idef0 route={x=3.3cm}]
+    (bake.I1);
   \draw [idef0 arrow, idef0 mid tip] (2.2,1.2) to [idef0 route]
     (2.2,-3.4);
 \end{tikzpicture}\qquad
 \begin{tikzpicture}[idef0={crossings=gap, crossing warnings=false}]
   \node [idef0 box={number=1}] (mix) {Mix};
   \node [idef0 box={number=2}] (bake) at (5.4,-2) {Bake};
-  \draw [idef0 arrow] (mix.output 1) to [idef0 route={x=3.3cm}]
-    (bake.input 1);
+  \draw [idef0 arrow] (mix.O1) to [idef0 route={x=3.3cm}]
+    (bake.I1);
   \draw [idef0 arrow, idef0 mid tip] (2.2,1.2) to [idef0 route]
     (2.2,-3.4);
 \end{tikzpicture}
@@ -309,18 +309,18 @@ with \verb|idef0 model note mark| and a squiggle.
 \begin{tikzpicture}
   \node [idef0 box={number=1}] (mix) {Mix Dough};
   \node [idef0 box={number=2}] (bake) at (5,-2.2) {Bake Loaves};
-  \draw [idef0 arrow] (mix.input 1) ++(-2.6,0)
-    to [idef0 route={label=Flour}] (mix.input 1);
-  \draw [idef0 arrow] (mix.control 1) ++(0,1.6)
+  \draw [idef0 arrow] (mix.I1) ++(-2.6,0)
+    to [idef0 route={label=Flour}] (mix.I1);
+  \draw [idef0 arrow] (mix.C1) ++(0,1.6)
     to [idef0 route={label=Health Rules, tunnel=tail, note=rules}]
-    (mix.control 1);
-  \draw [idef0 arrow] (mix.output 1)
-    to [idef0 route={label=Dough, note=warm}] (bake.input 1);
-  \draw [idef0 arrow] (bake.control 1) ++(0,1.6)
-    to [idef0 route={label=Oven Schedule}] (bake.control 1);
-  \draw [idef0 arrow] (bake.output 1) to [idef0 route={label=Loaves}] ++(2.6,0);
-  \node [idef0 model note mark=warm] (m) at (6.5,-3.6) {};
-  \draw (m) to [idef0 squiggle] (bake.south east);
+    (mix.C1);
+  \draw [idef0 arrow] (mix.O1)
+    to [idef0 route={label=Dough, note=warm}] (bake.I1);
+  \draw [idef0 arrow] (bake.C1) ++(0,1.6)
+    to [idef0 route={label=Oven Schedule}] (bake.C1);
+  \draw [idef0 arrow] (bake.O1) to [idef0 route={label=Loaves}] ++(2.6,0);
+  \node [idef0 model note mark=warm] (zm) at (6.5,-3.6) {};
+  \draw (zm) to [idef0 squiggle] (bake.south east);
   \node [idef0 model note] (rules) at (-1.5,-3) {See A-0.0C2.};
   \node [idef0 model note={width=4cm}] (warm) at (-0.1,-4)
     {The room and the dough stay above 24 degrees.};

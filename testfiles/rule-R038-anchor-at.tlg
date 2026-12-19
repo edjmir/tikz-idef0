@@ -3,11 +3,11 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Fractions
 ============================================================
-Package tikz-idef0 Warning: 'control 2' and 'a corner' of box 'a' are less than 1em apart, so the arrows are hard to tell apart (rule R151).
-a.input 1 = (-35.4, 11.45)
-a.input 2 = (-35.4, -7.63)
-a.control 1 = (-11.8, 22.9)
-a.control 2 = (28.32, 22.9)
+Package tikz-idef0 Warning: 'C2' and 'a corner' of box 'a' are less than 1em apart, so the arrows are hard to tell apart (rule R151).
+a.I1 = (-35.4, 11.45)
+a.I2 = (-35.4, -7.63)
+a.C1 = (-11.8, 22.9)
+a.C2 = (28.32, 22.9)
 a.north west = (-35.4, 22.9)
 a.south west = (-35.4, -22.9)
 a.north east = (35.4, 22.9)
@@ -19,61 +19,61 @@ idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
 idef0 trace: text colour: default
 idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
-a.output 2 = (35.4, -7.63)
-b.input 1 = (78.41, -7.63)
+a.O2 = (35.4, -7.63)
+b.I1 = (78.41, -7.63)
 idef0 trace: route straight: (35.4, -7.63) (78.41, -7.63) 
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-Package tikz-idef0 Warning: Anchor 'mechanism 1' of box 'c' was aligned with a point beyond its side (or too close to a corner): it was moved back along the side.
+Package tikz-idef0 Warning: Anchor 'M1' of box 'z' was aligned with a point beyond its side (or too close to a corner): it was moved back along the side.
 idef0 trace: text colour: default
-c.mechanism 1 = (25.4, -105.76)
+z.M1 = (25.4, -105.76)
 idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
-d.input 1 = (142.26, 7.63)
+d.I1 = (142.26, 7.63)
 ============================================================
 ============================================================
 TEST 3: Scaled picture
 ============================================================
-a.output 2 = (70.8, -15.27)
-b.input 1 = (156.82, -15.27)
+a.O2 = (70.8, -15.27)
+b.I1 = (156.82, -15.27)
 ============================================================
 ============================================================
 TEST 4: Point beyond the side: clamped
 ============================================================
-Package tikz-idef0 Warning: Anchor 'input 1' of box 'b' was aligned with a point beyond its side (or too close to a corner): it was moved back along the side.
-b.input 1 = (78.41, -74.96)
+Package tikz-idef0 Warning: Anchor 'I1' of box 'b' was aligned with a point beyond its side (or too close to a corner): it was moved back along the side.
+b.I1 = (78.41, -74.96)
 b.north west = (78.41, -64.96)
 ============================================================
 ============================================================
 TEST 5: Wrong order (R038) and anchors too close
 ============================================================
-Package tikz-idef0 Warning: Anchors 'input 1' and 'input 2' of box 'a' are in the wrong order. Inputs and outputs are numbered from top to bottom, controls and mechanisms from left to right (rule R038, IEEE 1320.1 section 9.3.2).
-Package tikz-idef0 Warning: 'output 1' and 'output 2' of box 'b' are less than 1em apart, so the arrows are hard to tell apart (rule R151).
-Package tikz-idef0 Warning: Anchors 'mechanism 1' and 'the call arrow' of box 'c' are in the wrong order. Inputs and outputs are numbered from top to bottom, controls and mechanisms from left to right (rule R038, IEEE 1320.1 section 9.3.2).
+Package tikz-idef0 Warning: Anchors 'I1' and 'I2' of box 'a' are in the wrong order. Inputs and outputs are numbered from top to bottom, controls and mechanisms from left to right (rule R038, IEEE 1320.1 section 9.3.2).
+Package tikz-idef0 Warning: 'O1' and 'O2' of box 'b' are less than 1em apart, so the arrows are hard to tell apart (rule R151).
+Package tikz-idef0 Warning: Anchors 'M1' and 'the call arrow' of box 'z' are in the wrong order. Inputs and outputs are numbered from top to bottom, controls and mechanisms from left to right (rule R038, IEEE 1320.1 section 9.3.2).
 ============================================================
 ============================================================
 TEST 6: Errors
 ============================================================
-! Package tikz-idef0 Error: The box has no anchor 'input 3': it has 2 input arrows.
+! Package tikz-idef0 Error: The box has no anchor 'I3': it has 2 input arrows.
 For immediate help type H <return>.
  ...                                              
 l. ...}
-The key 'input 3 at' is ignored.
-! Package tikz-idef0 Error: Invalid position '1.5' for anchor 'output 1'.
+The key 'I3 at' is ignored.
+! Package tikz-idef0 Error: Invalid position '1.5' for anchor 'O1'.
 For immediate help type H <return>.
  ...                                              
 l. ...}
-Give a fraction of the side strictly between 0 and 1, or a point in parentheses such as (mix.output 1). The key is ignored.
-! Package tikz-idef0 Error: Invalid position 'abc' for anchor 'control 1'.
+Give a fraction of the side strictly between 0 and 1, or a point in parentheses such as (mix.O1). The key is ignored.
+! Package tikz-idef0 Error: Invalid position 'abc' for anchor 'C1'.
 For immediate help type H <return>.
  ...                                              
 l. ...}
-Give a fraction of the side strictly between 0 and 1, or a point in parentheses such as (mix.output 1). The key is ignored.
-! Package tikz-idef0 Error: Invalid position '0' for anchor 'mechanism 1'.
+Give a fraction of the side strictly between 0 and 1, or a point in parentheses such as (mix.O1). The key is ignored.
+! Package tikz-idef0 Error: Invalid position '0' for anchor 'M1'.
 For immediate help type H <return>.
  ...                                              
 l. ...}
-Give a fraction of the side strictly between 0 and 1, or a point in parentheses such as (mix.output 1). The key is ignored.
-a.output 1 = (35.4, 0)
-a.control 1 = (0, 22.9)
-a.mechanism 1 = (0, -22.9)
+Give a fraction of the side strictly between 0 and 1, or a point in parentheses such as (mix.O1). The key is ignored.
+a.O1 = (35.4, 0)
+a.C1 = (0, 22.9)
+a.M1 = (0, -22.9)
 ============================================================

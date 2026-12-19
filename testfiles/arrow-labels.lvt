@@ -16,23 +16,23 @@
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
-    \node [idef0 box={number=3}] (c) at (2cm,-5cm) {};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}] (b.input 1);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Crumbs}]
-      (c.control 1);}
+    \node [idef0 box={number=3}] (z) at (2cm,-5cm) {};
+    \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}] (b.I1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route={label=Crumbs}]
+      (z.C1);}
 }
 \TEST{label pos, label segment, label side}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
-    \draw [idef0 arrow] (a.output 1)
-      to [idef0 route={label=Dough, label pos=0.25}] (b.input 1);
-    \draw [idef0 arrow] (a.output 1)
+    \draw [idef0 arrow] (a.O1)
+      to [idef0 route={label=Dough, label pos=0.25}] (b.I1);
+    \draw [idef0 arrow] (a.O1)
       to [idef0 route={label=Dough, label segment=1, label side=below}]
-      (b.input 1);
-    \draw [idef0 arrow] (a.output 1)
+      (b.I1);
+    \draw [idef0 arrow] (a.O1)
       to [idef0 route={label=Dough, label segment=2, label side=left}]
-      (b.input 1);}
+      (b.I1);}
 }
 \TEST{Labels on the branches of a fork}{
   \PICTURE{\tikzset{idef0={trace}}
@@ -40,7 +40,7 @@
     \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
     \coordinate [idef0 fork=east] (f) at (-2cm,0);
     \draw [idef0 arrow] (-4cm,0) to [idef0 route] (f);
-    \draw [idef0 arrow] (f) to [idef0 route={label=Rye}] (a.input 1);
-    \draw [idef0 arrow] (f) to [idef0 route={label=Wheat}] (b.input 1);}
+    \draw [idef0 arrow] (f) to [idef0 route={label=Rye}] (a.I1);
+    \draw [idef0 arrow] (f) to [idef0 route={label=Wheat}] (b.I1);}
 }
 \END

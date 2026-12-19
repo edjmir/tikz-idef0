@@ -1,0 +1,56 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% \idefarrow with several ends (issue 8): forks (one origin) and joins (one
+% target, rule R027). The trace shows where the package puts the fork or the
+% join, its arrows and their labels.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\BOXES{%
+  \idefbox[number=1, inputs=2, outputs=2, at={(0,0)}]{mix}{Mix Dough}
+  \idefbox[number=2, controls=2, outputs=2, at={(5,-3)}]{bake}{Bake Loaves}
+  \idefbox[number=3, controls=2, outputs=2, at={(10,-6)}]{check}{Check Quality}}
+\tikzset{idef0={crossing warnings=false}}
+\tikzset{idef0={trace}}
+\START
+\TEST{Forks from the boundary: mechanisms, controls, inputs}{
+  \PICTURE{\BOXES\idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}}
+  \PICTURE{\BOXES\idefarrow{C1}{mix.C1, bake.C1, check.C1}{Rules}}
+  \PICTURE{\BOXES\idefarrow{I1}{mix.I1=Flour, bake.I1=Salt}{Ingredients}}
+}
+\TEST{Forks from a box: to boxes, to the boundary, with a loopback}{
+  \PICTURE{\BOXES\idefarrow{mix.O1}{bake.I1, check.I1}{}}
+  \PICTURE{\BOXES\idefarrow{check.O1}{O1=Bread, bake.C2=Corrections}{}}
+  \PICTURE{\BOXES\idefarrow{mix.O1}{O1, O2}{Dough}}
+}
+\TEST{Joins}{
+  \PICTURE{\BOXES\idefarrow{mix.O2, bake.O2, check.O2}{O2}{Waste}}
+  \PICTURE{\BOXES\idefarrow{mix.O1=Reports, bake.O1}{check.C1}{Data}}
+  \PICTURE{\BOXES\idefarrow{I1=Water, mix.O1}{bake.I1}{}}
+}
+\TEST{Labels with a comma, an equals sign and brackets in braces}{
+  \PICTURE{\BOXES\idefarrow{M1}{mix.M1={Bakers, Helpers}, bake.M1={Ratio=2},
+    check.M1={Crew [two]}}{Staff}}
+}
+\TEST{Keys of one end}{
+  \PICTURE{\BOXES\idefarrow{M1}{mix.M1[label pos=0.2, squiggle]=Bakers,
+    check.M1[label segment=2] = Inspector}{Staff}}
+  \PICTURE{\BOXES\idefarrow{mix.O2}{bake.I1,
+    O[icom=A42.3O1, tunnel=head]={Waste, dry}}{}}
+}
+\TEST{Keys of the arrow: at, direction, name, length, tikz}{
+  \PICTURE{\BOXES
+    \idefarrow[at={(-2,-8)}, direction=east, name=crew, length=2cm, tikz=red]
+      {M1}{mix.M1, bake.M1}{Staff}
+    \idefarrow{crew}{check.M1}{Inspector}}
+  \PICTURE{\BOXES\idefarrow[direction=east]{M1}{mix.M1, check.M1}{Staff}}
+}
+\TEST{Branches with the same label are one arrow (R046, R066)}{
+  \setbox0\hbox{\begin{idef0diagram}[number=A1]
+    \idefbox{mix}{Mix}\idefbox{bake}{Bake}
+    \idefarrow{C1}{mix.C1=Rules, bake.C1=Rules}{Rules}
+  \end{idef0diagram}}
+}
+\END

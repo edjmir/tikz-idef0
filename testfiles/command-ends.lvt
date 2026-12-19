@@ -1,0 +1,74 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% \idefarrow: what an end is follows from how it is written (issue 8). The
+% trace shows the ICOM codes and the points of the arrows. The length of a
+% boundary arrow is on the page, also with a scale; a long label needs more.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\BOXES{%
+  \idefbox[number=1, inputs=2, outputs=2, at={(0,0)}]{mix}{Mix Dough}
+  \idefbox[number=2, controls=2, outputs=2, at={(5,-3)}]{bake}{Bake Loaves}
+  \idefbox[number=3, controls=2, outputs=2, at={(10,-6)}]{check}{Check Quality}}
+\tikzset{idef0={crossing warnings=false}}
+\tikzset{idef0={trace}}
+\START
+\TEST{With a dot: the anchor of a box}{
+  \PICTURE{\BOXES\idefarrow{mix.O1}{bake.I1}{Dough}}
+}
+\TEST{A letter: a boundary end without a code}{
+  \PICTURE{\BOXES\idefarrow{I}{mix.I1}{Flour}\idefarrow{C}{mix.C1}{Rules}
+    \idefarrow{M}{mix.M1}{Crew}\idefarrow{mix.O1}{O}{Dough}}
+}
+\TEST{A letter and a number: a boundary end with that code}{
+  \PICTURE{\BOXES\idefarrow{I1}{mix.I1}{Flour}\idefarrow{C12}{mix.C1}{Rules}
+    \idefarrow{M3}{mix.M1}{Crew}\idefarrow{mix.O1}{O2}{Dough}}
+}
+\TEST{The letter is the role at the parent box, not the side (R070)}{
+  \PICTURE{\BOXES\idefarrow{I2}{mix.C1}{Water}\idefarrow{C1}{mix.I1}{Plan}}
+}
+\TEST{A complete code: the letter as the end and the key icom}{
+  \PICTURE{\BOXES
+    \idefarrow[icom=A42.3C3, tunnel=tail]{C}{mix.C1}{Rules}
+    \idefarrow[icom=A42.3O3, tunnel=head]{mix.O1}{O}{Waste}}
+}
+\TEST{Another name: a fork, a join or a coordinate}{
+  \PICTURE{\BOXES
+    \coordinate [idef0 fork=east] (crew) at (-2,-8);
+    \coordinate (well) at (-4,2);
+    \coordinate (tank) at (14,2);
+    \idefarrow{M1}{crew}{Staff}
+    \idefarrow{crew}{mix.M1}{Bakers}
+    \idefarrow{crew}{check.M1}{}
+    \idefarrow{well}{mix.I1}{Water}
+    \idefarrow{mix.O1}{tank}{Steam}
+    \idefarrow{I2}{well}{Rain}}
+}
+\TEST{Length of a boundary arrow}{
+  \PICTURE{\BOXES\idefarrow{I1}{mix.I1}{A very long label for this arrow}
+    \idefarrow[length=3cm]{C1}{mix.C1}{Rules}}
+  \PICTURE{\tikzset{idef0={boundary length x=2cm, boundary length y=1cm}}
+    \BOXES\idefarrow{I1}{mix.I1}{Flour}\idefarrow{C1}{mix.C1}{Rules}}
+  \PICTURE{\begin{scope}[scale=0.5]\BOXES
+      \idefarrow[length=3cm]{I1}{mix.I1}{Flour}\idefarrow{C1}{mix.C1}{Rules}
+    \end{scope}}
+}
+\TEST{Keys of the route and of TikZ; spaces around an end}{
+  \PICTURE{\BOXES
+    \idefarrow[squiggle, label pos=0.3, x=3cm, tikz={red}]
+      { mix.O1 }{ bake.I1 }{Dough}}
+}
+\TEST{Commands and styles together}{
+  \PICTURE{\node [idef0 box={number=1}] (mix) {};
+    \idefbox[number=2, tikz={right=4cm of mix}]{bake}{}
+    \draw [idef0 arrow={label=Flour, icom=I1}] (mix.I1 free) to (mix.I1);
+    \draw [idef0 arrow={label=Rules, icom=C1}] (mix.C1 free) to (mix.C1);
+    \draw [idef0 arrow={label=Crew, icom=M1}] (mix.M1 free) to (mix.M1);
+    \idefarrow{mix.O1}{bake.I1}{Dough}
+    \draw [idef0 arrow={label=Bread, icom=O1}] (bake.O1) to (bake.O1 free);}
+}
+\END

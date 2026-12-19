@@ -23,7 +23,7 @@ idef0 trace: box 0: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
 idef0 trace: box -1: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
-c.number = (29.1, -14.1)
+z.number = (29.1, -14.1)
 d.number = (141.96, -13.15)
 ============================================================
 ============================================================

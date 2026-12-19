@@ -36,7 +36,7 @@ if not (dpi and engine and engine:match("^%w+$")) then
   io.stderr:write("bad option\n"); os.exit(2)
 end
 if #files == 0 then
-  for _, g in ipairs { "box", "arrow", "sheet", "rules" } do
+  for _, g in ipairs { "command", "box", "arrow", "sheet", "rules" } do
     files[#files + 1] = "examples/" .. g .. "-gallery.tex"
   end
 end

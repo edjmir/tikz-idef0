@@ -42,7 +42,7 @@
   \FORGET
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}] (b.input 1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}] (b.I1);
     \draw [idef0 arrow] (3cm,1cm) -- (3cm,-1cm);
     \draw [idef0 arrow] (0,2cm) -- (1cm,3cm) -| (2cm,4cm);
     \draw [idef0 arrow] (0,5cm) .. controls (1cm,5cm) and (2cm,6cm) .. (2cm,9cm);

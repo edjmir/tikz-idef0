@@ -16,65 +16,65 @@
 \newcommand\PARENT{\DIAGRAM{number=A0}{%
   \node [idef0 box={inputs=2, detailed}] (a) {Mix Dough};
   \node [idef0 box={controls=2}] (b) {Bake Loaves};
-  \IN{a.input 1}{-2,0}{Flour}
-  \IN{a.input 2}{-2,0}{Water}
-  \coordinate [idef0 fork=east] (c) at (-1,2);
-  \IN{c}{-2,0}{Recipes}
-  \draw [idef0 arrow] (c) to [idef0 route] (a.control 1);
-  \draw [idef0 arrow] (c) to [idef0 route] (b.control 2);
-  \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}] (b.control 1);
-  \OUT{b.output 1}{2,0}{Bread}}}
+  \IN{a.I1}{-2,0}{Flour}
+  \IN{a.I2}{-2,0}{Water}
+  \coordinate [idef0 fork=east] (z) at (-1,2);
+  \IN{z}{-2,0}{Recipes}
+  \draw [idef0 arrow] (z) to [idef0 route] (a.C1);
+  \draw [idef0 arrow] (z) to [idef0 route] (b.C2);
+  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}] (b.C1);
+  \OUT{b.O1}{2,0}{Bread}}}
 \newcommand\CHILD[2][]{\DIAGRAM{number=A1, gap x=5em, #1}{%
   \node [idef0 box={inputs=2}] (a) {Weigh Flour};
   \node [idef0 box={inputs=2}] (b) {Knead Dough};
-  \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Mix}] (b.input 1);
+  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Mix}] (b.I1);
   #2}}
 \START
 \TEST{Codes: all right, also with another role (an input is a control)}{
   \FAMILY{\PARENT\CHILD{
-    \IN[icom=I1]{a.input 1}{-2,0}{Flour}
-    \IN[icom=I2]{b.control 1}{0,1}{Water}
-    \IN[icom=C1]{a.control 1}{0,1}{Recipes}
-    \OUT[icom=O1]{b.output 1}{2,0}{Dough}}}
+    \IN[icom=I1]{a.I1}{-2,0}{Flour}
+    \IN[icom=I2]{b.C1}{0,1}{Water}
+    \IN[icom=C1]{a.C1}{0,1}{Recipes}
+    \OUT[icom=O1]{b.O1}{2,0}{Dough}}}
 }
 \TEST{Labels: all right}{
   \FAMILY{\PARENT\CHILD{
-    \IN{a.input 1}{-2,0}{Flour}
-    \IN{b.control 1}{0,1}{\emph{Water}}
-    \IN{a.control 1}{0,1}{Recipes}
-    \OUT{b.output 1}{2,0}{Dough}}}
+    \IN{a.I1}{-2,0}{Flour}
+    \IN{b.C1}{0,1}{\emph{Water}}
+    \IN{a.C1}{0,1}{Recipes}
+    \OUT{b.O1}{2,0}{Dough}}}
 }
 \TEST{Codes: another label, no such arrow, one that is missing}{
   \FAMILY{\PARENT\CHILD{
-    \IN[icom=I1]{a.input 1}{-2,0}{Water}
-    \IN[icom=I3]{a.input 2}{-2,0}{Salt}
-    \IN[icom=M1]{b.mechanism 1}{0,-1}{Bakers}
-    \IN[icom=C1]{a.control 1}{0,1}{Recipes}}}
+    \IN[icom=I1]{a.I1}{-2,0}{Water}
+    \IN[icom=I3]{a.I2}{-2,0}{Salt}
+    \IN[icom=M1]{b.M1}{0,-1}{Bakers}
+    \IN[icom=C1]{a.C1}{0,1}{Recipes}}}
 }
 \TEST{Labels: another one, one that is missing}{
   \FAMILY{\PARENT\CHILD{
-    \IN{a.input 1}{-2,0}{Flour}
-    \IN{a.control 1}{0,1}{Orders}
-    \OUT{b.output 1}{2,0}{Dough}}}
+    \IN{a.I1}{-2,0}{Flour}
+    \IN{a.C1}{0,1}{Orders}
+    \OUT{b.O1}{2,0}{Dough}}}
 }
 \TEST{Without some labels: the same number, another number}{
   \FAMILY{\PARENT\CHILD{
-    \IN{a.input 1}{-2,0}{Flour}
-    \IN{a.input 2}{-2,0}{}
-    \IN{a.control 1}{0,1}{}
-    \OUT{b.output 1}{2,0}{}}}
+    \IN{a.I1}{-2,0}{Flour}
+    \IN{a.I2}{-2,0}{}
+    \IN{a.C1}{0,1}{}
+    \OUT{b.O1}{2,0}{}}}
   \FAMILY{\PARENT\CHILD{
-    \IN{a.input 1}{-2,0}{Flour}
-    \IN{a.control 1}{0,1}{}
-    \OUT{b.output 1}{2,0}{Dough}}}
+    \IN{a.I1}{-2,0}{Flour}
+    \IN{a.C1}{0,1}{}
+    \OUT{b.O1}{2,0}{Dough}}}
 }
 \TEST{An output that comes in, an input that goes out (R070)}{
   \FAMILY{\CHILD{
-    \IN[icom=O1]{a.control 1}{0,1}{Recipes}
-    \OUT[icom=C1]{b.output 1}{2,0}{Dough}}}
+    \IN[icom=O1]{a.C1}{0,1}{Recipes}
+    \OUT[icom=C1]{b.O1}{2,0}{Dough}}}
 }
 \TEST{Turned off}{
   \FAMILY{\PARENT\CHILD[ignore rules={R031,R063,R069}]{
-    \IN{a.control 1}{0,1}{Orders}}}
+    \IN{a.C1}{0,1}{Orders}}}
 }
 \END

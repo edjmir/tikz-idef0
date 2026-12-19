@@ -65,7 +65,7 @@
   }
 \cs_new_protected:Npn \CITE #1#2
   {
-    \hbox_set:Nn \l_tmpa_box { \idefnode[#1]{#2} }
+    \hbox_set:Nn \l_tmpa_box { \idefnoderef[#1]{#2} }
     \TIMO
     \TYPE { #2~of~#1:~\g__idefz_last_node_tl }
     \OMIT
@@ -94,7 +94,7 @@
 \TIMO
 \begin{idef0diagram}[number=A3, lexical checks]
   \node [idef0 box] (one) {Sell\\Loaves};
-  \IN{one.control 1}{(0,1)}{label=Prices}
-  \OUT{one.output 1}{label={Money \& 50\% \#1 @p}}
+  \IN{one.C1}{(0,1)}{label=Prices}
+  \OUT{one.O1}{label={Money \& 50\% \#1 @p}}
 \end{idef0diagram}
 \end{document}

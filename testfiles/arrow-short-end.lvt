@@ -15,28 +15,28 @@
 \TEST{Middle segment almost at the box: warning}{
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={x=2.7cm}]
-      (b.input 1);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route={x=2.7cm}]
+      (b.I1);}
 }
 \TEST{Reduced radius, long enough: no warning}{
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={x=2.3cm}]
-      (b.input 1);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.control 1);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route={x=2.3cm}]
+      (b.I1);
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.C1);}
 }
 \TEST{Bend over a control: warning}{
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (4cm,-0.9cm) {};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.control 1);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.C1);}
 }
 \TEST{Free end, junction, straight: no warning}{
   \PICTURE{\node [idef0 box={number=1}] (a) {};
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (2cm,-0.1cm);
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (2cm,-0.1cm);
     \coordinate [idef0 join=east] (j) at (1.3cm,-1cm);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (j);
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (j);
     \draw [idef0 arrow] (0,-2cm) to [idef0 route] (j);
     \draw [idef0 arrow] (j) to [idef0 route] (3cm,-1cm);
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (3cm,0);}
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (3cm,0);}
 }
 \END

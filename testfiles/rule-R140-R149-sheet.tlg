@@ -82,8 +82,8 @@ idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.
 idef0 trace: diagram A11: reference BK/A11, context unknown, title 'Mix Dough'
 idef0 trace: diagram A11, box 1: staircase 1 at (0, 0), steps 100, 65
 idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram BK/A11, box m: node A111
-\idefz@node{BK/A11}{A11}{m}{A111}
+idef0 trace: diagram BK/A11, box zm: node A111
+\idefz@node{BK/A11}{A11}{zm}{A111}
 idef0 trace: text colour: default
 \idefz@boxes{BK/A11}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'BK/A11': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
@@ -182,8 +182,8 @@ idef0 trace: diagram A41, box b: node A412
 idef0 trace: text colour: default
 idef0 trace: diagram A41, box 3: staircase 3 at (200, -130), steps 100, 65
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A41, box c: node A413
-\idefz@node{A41}{A41}{c}{A413}
+idef0 trace: diagram A41, box z: node A413
+\idefz@node{A41}{A41}{z}{A413}
 idef0 trace: text colour: default
 \idefz@boxes{A41}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
 idef0 trace: diagram A41: room around the staircase 1pt x 1pt
@@ -285,8 +285,8 @@ idef0 trace: diagram A51, box b: node A512
 idef0 trace: text colour: default
 idef0 trace: diagram A51, box 3: staircase 3 at (260, -180), steps 130, 90
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A51, box c: node A513
-\idefz@node{A51}{A51}{c}{A513}
+idef0 trace: diagram A51, box z: node A513
+\idefz@node{A51}{A51}{z}{A513}
 idef0 trace: text colour: default
 \idefz@boxes{A51}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{94.6}{-110.4}{165.4}{-69.6}{}}{{3}{224.6}{-200.4}{295.4}{-159.6}{}}}
 idef0 trace: diagram A51: room around the staircase 1pt x 1pt
@@ -316,8 +316,8 @@ idef0 trace: diagram A53, box b: node A532
 idef0 trace: text colour: default
 idef0 trace: diagram A53, box 3: staircase 3 at (260, -180), steps 130, 90
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A53, box c: node A533
-\idefz@node{A53}{A53}{c}{A533}
+idef0 trace: diagram A53, box z: node A533
+\idefz@node{A53}{A53}{z}{A533}
 idef0 trace: text colour: default
 \idefz@boxes{A53}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{94.6}{-110.4}{165.4}{-69.6}{}}{{3}{224.6}{-200.4}{295.4}{-159.6}{}}}
 idef0 trace: diagram A53: room around the staircase 1pt x 1pt
@@ -347,8 +347,8 @@ idef0 trace: diagram A54, box b: node A542
 idef0 trace: text colour: default
 idef0 trace: diagram A54, box 3: staircase 3 at (300, -160), steps 150, 80
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A54, box c: node A543
-\idefz@node{A54}{A54}{c}{A543}
+idef0 trace: diagram A54, box z: node A543
+\idefz@node{A54}{A54}{z}{A543}
 idef0 trace: text colour: default
 \idefz@boxes{A54}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{114.6}{-100.4}{185.4}{-59.6}{}}{{3}{264.6}{-180.4}{335.4}{-139.6}{}}}
 idef0 trace: diagram A54: room around the staircase 1pt x 1pt
@@ -378,8 +378,8 @@ idef0 trace: diagram A52, box b: node A522
 idef0 trace: text colour: default
 idef0 trace: diagram A52, box 3: staircase 3 at (227.62, -180), steps 113.81, 90
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A52, box c: node A523
-\idefz@node{A52}{A52}{c}{A523}
+idef0 trace: diagram A52, box z: node A523
+\idefz@node{A52}{A52}{z}{A523}
 idef0 trace: text colour: default
 \idefz@boxes{A52}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-110.4}{149.21}{-69.6}{}}{{3}{192.22}{-200.4}{263.02}{-159.6}{}}}
 idef0 trace: diagram A52: room around the staircase 1pt x 1pt
@@ -412,8 +412,8 @@ idef0 trace: diagram A55, box b: node A552
 idef0 trace: text colour: default
 idef0 trace: diagram A55, box 3: staircase 3 at (230, -130), steps 115, 65
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A55, box c: node A553
-\idefz@node{A55}{A55}{c}{A553}
+idef0 trace: diagram A55, box z: node A553
+\idefz@node{A55}{A55}{z}{A553}
 idef0 trace: text colour: default
 \idefz@boxes{A55}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{79.6}{-85.4}{150.4}{-44.6}{}}{{3}{194.6}{-150.4}{265.4}{-109.6}{}}}
 idef0 trace: diagram A55: room around the staircase 1pt x 1pt
@@ -447,8 +447,8 @@ idef0 trace: diagram A56, box b: node A562
 idef0 trace: text colour: default
 idef0 trace: diagram A56, box 3: staircase 3 at (260, -180), steps 130, 90
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A56, box c: node A563
-\idefz@node{A56}{A56}{c}{A563}
+idef0 trace: diagram A56, box z: node A563
+\idefz@node{A56}{A56}{z}{A563}
 idef0 trace: text colour: default
 \idefz@boxes{A56}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{94.6}{-110.4}{165.4}{-69.6}{}}{{3}{224.6}{-200.4}{295.4}{-159.6}{}}}
 idef0 trace: diagram A56: room around the staircase 102pt x 1pt
@@ -478,8 +478,8 @@ idef0 trace: diagram A57, box b: node A572
 idef0 trace: text colour: default
 idef0 trace: diagram A57, box 3: staircase 3 at (214, -130), steps 107, 65
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A57, box c: node A573
-\idefz@node{A57}{A57}{c}{A573}
+idef0 trace: diagram A57, box z: node A573
+\idefz@node{A57}{A57}{z}{A573}
 idef0 trace: text colour: default
 \idefz@boxes{A57}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{71.6}{-85.4}{142.4}{-44.6}{}}{{3}{178.6}{-150.4}{249.4}{-109.6}{}}}
 idef0 trace: diagram A57: room around the staircase 102pt x 1pt

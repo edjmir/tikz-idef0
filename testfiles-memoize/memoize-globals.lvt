@@ -71,7 +71,7 @@
   }
 \cs_new_protected:Npn \CITE #1#2
   {
-    \hbox_set:Nn \l_tmpa_box { \idefnode[#1]{#2} }
+    \hbox_set:Nn \l_tmpa_box { \idefnoderef[#1]{#2} }
     \TIMO
     \TYPE { #2~of~#1:~\g__idefz_last_node_tl }
     \OMIT
@@ -86,14 +86,14 @@
 \begin{idef0sheet}[number=A-0, title=Bakery, size={440pt}{300pt},
     model name=Bakery, model=BK, viewpoint=Owner, purpose=Test]
   \node [idef0 box] (zero) {Operate\\Bakery};
-  \IN{zero.control 1}{(0,1)}{label=Rules}
-  \OUT{zero.output 1}{label=Bread}
+  \IN{zero.C1}{(0,1)}{label=Rules}
+  \OUT{zero.O1}{label=Bread}
 \end{idef0sheet}
 
 \begin{idef0diagram}[number=A1]
   \node [idef0 box] (one) {Mix\\Dough};
-  \IN{one.control 1}{(0,1)}{label=Recipe}
-  \OUT{one.output 1}{label=Dough}
+  \IN{one.C1}{(0,1)}{label=Recipe}
+  \OUT{one.O1}{label=Dough}
 \end{idef0diagram}
 \TIMO
 \end{document}

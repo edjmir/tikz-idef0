@@ -8,7 +8,7 @@ For immediate help type H <return>.
  ...                                              
 l. ...}
 The IDEF0 standard sets no limit, but tikz-idef0 declares the anchors of the box shape in advance, so it needs a fixed maximum. FIPS 183 also advises few arrows per side (rule R154): bundle several arrows into one with a more general label and branch it later. The value 9 is used instead.
-a.input 9 = (-35.4, -60.32)
+a.I9 = (-35.4, -60.32)
 ============================================================
 ============================================================
 TEST 2: Count that is not a number
@@ -46,12 +46,12 @@ Package tikz-idef0 Warning: An IDEF0 box has no number (rule R014). Give it one 
 ============================================================
 TEST 5: Anchor that does not exist
 ============================================================
-! Package tikz-idef0 Error: This box has 2 input arrows: anchor 'input 3' does not exist.
+! Package tikz-idef0 Error: This box has 2 input arrows: anchor 'I3' does not exist.
 For immediate help type H <return>.
  ...                                              
 l. ...}
 Set the number of input arrows with 'inputs=<n>' in the options of the box. The center of the box is used instead.
-c.input 3 = (0, 0)
+z.I3 = (0, 0)
 ============================================================
 ============================================================
 TEST 6: Call anchor of a box without call arrow

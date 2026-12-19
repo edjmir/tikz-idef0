@@ -16,12 +16,12 @@ idef0 trace: diagram A0, box b: node A2
 idef0 trace: text colour: default
 idef0 trace: diagram A0, box 3: staircase 3 at (200, -140), steps 100, 65
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A0, box c: node A3
-\idefz@node{A0}{A0}{c}{A3}
+idef0 trace: diagram A0, box z: node A3
+\idefz@node{A0}{A0}{z}{A3}
 idef0 trace: text colour: default
 a.center = (0, 0)
 b.center = (100, -65)
-c.center = (200, -140)
+z.center = (200, -140)
 \idefz@boxes{A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-160.4}{235.4}{-119.6}{}}}
 idef0 trace: diagram A0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 3 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have changed. Rerun to get them right.
@@ -63,8 +63,8 @@ idef0 trace: diagram A2, box b: node A22
 idef0 trace: text colour: default
 idef0 trace: diagram A2, box 3: staircase 3 at (200, -130), steps 100, 65
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A2, box c: node A23
-\idefz@node{A2}{A2}{c}{A23}
+idef0 trace: diagram A2, box z: node A23
+\idefz@node{A2}{A2}{z}{A23}
 idef0 trace: text colour: default
 idef0 trace: diagram A2, box 6: off the diagonal (free 1)
 idef0 trace: box 6: I=1, C=1, O=1, M=1, call=no, corner=none
@@ -101,8 +101,8 @@ idef0 trace: diagram A3, box b: node A32
 idef0 trace: text colour: default
 idef0 trace: diagram A3, box 3: staircase 3 at (200, -130), steps 100, 65
 idef0 trace: box 3: I=1, C=1, O=1, M=1, call=no, corner=none
-idef0 trace: diagram A3, box c: node A33
-\idefz@node{A3}{A3}{c}{A33}
+idef0 trace: diagram A3, box z: node A33
+\idefz@node{A3}{A3}{z}{A33}
 idef0 trace: text colour: default
 idef0 trace: diagram A3, box 4: off the diagonal (free 1)
 idef0 trace: box 4: I=1, C=1, O=1, M=1, call=no, corner=none

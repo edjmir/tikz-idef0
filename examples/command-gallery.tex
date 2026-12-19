@@ -1,0 +1,134 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Gallery of the commands (Phase 6a): boxes, ends of arrows, forks and joins,
+% and the errors. The model (a bakery) is our own example.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{pdflscape}
+\usepackage{tikz-idef0}
+\newenvironment{gallerysection}[1]
+  {\par\noindent\begin{minipage}{\linewidth}\section*{#1}}
+  {\end{minipage}\par\bigskip}
+% Sections 2 to 5 show one case each, not complete diagrams.
+\newcommand\BOXES{%
+  \tikzset{idef0={validate=false, crossing warnings=false}}%
+  \idefbox[number=1, inputs=2, outputs=2]{mix}{Mix Dough}
+  \idefbox[number=2, controls=2, outputs=2, at={(4.2,-2.3)}]{bake}{Bake Loaves}
+  \idefbox[number=3, controls=2, outputs=2, at={(8.4,-4.6)}]{check}{Check Quality}}
+
+\begin{document}
+
+\begin{landscape}
+\section*{1. A complete sheet}
+\begin{idef0sheet}[number=A0, model=BK, title=Operate Bakery, author=EJ,
+  size={\linewidth}{0.85\textheight}, new page=false]
+  \idefbox{mix}{Mix\\Dough}
+  \idefbox{bake}{Bake\\Loaves}
+  \idefbox[outputs=2, C1 at=0.3]{check}{Check\\Quality}
+  \idefarrow{I1}{mix.I1}{Ingredients}
+  \idefarrow{C1}{mix.C1}{Recipe}
+  \idefarrow[note=std]{C2}{check.C1}{Rules}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow{bake.O1}{check.I1}{Loaves}
+  \idefarrow{check.O1}{bake.C1}{Corrections}
+  \idefarrow{check.O2}{O1}{Bread}
+  \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
+  % Notes keep their styles until delivery 6b.
+  \node [idef0 model note={width=9em}, anchor=north west] (std)
+    at ([shift={(1.5,-1)}]check.south east) {Food safety rules of the region.};
+\end{idef0sheet}
+\end{landscape}
+
+\begin{gallerysection}{2. Ends of an arrow}
+\verb|{mix.O1}{bake.I1}|, \verb|{I1}{mix.I1}| (with a code),
+\verb|{C}{mix.C1}| (without), \verb|{I2}{bake.C1}| (an input of the parent
+box that is a control here) and a tunnel:
+\verb|[icom=A42.3C3, tunnel=tail]{C}{check.C1}|.
+\begin{center}
+\begin{tikzpicture}
+  \BOXES
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C}{mix.C1}{Recipe}
+  \idefarrow{I2}{bake.C1}{Water}
+  \idefarrow[icom=A42.3C3, tunnel=tail]{C}{check.C1}{Rules}
+  \idefarrow{check.O1}{O1}{Bread}
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{3. Forks from the boundary}
+The last one has \texttt{direction=east}: the trunk comes from the left.
+\begin{center}
+\begin{tikzpicture}
+  \BOXES
+  \idefarrow{I1}{mix.I1=Flour, check.I1={Boxes, bags}}{Goods}
+  \idefarrow{C1}{mix.C1, bake.C2=Times, check.C2=Limits}{Rules}
+  \idefarrow[direction=east]{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}
+    {Staff}
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{4. Joins, and a fork from a box with a loopback}
+\begin{center}
+\begin{tikzpicture}
+  \BOXES
+  \idefarrow{mix.O2, bake.O2, check.O2}{O2}{Waste}
+  \idefarrow{check.O1}{O1=Bread, bake.C2=Corrections}{}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{5. Commands and TikZ styles in one drawing}
+The red branch is added with \verb|\draw| to a fork with a name.
+\begin{center}
+\begin{tikzpicture}
+  \BOXES
+  \idefarrow[name=crew, direction=east]{M1}{mix.M1, bake.M1}{Staff}
+  \draw [idef0 arrow={label=Inspector}, red] (crew) to (check.M1);
+  \draw [idef0 arrow={label=Flour, icom=I1}] (mix.I1 free) to (mix.I1);
+  \idefarrow[tikz=blue]{mix.O1}{bake.I1}{Dough}
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+% The errors are caught and written here, instead of stopping.
+\ExplSyntaxOn
+\cs_new_protected:Npn \WRONG #1
+  {
+    \par\noindent\texttt{\small\detokenize{#1}}\par
+    \group_begin:
+      \cs_set_protected:Npn \msg_error:nnnn ##1##2##3##4
+        {
+          \tl_gset:Ne \g_tmpa_tl
+            {
+              \cs_set:Npn \exp_not:N \msg_line_context: { }
+              \use:c { msg~text~>~##1/##2 } {##3} {##4} { } { }
+            }
+        }
+      \cs_generate_variant:Nn \msg_error:nnnn { nnnV , nnVV , nnVe }
+      \tl_gclear:N \g_tmpa_tl
+      \hbox_set:Nn \l_tmpa_box
+        { \begin{tikzpicture} \BOXES #1 \end{tikzpicture} }
+    \group_end:
+    \hangindent=2em \hangafter=0 \emph{\g_tmpa_tl}\par\smallskip
+  }
+\ExplSyntaxOff
+\section*{6. Errors}
+\raggedright
+\WRONG{\idefbox[number=4]{c2}{Pack}}
+\WRONG{\idefarrow{nix.O1}{bake.I1}{Dough}}
+\WRONG{\idefarrow{mix}{bake.I1}{Dough}}
+\WRONG{\idefarrow{mix.O3}{bake.I1}{Dough}}
+\WRONG{\idefarrow{i1}{mix.I1}{Flour}}
+\WRONG{\idefarrow{A42.3C3}{mix.C1}{Rules}}
+\WRONG{\idefarrow{O1}{mix.I1}{Flour}}
+\WRONG{\idefarrow{mix.O1}{C1}{Dough}}
+\WRONG{\idefarrow{M1}{mix.M1=Bakers, Helpers, bake.M1}{Staff}}
+\WRONG{\idefarrow{M1}{mix.M1=Ratio=2, bake.M1}{Staff}}
+\WRONG{\idefarrow{mix.O1, bake.O1}{check.I1, O1}{Dough}}
+\end{document}

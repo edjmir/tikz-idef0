@@ -18,38 +18,38 @@
 \IGNORE{}
 \START
 \TEST{All connected}{
-  \BOTH{\DIAGRAM{}{\IN{a.control 1}{0,1}
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.control 1);
-    \OUT{b.output 1}{1,0}}}
+  \BOTH{\DIAGRAM{}{\IN{a.C1}{0,1}
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.C1);
+    \OUT{b.O1}{1,0}}}
 }
 \TEST{No arrows}{ \BOTH{\DIAGRAM{}{}} }
 \TEST{An arrow without the style is not known}{
-  \BOTH{\DIAGRAM{}{\IN{a.control 1}{0,1}
-    \draw [idef0 arrow] (a.output 1) to [idef0 route] (b.input 1);
-    \draw [->] (b.control 1) ++(0,1) -- (b.control 1);
-    \OUT{b.output 1}{1,0}}}
+  \BOTH{\DIAGRAM{}{\IN{a.C1}{0,1}
+    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
+    \draw [->] (b.C1) ++(0,1) -- (b.C1);
+    \OUT{b.O1}{1,0}}}
 }
 \TEST{Two groups of boxes}{
   \BOTH{\DIAGRAM{}{
-    \IN{a.control 1}{0,1}
-    \draw [idef0 arrow] (a.output 1) to [idef0 route={loop clearance=2em}]
-      (a.control 2);
-    \draw [idef0 arrow] (b.output 2) to [idef0 route] (b.control 1);
-    \OUT{b.output 1}{1,0}}}
+    \IN{a.C1}{0,1}
+    \draw [idef0 arrow] (a.O1) to [idef0 route={loop clearance=2em}]
+      (a.C2);
+    \draw [idef0 arrow] (b.O2) to [idef0 route] (b.C1);
+    \OUT{b.O1}{1,0}}}
 }
 \TEST{Connected through a fork, against the direction of the arrow}{
   \BOTH{\DIAGRAM{}{
     \coordinate [idef0 fork=east] (j) at (3,2);
     \draw [idef0 arrow] (1,2) to [idef0 route] (j);
-    \draw [idef0 arrow] (j) to [idef0 route] (b.control 1);
-    \draw [idef0 arrow] (j) to [idef0 route={y=3cm}] (a.control 2);
-    \OUT{a.output 1}{1,0}
-    \draw [idef0 arrow] (b.output 1) to [idef0 route] (a.input 2);}}
+    \draw [idef0 arrow] (j) to [idef0 route] (b.C1);
+    \draw [idef0 arrow] (j) to [idef0 route={y=3cm}] (a.C2);
+    \OUT{a.O1}{1,0}
+    \draw [idef0 arrow] (b.O1) to [idef0 route] (a.I2);}}
 }
 \TEST{The context diagram, and a diagram that ignores the rules}{
   \BOTH{\begin{idef0diagram}[number=A-0, ignore rules={R111,R112}]
     \node [idef0 box] (r) {};
-    \IN{r.input 1}{-1,0}\OUT{r.output 1}{1,0}
+    \IN{r.I1}{-1,0}\OUT{r.O1}{1,0}
   \end{idef0diagram}}
   \BOTH{\DIAGRAM{ignore rules={R031,R063}}{}}
 }
