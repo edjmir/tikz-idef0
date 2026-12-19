@@ -89,7 +89,8 @@
 %
 % \section{Drawing with commands}\label{sec:commands}
 %
-% Two commands draw most diagrams: \cs{idefbox} and \cs{idefarrow}. They work
+% Two commands draw most diagrams: \cs{idefbox} and \cs{idefarrow}; a few
+% more are for notes (section~\ref{sec:cmdnotes}). They work
 % in the environments \texttt{idef0sheet} and \texttt{idef0diagram}, and in
 % any \texttt{tikzpicture}. This is a complete diagram:
 % \begin{verbatim}
@@ -108,7 +109,7 @@
 % \end{idef0diagram}
 % \end{verbatim}
 % \begin{center}
-%   \begin{idef0diagram}[number=A0, validate=false, gap x=2.4em]
+%   \begin{idef0diagram}[number=A0, validate=false, gap x=2em]
 %     \idefbox{mix}{Mix\\Dough}
 %     \idefbox{bake}{Bake\\Loaves}
 %     \idefbox[outputs=2, C1 at=0.3]{check}{Check\\Quality}
@@ -203,17 +204,27 @@
 % With several targets, the arrow has a fork; with several origins, a join
 % (rule R027):
 % \begin{verbatim}
+% \idefarrow[at={(4.95,-5.4)}]{mix.O2[x=1.5cm], bake.O2}{O2}{Waste}
+%
 % \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
-% \idefarrow{mix.O2, bake.O2, check.O2}{O2}{Waste}
 % \end{verbatim}
 % \begin{center}
 %   \begin{tikzpicture}
-%     \tikzset{idef0={crossing warnings=false}}
 %     \idefbox[number=1, outputs=2]{mix}{Mix Dough}
 %     \idefbox[number=2, outputs=2, at={(3.4,-2)}]{bake}{Bake Loaves}
-%     \idefbox[number=3, outputs=2, at={(6.8,-4)}]{check}{Check Quality}
+%     \idefbox[number=3, at={(6.8,-4)}]{check}{Check Quality}
+%     \idefarrow{mix.O1}{bake.I1}{Dough}
+%     \idefarrow{bake.O1}{check.I1}{Loaves}
+%     \idefarrow[at={(4.95,-5.4)}]{mix.O2[x=1.5cm], bake.O2}{O2}{Waste}
+%   \end{tikzpicture}
+%   \par\bigskip
+%   \begin{tikzpicture}
+%     \idefbox[number=1]{mix}{Mix Dough}
+%     \idefbox[number=2, at={(3.4,-2)}]{bake}{Bake Loaves}
+%     \idefbox[number=3, at={(6.8,-4)}]{check}{Check Quality}
+%     \idefarrow{mix.O1}{bake.I1}{Dough}
+%     \idefarrow{bake.O1}{check.I1}{Loaves}
 %     \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
-%     \idefarrow{mix.O2, bake.O2, check.O2}{O2}{Waste}
 %   \end{tikzpicture}
 % \end{center}
 % The last argument is the label of the trunk. Each end of the list can have
@@ -244,6 +255,83 @@
 %   \item[\texttt{tikz=}\marg{options}] TikZ options of the whole arrow
 %     (also of an arrow with two ends), such as \texttt{tikz=red}.
 % \end{description}
+%
+% \subsection{Tunnels, calls and notes}\label{sec:cmdnotes}
+%
+% \textbf{Tunnels.} The key \texttt{tunnel} of an end, without a value, puts the
+% parentheses of a tunnel there (rule R080). An end at the boundary also needs
+% the complete code of the box at the other side of the tunnel, in the key
+% \texttt{icom}, or a note with it (rules R081 and R082). An arrow can come out
+% of a tunnel and enter another one:
+% \begin{verbatim}
+% \idefarrow{C1}{mix.C1[tunnel]}{Recipe}
+% \idefarrow{C[icom=A-0.0C2, tunnel]}{bake.C1}{Rules}
+% \idefarrow{I[icom=A-0.0I2, tunnel]}{mix.I1[tunnel]}{Salt}
+% \end{verbatim}
+% The keys \texttt{tunnel=tail}, \texttt{tunnel=head} and
+% \texttt{tunnel=both} of the arrow do the same.
+%
+% \textbf{Calls.} A call arrow belongs to its box and has no label: it is the
+% key \texttt{call} of \cs{idefbox}, with one or more references
+% (section~\ref{sec:boxes}).
+% \begin{verbatim}
+% \idefbox[call=MD/A3]{bake}{Bake Loaves}
+% \end{verbatim}
+%
+% \textbf{Notes.} The number of a note is put by an arrow with its key
+% \texttt{note}.
+%
+% \begin{function}{\idefmodelnote, \idefreadernote}
+%   \begin{syntax}
+%     \cs{idefmodelnote} \oarg{keys} \marg{name} \marg{text}
+%     \cs{idefreadernote} \oarg{keys} \marg{name} \marg{text}
+%   \end{syntax}
+%   A model note, with its number in a square, or a reader note, in a circle
+%   (section~\ref{sec:notes}). The name can be empty. Without the key
+%   \texttt{at}, the note goes under all that has been drawn before, so the
+%   notes at the end of a diagram make a list. Keys:
+%   \texttt{at=}\meta{point}, the upper left corner of the text;
+%   \texttt{width=}\meta{length} of the text; \texttt{number=}\meta{n};
+%   \texttt{squiggle to=}\meta{point}, which joins the number to what the note
+%   is about; and \texttt{tikz=}\marg{options}.
+% \end{function}
+%
+% \begin{function}{\idefmodelmark, \idefreadermark}
+%   \begin{syntax}
+%     \cs{idefmodelmark} \oarg{keys} \marg{note}
+%     \cs{idefreadermark} \oarg{keys} \marg{note}
+%   \end{syntax}
+%   Repeats the number of a note at another place (rule R092). The note is
+%   given by its name or its number, and can come later. The key \texttt{at}
+%   is necessary; \texttt{squiggle to} and \texttt{tikz} are as above.
+% \end{function}
+%
+% \begin{verbatim}
+% \begin{tikzpicture}
+%   \idefbox[number=1]{mix}{Mix Dough}
+%   \idefbox[number=2, call=MD/A3, at={(4,-2)}]{bake}{Bake Loaves}
+%   \idefarrow{C1}{mix.C1[tunnel]}{Recipe}
+%   \idefarrow[note=std]{C[icom=A-0.0C2, tunnel]}{bake.C1}{Rules}
+%   \idefarrow{mix.O1}{bake.I1}{Dough}
+%   \idefarrow{bake.O1}{O1}{Loaves}
+%   \idefmodelnote{std}{Food safety rules of the region.}
+%   \idefreadernote[at={(7.2,0.1)}, squiggle to={(bake.north east)}]
+%     {ask}{Which oven?}
+% \end{tikzpicture}
+% \end{verbatim}
+% \begin{center}
+% \begin{tikzpicture}
+%   \idefbox[number=1]{mix}{Mix Dough}
+%   \idefbox[number=2, call=MD/A3, at={(4,-2)}]{bake}{Bake Loaves}
+%   \idefarrow{C1}{mix.C1[tunnel]}{Recipe}
+%   \idefarrow[note=std]{C[icom=A-0.0C2, tunnel]}{bake.C1}{Rules}
+%   \idefarrow{mix.O1}{bake.I1}{Dough}
+%   \idefarrow{bake.O1}{O1}{Loaves}
+%   \idefmodelnote{std}{Food safety rules of the region.}
+%   \idefreadernote[at={(7.2,0.1)}, squiggle to={(bake.north east)}]
+%     {ask}{Which oven?}
+% \end{tikzpicture}
+% \end{center}
 %
 % \section{Activity boxes (provisional interface)}\label{sec:boxes}
 %
@@ -724,14 +812,15 @@
 %
 % At the end of the picture every label and ICOM code of a route is
 % compared with the boxes and with the other labels; an overlap gives a
-% warning (rule R150). Labels are not compared with arrows.
+% warning (rule R150). Notes and their marks count as labels. Labels are not
+% compared with arrows.
 %
 % \subsection{Tunnels}
 %
 % A tunneled arrow (rules R080--R082) is marked by two short, flat arcs,
 % like parentheses, around one of its ends. The route key
 % \texttt{tunnel=head} puts them at the head, \texttt{tunnel=tail} at the
-% tail. At an end attached to a box they stand just off the side of the
+% tail and \texttt{tunnel=both} at both. At an end attached to a box they stand just off the side of the
 % box, with the arrowhead between them at a head; at a free end they
 % surround the end, and the ICOM code goes beyond them. A tunnel at a fork
 % or a join is ignored with a warning. Which end is tunneled depends on
@@ -781,12 +870,12 @@
 %     another place where it applies (rule R092). The note is given by the
 %     name of its node or by its number, and can come later in the picture.
 %   \item[\texttt{note=}\meta{note}] A key of \texttt{idef0 route}: the
-%     number of a model note by the arrow. It goes next to the tunnel, if
-%     the route has one, or at the middle of the longest segment; below a
-%     horizontal segment or to the left of a vertical one. \texttt{note
+%     number of a model note by the arrow. It goes next to the label of the
+%     arrow, or next to its tunnel if that is at a box. \texttt{note
 %     side} (\texttt{above}, \texttt{below}, \texttt{left},
 %     \texttt{right}) and \texttt{note pos} (from 0 to 1 along the
-%     segment) move it.
+%     segment) put it by the longest segment instead, as in an arrow
+%     without a label.
 %   \item[\texttt{idef0 squiggle}] Draws a \texttt{to} as a squiggle, to
 %     join a number to the thing it is about.
 %   \item[\texttt{idef0 model mark}, \texttt{idef0 reader mark},
@@ -1700,7 +1789,7 @@
   }
 \msg_new:nnnn { tikz-idef0 } { tunnel-value }
   { Unknown~tunnel~'#1',~in~the~arrow~#2. }
-  { Use~'tunnel=head'~or~'tunnel=tail'. }
+  { Use~'tunnel=head',~'tunnel=tail'~or~'tunnel=both'. }
 \msg_new:nnn { tikz-idef0 } { tunnel-junction }
   {
     The~tunnel~of~the~arrow~#1~is~ignored:~a~tunnel~is~drawn~at~an~end~
@@ -1743,6 +1832,12 @@
   {
     Use~it~in~an~'idef0sheet',~an~'idef0diagram'~or~a~'tikzpicture'~
     environment.
+  }
+\msg_new:nnnn { tikz-idef0 } { mark-no-place }
+  { The~mark~of~the~#1~note~'#2'~needs~the~key~'at'. }
+  {
+    Give~its~place,~as~in~\iow_char:N \\idef#1mark
+    [at=\{(2,-1)\}]\{#2\}.~The~mark~is~not~drawn.
   }
 \msg_new:nnnn { tikz-idef0 } { end-empty }
   {
@@ -5178,20 +5273,25 @@
           { \g_@@_name_other_tl } { }
         \tl_clear:N \l_@@_route_icom_tl
       }
-    \str_if_eq:eeT
+    \str_case:Vn \l_@@_route_tunnel_tl
       {
-        \str_case:Vn \l_@@_route_tunnel_tl
+        { head } { \@@_route_context_tunnel:nn { end } { } }
+        { tail } { \@@_route_context_tunnel:nn { start } { } }
+        { both }
           {
-            { head } { \l_@@_end_side_tl }
-            { tail } { \l_@@_start_side_tl }
+            \@@_route_context_tunnel:nn { end } { tail }
+            \@@_route_context_tunnel:nn { start } { head }
           }
       }
-      { free }
+  }
+\cs_new_protected:Npn \@@_route_context_tunnel:nn #1#2
+  {
+    \str_if_eq:eeT { \use:c { l_@@_ #1 _side_tl } } { free }
       {
         \@@_report:nnneeee { K } { R085 } { context-boundary }
           { \l_@@_dg_page_tl } { tunnel }
           { \g_@@_name_other_tl } { }
-        \tl_clear:N \l_@@_route_tunnel_tl
+        \tl_set:Nn \l_@@_route_tunnel_tl {#2}
       }
   }
 %    \end{macrocode}
@@ -6671,7 +6771,7 @@
   {
     \bool_lazy_and:nnT
       { \@@_ck_kind_p:nnn {#1} { start } { output } }
-      { \str_if_eq_p:ee { \@@_ck_tunnel_end:n {#1} } { start } }
+      { \@@_ck_tunnel_at_p:nn {#1} { start } }
       {
         \@@_arrow_note:n {#1}
         \regex_match:NVF \c_@@_note_diagram_regex
@@ -6804,42 +6904,50 @@
       { \@@_ck_kind_p:nnn {#1} { end } { free } }
       { \prg_return_true: } { \prg_return_false: }
   }
-\cs_new:Npn \@@_ck_tunnel_end:n #1
+\cs_new:Npn \@@_ck_tunnel_ends:n #1
   {
     \str_case:en { \@@_ck_data:nn {#1} { 3 } }
-      { { head } { end } { tail } { start } }
+      {
+        { head } { {end} } { tail } { {start} } { both } { {start} {end} }
+      }
+  }
+\prg_new_conditional:Npnn \@@_ck_tunnel_at:nn #1#2 { p , TF }
+  {
+    \bool_lazy_or:nnTF
+      { \str_if_eq_p:ee { \@@_ck_data:nn {#1} { 3 } } { both } }
+      {
+        \str_if_eq_p:ee { \@@_ck_data:nn {#1} { 3 } }
+          { \str_if_eq:nnTF {#2} { start } { tail } { head } }
+      }
+      { \prg_return_true: } { \prg_return_false: }
   }
 \prg_new_conditional:Npnn \@@_ck_tunnel_free:n #1 { p }
   {
-    \tl_if_empty:eTF { \@@_ck_tunnel_end:n {#1} }
-      { \prg_return_false: }
+    \bool_lazy_or:nnTF
       {
-        \str_if_eq:eeTF
-          {
-            \exp_args:Nne \@@_ck_end:nnn {#1}
-              { \@@_ck_tunnel_end:n {#1} } { 1 }
-          }
-          { free }
-          { \prg_return_true: } { \prg_return_false: }
+        \@@_ck_tunnel_at_p:nn {#1} { start }
+        && \@@_ck_kind_p:nnn {#1} { start } { free }
       }
+      {
+        \@@_ck_tunnel_at_p:nn {#1} { end }
+        && \@@_ck_kind_p:nnn {#1} { end } { free }
+      }
+      { \prg_return_true: } { \prg_return_false: }
   }
 \cs_generate_variant:Nn \str_case:nn { e }
 \cs_new_protected:Npn \@@_ck_context_tunnel:n #1
   {
-    \tl_set:Ne \l_tmpa_tl { \@@_ck_tunnel_end:n {#1} }
-    \tl_if_empty:NF \l_tmpa_tl
+    \tl_set:Ne \l_tmpa_tl { \@@_ck_tunnel_ends:n {#1} }
+    \tl_map_inline:Nn \l_tmpa_tl
       {
         \str_if_eq:eeF { box~0 }
           {
             \str_range:enn
               {
-                \bool_if:nF { \@@_ck_tunnel_free_p:n {#1} }
+                \bool_if:nF { \@@_ck_kind_p:nnn {#1} {##1} { free } }
                   {
                     \@@_ck_desc:e
-                      {
-                        \exp_args:NnV \@@_ck_end:nnn {#1}
-                          \l_tmpa_tl { 2 }
-                      }
+                      { \@@_ck_end:nnn {#1} {##1} { 2 } }
                   }
               }
               { 1 } { 5 }
@@ -6847,6 +6955,7 @@
           {
             \@@_report:nnneeee { O } { R086 } { context-tunnel }
               { \@@_ck_data:nn {#1} { 1 } } { } { } { }
+            \tl_map_break:
           }
       }
   }
@@ -7142,8 +7251,7 @@
               }
               {#5} { \int_use:N \l_@@_fm_int } { \l_@@_fm_label_tl }
               {
-                \str_if_eq:eeTF { \@@_ck_tunnel_end:n {#2} } {#4}
-                  { 1 } { 0 }
+                \@@_ck_tunnel_at:nnTF {#2} {#4} { 1 } { 0 }
               }
               { \l_@@_fm_desc_tl }
             }
@@ -11076,6 +11184,7 @@
         \c_space_tl anchor~#3
       }
     \int_gincr:N \g_@@_label_int
+    \tl_set:Ne \l_@@_label_anchor_tl {#3}
     \seq_gput_right:Ne \g_@@_labels_seq
       {
         { idef0~label~\int_use:N \g_@@_label_int }
@@ -11167,7 +11276,10 @@
           { \l_@@_bend_tl }
           {
             \str_case:Vn \l_@@_route_tunnel_tl
-              { { head } { end } { tail } { start } }
+              {
+                { head } { end } { tail } { start }
+                { both } { \l_@@_bend_tl }
+              }
           }
           { \bool_set_true:N \l_tmpa_bool }
           {
@@ -11253,6 +11365,8 @@
         \seq_item:Nn \l_@@_route_seq { \l_tmpa_int }
         \seq_item:Nn \l_@@_route_seq { \l_tmpa_int + 1 }
       }
+    \bool_set:Nn \l_@@_cmd_room_bool
+      { ! \tl_if_blank_p:V \l_@@_route_note_tl }
     \exp_args:NV \@@_cmd_label_width:n \l_@@_route_label_tl
     \tl_set:Ne \l_@@_route_label_segment_tl
       {
@@ -11428,6 +11542,11 @@
         { none } { }
         { head } { \@@_route_tunnel:nn { end } { -2 } }
         { tail } { \@@_route_tunnel:nn { start } { 2 } }
+        { both }
+          {
+            \@@_route_tunnel:nn { end } { -2 }
+            \@@_route_tunnel:nn { start } { 2 }
+          }
       }
       {
         \@@_uncached:
@@ -11666,18 +11785,18 @@
             ] \tikzlastnode.north~west )
         {#2} ;
     \end{pgfinterruptpath}
-    \str_if_eq:nnT {#1} { model }
-      {
-        \@@_label_record:een { \tikzlastnode } { note~#2 }
-          { \g_@@_arrow_where_tl }
-        \@@_label_record:een { \tikzlastnode \c_space_tl number }
-          { note~#2 } { \g_@@_arrow_where_tl }
-      }
+    \@@_label_record:een { \tikzlastnode }
+      { \@@_note_desc:nn {#1} {#2} }
+      { \g_@@_arrow_where_tl }
+    \@@_label_record:een { \tikzlastnode \c_space_tl number }
+      { \@@_note_desc:nn {#1} {#2} } { \g_@@_arrow_where_tl }
   }
 %    \end{macrocode}
-% The model notes are compared with the boxes and the labels too (rule
-% R150), but not the text of a note with its own number.
+% The notes and their marks are compared with the boxes and the labels too
+% (rule R150), like one more label.
 %    \begin{macrocode}
+\cs_new:Npn \@@_note_desc:nn #1#2
+  { \str_if_eq:nnF {#1} { model } { #1~ } note~#2 }
 \cs_new_protected:Npn \@@_label_record:nnn #1#2#3
   { \seq_gput_right:Ne \g_@@_labels_seq { {#1} {#2} {#3} } }
 \cs_generate_variant:Nn \@@_label_record:nnn { ee }
@@ -11732,11 +11851,8 @@
         shape = rectangle , minimum~size = 0pt
       ]
       at ( #3.center ) { \l_@@_note_number_tl } ;
-    \str_if_eq:nnT {#1} { model }
-      {
-        \@@_label_record:nnn {#3}
-          { note~\l_@@_note_number_tl } {#4}
-      }
+    \@@_label_record:nnn {#3}
+      { \@@_note_desc:nn {#1} { \l_@@_note_number_tl } } {#4}
   }
 %    \end{macrocode}
 % Finds a note of the picture by its kind and its name or number: sets
@@ -11772,16 +11888,79 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_route_note:}
-%   The mark of a model note by an arrow. Next to the tunnel, if the route
-%   has one (rules R081 and R082), or else at the middle of its longest
-%   segment; below a horizontal segment, or to the left of a vertical one,
-%   opposite to the label (a design choice, not normative).
+%   The mark of a model note by an arrow: next to its tunnel, if it has one
+%   at a box (rules R081 and R082), or else next to its label, so that it
+%   cannot be taken for a part of another label. Without a label, or with
+%   \texttt{note side} or \texttt{note pos}, it goes at the middle of the
+%   longest segment; below a horizontal segment, or to the left of a
+%   vertical one, opposite to the label. Design choices, not normative.
 %    \begin{macrocode}
 \dim_new:N \l_@@_mark_dim
 \cs_new_protected:Npn \@@_route_note:
   {
     \prop_gput:NeV \g_@@_arrow_notes_prop
       { \int_use:N \g_@@_arrow_int } \l_@@_route_note_tl
+    \int_gincr:N \g_@@_mark_int
+    \@@_mark_register:nVe { model } \l_@@_route_note_tl
+      { idef0~mark~\int_use:N \g_@@_mark_int }
+    \bool_lazy_any:nTF
+      {
+        { \tl_if_blank_p:V \l_@@_route_label_tl }
+        { ! \tl_if_blank_p:V \l_@@_route_note_side_tl }
+        { ! \tl_if_blank_p:V \l_@@_route_note_pos_tl }
+        {
+          \str_if_eq_p:Vn \l_@@_route_tunnel_tl { head }
+          && ! \str_if_eq_p:Vn \l_@@_end_side_tl { free }
+        }
+        {
+          \str_if_eq_p:Vn \l_@@_route_tunnel_tl { tail }
+          && ! \str_if_eq_p:Vn \l_@@_start_side_tl { free }
+        }
+      }
+      { \@@_route_note_arrow: }
+      { \@@_route_note_label:V \l_@@_label_anchor_tl }
+  }
+%    \end{macrocode}
+% Next to the label, whose anchor is |#1|: to its right, or to its left if
+% its right end is at the arrow. Over or under a segment, the mark is
+% aligned with the side of the label at the arrow, not to touch it.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_note_label:n #1
+  {
+    \str_if_in:nnTF {#1} { east }
+      { \@@_route_note_label:nnnn {#1} { west } { east } { - } }
+      { \@@_route_note_label:nnnn {#1} { east } { west } { } }
+  }
+\cs_generate_variant:Nn \@@_route_note_label:n { V }
+\cs_new_protected:Npn \@@_route_note_label:nnnn #1#2#3#4
+  {
+    \tl_clear:N \l_tmpa_tl
+    \str_if_in:nnT {#1} { south } { \tl_set:Nn \l_tmpa_tl { south~ } }
+    \str_if_in:nnT {#1} { north } { \tl_set:Nn \l_tmpa_tl { north~ } }
+    \@@_trace:e { note~mark:~at~the~#2~of~the~label }
+    \tl_gput_right:Ne \g_@@_route_path_tl
+      {
+        node
+          [
+            idef0~model~mark , anchor = \l_tmpa_tl #3 ,
+            name = idef0~mark~\int_use:N \g_@@_mark_int ,
+            at =
+              {
+                (
+                  idef0~label~\int_use:N \g_@@_label_int
+                  . \l_tmpa_tl #2
+                )
+              } ,
+            xshift = #4 \dim_use:N \l_@@_sep_dim
+          ]
+          { }
+      }
+  }
+%    \end{macrocode}
+% By the arrow.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_note_arrow:
+  {
     \@@_set_page_length:Nn \l_@@_mark_dim { 1.2em }
     \str_case:VnF \l_@@_route_tunnel_tl
       {
@@ -11818,9 +11997,6 @@
         note~mark:~( \@@_pt:n { \l_@@_qx_dim } ,~
           \@@_pt:n { \l_@@_qy_dim } )
       }
-    \int_gincr:N \g_@@_mark_int
-    \@@_mark_register:nVe { model } \l_@@_route_note_tl
-      { idef0~mark~\int_use:N \g_@@_mark_int }
     \tl_gput_right:Ne \g_@@_route_path_tl
       {
         node
@@ -12669,8 +12845,8 @@
 %
 % \begin{macro}{\@@_check_labels:}
 %   At the end of the picture, every label and ICOM code of a route is
-%   compared with the boxes of the picture and with the other labels: an
-%   overlap gives a warning (rule R150, FIPS 183 \S B.2.4.2). Labels are not
+%   compared with the boxes of the picture and with the other labels, and
+%   so are the notes and their marks: an overlap gives a warning (rule R150, FIPS 183 \S B.2.4.2). Labels are not
 %   compared with arrows.
 %    \begin{macrocode}
 \dim_new:N \l_@@_ax_dim
@@ -12867,16 +13043,157 @@
     \tl_clear:N \l_@@_cmd_at_tl
     \tl_clear:N \l_@@_cmd_tikz_tl
   }
+\cs_new_protected:Npn \@@_cmd_point:Nn #1#2
+  {
+    \tl_if_head_eq_charcode:nNTF {#2} (
+      { \tl_set:Nn #1 {#2} } { \tl_set:Nn #1 { (#2) } }
+  }
 \cs_new_protected:Npn \@@_cmd_key:n #1
   { \tl_put_right:Nn \l_@@_cmd_keys_tl { #1 , } }
 \cs_new_protected:Npn \@@_cmd_key:nn #1#2
   {
     \str_case:nnF {#1}
       {
-        { at } { \tl_set:Nn \l_@@_cmd_at_tl {#2} }
+        { at } { \@@_cmd_point:Nn \l_@@_cmd_at_tl {#2} }
         { tikz } { \tl_put_right:Nn \l_@@_cmd_tikz_tl { #2 , } }
       }
       { \tl_put_right:Nn \l_@@_cmd_keys_tl { #1 = {#2} , } }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\idefmodelnote, \idefreadernote, \idefmodelmark,
+%   \idefreadermark}
+%   The notes and their marks (rules R090, R092 and R093). Without
+%   \texttt{at}, a note goes under all that has been drawn, with its number
+%   at the left side: several notes make a list. A design choice, not
+%   normative. A note without a name gets one that is not written to the
+%   \texttt{.aux} file.
+%    \begin{macrocode}
+\tl_new:N \l_@@_cmd_squiggle_tl
+\tl_new:N \l_@@_cmd_note_tl
+\int_new:N \g_@@_cmd_note_int
+\dim_new:N \l_@@_cmd_note_x_dim
+\dim_new:N \l_@@_cmd_note_y_dim
+\NewDocumentCommand \idefmodelnote { O{} m m }
+  {
+    \@@_in_picture:Nn \idefmodelnote
+      { \@@_cmd_note:nnnn { model } {#1} {#2} {#3} }
+  }
+\NewDocumentCommand \idefreadernote { O{} m m }
+  {
+    \@@_in_picture:Nn \idefreadernote
+      { \@@_cmd_note:nnnn { reader } {#1} {#2} {#3} }
+  }
+\NewDocumentCommand \idefmodelmark { O{} m }
+  {
+    \@@_in_picture:Nn \idefmodelmark
+      { \@@_cmd_mark:nnn { model } {#1} {#2} }
+  }
+\NewDocumentCommand \idefreadermark { O{} m }
+  {
+    \@@_in_picture:Nn \idefreadermark
+      { \@@_cmd_mark:nnn { reader } {#1} {#2} }
+  }
+\cs_new_protected:Npn \@@_cmd_note:nnnn #1#2#3#4
+  {
+    \@@_cmd_note_keys:nn {#2} {#3}
+    \tl_if_empty:NT \l_@@_cmd_at_tl { \@@_cmd_note_place: }
+    \use:e
+      {
+        \exp_not:N \node
+          [
+            idef0~#1~note = { \exp_not:V \l_@@_cmd_keys_tl } ,
+            anchor = north~west ,
+            at = { \exp_not:V \l_@@_cmd_at_tl } ,
+            \exp_not:V \l_@@_cmd_tikz_tl
+          ]
+          ( \l_@@_cmd_note_tl ) { \exp_not:n {#4} } ;
+      }
+    \@@_cmd_squiggle:e { \l_@@_cmd_note_tl \c_space_tl number }
+  }
+\cs_new_protected:Npn \@@_cmd_mark:nnn #1#2#3
+  {
+    \@@_cmd_note_keys:nn {#2} { }
+    \tl_if_empty:NTF \l_@@_cmd_at_tl
+      {
+        \@@_uncached:
+        \msg_error:nnnn { tikz-idef0 } { mark-no-place } {#1} {#3}
+      }
+      {
+        \use:e
+          {
+            \exp_not:N \node
+              [
+                idef0~#1~note~mark = { \exp_not:n {#3} } ,
+                at = { \exp_not:V \l_@@_cmd_at_tl } ,
+                \exp_not:V \l_@@_cmd_keys_tl
+                \exp_not:V \l_@@_cmd_tikz_tl
+              ]
+              ( \l_@@_cmd_note_tl ) { } ;
+          }
+        \@@_cmd_squiggle:e { \l_@@_cmd_note_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_cmd_note_keys:nn #1#2
+  {
+    \@@_cmd_reset:
+    \tl_clear:N \l_@@_cmd_squiggle_tl
+    \keyval_parse:NNn \@@_cmd_key:n \@@_cmd_note_set:nn {#1}
+    \tl_set:Ne \l_@@_cmd_note_tl { \tl_trim_spaces:n {#2} }
+    \tl_if_empty:NT \l_@@_cmd_note_tl
+      {
+        \int_gincr:N \g_@@_cmd_note_int
+        \tl_set:Ne \l_@@_cmd_note_tl
+          { tikz@idef0~note~\int_use:N \g_@@_cmd_note_int }
+      }
+  }
+\cs_new_protected:Npn \@@_cmd_note_set:nn #1#2
+  {
+    \str_if_eq:nnTF {#1} { squiggle~to }
+      { \@@_cmd_point:Nn \l_@@_cmd_squiggle_tl {#2} }
+      { \@@_cmd_key:nn {#1} {#2} }
+  }
+\cs_new_protected:Npn \@@_cmd_squiggle:n #1
+  {
+    \tl_if_empty:NF \l_@@_cmd_squiggle_tl
+      {
+        \use:e
+          {
+            \exp_not:N \draw (#1) to [ idef0~squiggle ]
+              \exp_not:V \l_@@_cmd_squiggle_tl ;
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_cmd_squiggle:n { e }
+%    \end{macrocode}
+% The place under the drawing: the number, 1.2em wide, is 0.35em to the left
+% of the text.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_cmd_note_place:
+  {
+    \dim_compare:nNnTF { \pgf@picmaxx } < { \pgf@picminx }
+      { \tl_set:Nn \l_@@_cmd_at_tl { ( 0 , 0 ) } }
+      {
+        \@@_current_scale:
+        \@@_set_page_length:Nn \l_@@_cmd_note_x_dim { 1.55em }
+        \@@_set_page_length:Nn \l_@@_cmd_note_y_dim { -1em }
+        \tl_set:Ne \l_@@_cmd_at_tl
+          {
+            (
+              [
+                shift =
+                  {
+                    (
+                      \dim_use:N \l_@@_cmd_note_x_dim ,
+                      \dim_use:N \l_@@_cmd_note_y_dim
+                    )
+                  }
+              ]
+              current~bounding~box.south~west
+            )
+          }
+      }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -13039,7 +13356,44 @@
   {
     \str_set:Ne \l_@@_end_str { \tl_trim_spaces:n {#1} }
     \tl_if_empty:nF {#3}
-      { \tl_set:Ne \l_@@_end_keys_tl { \tl_trim_spaces:n {#2} } }
+      {
+        \tl_set:Ne \l_@@_end_keys_tl { \tl_trim_spaces:n {#2} }
+        \tl_if_in:nnT {#2} { tunnel } { \@@_end_tunnel:n {#2} }
+      }
+  }
+%    \end{macrocode}
+% The key \texttt{tunnel} of an end, without a value, is the tunnel at
+% that end. It becomes the internal key \texttt{tunnel too} of the route,
+% which adds it to a tunnel at the other end.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_end_tunnel:n #1
+  {
+    \tl_clear:N \l_@@_end_keys_tl
+    \keyval_parse:NNn
+      \@@_end_tunnel_key:n \@@_end_tunnel_key:nn {#1}
+  }
+\cs_new_protected:Npn \@@_end_tunnel_key:n #1
+  {
+    \str_if_eq:nnTF {#1} { tunnel }
+      {
+        \tl_put_right:Ne \l_@@_end_keys_tl
+          {
+            tunnel~too =
+              \str_if_eq:VnTF \l_@@_end_role_tl { from }
+                { tail } { head } ,
+          }
+      }
+      { \tl_put_right:Nn \l_@@_end_keys_tl { #1 , } }
+  }
+\cs_new_protected:Npn \@@_end_tunnel_key:nn #1#2
+  { \tl_put_right:Nn \l_@@_end_keys_tl { #1 = {#2} , } }
+\cs_new_protected:Npn \@@_tunnel_too:n #1
+  {
+    \bool_lazy_or:nnTF
+      { \tl_if_blank_p:V \l_@@_route_tunnel_tl }
+      { \str_if_eq_p:Vn \l_@@_route_tunnel_tl {#1} }
+      { \tl_set:Nn \l_@@_route_tunnel_tl {#1} }
+      { \tl_set:Nn \l_@@_route_tunnel_tl { both } }
   }
 %    \end{macrocode}
 % What an end is follows from how it is written, without looking at what
@@ -13355,6 +13709,12 @@
   }
 \cs_new_protected:Npn \@@_cmd_single_draw:
   {
+    \@@_cmd_room:e
+      {
+        \exp_not:V \l_@@_cmd_keys_tl
+        \@@_cmd_end_keys:N \l_@@_cmd_s_tl
+        \@@_cmd_end_keys:N \l_@@_cmd_t_tl
+      }
     \@@_cmd_free:NNn \l_@@_cmd_s_tl \l_@@_cmd_t_tl { - }
     \@@_cmd_free:NNn \l_@@_cmd_t_tl \l_@@_cmd_s_tl { }
     \@@_cmd_draw:eeeV
@@ -13520,6 +13880,33 @@
       }
   }
 \cs_generate_variant:Nn \@@_cmd_length:nn { VV }
+%    \end{macrocode}
+% The width of a label, with the mark of a note beside it if
+% \cs{l_@@_cmd_note_bool} is true; \cs{@@_cmd_note:n} finds it in the keys
+% of an arrow or a branch.
+%    \begin{macrocode}
+\bool_new:N \l_@@_cmd_room_bool
+\cs_new_protected:Npn \@@_cmd_room:n #1
+  {
+    \bool_set_false:N \l_@@_cmd_room_bool
+    \tl_if_in:nnT {#1} { note }
+      {
+        \bool_set_true:N \l_tmpa_bool
+        \keyval_parse:NNn \use_none:n \@@_cmd_room_key:nn {#1}
+        \bool_if:NF \l_tmpa_bool
+          { \bool_set_false:N \l_@@_cmd_room_bool }
+      }
+  }
+\cs_generate_variant:Nn \@@_cmd_room:n { e }
+\cs_new_protected:Npn \@@_cmd_room_key:nn #1#2
+  {
+    \str_case:nn {#1}
+      {
+        { note } { \bool_set_true:N \l_@@_cmd_room_bool }
+        { note~side } { \bool_set_false:N \l_tmpa_bool }
+        { note~pos } { \bool_set_false:N \l_tmpa_bool }
+      }
+  }
 \cs_new_protected:Npn \@@_cmd_label_width:n #1
   {
     \dim_zero:N \l_@@_cmd_width_dim
@@ -13539,6 +13926,11 @@
               {
                 \fp_to_dim:n { \l_@@_cmd_width_dim / \l_@@_scale_fp }
               }
+          }
+        \bool_if:NT \l_@@_cmd_room_bool
+          {
+            \@@_set_page_length:Nn \l_@@_tmp_dim { 1.5em }
+            \dim_add:Nn \l_@@_cmd_width_dim { \l_@@_tmp_dim }
           }
       }
   }
@@ -13599,6 +13991,11 @@
         \@@_set_page_length:Nn \l_@@_cmd_clear_dim
           { \l_@@_loop_clearance_tl }
         \@@_cmd_direction:
+        \@@_cmd_room:e
+          {
+            \exp_not:V \l_@@_cmd_keys_tl
+            \@@_cmd_end_keys:N \l_@@_cmd_s_tl
+          }
         \tl_if_empty:NTF \l_@@_cmd_at_tl
           {
             \@@_cmd_is:NnTF \l_@@_cmd_s_tl { boundary }
@@ -13751,6 +14148,7 @@
       {
         \int_compare:nNnT { \@@_dir_h:V \l_@@_cmd_dir_tl } = { 1 }
           {
+            \@@_cmd_room:e { \@@_cmd_end_keys:N \l_tmpa_tl }
             \exp_args:Ne \@@_cmd_label_width:n
               { \tl_item:Nn \l_tmpa_tl { 5 } }
             \dim_add:Nn \l_@@_cmd_clear_dim { \l_@@_cmd_width_dim }
@@ -13846,6 +14244,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_cmd_branch:nNNn #1#2#3#4
   {
+    \@@_cmd_room:e { \exp_not:n {#4} \@@_cmd_end_keys:N #2 }
     \str_if_eq:nnTF {#1} { fork }
       { \@@_cmd_free:NNn #2 \l_@@_cmd_junction_tl { - } }
       { \@@_cmd_free:NNn #2 \l_@@_cmd_junction_tl { } }
@@ -14150,6 +14549,7 @@
       {#1} } ,
     /idef0/route/tunnel/.code = { \tl_set:Nn \l_@@_route_tunnel_tl
       {#1} } ,
+    /idef0/route/tunnel~too/.code = { \@@_tunnel_too:n {#1} } ,
     /idef0/route/note/.code =
       { \tl_set:Nn \l_@@_route_note_tl {#1} } ,
     /idef0/route/note~side/.code =

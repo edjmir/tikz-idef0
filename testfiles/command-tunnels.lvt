@@ -1,0 +1,55 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Tunnels at the ends of \idefarrow (issue 8; rules R080--R086, IEEE 1320.1
+% §9.4): the key "tunnel" of an end, and a tunnel at both ends.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\BOXES{\idefbox[number=1, outputs=2]{mix}{}
+  \idefbox[number=2, controls=2, at={(5,-3)}]{bake}{}}
+\newcommand\DIAGRAM[2]{\begin{idef0diagram}[#1]%
+  \idefbox{mix}{Mix}\idefbox{bake}{Bake}#2\end{idef0diagram}}
+\newcommand\CONTEXT[2][A-0]{\begin{idef0diagram}[number=#1, model=BK,
+  model name=B, title=T, viewpoint=V, purpose=P]#2\end{idef0diagram}}
+\START
+\TEST{At an end: the same as tunnel=head and tunnel=tail}{
+  \tikzset{idef0={trace}}
+  \PICTURE{\BOXES\idefarrow{C1}{mix.C1[tunnel]}{}}
+  \PICTURE{\BOXES\idefarrow[tunnel=head]{C1}{mix.C1}{}}
+  \PICTURE{\BOXES\idefarrow{C[icom=A0.4C3, tunnel]}{mix.C1}{}}
+  \PICTURE{\BOXES\idefarrow[icom=A0.4C3, tunnel=tail]{C}{mix.C1}{}}
+  \PICTURE{\BOXES\idefarrow{mix.O1}{O[tunnel, icom=A0.4O3]}{}}
+}
+\TEST{At both ends}{
+  \tikzset{idef0={trace}}
+  \PICTURE{\BOXES\idefarrow{C[icom=A0.4C3, tunnel]}{mix.C1[tunnel]}{}}
+  \PICTURE{\BOXES\idefarrow{mix.O1[tunnel]}{O[icom=A0.4O3, tunnel]}{}}
+  \PICTURE{\BOXES\idefarrow[tunnel=tail]{mix.O1}{bake.I1[tunnel]}{}}
+  \PICTURE{\BOXES\draw [idef0 arrow={icom=A0.4I1, tunnel=both}] (mix.I1 free) to (mix.I1);}
+}
+\TEST{Branches: with other keys and a label}{
+  \tikzset{idef0={trace}}
+  \PICTURE{\BOXES\idefarrow{C1}{mix.C1[tunnel], bake.C2[tunnel, label pos=0.4]={A, B}}{}}
+}
+\TEST{A wrong value; a tunnel at a fork}{
+  \PICTURE{\BOXES\idefarrow[tunnel=middle]{C1}{mix.C1}{Rules}}
+  \PICTURE{\BOXES\coordinate [idef0 fork=south] (f) at (1,2);
+    \idefarrow{C1}{f[tunnel]}{Rules}\idefarrow{f}{mix.C1}{}\idefarrow{f}{bake.C1}{}}
+}
+\TEST{The rules see both tunnels}{
+  \BOTH{\DIAGRAM{number=A42}{\idefarrow{C[icom=A0.4C3, tunnel]}{mix.C1[tunnel]}{Rules}}}
+  \BOTH{\DIAGRAM{number=A42}{\idefarrow{C[icom=A4.2C1, tunnel]}{mix.C1[tunnel]}{Rules}}}
+  \BOTH{\DIAGRAM{number=A42}{\idefarrow{C[tunnel]}{mix.C1[tunnel]}{Rules}}}
+  \BOTH{\DIAGRAM{number=A42}{\idefarrow{mix.O1[tunnel]}{O[icom=A0.4O3, tunnel]}{Dough}}}
+  \BOTH{\CONTEXT{\idefbox{run}{Run}\idefarrow{C[tunnel]}{run.C1[tunnel]}{Rules}}}
+  \BOTH{\CONTEXT[A-1]{\idefbox[number=0]{run}{Run}\idefbox[number=1]{sell}{Sell}
+    \idefarrow{C[tunnel]}{run.C1[tunnel]}{Rules}}}
+}
+\TEST{The parent box hides the arrow, also with two tunnels (R083)}{
+  \FAMILY{\DIAGRAM{number=A4}{\idefarrow{C[icom=A-0.0C1, tunnel]}{mix.C1[tunnel]}{Rules}}%
+    \begin{idef0diagram}[number=A41]\idefbox{cut}{Cut}\idefbox{dry}{Dry}%
+      \idefarrow{C1}{cut.C1}{Rules}\end{idef0diagram}}
+}
+\END

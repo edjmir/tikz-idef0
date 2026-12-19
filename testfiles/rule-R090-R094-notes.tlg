@@ -32,6 +32,7 @@ idef0 trace: reader note 1: 'Why?'
 idef0 trace: mark of model note 1
 idef0 trace: mark of reader note 1
 idef0 trace: mark of model note 2
+Package tikz-idef0 Warning: Label 'reader note 1' (drawn on line ...) overlaps label 'reader note 1' (drawn on line ...) (rule R150).
 ============================================================
 ============================================================
 TEST 4: A mark without its note (R094), also of the other kind

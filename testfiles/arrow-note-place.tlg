@@ -1,0 +1,77 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Boundary arrows: after the code, over the arrow, at its head
+============================================================
+mark: right 3, left 0
+mark: right 3, left 0
+mark: right 3, left 0
+mark: right 0, left 3
+mark: right 3, left 0
+============================================================
+============================================================
+TEST 2: A segment: right, left, above, below, with a squiggle
+============================================================
+mark: right 3, left 0
+mark: right 0, left 3
+mark: right 3, left 0
+mark: right 3, left 0
+mark: right 3, left 0
+============================================================
+============================================================
+TEST 3: By the arrow: no label, note side, note pos, a tunnel at a box
+============================================================
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text.'
+idef0 trace: note mark: (62.13, -38.86)
+idef0 trace: route z: (35.4, 7.63) (71.13, 7.63) (71.13, -85.36) (106.86, -85.36) 
+idef0 trace: mark of model note 1
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text.'
+idef0 trace: label 'Dough': (74.13, -38.86) anchor west
+idef0 trace: note mark: (62.13, -38.86)
+idef0 trace: route z: (35.4, 7.63) (71.13, 7.63) (71.13, -85.36) (106.86, -85.36) 
+idef0 trace: mark of model note 1
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text.'
+idef0 trace: label 'Dough': (74.13, -38.86) anchor west
+idef0 trace: note mark: (62.13, -10.96)
+idef0 trace: route z: (35.4, 7.63) (71.13, 7.63) (71.13, -85.36) (106.86, -85.36) 
+idef0 trace: mark of model note 1
+idef0 trace: box 1: I=2, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text.'
+idef0 trace: tunnel at the end: centre (0, 28.4), pointing south
+idef0 trace: label 'C1': (0, 55.9) anchor south
+idef0 trace: label 'Rules': after the ICOM code anchor base west
+idef0 trace: note mark: (-9, 41.9)
+idef0 trace: route straight: (0, 52.9) (0, 22.9) 
+idef0 trace: mark of model note 1
+============================================================
+============================================================
+TEST 4: A tunnel at the free end: by the label
+============================================================
+mark: right 3, left 0
+mark: right 3, left 0
+============================================================
+============================================================
+TEST 5: Branches and trunk
+============================================================
+mark: right 3, left 0
+============================================================
+============================================================
+TEST 6: The boundary arrow has room for the label and the mark
+============================================================
+longer by 15
+============================================================

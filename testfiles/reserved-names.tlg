@@ -18,6 +18,11 @@ For immediate help type H <return>.
  ...                                              
 l. ...}
 A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+! Package tikz-idef0 Error: 'o2' is reserved for boundary arrows; rename the box.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
 ============================================================
 ============================================================
 TEST 2: A fork, a join, notes
@@ -40,6 +45,16 @@ For immediate help type H <return>.
 l. ...}
 A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
 ! Package tikz-idef0 Error: 'I1' is reserved for boundary arrows; rename the note.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+! Package tikz-idef0 Error: 'C3' is reserved for boundary arrows; rename the note.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+! Package tikz-idef0 Error: 'm' is reserved for boundary arrows; rename the note.
 For immediate help type H <return>.
  ...                                              
 l. ...}

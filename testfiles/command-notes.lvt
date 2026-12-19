@@ -1,0 +1,56 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The commands of the notes and of their marks (issue 8; rules R090--R094,
+% IEEE 1320.1 §9.5), and the call arrow of \idefbox.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\newcommand\DIAGRAM[2]{\begin{idef0diagram}[#1]%
+  \idefbox{mix}{Mix}\idefbox{bake}{Bake}#2\end{idef0diagram}}
+\START
+\TEST{A list under the drawing, with other notes in between}{
+  \PICTURE{\tikzset{idef0={trace}}\idefbox[number=1]{mix}{}
+    \idefmodelnote[width=3cm]{a}{One, two = three}
+    \SHOWANCHORS{a}{north west}\SHOWANCHORS{a number}{west}
+    \idefreadernote[at={(5,1)}]{r}{Why?}\SHOWANCHORS{r}{north west}
+    \idefmodelnote{b}{Four}\SHOWANCHORS{b number}{center}
+    \idefmodelnote[number=7]{}{Seven}}
+}
+\TEST{An empty picture; a scaled one}{
+  \PICTURE{\idefmodelnote{a}{Text}\SHOWANCHORS{a}{north west}}
+  \PICTURE{\begin{scope}[scale=0.5]\idefbox[number=1]{mix}{}
+    \idefmodelnote{a}{Text}\SHOWANCHORS{a}{north west}\end{scope}}
+}
+\TEST{The other keys: a point with or without parentheses, tikz, a squiggle}{
+  \PICTURE{\idefbox[number=1]{mix}{}
+    \idefmodelnote[at={4,0}, squiggle to=mix.north east]{a}{Text}
+    \SHOWANCHORS{a}{north west}
+    \idefmodelnote[at=mix.south west, tikz={anchor=north east, text=red}]{b}{Text}
+    \SHOWANCHORS{b}{north east}}
+}
+\TEST{Marks: by name, by number, before the note; without a place}{
+  \PICTURE{\tikzset{idef0={trace}}\idefbox[number=1]{mix}{}
+    \idefmodelmark[at={(2,0)}, squiggle to={(mix.east)}]{a}
+    \idefreadermark[at={(2,1)}]{1}\idefmodelmark[at={(2,-1)}, tikz=red]{b}
+    \idefmodelnote{a}{Text}\idefmodelnote{b}{Text}\idefreadernote{r}{Why?}
+    \idefmodelmark{a}\idefreadermark{r}}
+}
+\TEST{The rules see them (R090, R094)}{
+  \BOTH{\DIAGRAM{number=A1}{\idefmodelnote[number=2]{a}{Text}
+    \idefmodelmark[at={(0,5)}]{zz}}}
+}
+\TEST{In the .aux file: notes with a name only; reserved names}{
+  \tikzset{idef0={trace}}
+  \setbox0\hbox{\DIAGRAM{number=A2, model=BK}{\idefmodelnote{a}{Text}\idefmodelnote{}{Text}}}
+  \PICTURE{\idefmodelnote{m1}{Text}\idefreadernote{I}{Text}}
+}
+\TEST{Outside a picture}{
+  \idefmodelnote{a}{Text}\idefreadernote{a}{Text}\idefmodelmark{a}\idefreadermark{a}
+}
+\TEST{A call: a key of the box, not an arrow}{
+  \PICTURE{\tikzset{idef0={trace}}\idefbox[number=1, call={MD/A3, A4}]{mix}{Mix}}
+  \PICTURE{\idefbox[number=1, call=MD/A3]{mix}{Mix}\idefarrow{mix.call}{O1}{Dough}}
+}
+\END

@@ -158,7 +158,7 @@
     detail marker/both, diagram/page type/diagram, diagram/page type/feo,
     route/x, route/y, route/loop clearance, route/label, route/label pos,
     route/label segment, route/label side, route/squiggle, route/icom,
-    route/tunnel, route/note, route/note side, route/note pos,
+    route/tunnel, route/tunnel too, route/note, route/note side, route/note pos,
     note/number, note/width}%
   \MISSING}
 \TEST{Styles}{%

@@ -76,7 +76,7 @@ Package tikz-idef0 Warning: The arrows from box 1 'Mix Dough', anchor O1, to box
 For immediate help type H <return>.
  ...                                              
 l. ...}
-Use 'tunnel=head' or 'tunnel=tail'.
+Use 'tunnel=head', 'tunnel=tail' or 'tunnel=both'.
 Package tikz-idef0 Warning: With its key 'y', the arrow from box 1 'Mix Dough', anchor O1, to box 2 'Bake Loaves', anchor C1 (drawn on line ...) enters box 2 'Bake Loaves' from the wrong side (rule R030). Give a 'y' beyond the end of the arrow.
 Package tikz-idef0 Warning: The arrows with ICOM code X1 (drawn on line ...) and from box 1 'Mix Dough', anchor O1, to box 2 'Bake Loaves', anchor C1 (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
 Package tikz-idef0 Warning: The arrows to box 2 'Bake Loaves', anchor O1 (drawn on line ...) and from box 1 'Mix Dough', anchor O1, to box 2 'Bake Loaves', anchor C1 (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.

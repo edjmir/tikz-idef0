@@ -28,6 +28,14 @@ idef0 trace: route z: (35.4, 9.16) (71.13, 9.16) (71.13, -85.36) (106.86, -85.36
 idef0 trace: label 'O1': (93.4, -7.63) anchor west
 idef0 trace: label 'Waste': (87.4, -4.63) anchor south east
 idef0 trace: route straight: (35.4, -7.63) (90.4, -7.63) 
+idef0 trace: tunnel at the start: centre (185.16, -85.36), pointing west
+idef0 trace: label 'O2': (240.03, -85.36) anchor west
+idef0 trace: label 'Loaves': (234.03, -82.36) anchor south east
+idef0 trace: note mark: (196.66, -94.36)
+idef0 trace: route straight: (177.66, -85.36) (237.03, -85.36) 
+idef0 trace: model note 1: 'From A32; why?'
+idef0 trace: reader note 1: 'So: hot!'
+idef0 trace: mark of model note 1
 --- styles
 idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
 idef0 trace: text colour: default
@@ -98,6 +106,14 @@ idef0 trace: route z: (35.4, 9.16) (71.13, 9.16) (71.13, -85.36) (106.86, -85.36
 idef0 trace: label 'O1': (93.4, -7.63) anchor west
 idef0 trace: label 'Waste': (87.4, -4.63) anchor south east
 idef0 trace: route straight: (35.4, -7.63) (90.4, -7.63) 
+idef0 trace: tunnel at the start: centre (185.16, -85.36), pointing west
+idef0 trace: label 'O2': (240.03, -85.36) anchor west
+idef0 trace: label 'Loaves': (234.03, -82.36) anchor south east
+idef0 trace: note mark: (196.66, -94.36)
+idef0 trace: route straight: (177.66, -85.36) (237.03, -85.36) 
+idef0 trace: model note 1: 'From A32; why?'
+idef0 trace: reader note 1: 'So: hot!'
+idef0 trace: mark of model note 1
 --- styles
 idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
 idef0 trace: text colour: default
@@ -164,6 +180,14 @@ idef0 trace: route z: (35.4, 9.16) (71.13, 9.16) (71.13, -85.36) (106.86, -85.36
 idef0 trace: label 'O1': (93.4, -7.63) anchor west
 idef0 trace: label 'Waste': (87.4, -4.63) anchor south east
 idef0 trace: route straight: (35.4, -7.63) (90.4, -7.63) 
+idef0 trace: tunnel at the start: centre (185.16, -85.36), pointing west
+idef0 trace: label 'O2': (240.03, -85.36) anchor west
+idef0 trace: label 'Loaves': (234.03, -82.36) anchor south east
+idef0 trace: note mark: (196.66, -94.36)
+idef0 trace: route straight: (177.66, -85.36) (237.03, -85.36) 
+idef0 trace: model note 1: 'From A32; why?'
+idef0 trace: reader note 1: 'So: hot!'
+idef0 trace: mark of model note 1
 --- styles
 idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
 idef0 trace: text colour: default

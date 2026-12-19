@@ -11,7 +11,10 @@
     \idefarrow{M1}{mix.M1={Bakers, Helpers}, bake.M1[label pos=0.4]=Cooks}{Staff}
     \idefarrow[icom=A42.3C3, tunnel=tail]{C}{mix.C1}{Rules}
     \idefarrow{mix.O1}{bake.I1}{Dough}
-    \idefarrow{mix.O2}{O1}{Waste}}
+    \idefarrow{mix.O2}{O1}{Waste}
+    \idefarrow[note=n]{bake.O1[tunnel]}{O2}{Loaves}
+    \idefmodelnote{n}{From A32; why?}
+    \idefreadernote[at={(5,0.5)}, squiggle to=bake.north]{r}{So: hot!}}
 \TYPE{--- styles}
   \PICTURE{\tikzset{idef0={trace, crossing warnings=false}}%
     \node [idef0 box={number=1, outputs=2, O1 at=0.3}] (mix) at (0,0) {Mix\\Dough};

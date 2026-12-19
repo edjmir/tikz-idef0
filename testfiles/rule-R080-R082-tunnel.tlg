@@ -33,5 +33,5 @@ Package tikz-idef0 Warning: The tunnel of the arrow to fork 'f' (drawn on line .
 For immediate help type H <return>.
  ...                                              
 l. ...}
-Use 'tunnel=head' or 'tunnel=tail'.
+Use 'tunnel=head', 'tunnel=tail' or 'tunnel=both'.
 ============================================================

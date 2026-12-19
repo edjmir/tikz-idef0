@@ -1,0 +1,259 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: At an end: the same as tunnel=head and tunnel=tail
+============================================================
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the end: centre (0, 28.4), pointing south
+idef0 trace: label 'C1': (0, 55.9) anchor south
+idef0 trace: route straight: (0, 52.9) (0, 22.9) 
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the end: centre (0, 28.4), pointing south
+idef0 trace: label 'C1': (0, 55.9) anchor south
+idef0 trace: route straight: (0, 52.9) (0, 22.9) 
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the start: centre (0, 50.9), pointing north
+idef0 trace: label 'A0.4C3': (0, 58.4) anchor south
+idef0 trace: route straight: (0, 52.9) (0, 22.9) 
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the start: centre (0, 50.9), pointing north
+idef0 trace: label 'A0.4C3': (0, 58.4) anchor south
+idef0 trace: route straight: (0, 52.9) (0, 22.9) 
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the end: centre (88.4, 7.63), pointing east
+idef0 trace: label 'A0.4O3': (95.9, 7.63) anchor west
+idef0 trace: route straight: (35.4, 7.63) (90.4, 7.63) 
+============================================================
+============================================================
+TEST 2: At both ends
+============================================================
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the end: centre (0, 28.4), pointing south
+idef0 trace: tunnel at the start: centre (0, 50.9), pointing north
+idef0 trace: label 'A0.4C3': (0, 58.4) anchor south
+idef0 trace: route straight: (0, 52.9) (0, 22.9) 
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the end: centre (88.4, 7.63), pointing east
+idef0 trace: tunnel at the start: centre (42.9, 7.63), pointing west
+idef0 trace: label 'A0.4O3': (95.9, 7.63) anchor west
+idef0 trace: route straight: (35.4, 7.63) (90.4, 7.63) 
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the end: centre (101.36, -85.36), pointing east
+idef0 trace: tunnel at the start: centre (42.9, 7.63), pointing west
+idef0 trace: route z: (35.4, 7.63) (71.13, 7.63) (71.13, -85.36) (106.86, -85.36) 
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: tunnel at the end: centre (-40.9, 0), pointing east
+idef0 trace: tunnel at the start: centre (-88.4, 0), pointing west
+idef0 trace: label 'A0.4I1': (-95.9, 0) anchor east
+idef0 trace: route straight: (-90.4, 0) (-35.4, 0) 
+============================================================
+============================================================
+TEST 3: Branches: with other keys and a label
+============================================================
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'C1': (0, 70.9) anchor south
+idef0 trace: route straight: (0, 67.9) (0, 42.9) 
+idef0 trace: tunnel at the end: centre (0, 28.4), pointing south
+idef0 trace: route straight: (0, 42.9) (0, 22.9) 
+idef0 trace: tunnel at the end: centre (154.06, -59.46), pointing south
+idef0 trace: label 'A, B': (157.06, -3.24) anchor west
+idef0 trace: route vertical-z: (0, 42.9) (0, 37.9) (154.06, 37.9) (154.06, -64.96) 
+============================================================
+============================================================
+TEST 4: A wrong value; a tunnel at a fork
+============================================================
+! Package tikz-idef0 Error: Unknown tunnel 'middle', in the arrow 'Rules' (drawn on line ...).
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use 'tunnel=head', 'tunnel=tail' or 'tunnel=both'.
+Package tikz-idef0 Warning: The tunnel of the arrow 'Rules' (drawn on line ...) is ignored: a tunnel is drawn at an end attached to a box or at a free end, not at a fork or a join (rules R080--R082).
+============================================================
+============================================================
+TEST 5: The rules see both tunnels
+============================================================
+---normal
+\idefz@node{A42}{A42}{mix}{A421}
+\idefz@node{A42}{A42}{bake}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{mix}{A421}
+\idefz@node{A42}{A42}{bake}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{mix}{A421}
+\idefz@node{A42}{A42}{bake}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: Diagram 'A42': 'A4.2C1', the code of the boundary arrow 'Rules' (drawn on line ...), is of its own parent box. An arrow in a tunnel passes at least one diagram before it appears again (rule R083, IEEE 1320.1 section 9.4).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{mix}{A421}
+\idefz@node{A42}{A42}{bake}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+! Package tikz-idef0 Error: Diagram 'A42': 'A4.2C1', the code of the boundary arrow 'Rules' (drawn on line ...), is of its own parent box. An arrow in a tunnel passes at least one diagram before it appears again (rule R083, IEEE 1320.1 section 9.4).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{mix}{A421}
+\idefz@node{A42}{A42}{bake}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: Diagram 'A42': the boundary arrow 'Rules' (drawn on line ...) has a tunnel at its free end, but it has no note. It needs the complete ICOM code of the box at the other end of the tunnel, as in A42.3C3, in the key 'icom' or in the text of a model note given with the key 'note' (rule R081, IEEE 1320.1 section 9.4.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{mix}{A421}
+\idefz@node{A42}{A42}{bake}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+! Package tikz-idef0 Error: Diagram 'A42': the boundary arrow 'Rules' (drawn on line ...) has a tunnel at its free end, but it has no note. It needs the complete ICOM code of the box at the other end of the tunnel, as in A42.3C3, in the key 'icom' or in the text of a model note given with the key 'note' (rule R081, IEEE 1320.1 section 9.4.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{mix}{A421}
+\idefz@node{A42}{A42}{bake}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: Diagram 'A42': the arrow 'Dough' (drawn on line ...) comes out of a tunnel at its box, but it has no note. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{mix}{A421}
+\idefz@node{A42}{A42}{bake}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+! Package tikz-idef0 Error: Diagram 'A42': the arrow 'Dough' (drawn on line ...) comes out of a tunnel at its box, but it has no note. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{BK/A-0}{A-0}{run}{A0}
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'BK/A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'tunnel' of the arrow 'Rules' (drawn on line ...) is ignored.
+\idefz@boxes{BK/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{Run}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+---strict
+\idefz@node{BK/A-0}{A-0}{run}{A0}
+! Package tikz-idef0 Error: The boundary arrows of the context diagram 'BK/A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'tunnel' of the arrow 'Rules' (drawn on line ...) is ignored.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+\idefz@boxes{BK/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{Run}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+---normal
+\idefz@node{BK/A-1}{A-1}{run}{A0}
+\idefz@node{BK/A-1}{A-1}{sell}{A-11}
+\idefz@boxes{BK/A-1}{{{0}{-35.4}{-20.4}{35.4}{20.4}{Run}}{{1}{64.6}{-85.4}{135.4}{-44.6}{Sell}}}
+Package tikz-idef0 Warning: Diagram 'BK/A-1': the arrow 'Rules' (drawn on line ...) has a tunnel. The optional context diagrams have no tunnels, except those that diagram A-0 shows at box 0 (rule R086, IEEE 1320.1 section 7.6).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A-1}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{BK/A-1}{A-1}{run}{A0}
+\idefz@node{BK/A-1}{A-1}{sell}{A-11}
+\idefz@boxes{BK/A-1}{{{0}{-35.4}{-20.4}{35.4}{20.4}{Run}}{{1}{64.6}{-85.4}{135.4}{-44.6}{Sell}}}
+! Package tikz-idef0 Error: Diagram 'BK/A-1': the arrow 'Rules' (drawn on line ...) has a tunnel. The optional context diagrams have no tunnels, except those that diagram A-0 shows at box 0 (rule R086, IEEE 1320.1 section 7.6).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A-1}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 6: The parent box hides the arrow, also with two tunnels (R083)
+============================================================
+---normal
+\idefz@node{A4}{A4}{mix}{A41}
+\idefz@node{A4}{A4}{bake}{A42}
+\idefz@boxes{A4}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A4' have changed. Rerun to get them right.
+\idefz@diagram{A4}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@node{A41}{A41}{cut}{A411}
+\idefz@node{A41}{A41}{dry}{A412}
+\idefz@boxes{A41}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Cut}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Dry}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A41' have changed. Rerun to get them right.
+\idefz@diagram{A41}{70pt}{40pt}{70pt}{40pt}{2}{}
+end of the document
+Package tikz-idef0 Warning: Diagram 'A4': box 1 'Mix' is detailed by diagram 'A41', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
+Package tikz-idef0 Warning: Diagram 'A41': the boundary arrow 'Rules' (drawn on line ...) is the arrow 'Rules' (drawn on line ...) of its parent box, box 1 'Mix' of diagram 'A4', which has a tunnel at the box: the child diagram does not show it (rule R083, IEEE 1320.1 section 9.4).
+---strict
+\idefz@node{A4}{A4}{mix}{A41}
+\idefz@node{A4}{A4}{bake}{A42}
+\idefz@boxes{A4}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A4' have changed. Rerun to get them right.
+\idefz@diagram{A4}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@node{A41}{A41}{cut}{A411}
+\idefz@node{A41}{A41}{dry}{A412}
+\idefz@boxes{A41}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Cut}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Dry}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A41' have changed. Rerun to get them right.
+\idefz@diagram{A41}{70pt}{40pt}{70pt}{40pt}{2}{}
+end of the document
+! Package tikz-idef0 Error: Diagram 'A4': box 1 'Mix' is detailed by diagram 'A41', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A41': the boundary arrow 'Rules' (drawn on line ...) is the arrow 'Rules' (drawn on line ...) of its parent box, box 1 'Mix' of diagram 'A4', which has a tunnel at the box: the child diagram does not show it (rule R083, IEEE 1320.1 section 9.4).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================

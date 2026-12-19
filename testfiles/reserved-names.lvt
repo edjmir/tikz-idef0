@@ -14,12 +14,14 @@
   \PICTURE{\idefbox[number=1]{C1}{Mix}}
   \PICTURE{\node [idef0 box={number=1}] (c2) {Mix};}
   \PICTURE{\idefbox[number=1]{M}{Mix}}
+  \PICTURE{\node [idef0 box={number=1}, name=o2] {Mix};}
 }
 \TEST{A fork, a join, notes}{
   \PICTURE{\coordinate [idef0 fork=east] (i) at (0,0);}
   \PICTURE{\coordinate [idef0 join=east] (O12) at (0,0);}
   \PICTURE{\node [idef0 model note] (m1) {Text};}
   \PICTURE{\node [idef0 reader note] (I1) {Text};}
+  \PICTURE{\idefmodelnote{C3}{Text}\idefreadernote{m}{Text}}
   \PICTURE{\idefbox[number=1]{mix}{}\idefbox[number=2, at={(5,0)}]{bake}{}
     \idefarrow[name=m]{M1}{mix.M1, bake.M1}{Crew}}
 }

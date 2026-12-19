@@ -15,3 +15,20 @@ Package tikz-idef0 Warning: Label 'Dough' (drawn on line ...) overlaps label 'Do
 TEST 3: Labels apart: no warning
 ============================================================
 ============================================================
+============================================================
+TEST 4: The mark of a note over the label of another arrow
+============================================================
+Package tikz-idef0 Warning: Label 'Salt' (drawn on line ...) overlaps label 'Dough Pieces' (drawn on line ...) (rule R150).
+Package tikz-idef0 Warning: Label 'note 1' (drawn on line ...) overlaps label 'Dough Pieces' (drawn on line ...) (rule R150).
+============================================================
+============================================================
+TEST 5: Marks of both kinds over a label, over a box and over each other
+============================================================
+Package tikz-idef0 Warning: Label 'note 1' (drawn on line ...) overlaps label 'Dough Pieces' (drawn on line ...) (rule R150).
+Package tikz-idef0 Warning: Label 'reader note 1' (drawn on line ...) overlaps box 1. Labels keep a reasonable distance from boxes (rule R150, FIPS 183 section B.2.4.2).
+Package tikz-idef0 Warning: Label 'reader note 1' (drawn on line ...) overlaps label 'note 1' (drawn on line ...) (rule R150).
+============================================================
+============================================================
+TEST 6: By default, the mark is by its own label: no warning
+============================================================
+============================================================

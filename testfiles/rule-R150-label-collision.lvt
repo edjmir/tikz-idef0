@@ -30,4 +30,27 @@
     \draw [idef0 arrow] (a.I1) ++(-3cm,0)
       to [idef0 route={label=Flour, icom=I1}] (a.I1);}
 }
+\newcommand\NOTES{\node [idef0 model note] (n) at (0,-4) {Text.};
+  \node [idef0 reader note] (r) at (0,-5) {Why?};}
+\TEST{The mark of a note over the label of another arrow}{
+  \PICTURE{\NOTES
+    \draw [idef0 arrow] (0,0) to [idef0 route={label=Dough Pieces}] (4cm,0);
+    \draw [idef0 arrow] (0,0.3cm) to [idef0 route={label=Salt, note=n,
+      note side=below}] (4cm,0.3cm);}
+}
+\TEST{Marks of both kinds over a label, over a box and over each other}{
+  \PICTURE{\NOTES
+    \draw [idef0 arrow] (0,0) to [idef0 route={label=Dough Pieces}] (4cm,0);
+    \node [idef0 model note mark=n] at (2cm,0.2cm) {};}
+  \PICTURE{\NOTES\node [idef0 box={number=1}] (a) {};
+    \node [idef0 reader note mark=r] at (1cm,0) {};}
+  \PICTURE{\NOTES\node [idef0 model note mark=n] at (1cm,0) {};
+    \node [idef0 reader note mark=r] at (1cm,0) {};}
+}
+\TEST{By default, the mark is by its own label: no warning}{
+  \PICTURE{\NOTES
+    \draw [idef0 arrow] (0,0) to [idef0 route={label=Dough Pieces}] (4cm,0);
+    \draw [idef0 arrow] (0,1cm) to [idef0 route={label=Salt, note=n}]
+      (4cm,1cm);}
+}
 \END

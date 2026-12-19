@@ -1,0 +1,82 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The mark of a note goes next to the label of its own arrow (issue 8): in a
+% complete sheet it was next to the label of another arrow and was read as a
+% part of it. The places are measured: the gap between the mark and its
+% label is the key "label sep", whatever the fonts.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\ExplSyntaxOn
+% \GAP{<label node>}{<mark node>}: where the mark is, and how far.
+\cs_new_protected:Npn \GAP #1#2
+  {
+    \__idefz_rect:nN { idef0~label~\int_eval:n { \g__idefz_label_int + #1 } } \l_tmpa_tl
+    \__idefz_rect:nN { idef0~mark~\int_use:N \g__idefz_mark_int } \l_tmpb_tl
+    \TYPE
+      {
+        #2:~right~\fp_eval:n { round ( ( \dim_to_fp:n { \tl_item:Nn \l_tmpb_tl { 1 } }
+          - \dim_to_fp:n { \tl_item:Nn \l_tmpa_tl { 3 } } ) , 1 ) > 0 ?
+            round ( \dim_to_fp:n { \tl_item:Nn \l_tmpb_tl { 1 } }
+          - \dim_to_fp:n { \tl_item:Nn \l_tmpa_tl { 3 } } , 1 ) : 0 }
+        ,~left~\fp_eval:n { max ( 0 , round ( \dim_to_fp:n { \tl_item:Nn \l_tmpa_tl { 1 } }
+          - \dim_to_fp:n { \tl_item:Nn \l_tmpb_tl { 3 } } , 1 ) ) }
+      }
+  }
+% \KEEP, \ROOM: how much farther to the left the last label is.
+\cs_new_protected:Npn \KEEP
+  {
+    \pgfpointanchor { idef0~label~\int_use:N \g__idefz_label_int } { east }
+    \dim_gset_eq:Nc \g_tmpa_dim { pgf@x }
+  }
+\cs_new_protected:Npn \ROOM
+  {
+    \pgfpointanchor { idef0~label~\int_use:N \g__idefz_label_int } { east }
+    \TYPE { longer~by~\fp_eval:n { round ( \dim_to_fp:n
+      { \g_tmpa_dim - \use:c { pgf@x } } , 1 ) } }
+  }
+\cs_generate_variant:Nn \dim_gset_eq:NN { Nc }
+\ExplSyntaxOff
+\newcommand\BOXES{\idefbox[number=1, inputs=2, outputs=2]{mix}{}
+  \idefbox[number=2, controls=2, at={(5,-3)}]{bake}{}
+  \node [idef0 model note] (n) at (0,-6) {Text.};}
+\newcommand\CASE[1]{\PICTURE{\BOXES #1\GAP{0}{mark}}}
+\tikzset{idef0={crossing warnings=false}}
+\START
+\TEST{Boundary arrows: after the code, over the arrow, at its head}{
+  \CASE{\idefarrow[note=n]{C2}{mix.C1}{Rules}}
+  \CASE{\idefarrow[note=n]{C}{mix.C1}{Rules}}
+  \CASE{\idefarrow[note=n]{I1}{mix.I1}{Flour}}
+  \CASE{\idefarrow[note=n]{mix.O1}{O1}{Dough}}
+  \CASE{\draw [idef0 arrow={label=Flour, icom=I1, note=n}] (mix.I1 free) to (mix.I1);}
+}
+\TEST{A segment: right, left, above, below, with a squiggle}{
+  \CASE{\idefarrow[note=n]{mix.O1}{bake.I1}{Dough}}
+  \CASE{\idefarrow[note=n, label side=left]{mix.O1}{bake.I1}{Dough}}
+  \CASE{\idefarrow[note=n, x=1.8cm, label segment=3]{mix.O1}{bake.I1}{D}}
+  \CASE{\idefarrow[note=n, x=1.8cm, label segment=3, label side=below]{mix.O1}{bake.I1}{D}}
+  \CASE{\idefarrow[note=n, squiggle]{mix.O1}{bake.I1}{Dough}}
+}
+\TEST{By the arrow: no label, note side, note pos, a tunnel at a box}{
+  \tikzset{idef0={trace}}
+  \PICTURE{\BOXES\idefarrow[note=n]{mix.O1}{bake.I1}{}}
+  \PICTURE{\BOXES\idefarrow[note=n, note side=left]{mix.O1}{bake.I1}{Dough}}
+  \PICTURE{\BOXES\idefarrow[note=n, note pos=0.2]{mix.O1}{bake.I1}{Dough}}
+  \PICTURE{\BOXES\idefarrow[note=n, tunnel=head]{C1}{mix.C1}{Rules}}
+}
+\TEST{A tunnel at the free end: by the label}{
+  \CASE{\idefarrow[note=n, icom=A0.4C3, tunnel=tail]{C}{mix.C1}{Rules}}
+  \CASE{\idefarrow[note=n, icom=A0.4C3, tunnel=both]{C}{mix.C1}{Rules}}
+}
+\TEST{Branches and trunk}{
+  \CASE{\idefarrow{M1}{mix.M1, bake.M1[note=n]=Cooks}{Staff}}
+}
+\TEST{The boundary arrow has room for the label and the mark}{
+  \PICTURE{\idefbox[number=1, inputs=2, minimum height=9em]{mix}{}
+    \idefmodelnote[at={(0,-6)}]{n}{Text.}
+    \idefarrow{I1}{mix.I1}{A long label for an arrow}\KEEP
+    \idefarrow[note=n]{I2}{mix.I2}{A long label for an arrow}\ROOM}
+}
+\END

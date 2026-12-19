@@ -1,8 +1,8 @@
 % Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
 % LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
 %
-% Gallery of the commands (Phase 6a): boxes, ends of arrows, forks and joins,
-% and the errors. The model (a bakery) is our own example.
+% Gallery of the commands (Phase 6): boxes, ends of arrows, forks and joins,
+% tunnels, calls, notes, and the errors. The model (a bakery) is our own example.
 \documentclass{article}
 \usepackage[T1]{fontenc}
 \usepackage[margin=2cm]{geometry}
@@ -13,7 +13,6 @@
   {\end{minipage}\par\bigskip}
 % Sections 2 to 5 show one case each, not complete diagrams.
 \newcommand\BOXES{%
-  \tikzset{idef0={validate=false, crossing warnings=false}}%
   \idefbox[number=1, inputs=2, outputs=2]{mix}{Mix Dough}
   \idefbox[number=2, controls=2, outputs=2, at={(4.2,-2.3)}]{bake}{Bake Loaves}
   \idefbox[number=3, controls=2, outputs=2, at={(8.4,-4.6)}]{check}{Check Quality}}
@@ -35,9 +34,7 @@
   \idefarrow{check.O1}{bake.C1}{Corrections}
   \idefarrow{check.O2}{O1}{Bread}
   \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
-  % Notes keep their styles until delivery 6b.
-  \node [idef0 model note={width=9em}, anchor=north west] (std)
-    at ([shift={(1.5,-1)}]check.south east) {Food safety rules of the region.};
+  \idefmodelnote{std}{Food safety rules of the region.}
 \end{idef0sheet}
 \end{landscape}
 
@@ -64,21 +61,23 @@ The last one has \texttt{direction=east}: the trunk comes from the left.
 \begin{center}
 \begin{tikzpicture}
   \BOXES
-  \idefarrow{I1}{mix.I1=Flour, check.I1={Boxes, bags}}{Goods}
+  \idefarrow{I1}{mix.I1=Flour, bake.I1={Butter, eggs}}{Goods}
   \idefarrow{C1}{mix.C1, bake.C2=Times, check.C2=Limits}{Rules}
-  \idefarrow[direction=east]{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}
-    {Staff}
+  \idefarrow[direction=east]{M1}{bake.M1=Bakers, check.M1=Inspector}{Staff}
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
 
-\begin{gallerysection}{4. Joins, and a fork from a box with a loopback}
+\begin{gallerysection}{4. A join under the boxes, and a fork with a loopback}
+The join is placed with \texttt{at}, and the first branch with its key
+\texttt{x}.
 \begin{center}
 \begin{tikzpicture}
   \BOXES
-  \idefarrow{mix.O2, bake.O2, check.O2}{O2}{Waste}
-  \idefarrow{check.O1}{O1=Bread, bake.C2=Corrections}{}
   \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow{bake.O1}{check.I1}{Loaves}
+  \idefarrow[at={(5.9,-6.4)}]{mix.O2[x=1.55cm], bake.O2}{O2}{Waste}
+  \idefarrow{check.O1}{O1=Bread, bake.C2=Corrections}{}
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -96,11 +95,36 @@ The red branch is added with \verb|\draw| to a fork with a name.
 \end{center}
 \end{gallerysection}
 
+\begin{gallerysection}{6. Tunnels, a call and notes}
+The recipe enters a tunnel, the rules come out of one, the salt does both, and
+the crumbs come out of the diagram of \emph{Check Quality}.
+\begin{center}
+\begin{idef0diagram}[number=A3, model=PB, gap x=5.5em]
+  \idefbox[inputs=2]{mix}{Mix Dough}
+  \idefbox[call=MD/A3]{bake}{Bake Loaves}
+  \idefbox[outputs=2]{check}{Check Quality}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{I[icom=A-0.0I2, tunnel]}{mix.I2[tunnel]}{Salt}
+  \idefarrow{C1}{mix.C1[tunnel]}{Recipe}
+  \idefarrow[note=std]{C[icom=A-0.0C2, tunnel]}{bake.C1}{Rules}
+  \idefarrow{C2}{check.C1}{Limits}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow{bake.O1}{check.I1}{Loaves}
+  \idefarrow{check.O1}{O1}{Bread}
+  \idefarrow[note=from]{check.O2[tunnel]}{O2}{Crumbs}
+  \idefmodelnote{std}{Food safety rules of the region.}
+  \idefmodelnote{from}{From diagram A332.}
+  \idefreadernote[at={(8.2,0)}, squiggle to={(bake.north east)}]
+    {ask}{Which oven?}
+\end{idef0diagram}
+\end{center}
+\end{gallerysection}
+
 % The errors are caught and written here, instead of stopping.
 \ExplSyntaxOn
 \cs_new_protected:Npn \WRONG #1
   {
-    \par\noindent\texttt{\small\detokenize{#1}}\par
+    \par\noindent\texttt{\small\detokenize{#1}}\par\nobreak
     \group_begin:
       \cs_set_protected:Npn \msg_error:nnnn ##1##2##3##4
         {
@@ -118,7 +142,7 @@ The red branch is added with \verb|\draw| to a fork with a name.
     \hangindent=2em \hangafter=0 \emph{\g_tmpa_tl}\par\smallskip
   }
 \ExplSyntaxOff
-\section*{6. Errors}
+\section*{7. Errors}
 \raggedright
 \WRONG{\idefbox[number=4]{c2}{Pack}}
 \WRONG{\idefarrow{nix.O1}{bake.I1}{Dough}}
@@ -131,4 +155,6 @@ The red branch is added with \verb|\draw| to a fork with a name.
 \WRONG{\idefarrow{M1}{mix.M1=Bakers, Helpers, bake.M1}{Staff}}
 \WRONG{\idefarrow{M1}{mix.M1=Ratio=2, bake.M1}{Staff}}
 \WRONG{\idefarrow{mix.O1, bake.O1}{check.I1, O1}{Dough}}
+\WRONG{\idefmodelnote{m1}{Rules}}
+\WRONG{\idefmodelmark{std}}
 \end{document}
