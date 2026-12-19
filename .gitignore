@@ -28,6 +28,8 @@ build/
 *.synctex.gz
 *.xdv
 *.dvi
+*.bbl
+*.blg
 
 # --- Files generated from the .dtx ---
 *.sty
@@ -39,3 +41,12 @@ build/
 
 # --- l3build CTAN archive ---
 *.zip
+
+# --- memoize and the TikZ library external ---
+*.memo.dir/
+*.mmz
+*.auxlock
+*.dpth
+
+# --- Secrets ---
+.env
