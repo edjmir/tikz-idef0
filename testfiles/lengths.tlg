@@ -1,0 +1,62 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: In the text
+============================================================
+0.5em: same
+1.5em: same
+.3em: same
+-1em: same
+2ex: same
+12pt: same
+0.15 em: same
+1cm: same
+3.7mm: same
+0.25in: same
+10bp: same
+0pt: same, zero
+============================================================
+============================================================
+TEST 2: In a picture
+============================================================
+0.5em: same
+1.5em: same
+.3em: same
+-1em: same
+2ex: same
+12pt: same
+0.15 em: same
+1cm: same
+3.7mm: same
+0.25in: same
+10bp: same
+0pt: same, zero
+============================================================
+============================================================
+TEST 3: Another size and a macro with a new value
+============================================================
+0.5em: same
+1.5em: same
+.3em: same
+-1em: same
+2ex: same
+12pt: same
+0.15 em: same
+1cm: same
+3.7mm: same
+0.25in: same
+10bp: same
+0pt: same, zero
+2em: same
+3ex: same
+============================================================
+============================================================
+TEST 4: Lengths for the parser
+============================================================
+1em+2pt: same
+2*3pt: same
+0.5\textwidth : same
+7: same
+0.1\baselineskip : same
+1pc: same
+============================================================

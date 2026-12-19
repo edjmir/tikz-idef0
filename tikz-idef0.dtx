@@ -2330,10 +2330,38 @@
 %
 % \begin{macro}{\@@_set_length:Nn}
 %   Evaluates a length that may use \texttt{em} or \texttt{ex} with the font
-%   of the surrounding text, also inside a picture.
+%   of the surrounding text, also inside a picture. Most lengths are only a
+%   number and a unit: these do not need the parser of pgf, only the font
+%   that pgf selects (a picture has no font, and there 1em is 0pt). Whether
+%   a text is one of them is found once, and kept.
 %    \begin{macrocode}
+\tl_new:N \l_@@_length_tl
+\tl_new:N \l_@@_length_key_tl
+\dim_new:N \l_@@_length_dim
+\regex_const:Nn \c_@@_length_regex
+  { \A \s* -? \d* \.? \d+ \s* (em|ex|pt|cm|mm|in|bp) \s* \Z }
 \cs_new_protected:Npn \@@_set_length:Nn #1#2
-  { \pgfmathsetlength #1 {#2} }
+  {
+    \tl_set:Ne \l_@@_length_tl {#2}
+    \tl_set:Ne \l_@@_length_key_tl
+      { c_@@_length_ \tl_to_str:N \l_@@_length_tl _bool }
+    \bool_if_exist:cF { \l_@@_length_key_tl }
+      {
+        \regex_match:NVTF \c_@@_length_regex \l_@@_length_tl
+          { \bool_const:cn { \l_@@_length_key_tl } { \c_true_bool } }
+          { \bool_const:cn { \l_@@_length_key_tl } { \c_false_bool } }
+      }
+    \bool_if:cTF { \l_@@_length_key_tl }
+      {
+        \group_begin:
+          \pgfmath@selectfont
+          \dim_set:Nn \l_@@_length_dim { \l_@@_length_tl }
+        \exp_args:NNNV \group_end:
+        \dim_set:Nn #1 \l_@@_length_dim
+      }
+      { \pgfmathsetlength #1 {#2} }
+  }
+\prg_generate_conditional_variant:Nnn \regex_match:Nn { NV } { TF }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -9062,13 +9090,28 @@
     \pgfgettransformentries
       \l_@@_ta_tl \l_@@_tb_tl \l_@@_tc_tl \l_@@_td_tl
       \l_@@_tx_tl \l_@@_ty_tl
-    \fp_set:Nn \l_@@_scale_fp
+    \@@_if_only_shift:TF
+      { \fp_set_eq:NN \l_@@_scale_fp \c_one_fp }
       {
-        sqrt ( abs ( \l_@@_ta_tl * \l_@@_td_tl
-          - \l_@@_tb_tl * \l_@@_tc_tl ) )
+        \fp_set:Nn \l_@@_scale_fp
+          {
+            sqrt ( abs ( \l_@@_ta_tl * \l_@@_td_tl
+              - \l_@@_tb_tl * \l_@@_tc_tl ) )
+          }
+        \fp_compare:nNnT { \l_@@_scale_fp } < { 0.001 }
+          { \fp_set:Nn \l_@@_scale_fp { 1 } }
       }
-    \fp_compare:nNnT { \l_@@_scale_fp } < { 0.001 }
-      { \fp_set:Nn \l_@@_scale_fp { 1 } }
+  }
+%    \end{macrocode}
+% Whether the last transformation read is only a shift, as in most
+% pictures: then no floating point arithmetic is needed.
+%    \begin{macrocode}
+\prg_new_conditional:Npnn \@@_if_only_shift: { TF }
+  {
+    \str_if_eq:eeTF
+      { \l_@@_ta_tl / \l_@@_tb_tl / \l_@@_tc_tl / \l_@@_td_tl }
+      { 1.0/0.0/0.0/1.0 }
+      { \prg_return_true: } { \prg_return_false: }
   }
 \tl_new:N \l_@@_ta_tl
 \tl_new:N \l_@@_tb_tl
@@ -11809,14 +11852,21 @@
 \cs_new:Npn \@@_canvas:n #1 { \@@_canvas:nn #1 }
 \cs_new:Npn \@@_canvas:nn #1#2
   {
-    {
-      \fp_to_dim:n
-        { \l_@@_ta_tl * (#1) + \l_@@_tc_tl * (#2) + \l_@@_tx_tl }
-    }
-    {
-      \fp_to_dim:n
-        { \l_@@_tb_tl * (#1) + \l_@@_td_tl * (#2) + \l_@@_ty_tl }
-    }
+    \@@_if_only_shift:TF
+      {
+        { \dim_eval:n { #1 + \l_@@_tx_tl } }
+        { \dim_eval:n { #2 + \l_@@_ty_tl } }
+      }
+      {
+        {
+          \fp_to_dim:n
+            { \l_@@_ta_tl * (#1) + \l_@@_tc_tl * (#2) + \l_@@_tx_tl }
+        }
+        {
+          \fp_to_dim:n
+            { \l_@@_tb_tl * (#1) + \l_@@_td_tl * (#2) + \l_@@_ty_tl }
+        }
+      }
   }
 \cs_new:Npn \@@_path_point:nn #1#2
   { ( \@@_pt:n {#1} ,~ \@@_pt:n {#2} ) }

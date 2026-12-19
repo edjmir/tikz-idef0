@@ -1,0 +1,42 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% A length that is only a number and a unit is read without the parser of
+% pgf. It must give the same as the parser: with the font of the text, also
+% inside a picture, where there is no font (TEST 1 and 2), and with the size
+% of the moment, although the form of the text is kept (TEST 3). Other
+% lengths still go to the parser (TEST 4). Only the differences are shown.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\ExplSyntaxOn
+\cs_new_protected:Npn \LENGTHS #1
+  {
+    \clist_map_inline:nn {#1}
+      {
+        \__idefz_set_length:Nn \l_tmpa_dim {##1}
+        \pgfmathsetlength \l_tmpb_dim {##1}
+        \TYPE
+          {
+            ##1 :~
+            \dim_compare:nNnTF \l_tmpa_dim = \l_tmpb_dim
+              { same }
+              { \dim_use:N \l_tmpa_dim ,~not~\dim_use:N \l_tmpb_dim }
+            \dim_compare:nNnT \l_tmpa_dim = { 0pt } { ,~zero }
+          }
+      }
+  }
+\tl_new:N \MYLENGTH
+\ExplSyntaxOff
+\newcommand\SIMPLE{\LENGTHS{0.5em, 1.5em, .3em, -1em, 2ex, 12pt, 0.15 em,
+  1cm, 3.7mm, 0.25in, 10bp, 0pt}}
+\START
+\TEST{In the text}{\SIMPLE}
+\TEST{In a picture}{\PICTURE{\SIMPLE}}
+\TEST{Another size and a macro with a new value}{
+  \LARGE\SIMPLE
+  \def\MYLENGTH{2em}\LENGTHS{\MYLENGTH}\def\MYLENGTH{3ex}\LENGTHS{\MYLENGTH}}
+\TEST{Lengths for the parser}{
+  \LENGTHS{1em+2pt, 2*3pt, 0.5\textwidth, 7, 0.1\baselineskip, 1pc}}
+\END
