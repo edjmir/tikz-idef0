@@ -1,0 +1,32 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Names and labels are compared without line breaks, formatting and repeated
+% spaces. The clean form is kept for the next time, except for a text with a
+% command: the command can have another meaning later (TEST 3). Each text is
+% cleaned twice, and the second result must be the same. LuaTeX and XeTeX
+% have their own results: an accented letter is one character there and two
+% bytes in pdfTeX.
+\documentclass{article}
+\input{regression-test}
+\usepackage[T1]{fontenc}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\ExplSyntaxOn
+\cs_new_protected:Npn \CLEAN #1
+  {
+    \int_step_inline:nn { 2 }
+      {
+        \str_clear:N \l_tmpa_str
+        \__idefz_identifier:Nn \l_tmpa_str {#1}
+        \TYPE { [ \l_tmpa_str ] }
+      }
+  }
+\ExplSyntaxOff
+\START
+\TEST{Plain texts}{\CLEAN{Bake Loaves}\CLEAN{ Bake  Loaves }\CLEAN{}\CLEAN{Año}}
+\TEST{Line breaks and formatting}
+  {\CLEAN{Bake\\Loaves}\CLEAN{\textbf{Bake} Loaves}\CLEAN{Bake {Loaves}}}
+\TEST{A command with a new meaning}
+  {\def\PRODUCT{Bread}\CLEAN{Sell \PRODUCT}\def\PRODUCT{Cake}\CLEAN{Sell \PRODUCT}}
+\END

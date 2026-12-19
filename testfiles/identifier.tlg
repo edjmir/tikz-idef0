@@ -1,0 +1,32 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Plain texts
+============================================================
+[Bake Loaves]
+[Bake Loaves]
+[Bake Loaves]
+[Bake Loaves]
+[]
+[]
+[A^^c3^^b1o]
+[A^^c3^^b1o]
+============================================================
+============================================================
+TEST 2: Line breaks and formatting
+============================================================
+[Bake Loaves]
+[Bake Loaves]
+[Bake Loaves]
+[Bake Loaves]
+[Bake Loaves]
+[Bake Loaves]
+============================================================
+============================================================
+TEST 3: A command with a new meaning
+============================================================
+[Sell Bread]
+[Sell Bread]
+[Sell Cake]
+[Sell Cake]
+============================================================

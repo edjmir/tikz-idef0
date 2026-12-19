@@ -5376,8 +5376,22 @@
 %   A name or a label as a string, to compare it and to show it in a
 %   message: without formatting commands, and with one space for a line
 %   break or for several spaces.
+%   The result is kept, because the same texts come back many times; not for
+%   a text with a command, whose meaning can change.
 %    \begin{macrocode}
+\tl_new:N \l_@@_identifier_tl
 \cs_new_protected:Npn \@@_identifier:Nn #1#2
+  {
+    \tl_set:Ne \l_@@_identifier_tl { g_@@_id_ \tl_to_str:n {#2} _str }
+    \str_if_exist:cTF { \l_@@_identifier_tl }
+      { \str_set_eq:Nc #1 { \l_@@_identifier_tl } }
+      {
+        \@@_identifier_clean:Nn #1 {#2}
+        \str_if_in:NVF \l_@@_identifier_tl \c_backslash_str
+          { \str_gset_eq:cN { \l_@@_identifier_tl } #1 }
+      }
+  }
+\cs_new_protected:Npn \@@_identifier_clean:Nn #1#2
   {
     \tl_set:Nn \l_tmpa_tl {#2}
     \tl_replace_all:Nnn \l_tmpa_tl { \\ } { ~ }
@@ -5387,6 +5401,7 @@
     \str_set:Ne #1 { \tl_trim_spaces:V \l_tmpa_tl }
   }
 \cs_generate_variant:Nn \@@_identifier:Nn { NV }
+\cs_generate_variant:Nn \str_if_in:NnF { NV }
 \cs_generate_variant:Nn \text_purify:n { V }
 %    \end{macrocode}
 % \end{macro}
