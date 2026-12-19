@@ -1,0 +1,21 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Diagrams are drawn
+============================================================
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+drawn
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have changed. Rerun to get them right.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have changed. Rerun to get them right.
+drawn
+============================================================
+============================================================
+TEST 2: A run of the library for one picture
+============================================================
+not drawn
+not drawn
+============================================================
+Opening 'external-library.figlist' for writing.
+\tikzexternal@outfile=\write...
+Writing 'external-library-figure0' to 'external-library.figlist'.
+! Package tikz Warning: Some images are not up-to-date and need to be generated.  (external-library.aux)

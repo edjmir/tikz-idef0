@@ -21,6 +21,9 @@ textfiles    = {"README.md", "LICENSE"}
 -- an engine differs, it gets its own .<engine>.tlg file.
 checkengines = {"pdftex", "luatex", "xetex"}
 
+-- The tests with memoize run several times: see config-memoize.lua.
+checkconfigs = {"build", "config-memoize"}
+
 -- CTAN archive: flat folder only, no TDS zip inside (it would carry the
 -- generated .sty).
 packtdszip = false

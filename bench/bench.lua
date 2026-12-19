@@ -9,6 +9,8 @@
   -n N     runs of each document that count (default 5); the best one is kept
   -e ENG   engine (default pdflatex)
   -q       quick: without the document of 30 sheets
+  -o       only write build/overleaf.zip, a project with 20 typical sheets to
+           try the package and memoize on Overleaf (see bench/overleaf/)
 
   The documents are compiled in turns, so that a change in the speed of the
   processor affects all of them alike. Compare the ratios, not the seconds.
@@ -16,6 +18,7 @@
 ]]
 local dir = "build/bench"
 local runs, engine, rev, quick = 5, "pdflatex", nil, false
+local count, overleaf = 30, false
 local i = 1
 while arg[i] do
   local a = arg[i]
@@ -23,6 +26,7 @@ while arg[i] do
   elseif a == "-n" then i = i + 1; runs = tonumber(arg[i])
   elseif a == "-e" then i = i + 1; engine = arg[i]
   elseif a == "-q" then quick = true
+  elseif a == "-o" then overleaf, count = true, 20
   else io.stderr:write("unknown option " .. a .. "\n"); os.exit(2) end
   i = i + 1
 end
@@ -61,7 +65,7 @@ end
 local ids, known = { "A0" }, {}
 for a = 1, 6 do ids[#ids + 1] = "A" .. a end
 for a = 1, 6 do for b = 1, 6 do
-  if #ids < 30 then ids[#ids + 1] = "A" .. a .. b end
+  if #ids < count then ids[#ids + 1] = "A" .. a .. b end
 end end
 for _, d in ipairs(ids) do known[d] = true end
 local function labels(d)
@@ -102,6 +106,23 @@ local function sheet(d, keys)
   add("\\draw [idef0 arrow] (b6.output 1) to [idef0 route={label=%s, icom=O1}] ++(1.2,0);", o)
   add("\\end{idef0sheet}")
   return table.concat(r, "\n")
+end
+if overleaf then
+  local r = {}
+  for k, d in ipairs(ids) do
+    r[#r + 1] = k > 1 and ("\\ifnum\\HOJAS<%d \\endinput\\fi"):format(k) or ""
+    -- a longer last arrow: no warnings, so that Overleaf shows only its own
+    r[#r + 1] = (sheet(d, ""):gsub("%+%+%(1%.2,0%)", "++(3,0)"))
+  end
+  local out = "build/overleaf"
+  os.execute("rm -rf " .. out .. " " .. out .. ".zip && mkdir -p " .. out)
+  local f = assert(io.open(out .. "/hojas.tex", "w"))
+  f:write(table.concat(r, "\n"), "\n"); f:close()
+  assert(os.execute("cp bench/overleaf/* " .. out))
+  assert(os.execute("l3build unpack > /dev/null"))
+  assert(os.execute("cp build/unpacked/tikz-idef0.sty " .. out))
+  assert(os.execute("cd build && zip -qr overleaf.zip overleaf"))
+  print("written: build/overleaf.zip"); os.exit(0)
 end
 local function plainsheet(d)
   local i, c, m, o = labels(d)

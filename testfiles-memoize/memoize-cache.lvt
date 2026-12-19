@@ -1,0 +1,98 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Diagrams kept by memoize. The test runs five times, and this is the log of
+% the last one; the .aux file keeps which diagrams were drawn in each run.
+%
+% Runs 1 to 3: everything is stable in run 3, where no diagram is drawn.
+% A3 breaks rules R043 and R060: its warnings come back from the cache.
+% Run 4: two lines more before the diagrams, and the parent box of A1 has
+% another name. A0 is drawn, and A1, because it shows the name of its parent
+% box; A2 is not, although its arrows are now on other lines.
+% Run 5: as run 3 with the new text. The numbers of the boxes are known, also
+% before their diagrams; the checks of the end of the document (rules R069
+% and R071) know the diagrams that were not drawn, and the present line of
+% their arrows.
+\input{idefz-fresh}
+\documentclass{article}
+\input{regression-test}
+% memoize needs a complete PDF file, so the document ends as usual, without
+% \END. Only the lines of \TYPE and the messages of the end are compared.
+\textwidth=450pt
+\usepackage{memoize}
+\AtEndDocument{\SAVERUN}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\IGNORE{}
+\ExplSyntaxOn
+\int_new:N \g_RUN_int
+\tl_new:N \g_HISTORY_tl
+\cs_new_protected:Npn \RUN #1#2
+  { \int_gset:Nn \g_RUN_int {#1} \tl_gset:Nn \g_HISTORY_tl {#2} }
+\tl_new:N \g_DRAWN_tl
+\cs_new_protected:Npn \DRAW #1#2
+  {
+    \cs_new_eq:NN #2 #1
+    \cs_set_protected:Npn #1
+      {
+        \tl_gput_right:Ne \g_DRAWN_tl { ~ \l__idefz_dg_page_tl }
+        #2
+      }
+  }
+\DRAW \__idefz_picture_open: \OPENPICTURE
+\cs_generate_variant:Nn \iow_now:Nn { ce }
+\cs_new_protected:Npn \SAVERUN
+  {
+    \tl_gput_right:Ne \g_HISTORY_tl
+      { { run~ \int_eval:n { \g_RUN_int + 1 } ,~drawn: \g_DRAWN_tl } }
+    \TIMO
+    \seq_map_inline:Nn \g__idefz_family_seq
+      {
+        \tl_gset:Ne \g_tmpa_tl
+          { \tl_to_str:e { \prop_item:Nn \g__idefz_family_prop {##1} } }
+        \regex_replace_all:nnN { '\ \(drawn\ on\ line\ } { '\ } \g_tmpa_tl
+        \regex_extract_all:nVN { '\w+(?:\ \w+)?'\ \d+ }
+          \g_tmpa_tl \l_tmpa_seq
+        \seq_remove_duplicates:N \l_tmpa_seq
+        \TYPE { lines~of~##1:~\seq_use:Nn \l_tmpa_seq { ,~ } }
+      }
+    \OMIT
+    \iow_now:ce { @auxout }
+      { \RUN { \int_eval:n { \g_RUN_int + 1 } } { \g_HISTORY_tl } }
+    \tl_map_inline:Nn \g_HISTORY_tl { \TIMO \TYPE {##1} \OMIT }
+  }
+\cs_new_protected:Npn \CITE #1#2
+  {
+    \hbox_set:Nn \l_tmpa_box { \idefnode[#1]{#2} }
+    \TIMO
+    \TYPE { #2~of~#1:~\g__idefz_last_node_tl }
+    \OMIT
+  }
+\cs_new_protected:Npn \COPY #1
+  {
+    \ior_open:Nn \g_tmpa_ior {#1}
+    \iow_open:Nn \g_tmpa_iow { memoize-cache-x.tex }
+    \ior_str_map_inline:Nn \g_tmpa_ior { \iow_now:Nn \g_tmpa_iow {##1} }
+    \ior_close:N \g_tmpa_ior
+    \iow_close:N \g_tmpa_iow
+  }
+\cs_new_protected:Npn \LATER #1#2
+  { \int_compare:nNnTF \g_RUN_int < 3 {#1} {#2} }
+\ExplSyntaxOff
+\newcommand\IN[3]{\draw [idef0 arrow] (#1) ++#2 to [idef0 route={#3}] (#1);}
+\newcommand\OUT[2]{\draw [idef0 arrow] (#1) to [idef0 route={#2}] ++(1.2,0);}
+\begin{document}
+\START
+\OMIT
+\CITE{A2}{cut}
+\CITE{A1}{knead}
+\LATER{\COPY{memoize-cache-a.tex}}{\COPY{memoize-cache-b.tex}}
+\input{memoize-cache-x.tex}
+
+\TIMO
+\begin{idef0diagram}[number=A3, lexical checks]
+  \node [idef0 box] (one) {Sell\\Loaves};
+  \IN{one.control 1}{(0,1)}{label=Prices}
+  \OUT{one.output 1}{label={Money \& 50\% \#1 @p}}
+\end{idef0diagram}
+\end{document}

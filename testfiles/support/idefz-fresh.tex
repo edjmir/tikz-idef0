@@ -1,0 +1,22 @@
+% For tests that need the .aux file of their previous run, or none at all.
+% The runs of one engine must not see the .aux file of another one: the
+% first run of each engine begins with an empty .aux file. To be read before
+% \documentclass.
+\begingroup
+  \edef\ENGINE{\csname c_sys_engine_str\endcsname}
+  \edef\ENGINE{\detokenize\expandafter{\ENGINE}}
+  \def\LAST{}
+  \newread\LASTFILE
+  \openin\LASTFILE=\jobname.engine
+  \ifeof\LASTFILE \else \endlinechar=-1 \read\LASTFILE to\LAST \fi
+  \closein\LASTFILE
+  \edef\LAST{\detokenize\expandafter{\LAST}}
+  \ifx\ENGINE\LAST \else
+    \immediate\openout15=\jobname.aux
+    \immediate\write15{\relax}
+    \immediate\closeout15
+    \immediate\openout15=\jobname.engine
+    \immediate\write15{\ENGINE}
+    \immediate\closeout15
+  \fi
+\endgroup

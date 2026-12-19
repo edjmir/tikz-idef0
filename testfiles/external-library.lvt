@@ -1,0 +1,55 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The TikZ library external: diagrams are never externalized, other pictures
+% are. The library only writes the list of pictures here, so that no other
+% program is needed. In the runs that the library starts for one picture,
+% the diagrams are skipped.
+\input{idefz-fresh}
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\usetikzlibrary{external}
+\tikzexternalize[mode=list only]
+\ExplSyntaxOn
+\cs_new_protected:Npn \SIZE #1
+  {
+    \hbox_set:Nn \l_tmpa_box {#1}
+    \TYPE
+      {
+        \dim_compare:nNnTF { \box_wd:N \l_tmpa_box } > { 60pt }
+          { drawn } { not~drawn }
+      }
+  }
+\cs_new_protected:Npn \SKIP
+  { \use:c { pgf@external@grabshipouttrue } }
+\ExplSyntaxOff
+\newcommand\DIAGRAM{%
+  \begin{idef0diagram}[number=A1]
+    \node [idef0 box] (one) {Mix};
+    \node [idef0 box] (two) {Bake};
+  \end{idef0diagram}}
+\newcommand\SHEET{%
+  \begin{idef0sheet}[number=A2, size={300pt}{200pt}]
+    \node [idef0 box] (one) {Cut};
+    \node [idef0 box] (two) {Sell};
+  \end{idef0sheet}}
+\newcommand\PICTURE{%
+  \begin{tikzpicture} \draw (0,0) -- (80pt,0); \end{tikzpicture}\par}
+\begin{document}
+\START
+\IGNORE{R015,R060,R062,R031,R063}
+\TEST{Diagrams are drawn}{%
+  \SIZE{\DIAGRAM}
+  \SIZE{\SHEET}
+}
+\TEST{A run of the library for one picture}{%
+  \SKIP
+  \SIZE{\DIAGRAM}
+  \SIZE{\SHEET}
+}
+% Another picture is left to the library.
+\PICTURE
+\END
+\end{document}

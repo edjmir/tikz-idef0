@@ -1,0 +1,124 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Which diagrams memoize keeps. The test runs five times, and this is the log
+% of the last one; the .aux file keeps which diagrams were drawn in each run.
+%
+% A1  in the argument of a command;
+% A2  with "externalize=false": drawn in every run;
+% A3  after a change of the global keys: still drawn in every run, since
+%     they say "externalize=false"; A4 says "externalize" again;
+% A5  inside an environment "memoize", which would lose the data of the
+%     diagram: it is kept by itself;
+% A6  two diagrams with the same number: both are kept, and the message
+%     about them comes in every run;
+% A7  with an error (one box, with "strict"): drawn in every run;
+% the two diagrams without a number are told apart.
+% A picture that is not a diagram is kept by memoize as always.
+\input{idefz-fresh}
+\documentclass{article}
+\input{regression-test}
+\textwidth=450pt
+\usepackage{memoize}
+\AtEndDocument{\SAVERUN}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\IGNORE{R031}
+\ExplSyntaxOn
+\int_new:N \g_RUN_int
+\tl_new:N \g_HISTORY_tl
+\cs_new_protected:Npn \RUN #1#2
+  { \int_gset:Nn \g_RUN_int {#1} \tl_gset:Nn \g_HISTORY_tl {#2} }
+\tl_new:N \g_DRAWN_tl
+\cs_new_protected:Npn \DRAW #1#2
+  {
+    \cs_new_eq:NN #2 #1
+    \cs_set_protected:Npn #1
+      {
+        \tl_gput_right:Ne \g_DRAWN_tl { ~ \l__idefz_dg_page_tl }
+        #2
+      }
+  }
+\DRAW \__idefz_picture_open: \OPENPICTURE
+\cs_generate_variant:Nn \iow_now:Nn { ce }
+\cs_new_protected:Npn \SAVERUN
+  {
+    \tl_gput_right:Ne \g_HISTORY_tl
+      { { run~ \int_eval:n { \g_RUN_int + 1 } ,~drawn: \g_DRAWN_tl } }
+    \iow_now:ce { @auxout }
+      { \RUN { \int_eval:n { \g_RUN_int + 1 } } { \g_HISTORY_tl } }
+    \tl_map_inline:Nn \g_HISTORY_tl { \TIMO \TYPE {##1} \OMIT }
+  }
+\cs_new_protected:Npn \CITE #1#2
+  {
+    \hbox_set:Nn \l_tmpa_box { \idefnode[#1]{#2} }
+    \TIMO
+    \TYPE { #2~of~#1:~\g__idefz_last_node_tl }
+    \OMIT
+  }
+\cs_set_protected:Npn \msg_warning:nnV #1#2#3
+  { \TIMO \TYPE { message~#2:~#3 } \OMIT }
+\ExplSyntaxOff
+\newcommand\ARG[1]{#1}
+\newcommand\BOXES[2]{%
+  \node [idef0 box] (one) {#1};
+  \node [idef0 box] (two) {#2};
+  \draw [idef0 arrow] (one.control 1) ++(0,1) to [idef0 route]
+    (one.control 1);
+  \draw [idef0 arrow] (one.output 1) to [idef0 route] (two.input 1);
+  \draw [idef0 arrow] (two.control 1) ++(0,1) to [idef0 route]
+    (two.control 1);
+  \draw [idef0 arrow] (two.output 1) to [idef0 route] ++(1,0);}
+\begin{document}
+\START
+\CITE{A5}{two}
+\CITE{A2}{one}
+\OMIT
+\ARG{\begin{idef0diagram}[number=A1]\BOXES{Mix}{Bake}\end{idef0diagram}}
+
+\begin{idef0diagram}[number=A2, externalize=false]
+  \BOXES{Cut}{Sell}
+\end{idef0diagram}
+
+\begingroup
+\tikzset{idef0={externalize=false}}
+\begin{idef0diagram}[number=A3]
+  \BOXES{Wash}{Dry}
+\end{idef0diagram}
+
+\begin{idef0diagram}[number=A4, externalize]
+  \BOXES{Pack}{Send}
+\end{idef0diagram}
+\endgroup
+
+\begin{memoize}
+\begin{idef0diagram}[number=A5]
+  \BOXES{Order}{Pay}
+\end{idef0diagram}
+\end{memoize}
+
+\begin{idef0diagram}[number=A6]
+  \BOXES{Plan}{Check}
+\end{idef0diagram}
+
+\begin{idef0diagram}[number=A6]
+  \BOXES{Plan}{Check}
+\end{idef0diagram}
+
+\begin{idef0diagram}[number=A7, strict]
+  \node [idef0 box] (one) {Open};
+\end{idef0diagram}
+
+\begin{idef0diagram}
+  \BOXES{Clean}{Store}
+\end{idef0diagram}
+
+\begin{idef0diagram}
+  \BOXES{Clean}{Close}
+\end{idef0diagram}
+
+\begin{tikzpicture}
+  \draw (0,0) circle (1pt);
+\end{tikzpicture}
+\TIMO
+\end{document}

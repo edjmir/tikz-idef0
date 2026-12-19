@@ -1279,6 +1279,60 @@
 %     objeto, datos}}}
 % \end{verbatim}
 %
+% \section{Faster compilations: \pkg{memoize} and \texttt{external}}\label{sec:cache}
+%
+% A document with many diagrams compiles faster if the diagrams that did not
+% change are not drawn again. The package \pkg{memoize} does this, and it is
+% the recommended way:
+% \begin{verbatim}
+% \usepackage{memoize}
+% \usepackage{tikz-idef0}
+% \end{verbatim}
+% Nothing else is needed. Each \texttt{idef0diagram} and \texttt{idef0sheet}
+% is kept in the directory \meta{document}\texttt{.memo.dir}, together with
+% what the rest of the document needs from it: node numbers, notes, box
+% sizes, the field CONTEXT of its child diagrams and the data of the checks.
+% The document is the same as without \pkg{memoize}. With \cls{beamer}, write
+% |\RequirePackage{memoize}| before |\documentclass|.
+%
+% \emph{Number of compilations.} In the first compilation the sizes of the
+% boxes are not known yet. The second one draws the final diagrams and keeps
+% them; its PDF file has additional pages, which \pkg{memoize} cuts out at
+% the next compilation. The third one takes the diagrams from the cache, and
+% its PDF file is the good one. After a change in a diagram, this diagram
+% is drawn again, and also its child diagrams if the change can be seen in
+% them (the place or the size of a box, or the name of their parent box).
+%
+% \emph{Messages.} The warnings about the rules are kept with the diagram
+% and come back in every compilation, with the present numbers of the lines.
+% A diagram with an error (also because of \texttt{strict}) or with a
+% ``Rerun'' is not kept.
+%
+% \emph{What is not noticed.} A diagram is drawn again if its text, the keys
+% of this package, the font, the colour, the size of the sheet or the engine
+% change. \pkg{memoize} does not look inside the commands of the user, nor
+% at the styles and keys of TikZ: after a change in one of them, delete
+% the directory of the cache.
+%
+% \begin{description}
+%   \item[\texttt{externalize}] |externalize=false| draws the diagrams in
+%     every compilation, although \pkg{memoize} is loaded (\texttt{true}).
+%     It is an option of the package, a global key and a key of a diagram:
+% \begin{verbatim}
+% \usepackage[externalize=false]{tikz-idef0}
+% \tikzset{idef0={externalize=false}}
+% \begin{idef0diagram}[number=A3, externalize=false]
+% \end{verbatim}
+% \end{description}
+%
+% \emph{The TikZ library \texttt{external}.} It makes each picture in a
+% separate run, which cannot give the data of a diagram back. The diagrams of
+% this package are therefore drawn in every compilation, and the other
+% pictures of the document are externalized as always; the key
+% \texttt{externalize} does not matter here. A picture that is not a diagram
+% can be externalized although it cites a box with \cs{idefnode}, but the
+% library does not see when the number changes.
+%
 % \section{License}
 %
 % This work may be distributed and/or modified under the conditions of the
@@ -1329,13 +1383,18 @@
 %
 % \begin{variable}{\l_@@_strict_bool}
 %   The package option \texttt{strict}, also a key: the checks of
-%   mandatory rules give errors instead of warnings.
+%   mandatory rules give errors instead of warnings. The option
+%   \texttt{externalize}, also a key: with the package \pkg{memoize}, the
+%   diagrams are kept for the next compilation.
 %    \begin{macrocode}
 \keys_define:nn { tikz-idef0 }
   {
     strict .bool_set:N = \l_@@_strict_bool ,
     strict .initial:n = false ,
-    strict .default:n = true
+    strict .default:n = true ,
+    externalize .bool_set:N = \l_@@_externalize_bool ,
+    externalize .initial:n = true ,
+    externalize .default:n = true
   }
 \ProcessKeyOptions [ tikz-idef0 ]
 %    \end{macrocode}
@@ -2051,12 +2110,13 @@
           { \@@_if_strict_p: }
           { ! \str_if_eq_p:nn {#1} { E } }
           {
+            \@@_uncached:
             \msg_error:nnnnnn { tikz-idef0 }
               {#3} {#4} {#5} {#6} {#7}
           }
           {
-            \msg_warning:nnnnnn { tikz-idef0 }
-              {#3} {#4} {#5} {#6} {#7}
+            \@@_memo_message:nnnnn {#3} {#4} {#5} {#6} {#7}
+            \msg_warning:nnnnnn { tikz-idef0 } {#3} {#4} {#5} {#6} {#7}
           }
       }
   }
@@ -2246,13 +2306,15 @@
       {
         \int_compare:nNnTF {#2} > { \c_@@_max_arrows_int }
           {
+            \@@_uncached:
             \msg_error:nnnn { tikz-idef0 } { too-many-arrows } {#1} {#2}
             \int_set:cn
               { l_@@_#1s_int } { \c_@@_max_arrows_int }
           }
           { \int_set:cn { l_@@_#1s_int } {#2} }
       }
-      { \msg_error:nnnn { tikz-idef0 } { invalid-count } {#1} {#2} }
+      { \@@_uncached:
+        \msg_error:nnnn { tikz-idef0 } { invalid-count } {#1} {#2} }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -2266,7 +2328,8 @@
         { true } { \bool_set_true:N #2 }
         { false } { \bool_set_false:N #2 }
       }
-      { \msg_error:nnnn { tikz-idef0 } { invalid-boolean } {#1} {#3} }
+      { \@@_uncached:
+        \msg_error:nnnn { tikz-idef0 } { invalid-boolean } {#1} {#3} }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -2288,6 +2351,7 @@
         \exp_args:NnV \regex_match:nnF
           { \A (?: [0-9] | -[1-8] ) \Z } \l_@@_number_tl
           {
+            \@@_uncached:
             \msg_error:nne { tikz-idef0 } { invalid-box-number }
               { \tl_to_str:N \l_@@_number_tl }
           }
@@ -2772,6 +2836,7 @@
       {
         \use:e
           {
+            \exp_not:N \@@_uncached:
             \exp_not:N \msg_error:nnnnn { tikz-idef0 }
               { anchor-not-available } {#1} {#2}
               { \tl_use:c { l_@@_sv_#1s_tl } }
@@ -2819,6 +2884,7 @@
           }
       }
       {
+        \@@_uncached:
         \msg_error:nne { tikz-idef0 } { no-call-arrow }
           {
             \int_case:nn {#1}
@@ -3081,6 +3147,7 @@
   {
     \int_compare:nNnTF {#2} > { \int_use:c { l_@@_#1s_int } }
       {
+        \@@_uncached:
         \msg_error:nneee { tikz-idef0 } { at-no-arrow } {#1} {#2}
           { \int_use:c { l_@@_#1s_int } }
       }
@@ -3108,7 +3175,8 @@
       }
   }
 \cs_new_protected:Npn \@@_at_bad:nnn #1#2#3
-  { \msg_error:nnnnn { tikz-idef0 } { at-value } {#1} {#2} {#3} }
+  { \@@_uncached:
+    \msg_error:nnnnn { tikz-idef0 } { at-value } {#1} {#2} {#3} }
 \cs_generate_variant:Nn \tl_if_head_eq_charcode:nNTF { e }
 %    \end{macrocode}
 % Replaces item |#2| of the fractions of side |#1|.
@@ -3337,6 +3405,7 @@
           }
         \bool_if:NT \l_@@_at_clamped_bool
           {
+            \@@_uncached:
             \msg_warning:nnee { tikz-idef0 } { at-clamped }
               { \l_@@_at_box_tl } { #1~##1 }
           }
@@ -3445,6 +3514,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_diagram_begin:n #1
   {
+    \dim_set:Nn \l_@@_dg_em_dim { 1em }
     \bool_set_true:N \l_@@_in_diagram_bool
     \pgfqkeys { /idef0/diagram } {#1}
     \tl_if_blank:VTF \l_@@_dg_number_tl
@@ -3464,6 +3534,7 @@
     \seq_if_in:NVTF \g_@@_dg_ids_seq \l_@@_dg_page_tl
       {
         \bool_set_true:N \l_@@_dg_again_bool
+        \@@_uncached:
         \msg_warning:nnV { tikz-idef0 } { diagram-duplicate }
           \l_@@_dg_page_tl
       }
@@ -3549,16 +3620,13 @@
       }
     \str_if_eq:VVF \l_@@_dg_new_tl \l_@@_dg_saved_tl
       {
+        \@@_uncached:
         \msg_warning:nnV { tikz-idef0 } { diagram-rerun }
           \l_@@_dg_page_tl
       }
-    \legacy_if:nT { @filesw }
+    \@@_export:ne { diagram }
       {
-        \iow_now:Ne \@auxout
-          {
-            \c_backslash_str idefz@diagram
-            { \l_@@_dg_page_tl } \exp_not:V \l_@@_dg_new_tl
-          }
+        { \l_@@_dg_page_tl } \exp_not:V \l_@@_dg_new_tl
       }
   }
 \cs_new:Npn \@@_saved_new:n #1
@@ -3654,14 +3722,14 @@
         \tl_clear:N \l_@@_dg_boxes_tl
         \seq_map_inline:Nn \g_@@_dg_boxes_seq
           { \@@_boxes_item:nnnnnnn ##1 }
-        \legacy_if:nT { @filesw }
+        \@@_export:ne { boxes }
           {
-            \iow_now:Ne \@auxout
-              {
-                \c_backslash_str idefz@boxes
-                { \l_@@_dg_page_tl } { \exp_not:V
-                  \l_@@_dg_boxes_tl }
-              }
+            { \l_@@_dg_page_tl } { \exp_not:V \l_@@_dg_boxes_tl }
+          }
+        \bool_if:NT \l_@@_memo_on_bool
+          {
+            \prop_gput:NVV \g_@@_aux_boxes_prop \l_@@_dg_page_tl
+              \l_@@_dg_boxes_tl
           }
       }
   }
@@ -3815,6 +3883,7 @@
               \l_@@_size_tl
           }
           {
+            \@@_uncached:
             \msg_error:nnV { tikz-idef0 } { size-value } \l_@@_size_tl
           }
       }
@@ -3824,6 +3893,7 @@
         { free } { \@@_box_free: }
       }
       {
+        \@@_uncached:
         \msg_error:nnV { tikz-idef0 } { place-value } \l_@@_place_tl
         \@@_box_stair:
       }
@@ -3919,6 +3989,7 @@
     \int_compare:nNnTF { \tl_count:N \l_@@_nudge_tl } = { 2 }
       { \exp_last_unbraced:NV \@@_nudge:nn \l_@@_nudge_tl }
       {
+        \@@_uncached:
         \msg_error:nnV { tikz-idef0 } { nudge-value } \l_@@_nudge_tl
         \dim_zero:N \l_tmpa_dim
         \dim_zero:N \l_tmpb_dim
@@ -4095,20 +4166,11 @@
             \tl_item:Nn \l_@@_dg_room_tl { 2 }
           }
         \@@_sheet_settle:
-        \legacy_if:nT { @filesw }
-          {
-            \iow_now:Ne \@auxout
-              {
-                \c_backslash_str idefz@extent
-                { \l_@@_dg_page_tl } \exp_not:V \l_@@_dg_room_tl
-              }
-            \iow_now:Ne \@auxout
-              {
-                \c_backslash_str idefz@settle
-                { \l_@@_dg_page_tl }
-                { \exp_not:V \l_@@_dg_settle_tl }
-              }
-          }
+        \@@_memo_extent:
+        \@@_export:ne { extent }
+          { { \l_@@_dg_page_tl } \exp_not:V \l_@@_dg_room_tl }
+        \@@_export:ne { settle }
+          { { \l_@@_dg_page_tl } { \exp_not:V \l_@@_dg_settle_tl } }
       }
   }
 \cs_new_protected:Npn \@@_sheet_offset:
@@ -4270,6 +4332,7 @@
           }
         \int_incr:N \l_@@_dg_reruns_int
         \@@_settle_set:
+        \@@_uncached:
         \msg_warning:nnV { tikz-idef0 } { diagram-rerun }
           \l_@@_dg_page_tl
       }
@@ -4278,6 +4341,7 @@
         \dim_set:Nn \l_@@_next_x_dim { \g_@@_dg_sx_dim }
         \dim_set:Nn \l_@@_next_y_dim { \g_@@_dg_sy_dim }
         \@@_settle_set:
+        \@@_uncached:
         \msg_warning:nnee { tikz-idef0 } { sheet-unsettled }
           { \l_@@_dg_page_tl }
           { \int_use:N \c_@@_settle_max_int }
@@ -4408,6 +4472,7 @@
                   { \dim_abs:n { \pgf@y - \l_@@_stcy_dim } > 0.01pt }
               }
               {
+                \@@_uncached:
                 \msg_warning:nnee { tikz-idef0 } { stair-moved }
                   { \l_@@_number_tl } { \l_@@_dg_id_tl }
               }
@@ -4495,6 +4560,7 @@
             \bool_if:NF \l_@@_dg_top_bool { \@@_dg_parent: }
           }
           {
+            \@@_uncached:
             \msg_error:nnV { tikz-idef0 } { diagram-number }
               \l_@@_dg_id_tl
           }
@@ -4967,17 +5033,14 @@
       {
         \str_if_eq:VnF \l_tmpa_tl {#2}
           {
+            \@@_uncached:
             \msg_warning:nnee { tikz-idef0 } { node-rerun }
               {#1} { \l_@@_dg_page_tl }
           }
       }
-    \legacy_if:nT { @filesw }
+    \@@_export:ne { node }
       {
-        \iow_now:Ne \@auxout
-          {
-            \c_backslash_str idefz@node
-            { \l_@@_dg_page_tl } { \l_@@_dg_id_tl } {#1} {#2}
-          }
+        { \l_@@_dg_page_tl } { \l_@@_dg_id_tl } {#1} {#2}
       }
   }
 \cs_generate_variant:Nn \@@_node_record:nn { ee }
@@ -5005,10 +5068,12 @@
   {
     \@@_ref_find:NNnn \g_@@_nodes_prop \g_@@_aux_nodes_prop
       {#1} {#2}
+    \@@_memo_ref:nN { node } \g_@@_aux_nodes_prop
     \str_case:VnF \l_tmpa_tl
       {
         { * }
           {
+            \@@_uncached:
             \msg_warning:nnV { tikz-idef0 } { node-ambiguous }
               \l_@@_ref_name_tl
             \tl_set:Nn \l_tmpa_tl { ?? }
@@ -5016,6 +5081,7 @@
           }
         { }
           {
+            \@@_uncached:
             \msg_warning:nne { tikz-idef0 } { node-unknown }
               { \l_@@_ref_name_tl \IfValueT {#1} { ~ in ~ #1 } }
             \tl_set:Nn \l_tmpa_tl { ?? }
@@ -5197,6 +5263,7 @@
   {
     \bool_if:NT \l_@@_dg_valid_bool
       {
+        \@@_memo_add:nn { letter } { }
         \tl_set:Ne \l_tmpa_tl { \tl_head:V \l_@@_dg_id_tl }
         \prop_get:NeNTF \g_@@_letters_prop
           { | \tl_trim_spaces:V \l_@@_dg_model_tl } \l_tmpb_tl
@@ -5382,17 +5449,24 @@
               { : \l_@@_dg_page_tl }
             | \l_@@_ck_name_str
           }
+        \tl_set:Ne \l_tmpb_tl
+          {
+            box~\l_@@_ck_number_tl \c_space_tl
+            of~diagram~'\l_@@_dg_page_tl'
+          }
+        \@@_memo_add:ne { name }
+          {
+            { \l_@@_ck_key_tl } { \l_tmpb_tl }
+            { \@@_check_box_desc: }
+          }
         \prop_get:NVNTF \g_@@_names_prop \l_@@_ck_key_tl \l_tmpa_tl
           {
             \@@_report:nnneeee { O } { R046 } { box-name-twice }
               { \@@_check_box_desc: } { \l_tmpa_tl } { } { }
           }
           {
-            \prop_gput:NVe \g_@@_names_prop \l_@@_ck_key_tl
-              {
-                box~\l_@@_ck_number_tl \c_space_tl
-                of~diagram~'\l_@@_dg_page_tl'
-              }
+            \prop_gput:NVV \g_@@_names_prop \l_@@_ck_key_tl
+              \l_tmpb_tl
           }
       }
   }
@@ -6660,6 +6734,8 @@
         { \exp_not:V \l_@@_fm_attached_tl }
         { \exp_not:V \l_@@_fm_boundary_tl }
       }
+    \@@_memo_add:ne { family }
+      { { \prop_item:NV \g_@@_family_prop \l_@@_dg_page_tl } }
   }
 \cs_generate_variant:Nn \seq_gput_right:Nn { NV }
 %    \end{macrocode}
@@ -6856,7 +6932,11 @@
           {
             \prop_if_in:NnF \g_@@_family_prop {##1}
               {
-                \prop_gput:Nnn \g_@@_family_prop {##1} {##2}
+                \str_set:Nn \l_@@_memo_data_tl {##2}
+                \@@_memo_decode:
+                \@@_memo_rescan:n { \@@_memo_plain: }
+                \prop_gput:NnV \g_@@_family_prop {##1}
+                  \l_@@_memo_data_tl
                 \seq_gput_right:Nn \g_@@_family_seq {##1}
               }
           }
@@ -6865,11 +6945,13 @@
       {
         \seq_map_inline:Nn \g_@@_family_seq
           {
-            \prop_get:NnN \g_@@_family_prop {##1} \l_tmpa_tl
+            \str_set:Ne \l_@@_memo_data_tl
+              { \prop_item:Nn \g_@@_family_prop {##1} }
+            \@@_memo_encode:
             \iow_now:Ne \@auxout
               {
                 \c_backslash_str idefz@family {##1}
-                { \exp_not:V \l_tmpa_tl }
+                { \l_@@_memo_data_tl }
               }
           }
       }
@@ -7654,6 +7736,7 @@
           { \exp_last_unbraced:NV \@@_sheet_size:nn
             \l_@@_sh_size_tl }
           {
+            \@@_uncached:
             \msg_error:nnV { tikz-idef0 } { sheet-size-value }
               \l_@@_sh_size_tl
             \@@_sheet_size:nn { \linewidth } { \textheight }
@@ -7673,6 +7756,7 @@
               > { \textheight + 0.5pt }
           }
           {
+            \@@_uncached:
             \msg_warning:nnee { tikz-idef0 } { sheet-too-large }
               {
                 \@@_pt:n
@@ -7710,6 +7794,7 @@
           { 4 \l_@@_sh_print_dim } > { \l_@@_sh_h_dim }
       }
       {
+        \@@_uncached:
         \msg_error:nnV { tikz-idef0 } { sheet-print-margin }
           \l_@@_sh_print_margin_tl
         \dim_set:Nn \l_@@_sh_print_dim { 10mm }
@@ -7743,7 +7828,8 @@
               { \@@_sheet_break_now: }
               {
                 \str_if_eq:nnT {#1} { before }
-                  { \msg_warning:nn { tikz-idef0 } { sheet-no-break } }
+                  { \@@_uncached:
+                    \msg_warning:nn { tikz-idef0 } { sheet-no-break } }
               }
           }
         { false } { }
@@ -7751,6 +7837,7 @@
       {
         \str_if_eq:nnT {#1} { before }
           {
+            \@@_uncached:
             \msg_error:nnV { tikz-idef0 } { sheet-new-page-value }
               \l_@@_sh_new_page_tl
           }
@@ -7824,8 +7911,7 @@
 %
 % \begin{macro}{\@@_sheet_end:}
 %   The drawing is in \cs{l_@@_sheet_box}. A drawing larger than the
-%   message field gives a warning. Then the sheet, and the page break
-%   after it.
+%   message field gives a warning. Then the sheet.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_sheet_end:
   {
@@ -7869,6 +7955,7 @@
       }
       { \dim_compare_p:nNn { \l_tmpa_dim } > { \l_@@_sh_msg_h_dim } }
       {
+        \@@_uncached:
         \msg_warning:nnee { tikz-idef0 } { sheet-drawing-large }
           {
             \@@_pt:n { \box_wd:N \l_@@_sheet_box } pt~x~
@@ -7882,11 +7969,11 @@
     \clist_map_inline:Nn \l_@@_sh_notes_clist
       {
         \regex_match:nnF { \A ( [1-9] | 10 ) \Z } {##1}
-          { \msg_warning:nnn { tikz-idef0 } { sheet-note-number } {##1} }
+          { \@@_uncached:
+            \msg_warning:nnn { tikz-idef0 } { sheet-note-number } {##1} }
       }
     \mode_if_vertical:T { \noindent }
     \hbox:n { \@@_sheet_draw: }
-    \@@_sheet_break:n { after }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -8422,7 +8509,8 @@
           }
           <
           {
-            \l_@@_sh_xd_dim + \l_@@_sh_pad_dim + \box_wd:N \l_tmpa_box
+            \l_@@_sh_xd_dim + \l_@@_sh_pad_dim
+            + \box_wd:N \l_tmpa_box
           }
           { \@@_trace:e { sheet:~the~sketch~covers~the~parent~number } }
       }
@@ -8833,6 +8921,7 @@
         { east } { } { west } { } { north } { } { south } { }
       }
       {
+        \@@_uncached:
         \msg_error:nnn { tikz-idef0 } { junction-direction } {#1}
       }
     \prop_gput:Nee \g_@@_junctions_prop { \tikzlastnode }
@@ -9071,6 +9160,7 @@
       {
         \tl_if_blank:VF \l_@@_route_x_tl
           {
+            \@@_uncached:
             \msg_warning:nneee { tikz-idef0 } { route-key-unused }
               { x } { \l_@@_route_kind_tl } { \g_@@_name_tl }
           }
@@ -9079,6 +9169,7 @@
       {
         \tl_if_blank:VF \l_@@_route_y_tl
           {
+            \@@_uncached:
             \msg_warning:nneee { tikz-idef0 } { route-key-unused }
               { y } { \l_@@_route_kind_tl } { \g_@@_name_tl }
           }
@@ -9168,6 +9259,7 @@
       {
         \@@_name_end:VVV \l_@@_start_box_tl
           \l_@@_start_side_tl \l_@@_start_index_tl
+        \@@_uncached:
         \msg_error:nnVV { tikz-idef0 } { route-bad-start }
           \g_@@_name_end_tl \g_@@_name_tl
         \bool_set_true:N \l_@@_start_wrong_bool
@@ -9181,6 +9273,7 @@
       {
         \@@_name_end:VVV \l_@@_end_box_tl
           \l_@@_end_side_tl \l_@@_end_index_tl
+        \@@_uncached:
         \msg_error:nnVV { tikz-idef0 } { route-bad-end }
           \g_@@_name_end_tl \g_@@_name_tl
         \bool_set_true:N \l_@@_end_wrong_bool
@@ -9805,6 +9898,7 @@
   {
     \str_if_eq:eeT { \l_@@_seg_dir_tl } { \@@_opposite:n {#2} }
       {
+        \@@_uncached:
         \msg_warning:nneee { tikz-idef0 } { junction-against }
           {#1} {#2} { \g_@@_name_tl }
       }
@@ -10007,6 +10101,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_short_end:n #1
   {
+    \@@_uncached:
     \msg_warning:nneee { tikz-idef0 } { route-short-end }
       { \g_@@_name_tl }
       {
@@ -10692,6 +10787,7 @@
   {
     \str_if_eq:VnTF \l_@@_bend_tl { none }
       {
+        \@@_uncached:
         \msg_warning:nnVV { tikz-idef0 } { icom-no-free-end }
           \l_@@_route_icom_tl \g_@@_name_tl
       }
@@ -10711,6 +10807,7 @@
           }
         \bool_if:NF \l_tmpa_bool
           {
+            \@@_uncached:
             \msg_error:nnVV { tikz-idef0 } { icom-code }
               \l_@@_route_icom_tl \g_@@_name_other_tl
           }
@@ -10920,6 +11017,7 @@
         { tail } { \@@_route_tunnel:nn { start } { 2 } }
       }
       {
+        \@@_uncached:
         \msg_error:nnVV { tikz-idef0 } { tunnel-value }
           \l_@@_route_tunnel_tl \g_@@_name_tl
       }
@@ -11088,6 +11186,7 @@
         \regex_match:nVF { \A \s* [1-9] \d* \s* \Z }
           \l_@@_note_number_tl
           {
+            \@@_uncached:
             \msg_error:nnV { tikz-idef0 } { note-number }
               \l_@@_note_number_tl
             \tl_clear:N \l_@@_note_number_tl
@@ -11288,6 +11387,7 @@
         { right } { \tl_set:Nn \l_tmpb_tl { east } }
       }
       {
+        \@@_uncached:
         \msg_error:nnV { tikz-idef0 } { note-side-value }
           \l_@@_route_note_side_tl
         \tl_set:Nn \l_tmpb_tl { south }
@@ -11421,18 +11521,15 @@
           {
             \str_if_eq:VnF \l_tmpa_tl { {#1} {#3} }
               {
+                \@@_uncached:
                 \msg_warning:nnee { tikz-idef0 } { note-rerun }
                   {#2} { \l_@@_dg_page_tl }
               }
           }
-        \legacy_if:nT { @filesw }
+        \@@_export:ne { note }
           {
-            \iow_now:Ne \@auxout
-              {
-                \c_backslash_str idefz@note
-                { \l_@@_dg_page_tl } { \l_@@_dg_id_tl } {#2}
-                { {#1} {#3} }
-              }
+            { \l_@@_dg_page_tl } { \l_@@_dg_id_tl } {#2}
+            { {#1} {#3} }
           }
       }
   }
@@ -11440,16 +11537,19 @@
   {
     \@@_ref_find:NNnn \g_@@_note_refs_prop
       \g_@@_aux_note_refs_prop {#1} {#2}
+    \@@_memo_ref:nN { note } \g_@@_aux_note_refs_prop
     \str_case:VnF \l_tmpa_tl
       {
         { * }
           {
+            \@@_uncached:
             \msg_warning:nnV { tikz-idef0 } { note-ambiguous }
               \l_@@_ref_name_tl
             \textbf { ?? }
           }
         { }
           {
+            \@@_uncached:
             \msg_warning:nne { tikz-idef0 } { note-unknown }
               { \l_@@_ref_name_tl \IfValueT {#1} { ~ in ~ #1 } }
             \textbf { ?? }
@@ -11550,7 +11650,8 @@
   {
     \tl_gset:Ne \g_@@_arrow_where_tl
       {
-        drawn~on~line~\int_use:N \tex_inputlineno:D
+        drawn~on~line~
+        \int_eval:n { \l_@@_line_base_int + \tex_inputlineno:D }
         \tl_if_empty:NF \CurrentFile
           { \c_space_tl of~\tl_to_str:N \CurrentFile }
       }
@@ -12276,7 +12377,11 @@
 %    \begin{macrocode}
 \pgfkeys
   {
-    /tikz/idef0/.code = { \pgfqkeys { /idef0 } {#1} } ,
+    /tikz/idef0/.code =
+      {
+        \@@_memo_settings:n {#1}
+        \pgfqkeys { /idef0 } {#1}
+      } ,
     /tikz/idef0~box/.code =
       {
         \@@_box_reset:
@@ -12307,6 +12412,7 @@
       { \tl_set:Nn \l_@@_dg_page_type_tl { feo } } ,
     /idef0/diagram/page~type/.unknown/.code =
       {
+        \@@_uncached:
         \msg_error:nne { tikz-idef0 } { page-type-value }
           { \tl_to_str:N \pgfkeyscurrentname }
       } ,
@@ -12315,6 +12421,7 @@
         \regex_match:nnTF { \A \s* [1-9][0-9]* \s* \Z } {#1}
           { \tl_set:Ne \l_@@_dg_page_seq_tl { \int_eval:n {#1} } }
           {
+            \@@_uncached:
             \msg_error:nne { tikz-idef0 } { page-sequence-value }
               { \tl_to_str:n {#1} }
           }
@@ -12349,6 +12456,7 @@
           }
           { \tl_set:Ne \l_@@_sh_status_tl { \tl_trim_spaces:n {#1} } }
           {
+            \@@_uncached:
             \msg_error:nne { tikz-idef0 } { sheet-status-value }
               { \tl_to_str:n {#1} }
           }
@@ -12385,6 +12493,12 @@
         \bool_set_eq:NN \l_@@_strict_here_bool \l_@@_strict_bool
       } ,
     /idef0/strict/.default = true ,
+    /idef0/externalize/.code =
+      {
+        \@@_set_bool:nNn { externalize }
+          \l_@@_externalize_bool {#1}
+      } ,
+    /idef0/externalize/.default = true ,
     /idef0/validate/.code =
       { \@@_set_bool:nNn { validate } \l_@@_validate_bool {#1} } ,
     /idef0/validate/.default = true ,
@@ -12396,6 +12510,7 @@
           { { ieee } { } { fips } { } }
           { \tl_set:Ne \l_@@_box_count_tl { \tl_trim_spaces:n {#1} } }
           {
+            \@@_uncached:
             \msg_error:nne { tikz-idef0 } { box-count-value }
               { \tl_to_str:n {#1} }
           }
@@ -12531,7 +12646,8 @@
             { gap } { \bool_set_true:N \l_@@_crossing_gap_bool }
             { none } { \bool_set_false:N \l_@@_crossing_gap_bool }
           }
-          { \msg_error:nnn { tikz-idef0 } { crossings-value } {#1} }
+          { \@@_uncached:
+            \msg_error:nnn { tikz-idef0 } { crossings-value } {#1} }
       } ,
     /idef0/crossing~gap/.code = { \tl_set:Nn \l_@@_crossing_gap_tl
       {#1} } ,
@@ -12548,10 +12664,12 @@
     /idef0/trace/.default = true
   }
 %    \end{macrocode}
-% The keys of the checks can also be given to one diagram.
+% The keys of the checks, and \texttt{externalize}, can also be given to one
+% diagram.
 %    \begin{macrocode}
 \clist_map_inline:nn
   {
+    externalize ,
     strict , validate , ignore~rules , box~count , lexical~checks ,
     box~clearance , clearance~warnings ,
     forbidden~words , forbidden~box~words , forbidden~labels
@@ -12808,6 +12926,599 @@
   { \@@_label_key:nn #1 }
 %    \end{macrocode}
 %
+% \subsection{Externalization}
+%
+% A diagram leaves data for other diagrams and for the next compilation.
+% A package that replaces a diagram by its image of the last compilation
+% would lose them. With \pkg{memoize}, each diagram is kept together with
+% its data (below); the \texttt{external} library of TikZ has no place
+% for them, so it never takes a diagram.
+%
+% \begin{variable}{\l_@@_memo_on_bool, \l_@@_memo_bool,
+%   \l_@@_settings_tl, \l_@@_line_base_int}
+%   Whether \pkg{memoize} is at work, and whether it takes the current
+%   diagram; the settings given with \texttt{idef0} outside of the
+%   diagrams, which are a part of what a diagram depends on; and what has
+%   to be added to the number of a line inside a diagram, because the text
+%   of the diagram is read again from its line 1.
+%    \begin{macrocode}
+\bool_new:N \l_@@_memo_on_bool
+\bool_new:N \l_@@_memo_bool
+\bool_new:N \l_@@_memo_skip_bool
+\bool_new:N \l_@@_memo_verbatim_bool
+\tl_new:N \l_@@_settings_tl
+\int_new:N \l_@@_line_base_int
+\int_new:N \l_@@_memo_line_int
+\tl_new:N \l_@@_memo_body_tl
+\tl_new:N \l_@@_memo_data_tl
+\tl_new:N \l_@@_memo_context_tl
+\cs_new_protected:Npn \@@_memo_settings:n #1
+  {
+    \bool_if:NF \l_@@_in_diagram_bool
+      { \tl_put_right:Nn \l_@@_settings_tl { #1 , } }
+  }
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_if_flag:nTF, \@@_uncached:}
+%   A switch of another package, false if that package is not loaded.
+%   \cs{@@_uncached:} goes with every message, except the warnings of the
+%   rules (see \cs{@@_memo_message:nnnnn}): a diagram with such a message,
+%   an error or a ``Rerun'', is not kept.
+%    \begin{macrocode}
+\prg_new_protected_conditional:Npnn \@@_if_flag:n #1 { T , F , TF }
+  {
+    \cs_if_exist:cTF { if #1 }
+      {
+        \legacy_if:nTF {#1}
+          { \prg_return_true: } { \prg_return_false: }
+      }
+      { \prg_return_false: }
+  }
+\cs_new_protected:Npn \@@_uncached:
+  { \@@_if_flag:nT { memoizing } { \use:c { mmzAbort } } }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_export:nn, \@@_memo_add:nn}
+%   \cs{@@_export:nn} writes |\idefz@|\meta{kind} and its arguments to the
+%   \texttt{.aux} file. All that a diagram leaves behind is also written to
+%   its cache with \cs{@@_memo_add:nn}, as |\idefzreplay{|\meta{kind}%
+%   |}{|\meta{arguments}|}|. The line where an arrow was drawn is kept
+%   between two |@| and counted from the line of the diagram, because the
+%   text before the diagram can change.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_export:nn #1#2
+  {
+    \@@_aux_write:nn {#1} {#2}
+    \@@_memo_add:nn {#1} {#2}
+  }
+\cs_generate_variant:Nn \@@_export:nn { ne }
+\cs_new_protected:Npn \@@_aux_write:nn #1#2
+  {
+    \legacy_if:nT { @filesw }
+      {
+        \iow_now:Ne \@auxout
+          { \c_backslash_str idefz@ #1 \exp_not:n {#2} }
+      }
+  }
+\cs_new_protected:Npn \@@_memo_add:nn #1#2
+  {
+    \bool_if:NT \l_@@_memo_bool
+      {
+        \str_set:Nn \l_@@_memo_data_tl {#2}
+        \@@_if_lines:nT {#1} { \@@_memo_lines_out: }
+        \@@_memo_encode:
+        \use:e
+          {
+            \exp_not:c { gtoksapp } \exp_not:c { mmzCCMemo }
+              {
+                \exp_not:N \idefzreplay {#1} { \l_@@_memo_data_tl }
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_memo_add:nn { ne }
+\prg_new_conditional:Npnn \@@_if_lines:n #1 { T }
+  {
+    \str_if_eq:nnTF {#1} { family } { \prg_return_true: }
+      {
+        \str_if_eq:nnTF {#1} { message }
+          { \prg_return_true: } { \prg_return_false: }
+      }
+  }
+%    \end{macrocode}
+% The characters |#| and |%| would not survive a file, neither the one of
+% the cache nor the \texttt{.aux} file: they are written as |@h| and |@p|,
+% and |@| itself as |@a|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_memo_code:nn #1#2
+  { \str_replace_all:Nnn \l_@@_memo_data_tl {#1} {#2} }
+\cs_generate_variant:Nn \@@_memo_code:nn { V , nV }
+\cs_new_protected:Npn \@@_memo_encode:
+  {
+    \@@_memo_code:nn { @ } { @a }
+    \@@_memo_code:Vn \c_hash_str { @h }
+    \@@_memo_code:Vn \c_percent_str { @p }
+  }
+\cs_new_protected:Npn \@@_memo_decode:
+  {
+    \@@_memo_code:nV { @h } \c_hash_str
+    \@@_memo_code:nV { @p } \c_percent_str
+    \@@_memo_code:nn { @a } { @ }
+  }
+%    \end{macrocode}
+% The warnings about the rules are kept with the diagram, and come back in
+% every compilation. Those about two boxes with one name (rule R046) and
+% about the node letter (rule R100) depend on the other diagrams: they are
+% not kept, because the checks are made again (see \cs{idefzreplay}).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_memo_message:nnnnn #1#2#3#4#5
+  {
+    \bool_if:NTF \l_@@_memo_bool
+      {
+        \str_case:nnF {#1}
+          { { box-name-twice } { } { node-letter } { } }
+          { \@@_memo_add:ne { message } { {#1} {#2} {#3} {#4} {#5} } }
+      }
+      { \@@_uncached: }
+  }
+\cs_new_protected:Npn \@@_memo_lines_out:
+  {
+    \@@_memo_lines:nnn { \A (\d+) } { line~ }
+      { line~@ \int_eval:n { \l_tmpa_tl - \l_@@_memo_line_int } @ }
+  }
+\cs_new_protected:Npn \@@_memo_lines_in:
+  {
+    \@@_memo_lines:nnn { \A (-?\d+) \@ } { line~@ }
+      { line~ \int_eval:n { \l_tmpa_tl + \l_@@_memo_line_int } }
+  }
+%    \end{macrocode}
+% The text is long, so it is cut at |#2|, and only the beginning of each
+% piece is compared with the regular expression |#1|, which finds the number
+% (\cs{l_tmpa_tl}) that becomes |#3|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_memo_lines:nnn #1#2#3
+  {
+    \seq_set_split_keep_spaces:NeV \l_tmpa_seq { \tl_to_str:n {#2} }
+      \l_@@_memo_data_tl
+    \seq_pop_left:NN \l_tmpa_seq \l_@@_memo_data_tl
+    \seq_map_inline:Nn \l_tmpa_seq
+      {
+        \regex_extract_once:neNTF {#1} { \str_range:nnn {##1} { 1 } { 9 } }
+          \l_tmpb_seq
+          {
+            \seq_get_right:NN \l_tmpb_seq \l_tmpa_tl
+            \str_put_right:Ne \l_@@_memo_data_tl
+              {
+                #3
+                \str_range:nnn {##1}
+                  { 1 + \str_count:e { \seq_item:Nn \l_tmpb_seq { 1 } } }
+                  { -1 }
+              }
+          }
+          { \str_put_right:Nn \l_@@_memo_data_tl { #2 ##1 } }
+      }
+  }
+\cs_generate_variant:Nn \seq_set_split_keep_spaces:Nnn { NeV }
+\cs_generate_variant:Nn \str_count:n { e }
+\prg_generate_conditional_variant:Nnn \regex_extract_once:nnN
+  { ne } { TF }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[no-user-doc]{\idefzreplay}
+%   When a diagram is taken from its cache, this command leaves the same
+%   data as the diagram, and compares the names of its boxes (rule R046)
+%   and its node letter (rule R100) with those of the other diagrams. Its
+%   name has only letters, because the file of the cache is read with the
+%   category codes of the document.
+%    \begin{macrocode}
+\cs_new_protected:Npn \idefzreplay #1#2
+  {
+    \str_set:Nn \l_@@_memo_data_tl {#2}
+    \@@_memo_decode:
+    \@@_if_lines:nT {#1} { \@@_memo_lines_in: }
+    \str_if_eq:nnTF {#1} { message }
+      { \@@_memo_rescan:n { \@@_memo_plain: } }
+      {
+        \@@_memo_rescan:n
+          {
+            \makeatletter
+            \char_set_catcode_other:N \%
+            \char_set_catcode_other:N \#
+          }
+      }
+    \str_case:nnF {#1}
+      {
+        { name } { } { letter } { } { family } { } { message } { }
+      }
+      { \exp_args:NnV \@@_aux_write:nn {#1} \l_@@_memo_data_tl }
+    \cs_if_exist:cT { @@_replay_ #1 : }
+      { \use:c { @@_replay_ #1 : } }
+  }
+\cs_new_protected:Npn \@@_memo_rescan:n #1
+  {
+    \tl_set_rescan:NnV \l_@@_memo_data_tl {#1} \l_@@_memo_data_tl
+  }
+\cs_generate_variant:Nn \tl_set_rescan:Nnn { NnV }
+%    \end{macrocode}
+% A message is only text: just the spaces and the braces keep their meaning.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_memo_plain:
+  {
+    \int_step_inline:nnn { 33 } { 255 }
+      { \char_set_catcode_other:n {##1} }
+    \char_set_catcode_group_begin:n { `\{ }
+    \char_set_catcode_group_end:n { `\} }
+  }
+\cs_new_protected:Npn \@@_replay_message:
+  {
+    \exp_last_unbraced:Nno \msg_warning:nnnnnn { tikz-idef0 }
+      \l_@@_memo_data_tl
+  }
+\cs_new_protected:Npn \@@_replay_boxes:
+  {
+    \exp_args:Nc \exp_last_unbraced:NV { idefz@boxes }
+      \l_@@_memo_data_tl
+  }
+\cs_new_protected:Npn \@@_replay_node:
+  {
+    \exp_last_unbraced:NNV \@@_node_store:Nnnnn \g_@@_nodes_prop
+      \l_@@_memo_data_tl
+  }
+\cs_new_protected:Npn \@@_replay_note:
+  {
+    \exp_last_unbraced:NNV \@@_node_store:Nnnnn \g_@@_note_refs_prop
+      \l_@@_memo_data_tl
+  }
+\cs_new_protected:Npn \@@_replay_letter: { \@@_check_letter: }
+\cs_new_protected:Npn \@@_replay_name:
+  {
+    \bool_if:NF \l_@@_dg_again_bool
+      {
+        \exp_last_unbraced:NV \@@_replay_name:nnn
+          \l_@@_memo_data_tl
+      }
+  }
+\cs_new_protected:Npn \@@_replay_name:nnn #1#2#3
+  {
+    \str_set:Nn \l_tmpa_str {#1}
+    \prop_get:NVNTF \g_@@_names_prop \l_tmpa_str \l_tmpa_tl
+      {
+        \@@_report:nnneeee { O } { R046 } { box-name-twice }
+          { \exp_not:n {#3} } { \l_tmpa_tl } { } { }
+      }
+      { \prop_gput:NVn \g_@@_names_prop \l_tmpa_str {#2} }
+  }
+\cs_new_protected:Npn \@@_replay_family:
+  {
+    \bool_if:NF \l_@@_dg_again_bool
+      {
+        \seq_gput_right:NV \g_@@_family_seq \l_@@_dg_page_tl
+        \exp_last_unbraced:NNNV \prop_gput:NVn \g_@@_family_prop
+          \l_@@_dg_page_tl \l_@@_memo_data_tl
+      }
+  }
+\cs_generate_variant:Nn \prop_gput:Nnn { NVn }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[no-user-doc]{\@@_memo_ref:nN, \idefzref}
+%   A picture that cites a box or a note depends on its number in the
+%   \texttt{.aux} file. If the number shown is not the one of the file,
+%   the picture is not kept.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_memo_ref:nN #1#2
+  {
+    \@@_if_flag:nT { memoizing }
+      {
+        \use:e
+          {
+            \exp_not:c { mmzset }
+              {
+                context =
+                  {
+                    \exp_not:N \idefzref {#1}
+                      { \tl_to_str:N \l_@@_ref_key_tl }
+                  }
+              }
+          }
+        \str_if_eq:eeF
+          { \prop_item:NV #2 \l_@@_ref_key_tl } { \l_tmpa_tl }
+          { \@@_uncached: }
+      }
+  }
+\cs_new:Npn \idefzref #1#2
+  {
+    \tl_to_str:e
+      {
+        \str_if_eq:nnTF {#1} { node }
+          { \prop_item:Nn \g_@@_aux_nodes_prop {#2} }
+          { \prop_item:Nn \g_@@_aux_note_refs_prop {#2} }
+      }
+  }
+\cs_generate_variant:Nn \tl_to_str:n { e }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_memo_extent:}
+%   The room around the staircase (rule R149) only matters for the steps
+%   of the next compilation. If these are settled, the room of the last
+%   compilation stays in the \texttt{.aux} file: a difference without
+%   effect would draw the diagram again.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_memo_extent:
+  {
+    \bool_lazy_all:nT
+      {
+        { \l_@@_memo_bool }
+        { ! \l_@@_dg_moving_bool }
+        { ! \tl_if_blank_p:V \l_@@_dg_extent_tl }
+      }
+      { \tl_set_eq:NN \l_@@_dg_room_tl \l_@@_dg_extent_tl }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_memo_context:}
+%   What the drawing depends on, besides its own text: the version of the
+%   package, the keys given before, the font and the colour, the values of
+%   the last compilation, the parent diagram, and the size of the sheet.
+%   The count of reruns only matters when the steps are frozen.
+%   \pkg{memoize} cannot know the meaning of the commands of the user, nor
+%   the styles of TikZ; the manual says how to tell it.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_memo_context:
+  {
+    \tl_set:Ne \l_@@_memo_context_tl
+      {
+        \use:c { ver@tikz-idef0.sty } ;
+        \c_sys_engine_str ;
+        \tl_to_str:N \l_@@_settings_tl ;
+        \tl_to_str:N \CurrentFile ;
+        \bool_if:NT \l_@@_strict_bool { strict } ;
+        \bool_if:NT \l_@@_dg_again_bool { again } ;
+        \use:c { f@encoding } / \use:c { f@family } /
+        \use:c { f@series } / \use:c { f@shape } / \use:c { f@size } /
+        \dim_use:N \baselineskip ;
+        \cs_if_exist:cT { current@color }
+          { \exp_args:Nv \tl_to_str:n { current@color } } ;
+        \l_@@_dg_page_tl ; \l_@@_dg_id_tl ;
+        \tl_to_str:N \l_@@_dg_saved_tl ;
+        \tl_to_str:N \l_@@_dg_full_title_tl ;
+        \bool_if:NT \l_@@_in_sheet_bool
+          {
+            \dim_use:N \l_@@_sh_w_dim , \dim_use:N \l_@@_sh_h_dim ,
+            \dim_use:N \l_@@_sh_print_dim ;
+            \tl_to_str:N \l_@@_dg_extent_tl ;
+            \bool_if:NT \l_@@_dg_frozen_bool
+              { \tl_to_str:N \l_@@_dg_settle_tl } ;
+            \tl_to_str:N \l_@@_dg_context_tl ;
+            \tl_to_str:N \l_@@_dg_parent_box_tl ;
+            \tl_map_function:NN \l_@@_dg_parent_boxes_tl
+              \@@_memo_parent_box:n
+          }
+      }
+  }
+%    \end{macrocode}
+% The field CONTEXT does not show the names of the boxes: without them, a
+% box with a new name does not make the other child diagrams be drawn again.
+%    \begin{macrocode}
+\cs_new:Npn \@@_memo_parent_box:n #1
+  { \@@_memo_parent_box:nnnnnn #1 }
+\cs_new:Npn \@@_memo_parent_box:nnnnnn #1#2#3#4#5#6
+  { (#1,#2,#3,#4,#5) }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_env_begin:nnNN, \@@_env_end:}
+%   The body of both environments: |#1| the name, |#2| the text of the
+%   arguments, |#3| and |#4| what begins and ends the drawing. The keys
+%   have been read, and nothing has been drawn yet. Page breaks stay out
+%   of the cache, and so does the indentation of a paragraph.
+%
+%   A diagram inside something that \pkg{memoize} is already keeping would
+%   lose its data, so that code is marked as one that cannot be kept; from
+%   then on the diagram is kept by itself. In the secondary runs of the
+%   \texttt{external} library, which only want one other picture, the
+%   diagrams are skipped.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_env_setup:
+  {
+    \@@_if_flag:nTF { pgf@external@grabshipout }
+      { \bool_set_true:N \l_@@_memo_skip_bool }
+      { \cs_if_exist_use:N \tikzexternaldisable }
+    \@@_if_flag:nT { memoize }
+      {
+        \cs_if_exist:cT { mmz@memoize }
+          { \bool_set_true:N \l_@@_memo_on_bool }
+      }
+    \@@_if_flag:nT { memoizing }
+      {
+        \bool_set_false:N \l_@@_memo_on_bool
+        \use:c { mmzUnmemoizable }
+      }
+  }
+\tl_new:N \l_@@_env_name_tl
+\tl_new:N \l_@@_env_args_tl
+\cs_new_protected:Npn \@@_env_begin:nnNN #1#2#3#4
+  {
+    \tl_set:Nn \l_@@_env_name_tl {#1}
+    \tl_set:Nn \l_@@_env_args_tl {#2}
+    \cs_set_eq:NN \@@_env_open: #3
+    \cs_set_eq:NN \@@_env_close: #4
+    \bool_lazy_and:nnTF
+      { \l_@@_memo_on_bool } { \l_@@_externalize_bool }
+      { \@@_memo_collect: }
+      {
+        \@@_if_flag:nT { memoize } { \use:c { memoizefalse } }
+        \@@_env_open:
+      }
+  }
+\cs_new_protected:Npn \@@_env_end:
+  { \bool_if:NF \l_@@_memo_bool { \@@_env_close: } }
+\cs_new_protected:Npn \@@_env_open: { }
+\cs_new_protected:Npn \@@_env_close: { }
+\cs_new_protected:Npn \@@_env_skip:n #1
+  {
+    \cs_set_protected:Npn \@@_env_skip:w ##1 \end ##2
+      {
+        \str_if_eq:nnTF {##2} {#1}
+          { \end {#1} } { \@@_env_skip:w }
+      }
+    \@@_env_skip:w
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_memo_collect:}
+%   Collects the text of the diagram up to the end of the environment, as
+%   characters, so that its lines can be read again one by one. This is
+%   only possible if the text comes from a file, not from the argument of
+%   a command (a frame of \cls{beamer}, for instance). To find out, the
+%   first command of the diagram is taken, and the next character is looked
+%   at with an unusual category code: it has this code only if it comes
+%   from a file. A diagram from an argument is collected as it is, and the
+%   line of its arrows is the one of the end of the argument, as always.
+%   Blank lines before the first command are left out.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_memo_collect:
+  { \peek_remove_spaces:n { \peek_after:Nw \@@_memo_blank: } }
+\cs_new_protected:Npn \@@_memo_blank:
+  {
+    \token_if_eq_meaning:NNTF \l_peek_token \par
+      { \exp_after:wN \@@_memo_collect: \use_none:n }
+      { \@@_memo_first: }
+  }
+\cs_new_protected:Npn \@@_memo_first:
+  {
+    \int_set:Nn \l_@@_memo_line_int { \tex_inputlineno:D - 1 }
+    \bool_lazy_and:nnTF
+      { \token_if_cs_p:N \l_peek_token }
+      { ! \token_if_eq_meaning_p:NN \l_peek_token \end }
+      { \@@_memo_second:N }
+      { \@@_memo_collect_tokens: }
+  }
+\cs_new_protected:Npn \@@_memo_second:N #1
+  {
+    \tl_set:Nn \l_@@_memo_body_tl {#1}
+    \group_begin:
+      \int_step_inline:nnn { 0 } { 127 }
+        { \char_set_catcode_math_subscript:n {##1} }
+      \peek_after:Nw \@@_memo_third:
+  }
+\cs_new_protected:Npn \@@_memo_third:
+  {
+    \token_if_math_subscript:NTF \l_peek_token
+      { \group_end: \@@_memo_file:N }
+      {
+        \group_end:
+        \exp_after:wN \@@_memo_collect_tokens: \l_@@_memo_body_tl
+      }
+  }
+\cs_new_protected:Npn \@@_memo_file:N #1
+  {
+    \bool_set_true:N \l_@@_memo_verbatim_bool
+    \tl_set:Ne \l_@@_memo_body_tl
+      {
+        \exp_after:wN \token_to_str:N \l_@@_memo_body_tl
+        \c_space_tl
+      }
+    \exp_args:Nno \use:nn
+      {
+        \use:e
+          {
+            \exp_not:N \CollectArgumentsRaw
+              {
+                \exp_not:N \collargsCaller { \l_@@_env_name_tl }
+                \exp_not:N \collargsVerbatim
+              }
+              { +b { \l_@@_env_name_tl } }
+              { \exp_not:N \@@_memo_run:n }
+          }
+      }
+      { \token_to_str:N #1 }
+  }
+\cs_new_protected:Npn \@@_memo_collect_tokens:
+  {
+    \tl_clear:N \l_@@_memo_body_tl
+    \use:e
+      {
+        \exp_not:N \CollectArgumentsRaw
+          {
+            \exp_not:N \collargsCaller { \l_@@_env_name_tl }
+            \exp_not:N \collargsNoVerbatim
+          }
+          { +b { \l_@@_env_name_tl } }
+          { \exp_not:N \@@_memo_run:n }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_memo_run:n}
+%   Gives the diagram to \pkg{memoize}: the text that identifies it, and
+%   the code that draws it. \cs{Memoize} closes the group. Then the
+%   environment is closed, and \cs{@@_env_end:} has nothing to do.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_memo_run:n #1
+  {
+    \tl_put_right:Nn \l_@@_memo_body_tl {#1}
+    \bool_set_true:N \l_@@_memo_bool
+    \bool_if:NT \l_@@_in_sheet_bool
+      { \mode_if_vertical:T { \noindent } }
+    \@@_memo_context:
+    \group_begin:
+      \use:c { mmz@verbatimfalse }
+      \use:e
+        {
+          \exp_not:c { mmzset }
+            {
+              capture = hbox ,
+              \pgfkeysifdefined { /mmz/per~overlay/.@cmd }
+                { per~overlay , } { }
+              context = { \l_@@_memo_context_tl }
+            }
+        }
+      \use:e
+        {
+          \exp_not:N \Memoize
+            {
+              \l_@@_env_name_tl \tl_to_str:N \l_@@_env_args_tl
+              \tl_to_str:N \l_@@_memo_body_tl
+            }
+            { \exp_not:N \@@_memo_draw: }
+        }
+    \use:e { \exp_not:N \end { \l_@@_env_name_tl } }
+  }
+\cs_new_protected:Npn \@@_memo_draw:
+  {
+    \use:c { memoizefalse }
+    \@@_env_open:
+    \bool_if:NTF \l_@@_memo_verbatim_bool
+      {
+        \int_set_eq:NN \l_@@_line_base_int \l_@@_memo_line_int
+        \@@_memo_scan:V \l_@@_memo_body_tl
+      }
+      { \l_@@_memo_body_tl }
+    \@@_env_close:
+  }
+\int_new:N \l_@@_memo_newline_int
+\cs_new_protected:Npn \@@_memo_scan:n #1
+  {
+    \int_set_eq:NN \l_@@_memo_newline_int \tex_newlinechar:D
+    \tex_newlinechar:D = 13 \scan_stop:
+    \exp_after:wN \@@_memo_newline: \tex_scantokens:D { #1 \endinput }
+  }
+\cs_new_protected:Npn \@@_memo_newline:
+  { \int_set_eq:NN \tex_newlinechar:D \l_@@_memo_newline_int }
+\cs_generate_variant:Nn \@@_memo_scan:n { V }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsection{Environments}
+%
 % \begin{environment}{idef0sheet}
 %   A diagram on its sheet. The first optional argument holds the keys of
 %   the sheet and of the diagram, the second the options of the picture.
@@ -12816,12 +13527,60 @@
 %    \begin{macrocode}
 \NewDocumentEnvironment { idef0sheet } { O { } O { } }
   {
-    \@@_sheet_begin:n {#1}
-    \dim_set:Nn \l_@@_dg_em_dim { 1em }
-    \hbox_set:Nw \l_@@_sheet_box
-    \begin { tikzpicture } [ #2 ]
-    \exp_args:NV \@@_diagram_begin:n \l_@@_sh_dg_keys_tl
+    \@@_env_setup:
+    \bool_if:NTF \l_@@_memo_skip_bool
+      { \@@_env_skip:n { idef0sheet } }
+      {
+        \@@_sheet_begin:n {#1}
+        \@@_env_options:n {#2}
+        \exp_args:NV \@@_diagram_begin:n \l_@@_sh_dg_keys_tl
+        \@@_env_begin:nnNN { idef0sheet } { [#1] [#2] }
+          \@@_sheet_open: \@@_sheet_close:
+      }
   }
+  {
+    \bool_if:NF \l_@@_memo_skip_bool
+      {
+        \@@_env_end:
+        \@@_sheet_break:n { after }
+      }
+  }
+%    \end{macrocode}
+% The keys of the diagram are read before the picture begins, and the
+% \texttt{idef0} keys among the options of the picture come before them:
+% they are taken out of the options and set here.
+%    \begin{macrocode}
+\tl_new:N \l_@@_env_options_tl
+\tl_new:N \l_@@_env_keys_tl
+\cs_new_protected:Npn \@@_env_options:n #1
+  {
+    \tl_clear:N \l_@@_env_options_tl
+    \tl_clear:N \l_@@_env_keys_tl
+    \keyval_parse:nnn
+      { \@@_env_option:n } { \@@_env_option:nn } {#1}
+    \tl_if_empty:NTF \l_@@_env_keys_tl
+      { \tl_set:Nn \l_@@_env_options_tl {#1} }
+      { \exp_args:NV \tikzset \l_@@_env_keys_tl }
+  }
+\cs_new_protected:Npn \@@_env_option:n #1
+  { \tl_put_right:Nn \l_@@_env_options_tl { #1 , } }
+\cs_new_protected:Npn \@@_env_option:nn #1#2
+  {
+    \str_if_eq:nnTF {#1} { idef0 }
+      { \tl_put_right:Nn \l_@@_env_keys_tl { idef0 = {#2} , } }
+      { \tl_put_right:Nn \l_@@_env_options_tl { #1 = {#2} , } }
+  }
+\cs_new_protected:Npn \@@_picture_open:
+  {
+    \exp_args:Nno \use:nn { \begin { tikzpicture } }
+      { \exp_after:wN [ \l_@@_env_options_tl ] }
+  }
+\cs_new_protected:Npn \@@_sheet_open:
+  {
+    \hbox_set:Nw \l_@@_sheet_box
+    \@@_picture_open:
+  }
+\cs_new_protected:Npn \@@_sheet_close:
   {
     \@@_diagram_end:
     \end { tikzpicture }
@@ -12840,10 +13599,18 @@
 %    \begin{macrocode}
 \NewDocumentEnvironment { idef0diagram } { O { } O { } }
   {
-    \dim_set:Nn \l_@@_dg_em_dim { 1em }
-    \begin { tikzpicture } [ #2 ]
-    \@@_diagram_begin:n {#1}
+    \@@_env_setup:
+    \bool_if:NTF \l_@@_memo_skip_bool
+      { \@@_env_skip:n { idef0diagram } }
+      {
+        \@@_env_options:n {#2}
+        \@@_diagram_begin:n {#1}
+        \@@_env_begin:nnNN { idef0diagram } { [#1] [#2] }
+          \@@_picture_open: \@@_picture_close:
+      }
   }
+  { \bool_if:NF \l_@@_memo_skip_bool { \@@_env_end: } }
+\cs_new_protected:Npn \@@_picture_close:
   {
     \@@_diagram_end:
     \end { tikzpicture }

@@ -1,0 +1,53 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Names and labels with the characters % and # in the .aux file: the next
+% run must be able to read it (a % made the rest of the file a comment).
+% What the diagram writes goes to another file here, which is then read.
+% The data of the last run are only used with \includeonly.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\ExplSyntaxOn
+\iow_new:N \g_AUX_iow
+\cs_new_protected:Npn \WRITE #1
+  {
+    \iow_open:Nn \g_AUX_iow { aux-characters-x.tex }
+    \cs_set_eq:cN { @auxout } \g_AUX_iow
+    #1
+    \__idefz_family_end:
+    \iow_close:N \g_AUX_iow
+  }
+\cs_new_protected:Npn \READ
+  {
+    \use:c { @partswtrue }
+    \ior_open:Nn \g_tmpa_ior { aux-characters-x.tex }
+    \ior_str_map_inline:Nn \g_tmpa_ior
+      {
+        \str_if_in:nnT {##1} { family } { \TYPE { file:~##1 } }
+      }
+    \ior_close:N \g_tmpa_ior
+    \group_begin:
+      \makeatletter
+      \file_input:n { aux-characters-x.tex }
+    \group_end:
+    \prop_gclear:N \g__idefz_family_prop
+    \seq_gclear:N \g__idefz_family_seq
+    \__idefz_family_end:
+    \prop_map_inline:Nn \g__idefz_family_prop
+      { \TYPE { read:~##1 :~ \tl_to_str:n {##2} } }
+  }
+\ExplSyntaxOff
+\begin{document}
+\START
+\IGNORE{R060,R031,R063,R016,R150}
+\WRITE{%
+  \begin{idef0diagram}[number=A1]
+    \node [idef0 box] (one) {Sell 50\%\\Loaves \#1};
+    \draw [idef0 arrow] (one.output 1) to
+      [idef0 route={label=Money 50\% a@p \#2}] ++(1.2,0);
+  \end{idef0diagram}}
+\READ
+\END
+\end{document}

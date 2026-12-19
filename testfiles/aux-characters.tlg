@@ -1,0 +1,8 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+\g_AUX_iow=\write...
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+file: \idefz@family{A1}{{A1}{}{}{0}{R060,R031,R063,R016,R150}{{{1}{Sell 50@p Loaves @h1}{0}{box 1 'Sell 50@p Loaves @h1'}}}{{{1}{O}{1}{Money 50@p a@ap @h2}{0}{'Money 50@p a@ap @h2' (drawn on line ...)}}}{{{out}{}{0}{Money 50@p a@ap @h2}{'Money 50@p a@ap @h2' (drawn on line ...)}}}}
+(aux-characters-x.tex)
+\idefz@family{A1}{{A1}{}{}{0}{R060,R031,R063,R016,R150}{{{1}{Sell 50@p Loaves @h1}{0}{box 1 'Sell 50@p Loaves @h1'}}}{{{1}{O}{1}{Money 50@p a@ap @h2}{0}{'Money 50@p a@ap @h2' (drawn on line ...)}}}{{{out}{}{0}{Money 50@p a@ap @h2}{'Money 50@p a@ap @h2' (drawn on line ...)}}}}
+read: A1: {A1}{}{}{0}{R060,R031,R063,R016,R150}{{{1}{Sell 50% Loaves #1}{0}{box 1 'Sell 50% Loaves #1'}}}{{{1}{O}{1}{Money 50% a@p #2}{0}{'Money 50% a@p #2' (drawn on line ...)}}}{{{out}{}{0}{Money 50% a@p #2}{'Money 50% a@p #2' (drawn on line ...)}}}
