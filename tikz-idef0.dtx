@@ -8517,6 +8517,9 @@
             { \l_@@_sv_outputs_tl } { \l_@@_sv_mechanisms_tl }
             { \l_@@_sv_has_call_tl }
           }
+        \int_gincr:N \g_@@_rect_int
+        \tl_gset:ce { g_@@_rect_id_ \pgf@node@name _tl }
+          { \int_use:N \g_@@_rect_int }
         \@@_identifier:NV \l_tmpa_str \l_@@_box_text_tl
         \prop_gput:Nee \g_@@_box_names_prop { \pgf@node@name }
           {
@@ -8557,9 +8560,54 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}{\@@_box_rect:nN}
+% \begin{variable}{\g_@@_rect_int}
+%   The rectangle of a box of the current picture in the current
+%   coordinates, |{x1}{y1}{x2}{y2}|, from its anchors |south west| and
+%   |north east|. The rectangle is asked for many times, so it is kept. What
+%   it depends on is part of the name under which it is kept: the box (a
+%   number of its own, because a later box can take the same name), the
+%   place of the box (a \texttt{matrix} moves its nodes) and the current
+%   transformation. \cs{l_@@_rect_key_tl} followed by |_skew_tl| exists if
+%   the sides are not horizontal and vertical, as in a rotated box.
+%    \begin{macrocode}
+\int_new:N \g_@@_rect_int
+\tl_new:N \l_@@_rect_key_tl
+\tl_new:N \l_@@_rect_matrix_tl
+\cs_new_protected:Npn \@@_box_rect:nN #1#2
+  {
+    \pgfgettransform \l_@@_rect_matrix_tl
+    \tl_set:Ne \l_@@_rect_key_tl
+      {
+        g_@@_rect_ \tl_use:c { g_@@_rect_id_ #1 _tl }
+        / \use:c { pgf@sh@nt@ #1 } / \l_@@_rect_matrix_tl
+      }
+    \tl_if_exist:cF { \l_@@_rect_key_tl _tl }
+      {
+        \@@_rect:nN {#1} #2
+        \tl_gset_eq:cN { \l_@@_rect_key_tl _tl } #2
+        \pgfpointanchor {#1} { north~west }
+        \bool_lazy_and:nnF
+          {
+            \dim_compare_p:n
+              { \dim_abs:n { \pgf@x - \tl_item:Nn #2 { 1 } } < 0.01pt }
+          }
+          {
+            \dim_compare_p:n
+              { \dim_abs:n { \pgf@y - \tl_item:Nn #2 { 4 } } < 0.01pt }
+          }
+          { \tl_gclear_new:c { \l_@@_rect_key_tl _skew_tl } }
+      }
+    \tl_set_eq:Nc #2 { \l_@@_rect_key_tl _tl }
+  }
+%    \end{macrocode}
+% \end{variable}
+% \end{macro}
+%
 % \begin{macro}{\@@_match_point:NN}
 %   Finds the box anchor at a point (within 0.01pt) among the boxes of the
-%   current picture. Sets \cs{l_@@_match_box_tl}, \cs{l_@@_match_side_tl}
+%   current picture. Only the sides of a box that pass through the point
+%   are searched; a rotated box is searched whole. Sets \cs{l_@@_match_box_tl}, \cs{l_@@_match_side_tl}
 %   (|input|, |control|, |output|, |mechanism|, |call| or |free|) and
 %   \cs{l_@@_match_index_tl}.
 %    \begin{macrocode}
@@ -8580,19 +8628,49 @@
         \cs_if_exist:cT { pgf@sh@pi@ ##1 }
           {
             \str_if_eq:eeT { \use:c { pgf@sh@pi@ ##1 } } { \pgfpictureid }
-              { \@@_match_box:nnnnnn {##1} ##2 }
+              {
+                \@@_box_rect:nN {##1} \l_tmpa_tl
+                \exp_after:wN \@@_match_sides:nnnn \l_tmpa_tl
+                \@@_match_box:nnnnnn {##1} ##2
+              }
           }
       }
     \@@_match_junctions:
   }
+\bool_new:N \l_@@_match_input_bool
+\bool_new:N \l_@@_match_control_bool
+\bool_new:N \l_@@_match_output_bool
+\bool_new:N \l_@@_match_mechanism_bool
+\cs_new_protected:Npn \@@_match_sides:nnnn #1#2#3#4
+  {
+    \bool_set:Nn \l_tmpa_bool
+      { \tl_if_exist_p:c { \l_@@_rect_key_tl _skew_tl } }
+    \@@_match_near:NNn \l_@@_match_input_bool \l_@@_match_x_dim {#1}
+    \@@_match_near:NNn \l_@@_match_control_bool \l_@@_match_y_dim {#4}
+    \@@_match_near:NNn \l_@@_match_output_bool \l_@@_match_x_dim {#3}
+    \@@_match_near:NNn \l_@@_match_mechanism_bool \l_@@_match_y_dim {#2}
+  }
+\cs_new_protected:Npn \@@_match_near:NNn #1#2#3
+  {
+    \bool_set_eq:NN #1 \l_tmpa_bool
+    \if_dim:w \dim_abs:n { #2 - #3 } < 0.1pt \exp_stop_f:
+      \bool_set_true:N #1
+    \fi:
+  }
 \cs_new_protected:Npn \@@_match_box:nnnnnn #1#2#3#4#5#6
   {
-    \@@_match_side:nnn {#1} { input } {#2}
-    \@@_match_side:nnn {#1} { control } {#3}
-    \@@_match_side:nnn {#1} { output } {#4}
-    \@@_match_side:nnn {#1} { mechanism } {#5}
-    \str_if_eq:nnT {#6} { 1 }
-      { \@@_match_anchor:nnnn {#1} { call } { call } { } }
+    \bool_if:NT \l_@@_match_input_bool
+      { \@@_match_side:nnn {#1} { input } {#2} }
+    \bool_if:NT \l_@@_match_control_bool
+      { \@@_match_side:nnn {#1} { control } {#3} }
+    \bool_if:NT \l_@@_match_output_bool
+      { \@@_match_side:nnn {#1} { output } {#4} }
+    \bool_if:NT \l_@@_match_mechanism_bool
+      {
+        \@@_match_side:nnn {#1} { mechanism } {#5}
+        \str_if_eq:nnT {#6} { 1 }
+          { \@@_match_anchor:nnnn {#1} { call } { call } { } }
+      }
   }
 \cs_new_protected:Npn \@@_match_side:nnn #1#2#3
   {
@@ -11549,7 +11627,7 @@
                 \str_if_eq:eeT
                   { \use:c { pgf@sh@pi@ ##1 } } { \pgfpictureid }
                   {
-                    \@@_rect:nN {##1} \l_@@_rect_tl
+                    \@@_box_rect:nN {##1} \l_@@_rect_tl
                     \tl_put_left:Nn \l_@@_rect_tl { {##1} }
                     \exp_last_unbraced:NV \@@_ck_border:nnnnnnnn
                       \l_@@_rect_tl {#1} {#2} {#3}
@@ -11933,7 +12011,7 @@
           {
             \str_if_eq:eeT { \use:c { pgf@sh@pi@ ##1 } } { \pgfpictureid }
               {
-                \@@_rect:nN {##1} \l_@@_rect_b_tl
+                \@@_box_rect:nN {##1} \l_@@_rect_b_tl
                 \@@_if_overlap:VVT \l_@@_rect_tl
                   \l_@@_rect_b_tl
                   {

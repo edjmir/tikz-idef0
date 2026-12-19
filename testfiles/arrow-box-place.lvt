@@ -1,0 +1,85 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% A route finds the box and the side of its ends by coordinates. The
+% rectangle of each box is kept, so these are the cases where a rectangle
+% kept too long, or a side not searched, would give a wrong route: a second
+% box with the name of another (TEST 1), a box used inside a shifted or
+% scaled scope (TEST 2), a rotated box, whose sides are not horizontal and
+% vertical (TEST 3), the corner of two boxes that touch (TEST 4), the same
+% name in another picture (TEST 5) and a matrix, which moves its boxes
+% after they are drawn (TEST 6). Every route must know its boxes: no end
+% is 'free' in the trace of the names.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\usetikzlibrary{matrix}
+\input{idefz-test}
+\tikzset{idef0={crossing warnings=false}}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ENDS
+  {
+    \TYPE
+      {
+        ends:~\l__idefz_start_box_tl ,~\l__idefz_start_side_tl ,~
+        \l__idefz_start_index_tl ;~
+        \l__idefz_end_box_tl ,~\l__idefz_end_side_tl ,~
+        \l__idefz_end_index_tl
+      }
+  }
+% \ENDSOF{<point>}{<point>}: only looks for the boxes.
+\cs_new_protected:Npn \ENDSOF #1#2
+  {
+    \clist_map_inline:nn { {#1} , {#2} }
+      {
+        \path (##1);
+        \pgfextractx \l_tmpa_dim { \__idefztest_point:w ##1 \q_stop }
+        \pgfextracty \l_tmpb_dim { \__idefztest_point:w ##1 \q_stop }
+        \__idefz_match_point:NN \l_tmpa_dim \l_tmpb_dim
+        \TYPE
+          {
+            ##1 :~\l__idefz_match_box_tl ,~\l__idefz_match_side_tl ,~
+            \l__idefz_match_index_tl
+          }
+      }
+  }
+\cs_new_protected:Npn \__idefztest_point:w #1 . #2 \q_stop
+  { \pgfpointanchor {#1} {#2} }
+\cs_new_eq:NN \ORIGROUTE \__idefz_route_name:
+\cs_set_protected:Npn \__idefz_route_name: { \ENDS \ORIGROUTE }
+\ExplSyntaxOff
+\newcommand\BOX[3]{\node [idef0 box={number=#1, outputs=2, controls=2}] (#2) at (#3) {};}
+\newcommand\ROUTE[2]{\draw [idef0 arrow] (#1) to [idef0 route] (#2);}
+\START
+\TEST{A second box with the same name}{
+  \PICTURE{\BOX{1}{a}{0,0}\BOX{2}{b}{5,-2}
+    \ROUTE{a.output 1}{b.control 1}
+    \BOX{3}{a}{0,-6}
+    \ROUTE{a.output 2}{b.mechanism 1}}
+}
+\TEST{Scopes with a shift and a scale}{
+  \PICTURE{\BOX{1}{a}{0,0}\BOX{2}{b}{5,-2}
+    \ROUTE{a.output 1}{b.control 1}
+    \begin{scope}[shift={(1,1)}]\ROUTE{a.output 2}{b.control 2}\end{scope}
+    \begin{scope}[scale=0.5]\ROUTE{a.output 2}{b.input 1}\end{scope}}
+}
+\TEST{A rotated box}{
+  \PICTURE{\BOX{1}{a}{0,0}
+    \begin{scope}[rotate=30, transform shape]\BOX{2}{b}{6,0}\end{scope}
+    \ENDSOF{a.output 1}{b.input 1}
+    \ENDSOF{b.output 2}{b.control 2}}
+}
+\TEST{Boxes that touch at a corner}{
+  \PICTURE{%
+    \BOX{1}{a}{0,0}\BOX{2}{b}{[xshift=70pt, yshift=-40pt]a.center}
+    \ROUTE{a.output 1}{b.control 1}}
+}
+\TEST{The same name in another picture}{
+  \PICTURE{\BOX{1}{a}{3,3}\BOX{2}{b}{9,0}\ROUTE{a.output 1}{b.input 1}}
+}
+\TEST{A matrix}{
+  \PICTURE{\matrix [ampersand replacement=\&, column sep=2cm, row sep=1cm] at (4,4)
+    {\BOX{1}{a}{0,0} \& \\ \& \BOX{2}{b}{0,0}\\};
+    \ROUTE{a.output 1}{b.input 1}}
+}
+\END
