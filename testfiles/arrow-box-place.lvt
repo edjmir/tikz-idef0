@@ -49,7 +49,7 @@
 \cs_set_protected:Npn \__idefz_route_name: { \ENDS \ORIGROUTE }
 \ExplSyntaxOff
 \newcommand\BOX[3]{\node [idef0 box={number=#1, outputs=2, controls=2}] (#2) at (#3) {};}
-\newcommand\ROUTE[2]{\draw [idef0 arrow] (#1) to [idef0 route] (#2);}
+\newcommand\ROUTE[2]{\draw [idef0 arrow] (#1) to (#2);}
 \START
 \TEST{A second box with the same name}{
   \PICTURE{\BOX{1}{a}{0,0}\BOX{2}{b}{5,-2}

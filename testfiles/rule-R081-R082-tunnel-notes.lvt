@@ -11,10 +11,10 @@
 \newcommand\DIAGRAM[2]{\begin{idef0diagram}[#1]#2\end{idef0diagram}}
 \newcommand\CHILD[2][number=A42]{\DIAGRAM{#1}{%
   \node [idef0 box] (a) {Mix}; \node [idef0 box] (b) {Bake}; #2}}
-\newcommand\IN[1]{\draw [idef0 arrow] (a.C1) ++(0,1.6)
-  to [idef0 route={label=Rules, tunnel=tail, #1}] (a.C1);}
-\newcommand\OUT[1]{\draw [idef0 arrow] (b.O1)
-  to [idef0 route={label=Crumbs, #1}] ++(3,0);}
+\newcommand\IN[1]{\draw [idef0 arrow={label=Rules, tunnel=tail, #1}] (a.C1) ++(0,1.6)
+  to (a.C1);}
+\newcommand\OUT[1]{\draw [idef0 arrow={label=Crumbs, #1}] (b.O1)
+  to ++(3,0);}
 \newcommand\NOTE[2]{\node [idef0 model note] (#1) at (0,-4) {#2};}
 \START
 \TEST{Tunnels with their notes: no message}{
@@ -22,8 +22,8 @@
   \BOTH{\CHILD{\IN{note=1}\NOTE{n}{0C}}}
   \BOTH{\CHILD{\OUT{tunnel=head, note=n}\NOTE{n}{To A-0.0O1.}}}
   \BOTH{\CHILD{\OUT{tunnel=tail, note=n}\NOTE{n}{Out of diagram A4213.}}}
-  \BOTH{\CHILD{\draw [idef0 arrow] (a.C1) ++(0,1.6)
-    to [idef0 route={label=Rules, tunnel=head}] (a.C1);}}
+  \BOTH{\CHILD{\draw [idef0 arrow={label=Rules, tunnel=head}] (a.C1) ++(0,1.6)
+    to (a.C1);}}
 }
 \TEST{No note, a note without the code}{
   \BOTH{\CHILD{\IN{}}}
@@ -49,8 +49,8 @@
 \TEST{The box of a code in a note, at the end of the document (R083)}{
   \FAMILY{\DIAGRAM{number=A0}{\node [idef0 box] (a) {Mix};
       \node [idef0 box={number=4, detailed}] (b) {Bake};
-      \draw [idef0 arrow] (b.C1) ++(0,1.6)
-        to [idef0 route={label=Rules}] (b.C1);}%
+      \draw [idef0 arrow={label=Rules}] (b.C1) ++(0,1.6)
+        to (b.C1);}%
     \CHILD{\IN{note=n}\NOTE{n}{A0.4C1}}}
 }
 \TEST{Turned off}{

@@ -81,8 +81,8 @@
 \cs_new_protected:Npn \LATER #1#2
   { \int_compare:nNnTF \g_RUN_int < 3 {#1} {#2} }
 \ExplSyntaxOff
-\newcommand\IN[3]{\draw [idef0 arrow] (#1) ++#2 to [idef0 route={#3}] (#1);}
-\newcommand\OUT[2]{\draw [idef0 arrow] (#1) to [idef0 route={#2}] ++(1.2,0);}
+\newcommand\IN[3]{\draw [idef0 arrow={#3}] (#1) ++#2 to (#1);}
+\newcommand\OUT[2]{\draw [idef0 arrow={#2}] (#1) to ++(1.2,0);}
 \begin{document}
 \START
 \OMIT

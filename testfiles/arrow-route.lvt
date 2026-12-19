@@ -14,12 +14,12 @@
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2, inputs=2}] (b) at (5cm,-2cm) {};
     \node [idef0 box={number=3}] (z) at (5cm,0) {};
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route={x=3cm}] (b.I2);
-    \draw [idef0 arrow] (a.O1) to [idef0 route={x={(2cm,0)}}] (b.I2);
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (z.I1);
+    \draw [idef0 arrow] (a.O1) to (b.I1);
+    \draw [idef0 arrow={x=3cm}] (a.O1) to (b.I2);
+    \draw [idef0 arrow={x={(2cm,0)}}] (a.O1) to (b.I2);
+    \draw [idef0 arrow] (a.O1) to (z.I1);
     % Vertical leg at the target: the repeated point is dropped.
-    \draw [idef0 arrow] (a.O1) to [idef0 route={x={(b.I1)}}]
+    \draw [idef0 arrow={x={(b.I1)}}] (a.O1) to
       (b.I1);}
 }
 \TEST{output to control and mechanism}{
@@ -27,30 +27,30 @@
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (4cm,-3cm) {};
     \node [idef0 box={number=3}] (z) at (4cm,3cm) {};
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.C1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (z.C1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (z.M1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.M1);
-    \draw [idef0 arrow] (a.O1)
-      to [idef0 route={x=2cm, y=-5cm}] (b.M1);}
+    \draw [idef0 arrow] (a.O1) to (b.C1);
+    \draw [idef0 arrow] (a.O1) to (z.C1);
+    \draw [idef0 arrow] (a.O1) to (z.M1);
+    \draw [idef0 arrow] (a.O1) to (b.M1);
+    \draw [idef0 arrow={x=2cm, y=-5cm}] (a.O1)
+      to (b.M1);}
 }
 \TEST{Free ends}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
-    \draw [idef0 arrow] (-3cm,0) to [idef0 route] (a.I1);
-    \draw [idef0 arrow] (-3cm,1cm) to [idef0 route] (a.I1);
-    \draw [idef0 arrow] (0,2cm) to [idef0 route] (a.C1);
-    \draw [idef0 arrow] (-1cm,2cm) to [idef0 route={y=1.5cm}] (a.C1);
-    \draw [idef0 arrow] (1cm,-2cm) to [idef0 route] (a.M1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (3cm,-1cm);
-    \draw [idef0 arrow] (3cm,3cm) to [idef0 route] (4cm,4cm);}
+    \draw [idef0 arrow] (-3cm,0) to (a.I1);
+    \draw [idef0 arrow] (-3cm,1cm) to (a.I1);
+    \draw [idef0 arrow] (0,2cm) to (a.C1);
+    \draw [idef0 arrow={y=1.5cm}] (-1cm,2cm) to (a.C1);
+    \draw [idef0 arrow] (1cm,-2cm) to (a.M1);
+    \draw [idef0 arrow] (a.O1) to (3cm,-1cm);
+    \draw [idef0 arrow] (3cm,3cm) to (4cm,4cm);}
 }
 \TEST{Box inside a shifted scope}{
   \PICTURE{\tikzset{idef0={trace}}
     \begin{scope}[shift={(2cm,1cm)}]
       \node [idef0 box={number=1}] (a) {};
       \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
-      \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
+      \draw [idef0 arrow] (a.O1) to (b.I1);
     \end{scope}}
 }
 % Visual review of 3a: in scaled pictures the route finds the box and the
@@ -62,12 +62,12 @@
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2, outputs=2}] (b) at (5cm,-2cm) {};
     \node [idef0 box={number=3}] (z) at (6cm,3cm) {};
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (z.C1);
-    \draw [idef0 arrow] (b.O2) to [idef0 route] (a.C1);
-    \draw [idef0 arrow] (b.O1) to [idef0 route={loop clearance=3em}]
+    \draw [idef0 arrow] (a.O1) to (b.I1);
+    \draw [idef0 arrow] (a.O1) to (z.C1);
+    \draw [idef0 arrow] (b.O2) to (a.C1);
+    \draw [idef0 arrow={loop clearance=3em}] (b.O1) to
       (a.I1);
-    \draw [idef0 arrow] (-2cm,0) to [idef0 route] (a.I1);}
+    \draw [idef0 arrow] (-2cm,0) to (a.I1);}
   \TYPE{scale=0.8}
   \PICTURE{\begin{scope}[scale=0.8]\ROUTES\end{scope}}
   \TYPE{scale=0.8, transform shape}
@@ -79,7 +79,7 @@
 \TEST{A key that does nothing on the route}{
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,0) {};
-    \draw [idef0 arrow] (a.O1) to [idef0 route={x=1cm, y=1cm}]
+    \draw [idef0 arrow={x=1cm, y=1cm}] (a.O1) to
       (b.I1);}
 }
 \END

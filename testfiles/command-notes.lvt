@@ -18,6 +18,19 @@
     \idefmodelnote{b}{Four}\SHOWANCHORS{b number}{center}
     \idefmodelnote[number=7]{}{Seven}}
 }
+\TEST{One column: several lines, squares and circles, two digits, an arrow}{
+  \PICTURE{\idefbox[number=1]{mix}{}
+    \idefmodelnote{a}{One}\idefmodelnote[width=3cm]{b}{A text that needs two
+      or three lines of this width}
+    \idefreadernote{r}{Why?}\idefarrow{I1}{mix.I1}{Flour}
+    \idefmodelnote[number=12]{n}{Twelve}\idefmodelnote{d}{Thirteen}
+    \SHOWANCHORS{a}{north west}\SHOWANCHORS{b}{north west}
+    \SHOWANCHORS{r}{north west}\SHOWANCHORS{n}{north west}
+    \SHOWANCHORS{d}{north west}
+    \SHOWANCHORS{a number}{center}\SHOWANCHORS{b number}{center}
+    \SHOWANCHORS{r number}{center}\SHOWANCHORS{n number}{center}
+    \SHOWANCHORS{d number}{center}}
+}
 \TEST{An empty picture; a scaled one}{
   \PICTURE{\idefmodelnote{a}{Text}\SHOWANCHORS{a}{north west}}
   \PICTURE{\begin{scope}[scale=0.5]\idefbox[number=1]{mix}{}

@@ -14,37 +14,37 @@
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1, controls=2}] (a) {};
     \node [idef0 box={number=2}] (b) at (4cm,-2cm) {};
-    \draw [idef0 arrow] (b.O1) to [idef0 route] (a.C1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route={loop clearance=3em}]
+    \draw [idef0 arrow] (b.O1) to (a.C1);
+    \draw [idef0 arrow={loop clearance=3em}] (a.O1) to
       (a.C2);}
 }
 \TEST{Down and under towards an input and a mechanism}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2, inputs=2, outputs=3}] (b) at (4cm,-2cm) {};
-    \draw [idef0 arrow] (b.O1) to [idef0 route] (a.I1);
-    \draw [idef0 arrow] (b.O2) to [idef0 route={loop clearance=3em}]
+    \draw [idef0 arrow] (b.O1) to (a.I1);
+    \draw [idef0 arrow={loop clearance=3em}] (b.O2) to
       (a.M1);
-    \draw [idef0 arrow] (b.O3) to [idef0 route={y=-5cm, loop clearance=4.5em}]
+    \draw [idef0 arrow={y=-5cm, loop clearance=4.5em}] (b.O3) to
       (b.I2);}
 }
 \TEST{Two loopbacks with the same clearance: warning}{
   \PICTURE{\node [idef0 box={number=1, controls=2}] (a) {};
     \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};
-    \draw [idef0 arrow] (b.O1) to [idef0 route] (a.C1);
-    \draw [idef0 arrow] (b.O2) to [idef0 route] (a.C2);}
+    \draw [idef0 arrow] (b.O1) to (a.C1);
+    \draw [idef0 arrow] (b.O2) to (a.C2);}
 }
 \TEST{Two loopbacks with their own clearance: no warning}{
   \PICTURE{\node [idef0 box={number=1, controls=2}] (a) {};
     \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};
-    \draw [idef0 arrow] (b.O1) to [idef0 route] (a.C2);
-    \draw [idef0 arrow] (b.O2) to [idef0 route={loop clearance=3em}]
+    \draw [idef0 arrow] (b.O1) to (a.C2);
+    \draw [idef0 arrow={loop clearance=3em}] (b.O2) to
       (a.C1);}
 }
 \TEST{The same loopbacks in another picture: no warning}{
   \PICTURE{\node [idef0 box={number=1, controls=2}] (a) {};
     \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};
-    \draw [idef0 arrow] (b.O1) to [idef0 route] (a.C1);}
+    \draw [idef0 arrow] (b.O1) to (a.C1);}
 }
 % Visual review of 3a: nested loopbacks down and under. The higher output
 % takes the larger clearance and goes to the input; the lower output goes
@@ -53,8 +53,8 @@
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1, inputs=2}] (a) {};
     \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};
-    \draw [idef0 arrow] (b.O1) to [idef0 route={loop clearance=3em}]
+    \draw [idef0 arrow={loop clearance=3em}] (b.O1) to
       (a.I2);
-    \draw [idef0 arrow] (b.O2) to [idef0 route] (a.M1);}
+    \draw [idef0 arrow] (b.O2) to (a.M1);}
 }
 \END

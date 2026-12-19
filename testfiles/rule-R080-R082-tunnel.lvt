@@ -23,26 +23,26 @@
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
     \loggingtrue
-    \draw [idef0 arrow] (a.I1) ++(-3cm,0)
-      to [idef0 route={tunnel=head}] (a.I1);
+    \draw [idef0 arrow={tunnel=head}] (a.I1) ++(-3cm,0)
+      to (a.I1);
     \loggingfalse
-    \draw [idef0 arrow] (a.O1) to [idef0 route={tunnel=tail}]
+    \draw [idef0 arrow={tunnel=tail}] (a.O1) to
       ++(3cm,0);}
 }
 \TEST{At a free end, with a full ICOM code}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
-    \draw [idef0 arrow] (a.C1) ++(0,2cm)
-      to [idef0 route={tunnel=tail, icom=A0.3C1}] (a.C1);
-    \draw [idef0 arrow] (a.O1)
-      to [idef0 route={tunnel=head, icom=A3.4O1, label=Loaves}] ++(3cm,0);}
+    \draw [idef0 arrow={tunnel=tail, icom=A0.3C1}] (a.C1) ++(0,2cm)
+      to (a.C1);
+    \draw [idef0 arrow={tunnel=head, icom=A3.4O1, label=Loaves}] (a.O1)
+      to ++(3cm,0);}
 }
 \TEST{Errors}{
   \PICTURE{\coordinate [idef0 fork=east] (f) at (2cm,0);
-    \draw [idef0 arrow] (0,0) to [idef0 route={tunnel=head}] (f);
-    \draw [idef0 arrow] (f) to [idef0 route] (4cm,1cm);
-    \draw [idef0 arrow] (f) to [idef0 route] (4cm,-1cm);
-    \draw [idef0 arrow] (0,-2cm) to [idef0 route={tunnel=middle}]
+    \draw [idef0 arrow={tunnel=head}] (0,0) to (f);
+    \draw [idef0 arrow] (f) to (4cm,1cm);
+    \draw [idef0 arrow] (f) to (4cm,-1cm);
+    \draw [idef0 arrow={tunnel=middle}] (0,-2cm) to
       (4cm,-2cm);}
 }
 \END

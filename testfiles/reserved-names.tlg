@@ -32,13 +32,13 @@ For immediate help type H <return>.
  ...                                              
 l. ...}
 A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
-Package tikz-idef0 Warning: Junction 'i' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
+Package tikz-idef0 Warning: Junction 'i' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'to' or \idefarrow are counted.
 ! Package tikz-idef0 Error: 'O12' is reserved for boundary arrows; rename the join.
 For immediate help type H <return>.
  ...                                              
 l. ...}
 A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
-Package tikz-idef0 Warning: Junction 'O12' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
+Package tikz-idef0 Warning: Junction 'O12' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'to' or \idefarrow are counted.
 ! Package tikz-idef0 Error: 'm1' is reserved for boundary arrows; rename the note.
 For immediate help type H <return>.
  ...                                              

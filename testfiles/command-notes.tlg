@@ -11,23 +11,37 @@ a number.west = (-35.4, -33.9)
 idef0 trace: reader note 1: 'Why?'
 r.north west = (142.26, 28.45)
 idef0 trace: model note 2: 'Four'
-b number.center = (-29.6, -53.6)
+b number.center = (-29.4, -53.6)
 idef0 trace: model note 7: 'Seven'
 ============================================================
 ============================================================
-TEST 2: An empty picture; a scaled one
+TEST 2: One column: several lines, squares and circles, two digits, an arrow
+============================================================
+a.north west = (-19.9, -30.4)
+b.north west = (-19.9, -50.1)
+r.north west = (-19.9, -91.04)
+n.north west = (-19.9, -111.49)
+d.north west = (-19.9, -131.19)
+a number.center = (-29.4, -33.9)
+b number.center = (-29.4, -53.6)
+r number.center = (-29.4, -94.54)
+n number.center = (-29.4, -114.99)
+d number.center = (-29.4, -134.69)
+============================================================
+============================================================
+TEST 3: An empty picture; a scaled one
 ============================================================
 a.north west = (0, 0)
 a.north west = (-39.8, -60.8)
 ============================================================
 ============================================================
-TEST 3: The other keys: a point with or without parentheses, tikz, a squiggle
+TEST 4: The other keys: a point with or without parentheses, tikz, a squiggle
 ============================================================
 a.north west = (113.81, 0)
 b.north east = (-35.4, -20.4)
 ============================================================
 ============================================================
-TEST 4: Marks: by name, by number, before the note; without a place
+TEST 5: Marks: by name, by number, before the note; without a place
 ============================================================
 idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
@@ -49,7 +63,7 @@ idef0 trace: mark of reader note 1
 idef0 trace: mark of model note 2
 ============================================================
 ============================================================
-TEST 5: The rules see them (R090, R094)
+TEST 6: The rules see them (R090, R094)
 ============================================================
 ---normal
 \idefz@node{A1}{A1}{mix}{A11}
@@ -83,7 +97,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
 ============================================================
 ============================================================
-TEST 6: In the .aux file: notes with a name only; reserved names
+TEST 7: In the .aux file: notes with a name only; reserved names
 ============================================================
 idef0 trace: diagram A2: reference BK/A2, context unknown, title ''
 idef0 trace: diagram A2, box 1: staircase 1 at (0, 0), steps 100, 65
@@ -117,7 +131,7 @@ A letter I, C, O or M, alone or with a number, in upper or lower case, is a boun
 idef0 trace: reader note 1: 'Text'
 ============================================================
 ============================================================
-TEST 7: Outside a picture
+TEST 8: Outside a picture
 ============================================================
 ! Package tikz-idef0 Error: \idefmodelnote only works inside a diagram.
 For immediate help type H <return>.
@@ -141,7 +155,7 @@ l. ...}
 Use it in an 'idef0sheet', an 'idef0diagram' or a 'tikzpicture' environment.
 ============================================================
 ============================================================
-TEST 8: A call: a key of the box, not an arrow
+TEST 9: A call: a key of the box, not an arrow
 ============================================================
 idef0 trace: box 1: I=1, C=1, O=1, M=1, call=yes, corner=none
 idef0 trace: call references: MD/A3, A4

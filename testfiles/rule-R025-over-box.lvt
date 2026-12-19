@@ -16,17 +16,17 @@
 \START
 \TEST{Around the box: nothing}{
   \BOTH{\THREE{}{
-    \draw [idef0 arrow] (a.O1) to [idef0 route={y={([yshift=1cm]a.north)}}]
+    \draw [idef0 arrow={y={([yshift=1cm]a.north)}}] (a.O1) to
       (z.C1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);}}
+    \draw [idef0 arrow] (a.O1) to (b.I1);}}
 }
 \TEST{Over a box: a route, by hand, and scaled}{
-  \BOTH{\THREE{}{\draw [idef0 arrow] (a.O1) to [idef0 route={x={(b.center)}}]
+  \BOTH{\THREE{}{\draw [idef0 arrow={x={(b.center)}}] (a.O1) to
       (z.I1);}}
   \BOTH{\THREE{}{\draw [idef0 arrow] (a.O1) -| (b.center) |- (z.I1);}}
   \BOTH{\begin{idef0diagram}[number=A1][scale=0.8, xshift=1cm]
     \node [idef0 box] (a) {}; \node [idef0 box] (b) {}; \node [idef0 box] (z) {};
-    \draw [idef0 arrow] (a.O1) to [idef0 route={x={(b.center)}}]
+    \draw [idef0 arrow={x={(b.center)}}] (a.O1) to
       (z.I1);
   \end{idef0diagram}}
 }
@@ -34,19 +34,19 @@
   \BOTH{\THREE{}{\draw [idef0 arrow] (a.west) ++(-1,0) -| (b.C1);}}
   \BOTH{\begin{idef0diagram}[number=A1]
     \node [idef0 box] (a) {};
-    \draw [idef0 arrow] (a.O1) to [idef0 route] ++(6,0);
+    \draw [idef0 arrow] (a.O1) to ++(6,0);
     \node [idef0 box={place=free}] (b) at (4,0) {};
   \end{idef0diagram}}
 }
 \TEST{Close to a box: a warning, its keys}{
-  \BOTH{\THREE{}{\draw [idef0 arrow] (a.O1)
-    to [idef0 route={x={([xshift=-3pt]b.west)}}] (z.I1);}}
-  \BOTH{\THREE{clearance warnings=false}{\draw [idef0 arrow] (a.O1)
-    to [idef0 route={x={([xshift=-3pt]b.west)}}] (z.I1);}}
-  \BOTH{\THREE{box clearance=2pt}{\draw [idef0 arrow] (a.O1)
-    to [idef0 route={x={([xshift=-3pt]b.west)}}] (z.I1);}}
-  \BOTH{\THREE{box clearance=2em}{\draw [idef0 arrow] (a.O1)
-    to [idef0 route={x={([xshift=-15pt]b.west)}}] (z.I1);}}
+  \BOTH{\THREE{}{\draw [idef0 arrow={x={([xshift=-3pt]b.west)}}] (a.O1)
+    to (z.I1);}}
+  \BOTH{\THREE{clearance warnings=false}{\draw [idef0 arrow={x={([xshift=-3pt]b.west)}}] (a.O1)
+    to (z.I1);}}
+  \BOTH{\THREE{box clearance=2pt}{\draw [idef0 arrow={x={([xshift=-3pt]b.west)}}] (a.O1)
+    to (z.I1);}}
+  \BOTH{\THREE{box clearance=2em}{\draw [idef0 arrow={x={([xshift=-15pt]b.west)}}] (a.O1)
+    to (z.I1);}}
 }
 \TEST{The call arrow of a box: not an arrow drawn by hand (R030)}{
   \BOTH{\begin{idef0diagram}[number=A1]

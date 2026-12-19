@@ -73,15 +73,12 @@ are in the second part.
 \begin{gallerysection}{1. A correct diagram}
 \begin{catch}
 \begin{idef0diagram}[number=A1, model=BK]
-  \node [idef0 box] (mix) {Mix Dough};
-  \node [idef0 box] (bake) {Bake Loaves};
-  \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
-  \draw [idef0 arrow] (mix.C1) ++(0,1)
-    to [idef0 route={label=Recipes}] (mix.C1);
-  \draw [idef0 arrow] (bake.C1) ++(0,1)
-    to [idef0 route={label=Oven Schedule}] (bake.C1);
-  \draw [idef0 arrow] (bake.O1)
-    to [idef0 route={label=Bread}] ++(2,0);
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{mix.O1}{bake.I1}{}
+  \idefarrow{C}{mix.C1}{Recipes}
+  \idefarrow{C}{bake.C1}{Oven Schedule}
+  \idefarrow{bake.O1}{O}{Bread}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -91,12 +88,12 @@ One box is too few. Two boxes are enough for IEEE~1320.1, but not with
 \verb|box count=fips|.
 \begin{catch}
 \begin{idef0diagram}[number=A2, model=BK]
-  \node [idef0 box] {Cool Loaves};
+  \idefbox{}{Cool Loaves}
 \end{idef0diagram}
 \qquad
 \begin{idef0diagram}[number=A3, model=BK, box count=fips]
-  \node [idef0 box] {Slice Bread};
-  \node [idef0 box] {Pack Bread};
+  \idefbox{}{Slice Bread}
+  \idefbox{}{Pack Bread}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -105,7 +102,7 @@ One box is too few. Two boxes are enough for IEEE~1320.1, but not with
 A mandatory rule gives an error; the diagram is still drawn.
 \begin{catch}
 \begin{idef0diagram}[number=A4, model=BK, strict]
-  \node [idef0 box] {Sell Bread};
+  \idefbox{}{Sell Bread}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -116,23 +113,23 @@ boxes in the wrong order.
 \begin{catch}
 \tikzset{idef0={box/minimum width=5em, box/minimum height=2.5em}}%
 \begin{idef0diagram}[number=A1, model=NA, gap x=1em, gap y=1em]
-  \node [idef0 box={number=0}] {};
-  \node [idef0 box] {};
+  \idefbox[number=0]{}{}
+  \idefbox{}{}
 \end{idef0diagram}
 \quad
 \begin{idef0diagram}[number=A2, model=NA, gap x=1em, gap y=1em]
-  \node [idef0 box] {};
-  \node [idef0 box={number=1}] {};
+  \idefbox{}{}
+  \idefbox[number=1]{}{}
 \end{idef0diagram}
 \par\bigskip
 \begin{idef0diagram}[number=A3, model=NA, gap x=1em, gap y=1em]
-  \node [idef0 box] {};
-  \node [idef0 box={number=4}] {};
+  \idefbox{}{}
+  \idefbox[number=4]{}{}
 \end{idef0diagram}
 \quad
 \begin{idef0diagram}[number=A4, model=NA, gap x=1em, gap y=1em]
-  \node [idef0 box={number=2}] {};
-  \node [idef0 box={number=1}] {};
+  \idefbox[number=2]{}{}
+  \idefbox[number=1]{}{}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -142,8 +139,8 @@ Box~1 has a call arrow and the corner of a detailed box; box~2 calls a
 context diagram.
 \begin{catch}
 \begin{idef0diagram}[number=A5, model=BK]
-  \node [idef0 box={call=A32, detailed}] {Clean Ovens};
-  \node [idef0 box={call=QA/A-0}] {Inspect Bread};
+  \idefbox[call=A32, detailed]{}{Clean Ovens}
+  \idefbox[call=QA/A-0]{}{Inspect Bread}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -153,9 +150,9 @@ Box~2 repeats the name of a box of section~1. Box~3 repeats it too, but it
 has a call arrow: the same function can appear in several places.
 \begin{catch}
 \begin{idef0diagram}[number=A6, model=BK]
-  \node [idef0 box] {Weigh Flour};
-  \node [idef0 box] {Mix\\Dough};
-  \node [idef0 box={call=A11}] {Mix Dough};
+  \idefbox{}{Weigh Flour}
+  \idefbox{}{Mix\\Dough}
+  \idefbox[call=A11]{}{Mix Dough}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -165,10 +162,9 @@ Two boxes, only a viewpoint, no title, and an ICOM code, which is not
 drawn.
 \begin{catch}
 \begin{idef0diagram}[number=A-0, model=CX, viewpoint=Baker]
-  \node [idef0 box] {Operate Bakery};
-  \node [idef0 box] (sell) {Operate Shop};
-  \draw [idef0 arrow] (sell.O1)
-    to [idef0 route={icom=O1, label=Bread}] ++(1.5,0);
+  \idefbox{}{Operate Bakery}
+  \idefbox{sell}{Operate Shop}
+  \idefarrow{sell.O1}{O1}{Bread}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -177,8 +173,8 @@ drawn.
 The other diagrams of the model BK use the letter A.
 \begin{catch}
 \begin{idef0diagram}[number=B7, model=BK]
-  \node [idef0 box] {Order Flour};
-  \node [idef0 box] {Store Flour};
+  \idefbox{}{Order Flour}
+  \idefbox{}{Store Flour}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -188,10 +184,9 @@ The other diagrams of the model BK use the letter A.
 Only warnings, also with \verb|strict|, which is active here.
 \begin{catch}
 \begin{idef0diagram}[number=A8, model=BK, strict, lexical checks]
-  \node [idef0 box] (a) {Mix \& knead};
-  \node [idef0 box] (b) {Control the Process};
-  \draw [idef0 arrow] (a.O1)
-    to [idef0 route={label=Data}] (b.I1);
+  \idefbox{a}{Mix \& knead}
+  \idefbox{b}{Control the Process}
+  \idefarrow{a.O1}{b.I1}{Data}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -201,15 +196,15 @@ A diagram with one box, three times: with \verb|validate=false|, with
 \verb|ignore rules={R031,R060,R063}|, and as a FEO page.
 \begin{catch}
 \begin{idef0diagram}[number=A91, model=BK, validate=false]
-  \node [idef0 box] {Clean Trays};
+  \idefbox{}{Clean Trays}
 \end{idef0diagram}
 \quad
 \begin{idef0diagram}[number=A92, model=BK, ignore rules={R031,R060,R063}]
-  \node [idef0 box] {Clean Tables};
+  \idefbox{}{Clean Tables}
 \end{idef0diagram}
 \quad
 \begin{idef0diagram}[number=A93, model=BK, page type=feo]
-  \node [idef0 box] {Clean Floors};
+  \idefbox{}{Clean Floors}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -218,29 +213,23 @@ A diagram with one box, three times: with \verb|validate=false|, with
 \part*{Arrows}
 From here on no rule is ignored, except where it is said.\par\bigskip
 \tikzset{idef0={ignore rules={}}}
-\newcommand\IN[4][]{\draw [idef0 arrow] (#2) ++(#3)
-  to [idef0 route={label=#4, #1}] (#2);}
-\newcommand\OUT[4][]{\draw [idef0 arrow] (#2)
-  to [idef0 route={label=#4, #1}] ++(#3);}
 
 \begin{gallerysection}{11. An arrow over a box, and one very close to a
     box (R025)}
 The first is against the rule; the second is only advice.
 \begin{catch}
 \begin{idef0diagram}[number=A1, model=FA, ignore rules={R031,R063}]
-  \node [idef0 box] (a) {Mix Dough};
-  \node [idef0 box] (b) {Shape Loaves};
-  \node [idef0 box] (z) {Bake Loaves};
-  \draw [idef0 arrow] (a.O1)
-    to [idef0 route={x={(b.center)}}] (z.I1);
+  \idefbox{a}{Mix Dough}
+  \idefbox{b}{Shape Loaves}
+  \idefbox{z}{Bake Loaves}
+  \idefarrow[x={(b.center)}]{a.O1}{z.I1}{}
 \end{idef0diagram}
 \quad
 \begin{idef0diagram}[number=A2, model=FA, ignore rules={R031,R063}]
-  \node [idef0 box] (a) {Cool Loaves};
-  \node [idef0 box] (b) {Slice Loaves};
-  \node [idef0 box] (z) {Pack Loaves};
-  \draw [idef0 arrow] (a.O1)
-    to [idef0 route={x={([xshift=-2pt]b.west)}}] (z.I1);
+  \idefbox{a}{Cool Loaves}
+  \idefbox{b}{Slice Loaves}
+  \idefbox{z}{Pack Loaves}
+  \idefarrow[x={([xshift=-2pt]b.west)}]{a.O1}{z.I1}{}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -248,8 +237,8 @@ The first is against the rule; the second is only advice.
 \begin{gallerysection}{12. The wrong side, by hand (R030)}
 \begin{catch}
 \begin{idef0diagram}[number=A3, model=FA, ignore rules={R031,R063}]
-  \node [idef0 box] (a) {Weigh Flour};
-  \node [idef0 box] (b) {Sift Flour};
+  \idefbox{a}{Weigh Flour}
+  \idefbox{b}{Sift Flour}
   \draw [idef0 arrow] (a.south) |- ++(1,-0.5) -| (b.C1);
   \draw [idef0 arrow] (b.east) ++(1.5,0) -- (b.east);
 \end{idef0diagram}
@@ -262,27 +251,28 @@ The control of box~2 is drawn with \verb|\draw [->]|, without the style
 \verb|idef0 arrow|. Boxes~3 and~4 only feed each other.
 \begin{catch}
 \begin{idef0diagram}[number=A4, model=FA, gap y=1.5em]
-  \node [idef0 box] (a) {Buy Flour};
-  \node [idef0 box] (b) {Store Flour};
-  \node [idef0 box] (z) {Clean Ovens};
-  \node [idef0 box] (d) {Heat Ovens};
-  \IN{a.C1}{0,1}{Orders}
-  \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
+  \idefbox{a}{Buy Flour}
+  \idefbox{b}{Store Flour}
+  \idefbox{z}{Clean Ovens}
+  \idefbox{d}{Heat Ovens}
+  \idefarrow{C}{a.C1}{Orders}
+  \idefarrow{a.O1}{b.I1}{}
   \draw [->] (b.C1) ++(0,1) -- (b.C1);
-  \OUT{b.O1}{2,0}{Flour}
-  \draw [idef0 arrow] (z.O1) to [idef0 route] (d.C1);
-  \draw [idef0 arrow] (d.O1) to [idef0 route] (z.C1);
+  \idefarrow{b.O1}{O}{Flour}
+  \idefarrow{z.O1}{d.C1}{}
+  \idefarrow{d.O1}{z.C1}{}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{14. Two free ends (R065)}
+\verb|\idefarrow| does not draw such an arrow; the style does.
 \begin{catch}
 \begin{idef0diagram}[number=A5, model=FA, ignore rules={R031,R063}]
-  \node [idef0 box] (a) {Open Shop};
-  \node [idef0 box] (b) {Close Shop};
-  \draw [idef0 arrow] (a.north west) ++(0,0.8)
-    to [idef0 route={label=Opening Hours}] ++(6,0);
+  \idefbox{a}{Open Shop}
+  \idefbox{b}{Close Shop}
+  \draw [idef0 arrow={label=Opening Hours}] (a.north west) ++(0,0.8)
+    to ++(6,0);
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -292,13 +282,13 @@ Two boundary mechanisms are \emph{Bakers}, and two arrows are
 \emph{Dough}.
 \begin{catch}
 \begin{idef0diagram}[number=A6, model=FA, gap x=5em, ignore rules={R031,R063}]
-  \node [idef0 box] (a) {Knead Dough};
-  \node [idef0 box] (b) {Divide Dough};
-  \node [idef0 box] (z) {Rest Dough};
-  \IN{a.M1}{0,-1.5}{Bakers}
-  \IN{b.M1}{0,-1.5}{Bakers}
-  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}] (b.I1);
-  \draw [idef0 arrow] (b.O1) to [idef0 route={label=Dough}] (z.I1);
+  \idefbox{a}{Knead Dough}
+  \idefbox{b}{Divide Dough}
+  \idefbox{z}{Rest Dough}
+  \idefarrow[length=1.5cm]{M}{a.M1}{Bakers}
+  \idefarrow[length=1.5cm]{M}{b.M1}{Bakers}
+  \idefarrow{a.O1}{b.I1}{Dough}
+  \idefarrow{b.O1}{z.I1}{Dough}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -308,19 +298,13 @@ The branches repeat the label of the trunk, \emph{Bakers}: the routes that
 share a fork or a join are one arrow.
 \begin{catch}
 \begin{idef0diagram}[number=A7, model=FA, gap x=5em]
-  \node [idef0 box] (a) {Mix Filling};
-  \node [idef0 box] (b) {Fill Pastries};
-  \IN[icom=C1]{a.C1}{0,1}{Recipes}
-  \IN[icom=C2]{b.C1}{0,1}{Pastry Orders}
-  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Filling}] (b.I1);
-  \OUT[icom=O1]{b.O1}{2,0}{Pastries}
-  \coordinate [idef0 fork=east] (j) at (-1.2,-4);
-  \draw [idef0 arrow] (j) ++(-1.5,0)
-    to [idef0 route={label=Bakers, icom=M1}] (j);
-  \draw [idef0 arrow] (j)
-    to [idef0 route={label=Bakers, label segment=2}] (a.M1);
-  \draw [idef0 arrow] (j)
-    to [idef0 route={label=Bakers, label segment=2}] (b.M1);
+  \idefbox{a}{Mix Filling}
+  \idefbox{b}{Fill Pastries}
+  \idefarrow{C1}{a.C1}{Recipes}
+  \idefarrow{C2}{b.C1}{Pastry Orders}
+  \idefarrow{a.O1}{b.I1}{Filling}
+  \idefarrow{b.O1}{O1}{Pastries}
+  \idefarrow[direction=east, at={(-1.2,-4.4)}]{M1}{a.M1=Bakers, b.M1=Bakers}{Bakers}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -329,17 +313,32 @@ share a fork or a join are one arrow.
     tunnels in an optional context diagram (R086)}
 \begin{catch}
 \begin{idef0diagram}[number=A8, model=FA, ignore rules={R031,R063}]
-  \node [idef0 box] (a) {Take Orders};
-  \node [idef0 box] (b) {Serve Customers};
-  \IN[icom=C1]{a.C1}{0,1}{Prices}
-  \OUT{b.O1}{2,0}{Sales}
+  \idefbox{a}{Take Orders}
+  \idefbox{b}{Serve Customers}
+  \idefarrow{C1}{a.C1}{Prices}
+  \idefarrow{b.O1}{O}{Sales}
 \end{idef0diagram}
 \quad
 \begin{idef0diagram}[number=A-1, model=FA, ignore rules={R031,R063}]
-  \node [idef0 box={number=0}] (a) {Operate Bakery};
-  \node [idef0 box={number=1}] (b) {Supply Flour};
-  \IN[tunnel=head]{b.C1}{0,1.3}{Contracts}
+  \idefbox[number=0]{a}{Operate Bakery}
+  \idefbox[number=1]{b}{Supply Flour}
+  \idefarrow[length=1.3cm]{C}{b.C1[tunnel]}{Contracts}
 \end{idef0diagram}
+\end{catch}
+\end{gallerysection}
+
+\begin{gallerysection}{18. Arrows that cross (R152)}
+A recommendation, so it is never an error. Left: crossings drawn plainly, the
+default. Right: the same with \verb|crossings=gap|.
+\begin{catch}
+\newcommand\CROSSING{%
+  \idefbox[number=1, outputs=2]{mix}{Mix Dough}
+  \idefbox[number=2, at={(4.5,-2)}]{bake}{Bake Loaves}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow[length=3cm]{mix.O2}{O}{Scraps}}
+\begin{tikzpicture}\CROSSING\end{tikzpicture}
+\quad
+\begin{tikzpicture}[idef0={crossings=gap}]\CROSSING\end{tikzpicture}
 \end{catch}
 \end{gallerysection}
 
@@ -352,116 +351,112 @@ of that command.
 
 \newcommand\BAKERY[1]{%
 \begin{idef0diagram}[number=A0, model=#1]
-  \node [idef0 box={inputs=2, detailed}] (a) {Mix Dough};
-  \node [idef0 box] (b) {Bake Loaves};
-  \IN[icom=I1]{a.I1}{-2,0}{Flour}
-  \IN[icom=I2]{a.I2}{-2,0}{Water}
-  \IN[icom=C1]{a.C1}{0,1}{Recipes}
-  \IN[icom=C2]{b.C1}{0,1}{Oven Schedule}
-  \IN[tunnel=head, icom=M1]{a.M1}{0,-1.3}{Bakers}
-  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}] (b.I1);
-  \OUT[icom=O1]{b.O1}{2,0}{Bread}
+  \idefbox[inputs=2, detailed]{a}{Mix Dough}
+  \idefbox{b}{Bake Loaves}
+  \idefarrow{I1}{a.I1}{Flour}
+  \idefarrow{I2}{a.I2}{Water}
+  \idefarrow{C1}{a.C1}{Recipes}
+  \idefarrow{C2}{b.C1}{Oven Schedule}
+  \idefarrow[length=1.3cm]{M1}{a.M1[tunnel]}{Bakers}
+  \idefarrow{a.O1}{b.I1}{Dough}
+  \idefarrow{b.O1}{O1}{Bread}
 \end{idef0diagram}\par\medskip}
 \bigskip
 
-\begin{gallerysection}{18. A correct pair: no message}
+\begin{gallerysection}{19. A correct pair: no message}
 \emph{Water}, an input of the box, is a control in the child (R070).
 \begin{catch}
 \BAKERY{FB}
 \begin{idef0diagram}[number=A1, model=FB, gap x=7em]
-  \node [idef0 box] (a) {Weigh Flour};
-  \node [idef0 box] (b) {Knead Dough};
-  \IN[icom=I1]{a.I1}{-2,0}{Flour}
-  \IN[icom=C1]{a.C1}{0,1}{Recipes}
-  \IN[icom=I2]{b.C1}{0,1}{Water}
-  \draw [idef0 arrow] (a.O1)
-    to [idef0 route={label=Weighed Flour}] (b.I1);
-  \OUT[icom=O1]{b.O1}{2,0}{Dough}
+  \idefbox{a}{Weigh Flour}
+  \idefbox{b}{Knead Dough}
+  \idefarrow{I1}{a.I1}{Flour}
+  \idefarrow{C1}{a.C1}{Recipes}
+  \idefarrow{I2}{b.C1}{Water}
+  \idefarrow{a.O1}{b.I1}{Weighed Flour}
+  \idefarrow{b.O1}{O1}{Dough}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
 
-\begin{gallerysection}{19. Title and detail reference (R016, R071)}
+\begin{gallerysection}{20. Title and detail reference (R016, R071)}
 \begin{catch}
 \begin{idef0diagram}[number=A0, model=FC, ignore rules={R031,R063}]
-  \node [idef0 box] {Mix Dough};
-  \node [idef0 box] {Bake Loaves};
+  \idefbox{}{Mix Dough}
+  \idefbox{}{Bake Loaves}
 \end{idef0diagram}
 \quad
 \begin{idef0diagram}[number=A1, model=FC, title=Dough Mixing,
     ignore rules={R031,R063}]
-  \node [idef0 box] {Weigh Flour};
-  \node [idef0 box] {Knead Dough};
+  \idefbox{}{Weigh Flour}
+  \idefbox{}{Knead Dough}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
 
-\begin{gallerysection}{20. Arrows that do not match (R069)}
+\begin{gallerysection}{21. Arrows that do not match (R069)}
 With ICOM codes: another label, a code that the box does not have, and an
 arrow that is missing.
 \begin{catch}
 \BAKERY{FE}
 \begin{idef0diagram}[number=A1, model=FE, gap x=7em]
-  \node [idef0 box] (a) {Weigh Flour};
-  \node [idef0 box] (b) {Knead Dough};
-  \IN[icom=I1]{a.I1}{-2,0}{Rye}
-  \IN[icom=C1]{a.C1}{0,1}{Recipes}
-  \IN[icom=C2]{b.C1}{0,1}{Mixing Times}
-  \draw [idef0 arrow] (a.O1)
-    to [idef0 route={label=Weighed Flour}] (b.I1);
-  \OUT[icom=O1]{b.O1}{2,0}{Dough}
+  \idefbox{a}{Weigh Flour}
+  \idefbox{b}{Knead Dough}
+  \idefarrow{I1}{a.I1}{Rye}
+  \idefarrow{C1}{a.C1}{Recipes}
+  \idefarrow{C2}{b.C1}{Mixing Times}
+  \idefarrow{a.O1}{b.I1}{Weighed Flour}
+  \idefarrow{b.O1}{O1}{Dough}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
 
-\begin{gallerysection}{21. Without ICOM codes (R069)}
+\begin{gallerysection}{22. Without ICOM codes (R069)}
 The labels are compared.
 \begin{catch}
 \BAKERY{FF}
 \begin{idef0diagram}[number=A1, model=FF, gap x=7em]
-  \node [idef0 box] (a) {Weigh Flour};
-  \node [idef0 box] (b) {Knead Dough};
-  \IN{a.I1}{-2,0}{Flour}
-  \IN{a.C1}{0,1}{Recipes}
-  \IN{b.C1}{0,1}{Mixing Times}
-  \draw [idef0 arrow] (a.O1)
-    to [idef0 route={label=Weighed Flour}] (b.I1);
-  \OUT{b.O1}{2,0}{Dough}
+  \idefbox{a}{Weigh Flour}
+  \idefbox{b}{Knead Dough}
+  \idefarrow{I}{a.I1}{Flour}
+  \idefarrow{C}{a.C1}{Recipes}
+  \idefarrow{C}{b.C1}{Mixing Times}
+  \idefarrow{a.O1}{b.I1}{Weighed Flour}
+  \idefarrow{b.O1}{O}{Dough}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
 
-\begin{gallerysection}{22. Tunnels (R083)}
+\begin{gallerysection}{23. Tunnels (R083)}
 \emph{Bakers} has a tunnel at the parent box, so the child does not show
 it. \emph{Recipes} has a tunnel in the child, but the parent box shows it.
 \begin{catch}
 \BAKERY{FG}
 \begin{idef0diagram}[number=A1, model=FG, gap x=7em, ignore rules={R069,R081}]
-  \node [idef0 box] (a) {Weigh Flour};
-  \node [idef0 box] (b) {Knead Dough};
-  \IN{a.C1}{0,1.3}{Mixing Times}
-  \IN[tunnel=tail]{b.C1}{0,1.3}{Recipes}
-  \IN{a.M1}{0,-1.3}{Bakers}
-  \draw [idef0 arrow] (a.O1)
-    to [idef0 route={label=Weighed Flour}] (b.I1);
-  \OUT{b.O1}{2,0}{Dough}
+  \idefbox{a}{Weigh Flour}
+  \idefbox{b}{Knead Dough}
+  \idefarrow[length=1.3cm]{C}{a.C1}{Mixing Times}
+  \idefarrow[length=1.3cm]{C[tunnel]}{b.C1}{Recipes}
+  \idefarrow[length=1.3cm]{M}{a.M1}{Bakers}
+  \idefarrow{a.O1}{b.I1}{Weighed Flour}
+  \idefarrow{b.O1}{O}{Dough}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
 
-\begin{gallerysection}{23. Codes: the role (R070) and the complete code
+\begin{gallerysection}{24. Codes: the role (R070) and the complete code
     at a tunnel (R083, R084)}
 The codes of the diagram A11, from left to right: correct (box 0 of A-0),
 of the parent box, not complete; the output has the code of a control.
 \begin{catch}
 \begin{idef0diagram}[number=A11, model=FD, gap x=7em]
-  \node [idef0 box] (a) {Read Scale};
-  \node [idef0 box={controls=2}] (b) {Fill Scale};
-  \IN[icom=0C2, tunnel=tail]{a.C1}{0,1.3}{Health Rules}
-  \IN[icom=A1.1C2, tunnel=tail]{b.C1}{0,2.4}{Limits}
-  \IN[icom=C3, tunnel=tail]{b.C2}{0,1.3}{Orders}
-  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Weight}] (b.I1);
-  \OUT[icom=C1]{b.O1}{3,0}{Weighed Flour}
+  \idefbox{a}{Read Scale}
+  \idefbox[controls=2]{b}{Fill Scale}
+  \idefarrow[length=1.3cm]{C[icom=0C2, tunnel]}{a.C1}{Health Rules}
+  \idefarrow[length=2.4cm]{C[icom=A1.1C2, tunnel]}{b.C1}{Limits}
+  \idefarrow[length=1.3cm]{C3[tunnel]}{b.C2}{Orders}
+  \idefarrow{a.O1}{b.I1}{Weight}
+  \idefarrow{b.O1}{O[icom=C1]}{Weighed Flour}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
@@ -469,49 +464,47 @@ of the parent box, not complete; the output has the code of a control.
 \clearpage
 \part*{Notes}
 
-\begin{gallerysection}{24. Numbers and marks of notes (R090, R094)}
+\begin{gallerysection}{25. Numbers and marks of notes (R090, R094)}
 The second note has the number 3, and a mark refers to a note that does not
 exist.
 \begin{catch}
 \begin{idef0diagram}[number=A1, model=FH, ignore rules={R031,R063}]
-  \node [idef0 box] (a) {Weigh Flour};
-  \node [idef0 box] (b) {Knead Dough};
-  \node [idef0 model note] at (5.5,0.4) {The scale is calibrated daily.};
-  \node [idef0 model note={number=3}] at (5.5,-0.2) {Only by hand.};
-  \node [idef0 model note mark=salt] at (1.8,0) {};
+  \idefbox{a}{Weigh Flour}
+  \idefbox{b}{Knead Dough}
+  \idefmodelnote{}{The scale is calibrated daily.}
+  \idefmodelnote[number=3]{}{Only by hand.}
+  \idefmodelmark[at={(1.8,0)}]{salt}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
 
-\begin{gallerysection}{25. Notes at the tunnels (R081, R082): no message}
+\begin{gallerysection}{26. Notes at the tunnels (R081, R082): no message}
 Without ICOM codes, the notes say where the arrows go on.
 \begin{catch}
 \begin{idef0diagram}[number=A12, model=FI, gap x=7em]
-  \node [idef0 box] (a) {Weigh Flour};
-  \node [idef0 box] (b) {Knead Dough};
-  \IN[tunnel=tail, note=rules]{a.C1}{0,1.6}{Health Rules}
-  \IN{b.C1}{0,1}{Mixing Times}
-  \draw [idef0 arrow] (a.O1)
-    to [idef0 route={label=Weighed Flour}] (b.I1);
-  \OUT[tunnel=tail, note=dough]{b.O1}{3,0}{Dough}
-  \node [idef0 model note] (rules) at (-0.5,-2) {See A-0.0C2.};
-  \node [idef0 model note] (dough) at (-0.3,-2.7) {From diagram A122.};
+  \idefbox{a}{Weigh Flour}
+  \idefbox{b}{Knead Dough}
+  \idefarrow[note=rules, length=1.6cm]{C[tunnel]}{a.C1}{Health Rules}
+  \idefarrow{C}{b.C1}{Mixing Times}
+  \idefarrow{a.O1}{b.I1}{Weighed Flour}
+  \idefarrow[note=dough]{b.O1[tunnel]}{O}{Dough}
+  \idefmodelnote{rules}{See A-0.0C2.}
+  \idefmodelnote{dough}{From diagram A122.}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}
 
-\begin{gallerysection}{26. Tunnels without a note, or with one that does not
+\begin{gallerysection}{27. Tunnels without a note, or with one that does not
     help (R081, R082)}
 \begin{catch}
 \begin{idef0diagram}[number=A12, model=FJ, gap x=7em]
-  \node [idef0 box] (a) {Weigh Flour};
-  \node [idef0 box] (b) {Knead Dough};
-  \IN[tunnel=tail]{a.C1}{0,1.6}{Health Rules}
-  \IN{b.C1}{0,1}{Mixing Times}
-  \draw [idef0 arrow] (a.O1)
-    to [idef0 route={label=Weighed Flour}] (b.I1);
-  \OUT[tunnel=tail, note=dough]{b.O1}{3,0}{Dough}
-  \node [idef0 model note] (dough) at (-0.3,-2.5) {It comes from below.};
+  \idefbox{a}{Weigh Flour}
+  \idefbox{b}{Knead Dough}
+  \idefarrow[length=1.6cm]{C[tunnel]}{a.C1}{Health Rules}
+  \idefarrow{C}{b.C1}{Mixing Times}
+  \idefarrow{a.O1}{b.I1}{Weighed Flour}
+  \idefarrow[note=dough]{b.O1[tunnel]}{O}{Dough}
+  \idefmodelnote{dough}{It comes from below.}
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}

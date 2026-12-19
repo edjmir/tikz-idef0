@@ -18,44 +18,44 @@
 \TEST{Branches and trunk with one label}{
   \BOTH{\DIAGRAM{}{
     \coordinate [idef0 fork=north] (j) at (3,-5);
-    \draw [idef0 arrow] (j) ++(0,-1) to [idef0 route={label=Bakers, icom=M1}] (j);
-    \draw [idef0 arrow] (j) to [idef0 route={label=Bakers}] (a.M1);
-    \draw [idef0 arrow] (j) to [idef0 route={label=Bakers}] (b.M1);}}
+    \draw [idef0 arrow={label=Bakers, icom=M1}] (j) ++(0,-1) to (j);
+    \draw [idef0 arrow={label=Bakers}] (j) to (a.M1);
+    \draw [idef0 arrow={label=Bakers}] (j) to (b.M1);}}
 }
 \TEST{Two outputs that join, then branch}{
   \BOTH{\DIAGRAM{gap x=6cm}{
     \coordinate [idef0 join=east] (l) at (3,0);
     \coordinate [idef0 fork=east] (j) at (5,0);
-    \draw [idef0 arrow] (j) to [idef0 route={label=Dough}] (b.C1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}] (l);
-    \draw [idef0 arrow] (a.O2)
-      to [idef0 route={label=Dough, label side=right}] (l);
-    \draw [idef0 arrow] (l) to [idef0 route={label=Dough}] (j);
-    \draw [idef0 arrow] (j) to [idef0 route={label=Dough}] ++(7,0);}}
+    \draw [idef0 arrow={label=Dough}] (j) to (b.C1);
+    \draw [idef0 arrow={label=Dough}] (a.O1) to (l);
+    \draw [idef0 arrow={label=Dough, label side=right}] (a.O2)
+      to (l);
+    \draw [idef0 arrow={label=Dough}] (l) to (j);
+    \draw [idef0 arrow={label=Dough}] (j) to ++(7,0);}}
 }
 \TEST{Two boundary arrows with one label, two with one code (R066)}{
   \BOTH{\DIAGRAM{}{
-    \draw [idef0 arrow] (a.C1) ++(0,1)
-      to [idef0 route={label=Recipes, icom=C1}] (a.C1);
-    \draw [idef0 arrow] (b.C1) ++(0,1)
-      to [idef0 route={label=\textbf{Recipes}, icom=C2}] (b.C1);
-    \draw [idef0 arrow] (a.I1) ++(-3,0)
-      to [idef0 route={label=Flour, icom=I1}] (a.I1);
-    \draw [idef0 arrow] (a.I2) ++(-3,0)
-      to [idef0 route={label=Water, icom=I1}] (a.I2);}}
+    \draw [idef0 arrow={label=Recipes, icom=C1}] (a.C1) ++(0,1)
+      to (a.C1);
+    \draw [idef0 arrow={label=\textbf{Recipes}, icom=C2}] (b.C1) ++(0,1)
+      to (b.C1);
+    \draw [idef0 arrow={label=Flour, icom=I1}] (a.I1) ++(-3,0)
+      to (a.I1);
+    \draw [idef0 arrow={label=Water, icom=I1}] (a.I2) ++(-3,0)
+      to (a.I2);}}
 }
 \TEST{Other arrows with one label (R046), told once}{
   \BOTH{\DIAGRAM{}{
-    \draw [idef0 arrow] (a.I1) ++(-3,0)
-      to [idef0 route={label=Dough}] (a.I1);
-    \draw [idef0 arrow] (a.O1)
-      to [idef0 route={label=Dough}] (b.C1);
-    \draw [idef0 arrow] (a.O2)
-      to [idef0 route={label=Dough}] (b.I1);}}
+    \draw [idef0 arrow={label=Dough}] (a.I1) ++(-3,0)
+      to (a.I1);
+    \draw [idef0 arrow={label=Dough}] (a.O1)
+      to (b.C1);
+    \draw [idef0 arrow={label=Dough}] (a.O2)
+      to (b.I1);}}
   \BOTH{\DIAGRAM{}{
-    \draw [idef0 arrow] (a.I1) ++(-3,0)
-      to [idef0 route={label=Dough}] (a.I1);
-    \draw [idef0 arrow] (b.O1)
-      to [idef0 route={label=Dough}] ++(3,0);}}
+    \draw [idef0 arrow={label=Dough}] (a.I1) ++(-3,0)
+      to (a.I1);
+    \draw [idef0 arrow={label=Dough}] (b.O1)
+      to ++(3,0);}}
 }
 \END

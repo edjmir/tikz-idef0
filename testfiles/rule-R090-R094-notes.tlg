@@ -10,21 +10,33 @@ idef0 trace: reader note 7: 'Seven.'
 idef0 trace: reader note 8: 'Eight.'
 node 'a number': exists
 node 'r number': exists
-a number.center = (-25.06, -56.99)
-a number.north = (-25.06, -50.99)
-a number.east = (-19.06, -56.99)
+a number.center = (-9.5, -60.41)
+a number.north = (-9.5, -54.41)
+a number.east = (-3.5, -60.41)
 idef0 trace: model note 1: 'Text z.'
 ============================================================
 ============================================================
-TEST 2: The size on the page does not change with scale
+TEST 2: Styles: notes at one abscissa have their numbers in one column
+============================================================
+idef0 trace: model note 1: 'One'
+idef0 trace: model note 2: 'A text that needs two or three lines of this width'
+idef0 trace: reader note 1: 'Why?'
+a.north west = (28.45, 0)
+b.north west = (28.45, -28.45)
+a number.center = (18.95, -3.5)
+b number.center = (18.95, -31.95)
+r number.center = (18.95, -88.86)
+============================================================
+============================================================
+TEST 3: The size on the page does not change with scale
 ============================================================
 idef0 trace: model note 1: 'Text a.'
-a number.center = (-25.06, -56.99)
-a number.north = (-25.06, -50.99)
-a number.east = (-19.06, -56.99)
+a number.center = (-9.5, -60.41)
+a number.north = (-9.5, -54.41)
+a number.east = (-3.5, -60.41)
 ============================================================
 ============================================================
-TEST 3: Marks: by name, by number, before the note
+TEST 4: Marks: by name, by number, before the note
 ============================================================
 idef0 trace: model note 1: 'Text a.'
 idef0 trace: model note 2: 'Text b.'
@@ -32,10 +44,9 @@ idef0 trace: reader note 1: 'Why?'
 idef0 trace: mark of model note 1
 idef0 trace: mark of reader note 1
 idef0 trace: mark of model note 2
-Package tikz-idef0 Warning: Label 'reader note 1' (drawn on line ...) overlaps label 'reader note 1' (drawn on line ...) (rule R150).
 ============================================================
 ============================================================
-TEST 4: A mark without its note (R094), also of the other kind
+TEST 5: A mark without its note (R094), also of the other kind
 ============================================================
 ---normal
 idef0 trace: diagram A1: reference A1, context unknown, title ''
@@ -87,7 +98,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
 ============================================================
 ============================================================
-TEST 5: Numbers with a gap, twice, and a wrong one (R090)
+TEST 6: Numbers with a gap, twice, and a wrong one (R090)
 ============================================================
 ---normal
 idef0 trace: diagram A1: reference A1, context unknown, title ''
@@ -221,7 +232,7 @@ idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase
 \idefz@diagram{A1F1}{}{}{}{}{0}{}
 ============================================================
 ============================================================
-TEST 6: Marks of a route, a side, a position
+TEST 7: Marks of a route, a side, a position
 ============================================================
 idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
@@ -250,7 +261,7 @@ idef0 trace: mark of model note 1
 idef0 trace: mark of model note 1
 ============================================================
 ============================================================
-TEST 7: The reader notes are crossed out on the sheet (R148)
+TEST 8: The reader notes are crossed out on the sheet (R148)
 ============================================================
 Package tikz-idef0 Warning: The diagram sheet (500pt x 350pt) is larger than the text area (345pt x 550pt). For a landscape sheet in a portrait document, use the 'landscape' environment of the package pdflscape (rule R149).
 idef0 trace: sheet: page break before: no
@@ -266,23 +277,23 @@ idef0 trace: model note 1: 'Text a.'
 idef0 trace: reader note 1: 'Why?'
 \idefz@boxes{A3}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
 \idefz@note{A3}{A3}{a}{{model}{1}}
-idef0 trace: diagram A3: room around the staircase 1pt x 36pt
+idef0 trace: diagram A3: room around the staircase 5pt x 39pt
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
 idef0 trace: diagram A3: next steps 130, 90, reruns 1
-\idefz@extent{A3}{1pt}{36pt}
+\idefz@extent{A3}{5pt}{39pt}
 \idefz@settle{A3}{{1}{130pt}{90pt}{2;70;40;500;270.2}}
 idef0 trace: diagram A3: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
 \idefz@diagram{A3}{70pt}{40pt}{70pt}{40pt}{2}{}
 idef0 trace: sheet: node 'A3', title '', c-number '', status working, notes used 2
 idef0 trace: sheet: context empty
-idef0 trace: sheet: drawing 170.8pt x 140.49pt
+idef0 trace: sheet: drawing 174.77pt x 143.91pt
 idef0 trace: sheet: crossed out 2,1
-idef0 trace: sheet: drawing moved by 0, -17.35
+idef0 trace: sheet: drawing moved by 1.98, -19.06
 idef0 trace: sheet: page break after: no
 ============================================================
 ============================================================
-TEST 8: References in the text
+TEST 9: References in the text
 ============================================================
 idef0 trace: diagram A1: reference BK/A1, context unknown, title ''
 idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65

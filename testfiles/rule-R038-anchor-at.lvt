@@ -26,7 +26,7 @@
     \node [idef0 box={number=2, I1 at=(a.O2)}] (b)
       at (4cm,-0.6cm) {};
     \SHOWANCHORS{a}{O2}\SHOWANCHORS{b}{I1}
-    \draw [idef0 arrow] (a.O2) to [idef0 route] (b.I1);
+    \draw [idef0 arrow] (a.O2) to (b.I1);
     \node [idef0 box={number=3, M1 at={(1cm,-4cm)}}] (z)
       at (0,-3cm) {};
     \SHOWANCHORS{z}{M1}

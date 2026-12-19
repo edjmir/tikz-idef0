@@ -9,7 +9,7 @@ Qué se quiere saber
 Archivos
   sin-memoize.tex   documento normal
   con-memoize.tex   el mismo documento, con \usepackage{memoize}
-  hojas.tex         las 20 hojas
+  hojas.tex         las 20 hojas, escritas con \idefbox e \idefarrow
   tikz-idef0.sty    el paquete (versión de desarrollo)
   En los dos documentos, \HOJAS es el número de hojas (1 a 20).
 
@@ -51,5 +51,5 @@ Qué reportar
   - Las líneas del paso 5 (y las del 9, si hizo falta).
   - Cualquier diferencia entre los dos PDF.
 
-Nota: con 20 hojas salen 8 avisos de tikz-idef0 sobre la regla R150 (una
-etiqueta roza una caja). Son normales, y deben salir con y sin memoize.
+Nota: las 20 hojas no dan ningún aviso de tikz-idef0, ni con memoize ni sin él,
+salvo los de "Rerun" de las primeras compilaciones.

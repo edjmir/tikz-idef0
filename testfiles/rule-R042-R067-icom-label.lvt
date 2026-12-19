@@ -15,39 +15,39 @@
 \TEST{Input, control, mechanism and output}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
-    \draw [idef0 arrow] (a.I1) ++(-3cm,0)
-      to [idef0 route={label=Flour, icom=I1}] (a.I1);
-    \draw [idef0 arrow] (a.C1) ++(0,2cm)
-      to [idef0 route={label=Recipe, icom=C1}] (a.C1);
-    \draw [idef0 arrow] (a.M1) ++(0,-2cm)
-      to [idef0 route={label=Baker, icom=M1}] (a.M1);
-    \draw [idef0 arrow] (a.O1)
-      to [idef0 route={label=Dough, icom=O1}] ++(3cm,0);}
+    \draw [idef0 arrow={label=Flour, icom=I1}] (a.I1) ++(-3cm,0)
+      to (a.I1);
+    \draw [idef0 arrow={label=Recipe, icom=C1}] (a.C1) ++(0,2cm)
+      to (a.C1);
+    \draw [idef0 arrow={label=Baker, icom=M1}] (a.M1) ++(0,-2cm)
+      to (a.M1);
+    \draw [idef0 arrow={label=Dough, icom=O1}] (a.O1)
+      to ++(3cm,0);}
 }
 \TEST{Control without a code; both ends free}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
-    \draw [idef0 arrow] (a.C1) ++(0,2cm)
-      to [idef0 route={label=Recipe}] (a.C1);
-    \draw [idef0 arrow] (0,-3cm) to [idef0 route={label=Dough, icom=O2}]
+    \draw [idef0 arrow={label=Recipe}] (a.C1) ++(0,2cm)
+      to (a.C1);
+    \draw [idef0 arrow={label=Dough, icom=O2}] (0,-3cm) to
       (3cm,-3cm);
-    \draw [idef0 arrow] (0,-4cm) to [idef0 route={label=Flour, icom=I2}]
+    \draw [idef0 arrow={label=Flour, icom=I2}] (0,-4cm) to
       (3cm,-4cm);}
 }
 \TEST{A label away from the free end goes on a segment}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1}] (a) {};
-    \draw [idef0 arrow] (a.I1) ++(-3cm,0)
-      to [idef0 route={label=Flour, label pos=0.5}] (a.I1);}
+    \draw [idef0 arrow={label=Flour, label pos=0.5}] (a.I1) ++(-3cm,0)
+      to (a.I1);}
 }
 \TEST{Wrong code, no free end, squiggle}{
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
-    \draw [idef0 arrow] (a.I1) ++(-3cm,0)
-      to [idef0 route={icom=X1}] (a.I1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route={icom=C3}]
+    \draw [idef0 arrow={icom=X1}] (a.I1) ++(-3cm,0)
+      to (a.I1);
+    \draw [idef0 arrow={icom=C3}] (a.O1) to
       (b.I1);
-    \draw [idef0 arrow] (a.C1) ++(0,2cm)
-      to [idef0 route={label=Recipe, squiggle}] (a.C1);}
+    \draw [idef0 arrow={label=Recipe, squiggle}] (a.C1) ++(0,2cm)
+      to (a.C1);}
 }
 \END

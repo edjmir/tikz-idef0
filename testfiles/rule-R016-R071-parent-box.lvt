@@ -8,10 +8,10 @@
 \usepackage{tikz-idef0}
 \input{idefz-test}
 \newcommand\DIAGRAM[2]{\begin{idef0diagram}[model=BK, #1]#2\end{idef0diagram}}
-\newcommand\IN[4][]{\draw [idef0 arrow] (#2) ++(#3)
-  to [idef0 route={label=#4, #1}] (#2);}
-\newcommand\OUT[4][]{\draw [idef0 arrow] (#2)
-  to [idef0 route={label=#4, #1}] ++(#3);}
+\newcommand\IN[4][]{\draw [idef0 arrow={label=#4, #1}] (#2) ++(#3)
+  to (#2);}
+\newcommand\OUT[4][]{\draw [idef0 arrow={label=#4, #1}] (#2)
+  to ++(#3);}
 \tikzset{idef0={ignore rules={R031,R063,R069}}}
 \newcommand\PARENT[2][detailed]{\DIAGRAM{#2}{%
   \node [idef0 box={#1}] (a) {Mix \\ Dough};\node [idef0 box] (b) {Bake Loaves};}}

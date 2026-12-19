@@ -18,12 +18,12 @@
 \ExplSyntaxOff
 \newcommand\ARROWS{%
   \node [idef0 box] (run) {};
-  \draw [idef0 arrow] (run.I1) ++(-2cm,0)
-    to [idef0 route={label=Flour, icom=I1}] (run.I1);
-  \draw [idef0 arrow] (run.O1)
-    to [idef0 route={label=Bread, tunnel=head, icom=A-0.0O1}] ++(2cm,0);
-  \draw [idef0 arrow] (run.C1) ++(0,2cm)
-    to [idef0 route={tunnel=tail}] (run.C1);}
+  \draw [idef0 arrow={label=Flour, icom=I1}] (run.I1) ++(-2cm,0)
+    to (run.I1);
+  \draw [idef0 arrow={label=Bread, tunnel=head, icom=A-0.0O1}] (run.O1)
+    to ++(2cm,0);
+  \draw [idef0 arrow={tunnel=tail}] (run.C1) ++(0,2cm)
+    to (run.C1);}
 \START
 \TEST{Context diagram A-0}{
   \setbox0\hbox{\begin{idef0diagram}[number=A-0][idef0={trace}]
@@ -33,10 +33,10 @@
 \TEST{A tunnel at box 0 itself is kept (section 9.4)}{
   \setbox0\hbox{\begin{idef0diagram}[number=A-0][idef0={trace}]
     \node [idef0 box] (run) {};
-    \draw [idef0 arrow] (run.C1) ++(0,2cm)
-      to [idef0 route={tunnel=head}] (run.C1);
-    \draw [idef0 arrow] (run.O1)
-      to [idef0 route={tunnel=tail}] ++(2cm,0);
+    \draw [idef0 arrow={tunnel=head}] (run.C1) ++(0,2cm)
+      to (run.C1);
+    \draw [idef0 arrow={tunnel=tail}] (run.O1)
+      to ++(2cm,0);
   \end{idef0diagram}}
 }
 \TEST{Diagram A0: the codes and tunnels stay}{

@@ -63,12 +63,12 @@
 \newcommand\BOXES[2]{%
   \node [idef0 box] (one) {#1};
   \node [idef0 box] (two) {#2};
-  \draw [idef0 arrow] (one.C1) ++(0,1) to [idef0 route]
+  \draw [idef0 arrow] (one.C1) ++(0,1) to
     (one.C1);
-  \draw [idef0 arrow] (one.O1) to [idef0 route] (two.I1);
-  \draw [idef0 arrow] (two.C1) ++(0,1) to [idef0 route]
+  \draw [idef0 arrow] (one.O1) to (two.I1);
+  \draw [idef0 arrow] (two.C1) ++(0,1) to
     (two.C1);
-  \draw [idef0 arrow] (two.O1) to [idef0 route] ++(1,0);}
+  \draw [idef0 arrow] (two.O1) to ++(1,0);}
 \begin{document}
 \START
 \CITE{A5}{two}

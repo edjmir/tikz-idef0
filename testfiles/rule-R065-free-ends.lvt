@@ -16,14 +16,14 @@
 \TEST{One free end}{
   \BOTH{\DIAGRAM{}{
     \coordinate [idef0 fork=south] (j) at (a.C1 |- 0,2);
-    \draw [idef0 arrow] (j) ++(0,1) to [idef0 route] (j);
-    \draw [idef0 arrow] (j) to [idef0 route] (a.C1);
-    \draw [idef0 arrow] (j) to [idef0 route] (b.C1);}}
+    \draw [idef0 arrow] (j) ++(0,1) to (j);
+    \draw [idef0 arrow] (j) to (a.C1);
+    \draw [idef0 arrow] (j) to (b.C1);}}
 }
 \TEST{Two free ends: a route, by hand, by hand up to a box}{
   \BOTH{\DIAGRAM{}{
-    \draw [idef0 arrow] (0,2) to [idef0 route] (3,2);
+    \draw [idef0 arrow] (0,2) to (3,2);
     \draw [idef0 arrow] (0,3) -- (3,3);
-    \draw [idef0 arrow] (3,-1) to [idef0 route] ++(1,0) |- (b.I1);}}
+    \draw [idef0 arrow] (3,-1) to ++(1,0) |- (b.I1);}}
 }
 \END

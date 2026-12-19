@@ -1,0 +1,168 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: A list under the drawing, with other notes in between
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'One, two = three'
+a.north west = (-19.9, -30.4)
+a number.west = (-35.4, -33.9)
+idef0 trace: reader note 1: 'Why?'
+r.north west = (142.26, 28.45)
+idef0 trace: model note 2: 'Four'
+b number.center = (-29.4, -53.6)
+idef0 trace: model note 7: 'Seven'
+============================================================
+============================================================
+TEST 2: One column: several lines, squares and circles, two digits, an arrow
+============================================================
+a.north west = (-19.9, -30.4)
+b.north west = (-19.9, -50.1)
+r.north west = (-19.9, -91.37)
+n.north west = (-19.9, -111.82)
+d.north west = (-19.9, -131.52)
+a number.center = (-29.4, -33.9)
+b number.center = (-29.4, -53.6)
+r number.center = (-29.4, -94.87)
+n number.center = (-29.4, -115.32)
+d number.center = (-29.4, -135.02)
+============================================================
+============================================================
+TEST 3: An empty picture; a scaled one
+============================================================
+a.north west = (0, 0)
+a.north west = (-39.8, -60.8)
+============================================================
+============================================================
+TEST 4: The other keys: a point with or without parentheses, tikz, a squiggle
+============================================================
+a.north west = (113.81, 0)
+b.north east = (-35.4, -20.4)
+============================================================
+============================================================
+TEST 5: Marks: by name, by number, before the note; without a place
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text'
+idef0 trace: model note 2: 'Text'
+idef0 trace: reader note 1: 'Why?'
+! Package tikz-idef0 Error: The mark of the model note 'a' needs the key 'at'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Give its place, as in \idefmodelmark[at={(2,-1)}]{a}. The mark is not drawn.
+! Package tikz-idef0 Error: The mark of the reader note 'r' needs the key 'at'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Give its place, as in \idefreadermark[at={(2,-1)}]{r}. The mark is not drawn.
+idef0 trace: mark of model note 1
+idef0 trace: mark of reader note 1
+idef0 trace: mark of model note 2
+============================================================
+============================================================
+TEST 6: The rules see them (R090, R094)
+============================================================
+---normal
+\idefz@node{A1}{A1}{mix}{A11}
+\idefz@node{A1}{A1}{bake}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: Diagram 'A1': there is no model note 'zz' for its mark (drawn on line ...). A mark is in the same diagram as its note (rule R094, IEEE 1320.1 section 9.5).
+\idefz@note{A1}{A1}{a}{{model}{2}}
+Package tikz-idef0 Warning: Diagram 'A1': the numbers of its model notes are 2. They are consecutive, from 1, and each note has its own (rule R090, IEEE 1320.1 section 9.5).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A1}{A1}{mix}{A11}
+\idefz@node{A1}{A1}{bake}{A12}
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+! Package tikz-idef0 Error: Diagram 'A1': there is no model note 'zz' for its mark (drawn on line ...). A mark is in the same diagram as its note (rule R094, IEEE 1320.1 section 9.5).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+\idefz@note{A1}{A1}{a}{{model}{2}}
+! Package tikz-idef0 Error: Diagram 'A1': the numbers of its model notes are 2. They are consecutive, from 1, and each note has its own (rule R090, IEEE 1320.1 section 9.5).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 7: In the .aux file: notes with a name only; reserved names
+============================================================
+idef0 trace: diagram A2: reference BK/A2, context unknown, title ''
+idef0 trace: diagram A2, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram BK/A2, box mix: node A21
+\idefz@node{BK/A2}{A2}{mix}{A21}
+idef0 trace: text colour: default
+idef0 trace: diagram A2, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram BK/A2, box bake: node A22
+\idefz@node{BK/A2}{A2}{bake}{A22}
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text'
+idef0 trace: model note 2: 'Text'
+\idefz@boxes{BK/A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{BK/A2}{A2}{a}{{model}{1}}
+idef0 trace: diagram A2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A2' have changed. Rerun to get them right.
+\idefz@diagram{BK/A2}{70pt}{40pt}{70pt}{40pt}{2}{}
+! Package tikz-idef0 Error: 'm1' is reserved for boundary arrows; rename the note.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+idef0 trace: model note 1: 'Text'
+! Package tikz-idef0 Error: 'I' is reserved for boundary arrows; rename the note.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A letter I, C, O or M, alone or with a number, in upper or lower case, is a boundary end in \idefarrow, so it cannot name a box, a fork, a join, a note or a coordinate used as an end.
+idef0 trace: reader note 1: 'Text'
+============================================================
+============================================================
+TEST 8: Outside a picture
+============================================================
+! Package tikz-idef0 Error: \idefmodelnote only works inside a diagram.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use it in an 'idef0sheet', an 'idef0diagram' or a 'tikzpicture' environment.
+! Package tikz-idef0 Error: \idefreadernote only works inside a diagram.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use it in an 'idef0sheet', an 'idef0diagram' or a 'tikzpicture' environment.
+! Package tikz-idef0 Error: \idefmodelmark only works inside a diagram.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use it in an 'idef0sheet', an 'idef0diagram' or a 'tikzpicture' environment.
+! Package tikz-idef0 Error: \idefreadermark only works inside a diagram.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use it in an 'idef0sheet', an 'idef0diagram' or a 'tikzpicture' environment.
+============================================================
+============================================================
+TEST 9: A call: a key of the box, not an arrow
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=yes, corner=none
+idef0 trace: call references: MD/A3, A4
+idef0 trace: text colour: default
+! Package tikz-idef0 Error: No arrow can be attached to the anchor 'call' of the box 'mix'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Arrows are attached to the inputs (mix.I1, mix.I2...), controls (mix.C1), outputs (mix.O1) and mechanisms (mix.M1) of a box. A call arrow is given with the key 'call' of the box. The arrow is not drawn.
+============================================================

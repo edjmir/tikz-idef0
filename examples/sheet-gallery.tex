@@ -4,11 +4,9 @@
 % Gallery of diagrams (Phase 4): staircase, uniform box size, anchors
 % moved with 'at' (4a); node numbers and the A-0 diagram (4b); diagram
 % sheets (4c). The model (a bakery) is our own example. Run LaTeX twice:
-% box sizes and the staircase use the .aux file. Sections 1 to 4 repeat the
-% same boxes in separate examples, so they ignore rule R046, and they are not a
-% parent box and its child diagram, so they ignore R016 and R069. Sections
-% 3, 4 and 6 only show the layout, without all the arrows, so they ignore
-% rules R031 and R063.
+% box sizes and the staircase use the .aux file. The diagrams of sections 1 to 4
+% are separate examples: each has a model of its own, so that the package does
+% not compare them.
 \documentclass{article}
 \usepackage[T1]{fontenc}
 \usepackage[a4paper, margin=2cm]{geometry}
@@ -27,21 +25,22 @@ numbered in that order (rule R062). No box has a position or a number:
 the package computes them. All boxes take the size of the largest one,
 whose name needs three lines.
 \begin{center}
-\begin{idef0diagram}[number=A0, ignore rules={R016}]
-  \node [idef0 box={inputs=2, outputs=2}] (mix) {Mix Dough};
-  \node [idef0 box={controls=2}] (bake) {Bake Traditional Sourdough Loaves};
-  \node [idef0 box] (cool) {Cool Loaves};
-  \node [idef0 box] (pack) {Pack Bread};
-  \draw [idef0 arrow] (mix.I1) ++(-1.5,0) to [idef0 route] (mix.I1);
-  \draw [idef0 arrow] (mix.I2) ++(-1.5,0) to [idef0 route] (mix.I2);
-  \draw [idef0 arrow] (mix.C1) ++(0,1) to [idef0 route] (mix.C1);
-  \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.C1);
-  \draw [idef0 arrow] (mix.O2) to [idef0 route] (bake.I1);
-  \draw [idef0 arrow] (bake.O1) to [idef0 route] (cool.I1);
-  \draw [idef0 arrow] (cool.O1) to [idef0 route] (pack.I1);
-  \draw [idef0 arrow] (pack.O1) to [idef0 route] ++(1.5,0);
-  \draw [idef0 arrow] (cool.C1) ++(0,1) to [idef0 route] (cool.C1);
-  \draw [idef0 arrow] (pack.C1) ++(0,1) to [idef0 route] (pack.C1);
+\begin{idef0diagram}[number=A0, model=GA]
+  \idefbox[inputs=2, outputs=2]{mix}{Mix Dough}
+  \idefbox[controls=2]{bake}{Bake Traditional Sourdough Loaves}
+  \idefbox{cool}{Cool Loaves}
+  \idefbox{pack}{Pack Bread}
+  \idefarrow[length=4em]{I1}{mix.I1}{Flour}
+  \idefarrow[length=4em]{I2}{mix.I2}{Water}
+  \idefarrow{C1}{mix.C1}{Recipe}
+  \idefarrow[label segment=1]{mix.O1}{bake.C1}{Weight}
+  \idefarrow[length=3.5em]{C2}{bake.C2}{Schedule}
+  \idefarrow{mix.O2}{bake.I1}{Dough}
+  \idefarrow[label side=left]{bake.O1}{cool.I1}{Hot Loaves}
+  \idefarrow{C3}{cool.C1}{Cooling Time}
+  \idefarrow{cool.O1}{pack.I1}{Loaves}
+  \idefarrow{C4}{pack.C1}{Orders}
+  \idefarrow[length=4em]{pack.O1}{O1}{Bread}
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}
@@ -56,20 +55,17 @@ the side of box~2). The arrow from box~1 to box~3 has a single bend; with
 (\verb|y={([yshift=1em]mix.north)}|). On box~3,
 \verb|C2 at=0.8| moves a control towards the right corner.
 \begin{center}
-\begin{idef0diagram}[number=A1, step y=0.75cm, ignore rules={R069}]
-  \node [idef0 box={outputs=2, O2 at=0.7}] (mix) {Mix Dough Manually};
-  \node [idef0 box={I1 at=(mix.O2)}] (shape) {Shape Loaves};
-  \node [idef0 box={controls=2, C2 at=0.8}] (proof) {Proof Loaves};
-  \draw [idef0 arrow] (mix.O2) to [idef0 route] (shape.I1);
-  \draw [idef0 arrow] (mix.O1)
-    to [idef0 route={y={([yshift=1em]mix.north)}}] (proof.C1);
-  \draw [idef0 arrow] (shape.O1) to [idef0 route] (proof.I1);
-  \draw [idef0 arrow] (proof.C2) ++(0,1.2)
-    to [idef0 route] (proof.C2);
-  \draw [idef0 arrow] (mix.C1) ++(0,1.5) to [idef0 route] (mix.C1);
-  \draw [idef0 arrow] (shape.C1) ++(0,0.8)
-    to [idef0 route] (shape.C1);
-  \draw [idef0 arrow] (proof.O1) to [idef0 route] ++(1.5,0);
+\begin{idef0diagram}[number=A1, model=GB, step y=0.75cm]
+  \idefbox[outputs=2, O2 at=0.7]{mix}{Mix Dough Manually}
+  \idefbox[I1 at=(mix.O2)]{shape}{Shape Loaves}
+  \idefbox[controls=2, C2 at=0.8]{proof}{Proof Loaves}
+  \idefarrow[length=4em]{C}{mix.C1}{Recipe}
+  \idefarrow{mix.O2}{shape.I1}{}
+  \idefarrow[y={([yshift=1em]mix.north)}]{mix.O1}{proof.C1}{Dough Weight}
+  \idefarrow[length=1.6em]{C}{shape.C1}{}
+  \idefarrow{shape.O1}{proof.I1}{}
+  \idefarrow[length=6.5em]{C}{proof.C2}{Proofing Time}
+  \idefarrow{proof.O1}{O}{Proofed Loaves}
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}
@@ -80,14 +76,22 @@ Boxes 4 and 5 are off the diagonal (\verb|place=free|, placed with
 counterclockwise (rule R062). Box~2 is moved down a little with
 \verb|nudge|.
 \begin{center}
-\begin{idef0diagram}[number=A2, ignore rules={R016,R031,R046,R063,R069}]
-  \node [idef0 box] (mix) {Mix Dough};
-  \node [idef0 box={nudge={0pt}{-0.5cm}}] (bake) {Bake Loaves};
-  \node [idef0 box] (pack) {Pack Bread};
-  \node [idef0 box={place=free}] (clean) at (0,-4.2) {Clean Tools};
-  \node [idef0 box={place=free}] (order) at (7,0.4) {Order Flour};
-  \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
-  \draw [idef0 arrow] (bake.O1) to [idef0 route] (pack.I1);
+\begin{idef0diagram}[number=A2, model=GC, gap x=5em]
+  \idefbox{mix}{Mix Dough}
+  \idefbox[nudge={0pt}{-0.5cm}]{bake}{Bake Loaves}
+  \idefbox{pack}{Pack Bread}
+  \idefbox[place=free, at={(0,-4.2)}]{clean}{Clean Tools}
+  \idefbox[place=free, at={(8.4,0.4)}]{order}{Order Flour}
+  \idefarrow{C}{mix.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow[length=1.5em]{C}{bake.C1}{Schedule}
+  \idefarrow{bake.O1}{pack.I1}{Loaves}
+  \idefarrow[length=2em]{C}{pack.C1}{Orders}
+  \idefarrow{C}{order.C1}{Flour Stock}
+  \idefarrow{order.O1}{O}{Purchase Orders}
+  \idefarrow{pack.O1}{O}{Bread}
+  \idefarrow{C}{clean.C1}{Cleaning Plan}
+  \idefarrow{clean.O1}{pack.M1}{Clean Trays}
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}
@@ -96,13 +100,21 @@ counterclockwise (rule R062). Box~2 is moved down a little with
 Left: \verb|box size=natural|, each box with its own size. Right: one
 box with a fixed size, \verb|size={9em}{6em}|; the others are uniform.
 \begin{center}
-\begin{idef0diagram}[number=A3, box size=natural, ignore rules={R016,R031,R046,R063,R069}]
-  \node [idef0 box] (a) {Weigh Flour};
-  \node [idef0 box] (b) {Bake Traditional Sourdough Loaves};
-\end{idef0diagram}\qquad
-\begin{idef0diagram}[number=A4, ignore rules={R016,R031,R046,R063,R069}]
-  \node [idef0 box={size={9em}{6em}}] (a) {Weigh Flour};
-  \node [idef0 box] (b) {Bake Traditional Sourdough Loaves};
+\begin{idef0diagram}[number=A3, model=GD, box size=natural]
+  \idefbox{weigh}{Weigh Flour}
+  \idefbox{bake}{Bake Traditional Sourdough Loaves}
+  \idefarrow{C}{weigh.C1}{Recipe}
+  \idefarrow{weigh.O1}{bake.I1}{}
+  \idefarrow{C}{bake.C1}{Schedule}
+  \idefarrow{bake.O1}{O}{Loaves}
+\end{idef0diagram}\hfill
+\begin{idef0diagram}[number=A4, model=GE]
+  \idefbox[size={9em}{6em}]{weigh}{Weigh Flour}
+  \idefbox{bake}{Bake Traditional Sourdough Loaves}
+  \idefarrow{C}{weigh.C1}{Recipe}
+  \idefarrow{weigh.O1}{bake.I1}{}
+  \idefarrow{C}{bake.C1}{Schedule}
+  \idefarrow{bake.O1}{O}{Loaves}
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}
@@ -118,20 +130,13 @@ codes (rule R085). Title of this diagram, as the sheet will show it:
     title=Bakery Operation, viewpoint=Owner of the bakery,
     purpose=To show how the bakery turns flour into bread and sells it
       every morning.]
-  \node [idef0 box={inputs=2, controls=2, size={12em}{5em}}] (run)
-    {Operate Bakery};
-  \draw [idef0 arrow] (run.I1) ++(-2.5,0)
-    to [idef0 route={label=Flour}] (run.I1);
-  \draw [idef0 arrow] (run.I2) ++(-2.5,0)
-    to [idef0 route={label=Water}] (run.I2);
-  \draw [idef0 arrow] (run.C1) ++(0,1.5)
-    to [idef0 route={label=Recipes}] (run.C1);
-  \draw [idef0 arrow] (run.C2) ++(0,1)
-    to [idef0 route={label=Health Rules}] (run.C2);
-  \draw [idef0 arrow] (run.O1)
-    to [idef0 route={label=Bread}] ++(2.5,0);
-  \draw [idef0 arrow] (run.M1) ++(0,-1.5)
-    to [idef0 route={label=Bakers}] (run.M1);
+  \idefbox[inputs=2, controls=2, size={12em}{5em}]{run}{Operate Bakery}
+  \idefarrow{I}{run.I1}{Flour}
+  \idefarrow{I}{run.I2}{Water}
+  \idefarrow[length=4.5em]{C}{run.C1}{Recipes}
+  \idefarrow{C}{run.C2}{Health Rules}
+  \idefarrow{run.O1}{O}{Bread}
+  \idefarrow{M}{run.M1}{Bakers}
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}
@@ -139,18 +144,23 @@ codes (rule R085). Title of this diagram, as the sheet will show it:
 \begin{gallerysection}{6. Node numbers}
 The node numbers of the boxes come from the diagram number and the box
 number (rules R101 to R103). In A0 (section 1),
-\verb|\idefnoderef[A0]{bake}| gives \idefnoderef[A0]{bake}; in A1 (section 2),
+\verb|\idefnoderef[GA/A0]{bake}| gives \idefnoderef[GA/A0]{bake}; in A1 (section 2),
 \verb|\idefnoderef{proof}| gives \idefnoderef{proof}; the box of the context
 diagram, \verb|\idefnoderef[CB/A-0]{run}|, is \idefnoderef[CB/A-0]{run}; and
-box~3 of diagram A42, drawn below, is \idefnoderef[A42]{shape}, cited here
+box~3 of diagram A42, drawn below, is \idefnoderef[GF/A42]{shape}, cited here
 before it is drawn (the value comes from the \texttt{.aux} file). There is
 also a box \texttt{shape} in A1, so \verb|\idefnoderef{shape}| alone would be
 ambiguous: it prints \textbf{??} and a warning.
 \begin{center}
-\begin{idef0diagram}[number=A42, ignore rules={R031,R063,R069}]
-  \node [idef0 box] {Divide Dough};
-  \node [idef0 box] {Weigh Pieces};
-  \node [idef0 box] (shape) {Shape Rolls};
+\begin{idef0diagram}[number=A42, model=GF, gap x=4em]
+  \idefbox{divide}{Divide Dough}
+  \idefbox{weigh}{Weigh Pieces}
+  \idefbox{shape}{Shape Rolls}
+  \idefarrow{I1}{divide.I1}{Dough}
+  \idefarrow{divide.O1}{weigh.I1}{Pieces}
+  \idefarrow[label side=left]{weigh.O1}{shape.I1}{Weighed Pieces}
+  \idefarrow{shape.O1}{O1}{Rolls}
+  \idefarrow{C1}{divide.C1, weigh.C1, shape.C1}{Roll Sizes}
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}
@@ -165,13 +175,10 @@ Title of this diagram: \emph{Contexto de Operación de la panadería}.
     purpose=Mostrar cómo se hace y se vende el pan.]
     [idef0={context prefix=Contexto de, labels/model=Modelo:,
       labels/viewpoint=Punto de vista:, labels/purpose=Propósito:}]
-  \node [idef0 box={detailed}] (run) {Operar Panadería};
-  \draw [idef0 arrow] (run.I1) ++(-2.5,0)
-    to [idef0 route={label=Harina}] (run.I1);
-  \draw [idef0 arrow] (run.C1) ++(0,1)
-    to [idef0 route={label=Recetas}] (run.C1);
-  \draw [idef0 arrow] (run.O1)
-    to [idef0 route={label=Pan}] ++(2.5,0);
+  \idefbox[detailed]{run}{Operar Panadería}
+  \idefarrow{I}{run.I1}{Harina}
+  \idefarrow{C}{run.C1}{Recetas}
+  \idefarrow{run.O1}{O}{Pan}
 \end{idef0diagram}
 \end{center}
 \end{gallerysection}
@@ -208,82 +215,53 @@ its own page (rule R002) and in the \texttt{landscape} environment of
     purpose=To show how the bakery turns flour into bread.,
     date=2026-12-17, rev=2026-12-18, status=draft, notes used={2,5},
     reader=AB, reader date=2026-12-19, c number=EJ1, kit page=1a]
-  \node [idef0 box={inputs=2, detailed, size={12em}{5em}}] (run) {Operate Bakery};
-  \draw [idef0 arrow] (run.I1) ++(-3,0)
-    to [idef0 route={label=Flour}] (run.I1);
-  \draw [idef0 arrow] (run.I2) ++(-3,0)
-    to [idef0 route={label=Water}] (run.I2);
-  \draw [idef0 arrow] (run.C1) ++(0,1.5)
-    to [idef0 route={label=Recipes}] (run.C1);
-  \draw [idef0 arrow] (run.O1)
-    to [idef0 route={label=Bread}] ++(3,0);
-  \draw [idef0 arrow] (run.M1) ++(0,-1.5)
-    to [idef0 route={label=Bakers}] (run.M1);
+  \idefbox[inputs=2, detailed, size={12em}{5em}]{run}{Operate Bakery}
+  \idefarrow{I}{run.I1}{Flour}
+  \idefarrow{I}{run.I2}{Water}
+  \idefarrow{C}{run.C1}{Recipes}
+  \idefarrow{run.O1}{O}{Bread}
+  \idefarrow{M}{run.M1}{Bakers}
 \end{idef0sheet}
 
 \begin{idef0sheet}[number=A0, date=2026-12-17, c number=EJ2, kit page=2a]
-  \node [idef0 box={inputs=2, detailed}] (dough) {Mix Dough};
-  \node [idef0 box={detailed}] (rise) {Proof Loaves};
-  \node [idef0 box] (oven) {Bake Loaves};
-  \node [idef0 box] (pack) {Finish Loaves};
-  \draw [idef0 arrow] (dough.I1) ++(-2,0)
-    to [idef0 route={label=Flour, icom=I1}] (dough.I1);
-  \draw [idef0 arrow] (dough.I2) ++(-2,0)
-    to [idef0 route={label=Water, icom=I2}] (dough.I2);
-  \draw [idef0 arrow] (dough.O1) to [idef0 route={label=Dough}]
-    (rise.I1);
-  \draw [idef0 arrow] (rise.O1)
-    to [idef0 route={label=Proofed Loaves, label side=left}] (oven.I1);
-  \draw [idef0 arrow] (oven.O1)
-    to [idef0 route={label=Baked Loaves, label side=left}] (pack.I1);
-  \draw [idef0 arrow] (pack.O1)
-    to [idef0 route={label=Bread, icom=O1}] ++(2,0);
-  \coordinate [idef0 fork=east] (z) at ([shift={(-1,1)}]dough.north west);
-  \draw [idef0 arrow] (z) ++(-1.5,0)
-    to [idef0 route={label=Recipes, icom=C1}] (z);
-  \draw [idef0 arrow] (z) to [idef0 route] (dough.C1);
-  \draw [idef0 arrow] (z) to [idef0 route] (rise.C1);
-  \draw [idef0 arrow] (z) to [idef0 route] (oven.C1);
-  \draw [idef0 arrow] (z) to [idef0 route] (pack.C1);
-  \draw [idef0 arrow] (pack.M1) ++(0,-1.5)
-    to [idef0 route={label=Bakers, icom=M1}] (pack.M1);
+  \idefbox[inputs=2, detailed]{dough}{Mix Dough}
+  \idefbox[detailed]{rise}{Proof Loaves}
+  \idefbox{oven}{Bake Loaves}
+  \idefbox{pack}{Finish Loaves}
+  \idefarrow{I1}{dough.I1}{Flour}
+  \idefarrow{I2}{dough.I2}{Water}
+  \idefarrow{dough.O1}{rise.I1}{Dough}
+  \idefarrow[label side=left]{rise.O1}{oven.I1}{Proofed Loaves}
+  \idefarrow[label side=left]{oven.O1}{pack.I1}{Baked Loaves}
+  \idefarrow{pack.O1}{O1}{Bread}
+  \idefarrow[direction=east]{C1}{dough.C1, rise.C1, oven.C1, pack.C1}{Recipes}
+  \idefarrow{M1}{pack.M1}{Bakers}
 \end{idef0sheet}
 
 \begin{idef0sheet}[number=A1, date=2026-12-17, c number=EJ3, kit page=3a]
-  \node [idef0 box={inputs=2}] (weigh) {Weigh Flour};
-  \node [idef0 box] (knead) {Knead Dough};
-  \node [idef0 box] (rest) {Rest Dough};
-  \draw [idef0 arrow] (weigh.I1) ++(-2,0)
-    to [idef0 route={label=Flour, icom=I1}] (weigh.I1);
-  \draw [idef0 arrow] (weigh.I2) ++(-2,0)
-    to [idef0 route={label=Water, icom=I2}] (weigh.I2);
-  \draw [idef0 arrow] (weigh.O1) to [idef0 route] (knead.I1);
-  \draw [idef0 arrow] (knead.O1) to [idef0 route] (rest.I1);
-  \draw [idef0 arrow] (rest.O1)
-    to [idef0 route={label=Dough, icom=O1}] ++(2,0);
-  \coordinate [idef0 fork=east] (z) at ([shift={(-1,1)}]weigh.north west);
-  \draw [idef0 arrow] (z) ++(-1.5,0)
-    to [idef0 route={label=Recipes, icom=C1}] (z);
-  \draw [idef0 arrow] (z) to [idef0 route] (weigh.C1);
-  \draw [idef0 arrow] (z) to [idef0 route] (knead.C1);
-  \draw [idef0 arrow] (z) to [idef0 route] (rest.C1);
-  \node [idef0 model note={width=11em}] (water)
-    at ([shift={(0.5,-2)}]weigh.south west)
-    {The water is weighed too, after the flour.};
-  \node [idef0 reader note] (trays) at ([shift={(1.5,1.2)}]rest.north east)
-    {How many trays?};
-  \draw (trays number) to [idef0 squiggle] (rest.north east);
+  \idefbox[inputs=2]{weigh}{Weigh Flour}
+  \idefbox{knead}{Knead Dough}
+  \idefbox{rest}{Rest Dough}
+  \idefarrow{I1}{weigh.I1}{Flour}
+  \idefarrow{I2}{weigh.I2}{Water}
+  \idefarrow{weigh.O1}{knead.I1}{}
+  \idefarrow{knead.O1}{rest.I1}{}
+  \idefarrow{rest.O1}{O1}{Dough}
+  \idefarrow[direction=east]{C1}{weigh.C1, knead.C1, rest.C1}{Recipes}
+  \idefmodelnote[width=11em]{water}{The water is weighed too, after the
+    flour.}
+  \idefreadernote[at={([shift={(1.5,1.2)}]rest.north east)},
+    squiggle to={(rest.north east)}]{trays}{How many trays?}
 \end{idef0sheet}
 
 \begin{idef0sheet}[number=A1, page type=feo, date=2026-12-18,
     c number=EJ4, kit page=3b]
-  \node [idef0 box] (weigh) {Weigh Flour};
-  \node [idef0 box] (knead) {Knead Dough};
-  \node [idef0 box] (rest) {Rest Dough};
-  \draw [idef0 arrow, line width=2pt, gray] (weigh.O1)
-    to [idef0 route] (knead.I1);
-  \draw [idef0 arrow, line width=2pt, gray] (knead.O1)
-    to [idef0 route] (rest.I1);
+  \idefbox{weigh}{Weigh Flour}
+  \idefbox{knead}{Knead Dough}
+  \idefbox{rest}{Rest Dough}
+  \idefarrow[tikz={line width=2pt, gray}]{weigh.O1}{knead.I1}{}
+  \idefarrow[tikz={line width=2pt, gray}]{knead.O1}{rest.I1}{}
+  % A frame is not part of the syntax: it is drawn with TikZ.
   \node [draw, dashed, text width=12em, align=left, font=\small]
     at ([shift={(3cm,1.5cm)}]knead.north east)
     {The path of the dough, from the scale to the resting trays.};
@@ -294,21 +272,14 @@ its own page (rule R002) and in the \texttt{landscape} environment of
 \begin{landscape}
 \begin{idef0sheet}[number=A2, size=a4-landscape, publication,
     used at=QA/A3, c number={pg.\ 6}]
-  \node [idef0 box] (shape) {Shape Loaves};
-  \node [idef0 box] (tray) {Fill Trays};
-  \node [idef0 box] (wait) {Proof Dough};
-  \draw [idef0 arrow] (shape.O1) to [idef0 route] (tray.I1);
-  \draw [idef0 arrow] (tray.O1) to [idef0 route] (wait.I1);
-  \draw [idef0 arrow] (shape.I1) ++(-2,0)
-    to [idef0 route={label=Dough, icom=I1}] (shape.I1);
-  \draw [idef0 arrow] (wait.O1)
-    to [idef0 route={label=Proofed Loaves, icom=O1}] ++(3,0);
-  \coordinate [idef0 fork=east] (z) at ([shift={(-1,1)}]shape.north west);
-  \draw [idef0 arrow] (z) ++(-1.5,0)
-    to [idef0 route={label=Recipes, icom=C1}] (z);
-  \draw [idef0 arrow] (z) to [idef0 route] (shape.C1);
-  \draw [idef0 arrow] (z) to [idef0 route] (tray.C1);
-  \draw [idef0 arrow] (z) to [idef0 route] (wait.C1);
+  \idefbox{shape}{Shape Loaves}
+  \idefbox{tray}{Fill Trays}
+  \idefbox{wait}{Proof Dough}
+  \idefarrow{shape.O1}{tray.I1}{}
+  \idefarrow{tray.O1}{wait.I1}{}
+  \idefarrow{I1}{shape.I1}{Dough}
+  \idefarrow{wait.O1}{O1}{Proofed Loaves}
+  \idefarrow[direction=east]{C1}{shape.C1, tray.C1, wait.C1}{Recipes}
 \end{idef0sheet}
 \end{landscape}
 \restoregeometry
@@ -324,21 +295,14 @@ its own page (rule R002) and in the \texttt{landscape} environment of
       labels/context=Contexto:, labels/top=ARRIBA, labels/none=NINGUNO,
       labels/node=Nodo:, labels/title=Título:, labels/number=Número:,
       labels/kit page=Página:]
-  \node [idef0 box] (buy) {Comprar Harina};
-  \node [idef0 box] (bake) {Hornear Pan};
-  \node [idef0 box] (sell) {Vender Pan};
-  \draw [idef0 arrow] (buy.O1) to [idef0 route] (bake.I1);
-  \draw [idef0 arrow] (bake.O1) to [idef0 route] (sell.I1);
-  \draw [idef0 arrow] (buy.I1) ++(-2,0)
-    to [idef0 route={label=Harina, icom=I1}] (buy.I1);
-  \draw [idef0 arrow] (sell.O1)
-    to [idef0 route={label=Pan, icom=O1}] ++(2,0);
-  \coordinate [idef0 fork=east] (z) at ([shift={(-1,1)}]buy.north west);
-  \draw [idef0 arrow] (z) ++(-1.5,0)
-    to [idef0 route={label=Recetas, icom=C1}] (z);
-  \draw [idef0 arrow] (z) to [idef0 route] (buy.C1);
-  \draw [idef0 arrow] (z) to [idef0 route] (bake.C1);
-  \draw [idef0 arrow] (z) to [idef0 route] (sell.C1);
+  \idefbox{buy}{Comprar Harina}
+  \idefbox{bake}{Hornear Pan}
+  \idefbox{sell}{Vender Pan}
+  \idefarrow{buy.O1}{bake.I1}{}
+  \idefarrow{bake.O1}{sell.I1}{}
+  \idefarrow{I1}{buy.I1}{Harina}
+  \idefarrow{sell.O1}{O1}{Pan}
+  \idefarrow[direction=east]{C1}{buy.C1, bake.C1, sell.C1}{Recetas}
 \end{idef0sheet}
 \end{landscape}
 

@@ -60,8 +60,8 @@ idef0 trace: route straight: (61.91, -85.36) (113.81, -85.36)
 ============================================================
 TEST 6: Fewer than three segments: warning at the end of the picture
 ============================================================
-Package tikz-idef0 Warning: Junction 'j' joins 2 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
-Package tikz-idef0 Warning: Junction 'j' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
+Package tikz-idef0 Warning: Junction 'j' joins 2 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'to' or \idefarrow are counted.
+Package tikz-idef0 Warning: Junction 'j' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'to' or \idefarrow are counted.
 ============================================================
 ============================================================
 TEST 7: The same names in another picture: counted again
@@ -79,5 +79,5 @@ For immediate help type H <return>.
  ...                                              
 l. ...}
 The direction of a junction is the direction in which its trunk flows: east, west, north or south. 'east' is used.
-Package tikz-idef0 Warning: Junction 'y' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
+Package tikz-idef0 Warning: Junction 'y' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'to' or \idefarrow are counted.
 ============================================================

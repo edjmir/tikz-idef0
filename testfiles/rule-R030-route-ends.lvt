@@ -14,15 +14,15 @@
 \TEST{Wrong starts}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1, call={A2}}] (a) {};
-    \draw [idef0 arrow] (a.I1) to [idef0 route] (-3cm,0);
-    \draw [idef0 arrow] (a.C1) to [idef0 route] (0,3cm);
-    \draw [idef0 arrow] (a.M1) to [idef0 route] (0,-3cm);
-    \draw [idef0 arrow] (a.call) to [idef0 route] (1cm,-3cm);}
+    \draw [idef0 arrow] (a.I1) to (-3cm,0);
+    \draw [idef0 arrow] (a.C1) to (0,3cm);
+    \draw [idef0 arrow] (a.M1) to (0,-3cm);
+    \draw [idef0 arrow] (a.call) to (1cm,-3cm);}
 }
 \TEST{Wrong ends}{
   \PICTURE{\tikzset{idef0={trace}}
     \node [idef0 box={number=1, call={A2}}] (a) {};
-    \draw [idef0 arrow] (3cm,0) to [idef0 route] (a.O1);
-    \draw [idef0 arrow] (3cm,-3cm) to [idef0 route] (a.call);}
+    \draw [idef0 arrow] (3cm,0) to (a.O1);
+    \draw [idef0 arrow] (3cm,-3cm) to (a.call);}
 }
 \END

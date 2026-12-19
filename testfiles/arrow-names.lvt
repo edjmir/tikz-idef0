@@ -37,7 +37,7 @@
   }
 \cs_generate_variant:Nn \regex_extract_once:nnNTF { nV }
 \ExplSyntaxOff
-\newcommand\PROBE{\draw [idef0 arrow] (-9,3) to [idef0 route={label=Probe}] (19,3);}
+\newcommand\PROBE{\draw [idef0 arrow={label=Probe}] (-9,3) to (19,3);}
 \newcommand\BOXES{%
     \node [idef0 box={number=1, outputs=2, call=A4}] (a) {Mix \\ Dough};
     \node [idef0 box={number=2}] (b) at (5,-2) {\textbf{Bake} Loaves};
@@ -47,24 +47,24 @@
 \typeout{--- the line of the command, not of the end of the diagram}
 \setbox0\hbox{\begin{idef0diagram}[number=A1, validate=false]
     \BOXES\HERE
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
+    \draw [idef0 arrow] (a.O1) to (b.I1);
     \LINE{one line}
     \draw [idef0 arrow]
       (b.O1)
-      to [idef0 route]
+      to
       (zy.I1);
     \LINE{four lines}
 \end{idef0diagram}}
 \tikzset{idef0={crossing warnings}}
 \TEST{Label, ICOM code, boxes}{
   \PICTURE{\BOXES\PROBE
-    \draw [idef0 arrow] (a.C1) ++(0,5)
-      to [idef0 route={label=\emph{Old}\\Recipes, icom=C1}] (a.C1);
-    \draw [idef0 arrow] (b.C1) ++(0,6)
-      to [idef0 route={icom=C2}] (b.C1);
-    \draw [idef0 arrow] (zy.C1) ++(0,8) to [idef0 route] (zy.C1);
-    \draw [idef0 arrow] (a.O2) to [idef0 route={y=4cm}] (b.C1);
-    \draw [idef0 arrow] (b.O1) to [idef0 route={y=4cm}] ++(1,0);
+    \draw [idef0 arrow={label=\emph{Old}\\Recipes, icom=C1}] (a.C1) ++(0,5)
+      to (a.C1);
+    \draw [idef0 arrow={icom=C2}] (b.C1) ++(0,6)
+      to (b.C1);
+    \draw [idef0 arrow] (zy.C1) ++(0,8) to (zy.C1);
+    \draw [idef0 arrow={y=4cm}] (a.O2) to (b.C1);
+    \draw [idef0 arrow={y=4cm}] (b.O1) to ++(1,0);
   }
 }
 \TEST{By hand: an anchor, a side, a fork, nothing, scaled, another file}{
@@ -93,13 +93,13 @@
 }
 \TEST{Messages of the route keys}{
   \PICTURE{\BOXES
-    \draw [idef0 arrow] (a.I1) to [idef0 route={label=Waste}] ++(-2,0);
-    \draw [idef0 arrow] (-2,1) to [idef0 route] (b.O1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route={icom=O1}] (b.I1);
-    \draw [idef0 arrow] (a.O2) to [idef0 route={icom=X1, y=0}] ++(9,0);
-    \draw [idef0 arrow] (zy.O1) to [idef0 route={tunnel=middle}] ++(2,0);
-    \draw [idef0 arrow] (zy.O1) to [idef0 route={y=-8cm}] (zy.C1);
-    \draw [idef0 arrow] (a.O1) to [idef0 route={y=-5cm}] (b.C1);
+    \draw [idef0 arrow={label=Waste}] (a.I1) to ++(-2,0);
+    \draw [idef0 arrow] (-2,1) to (b.O1);
+    \draw [idef0 arrow={icom=O1}] (a.O1) to (b.I1);
+    \draw [idef0 arrow={icom=X1, y=0}] (a.O2) to ++(9,0);
+    \draw [idef0 arrow={tunnel=middle}] (zy.O1) to ++(2,0);
+    \draw [idef0 arrow={y=-8cm}] (zy.O1) to (zy.C1);
+    \draw [idef0 arrow={y=-5cm}] (a.O1) to (b.C1);
   }
 }
 \END

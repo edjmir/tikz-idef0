@@ -30,10 +30,10 @@
 \TEST{Into the right side, also after a route}{
   \BOTH{\DIAGRAM{}{
     \draw [idef0 arrow] (b.O1) ++(1,0) -- (b.O1);
-    \draw [idef0 arrow] (8,-1) to [idef0 route] (6,-1) |- (b.O2);}}
+    \draw [idef0 arrow] (8,-1) to (6,-1) |- (b.O2);}}
 }
 \TEST{A route gives its own error, once}{
   \BOTH{\DIAGRAM{}{
-    \draw [idef0 arrow] (a.I1) to [idef0 route] ++(-2,0);}}
+    \draw [idef0 arrow] (a.I1) to ++(-2,0);}}
 }
 \END

@@ -61,14 +61,15 @@
 %
 % \section{Introduction}
 %
-% The \pkg{tikz-idef0} package will draw IDEF0 function models with
+% The \pkg{tikz-idef0} package draws IDEF0 function models with
 % PGF/TikZ, following IEEE Std~1320.1-1998. Besides drawing boxes and
-% arrows, the package aims to check the rules of the standard, so that
+% arrows, the package checks the rules of the standard, so that
 % drawing a correct diagram is easy and drawing an incorrect one is hard.
 %
-% \textbf{This is an early development release.} Only the activity box and
-% arrows with routes exist, and their interface is provisional: it will
-% change before version~1.0.
+% \textbf{This is a development release}, before version~1.0. A diagram is
+% written with a few commands (section~\ref{sec:commands}). They use TikZ
+% styles, described in the sections after that one, which are for the special
+% cases and can be mixed with the commands.
 %
 % This package is not affiliated with, nor endorsed by, the IEEE or NIST.
 %
@@ -94,10 +95,10 @@
 % in the environments \texttt{idef0sheet} and \texttt{idef0diagram}, and in
 % any \texttt{tikzpicture}. This is a complete diagram:
 % \begin{verbatim}
-% \begin{idef0diagram}[number=A0]
+% \begin{idef0diagram}[number=A0, gap x=2.1em]
 %   \idefbox{mix}{Mix\\Dough}
 %   \idefbox{bake}{Bake\\Loaves}
-%   \idefbox[outputs=2, C1 at=0.3]{check}{Check\\Quality}
+%   \idefbox[outputs=2, C1 at=0.4]{check}{Check\\Quality}
 %   \idefarrow{I1}{mix.I1}{Ingredients}
 %   \idefarrow{C1}{mix.C1}{Recipe}
 %   \idefarrow{C2}{check.C1}{Rules}
@@ -105,14 +106,15 @@
 %   \idefarrow{bake.O1}{check.I1}{Loaves}
 %   \idefarrow{check.O1}{bake.C1}{Corrections}
 %   \idefarrow{check.O2}{O1}{Bread}
-%   \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
+%   \idefarrow[at={([yshift=-3em]check.south)}]{M1}
+%     {mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
 % \end{idef0diagram}
 % \end{verbatim}
 % \begin{center}
-%   \begin{idef0diagram}[number=A0, validate=false, gap x=2em]
+%   \begin{idef0diagram}[number=A0, gap x=2.1em]
 %     \idefbox{mix}{Mix\\Dough}
 %     \idefbox{bake}{Bake\\Loaves}
-%     \idefbox[outputs=2, C1 at=0.3]{check}{Check\\Quality}
+%     \idefbox[outputs=2, C1 at=0.4]{check}{Check\\Quality}
 %     \idefarrow{I1}{mix.I1}{Ingredients}
 %     \idefarrow{C1}{mix.C1}{Recipe}
 %     \idefarrow{C2}{check.C1}{Rules}
@@ -120,7 +122,8 @@
 %     \idefarrow{bake.O1}{check.I1}{Loaves}
 %     \idefarrow{check.O1}{bake.C1}{Corrections}
 %     \idefarrow{check.O2}{O1}{Bread}
-%     \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
+%     \idefarrow[at={([yshift=-3em]check.south)}]{M1}
+%       {mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
 %   \end{idef0diagram}
 % \end{center}
 %
@@ -199,7 +202,7 @@
 % two global keys. A horizontal one is longer if its label needs it. The key
 % \texttt{length=}\meta{length} sets the length for one arrow.
 %
-% \subsection{Forks and joins}
+% \subsection{Forks and joins}\label{sec:forks}
 %
 % With several targets, the arrow has a fork; with several origins, a join
 % (rule R027):
@@ -333,37 +336,36 @@
 % \end{tikzpicture}
 % \end{center}
 %
-% \section{Activity boxes (provisional interface)}\label{sec:boxes}
+% \section{Activity boxes}\label{sec:boxes}
 %
-% An activity box is a TikZ node with the key \texttt{idef0 box}. All the
-% settings of the box go inside the value of that single key, so they never
-% clash with the keys of TikZ or of other packages:
+% An activity box is drawn by \cs{idefbox}, with its keys in the optional
+% argument:
 % \begin{verbatim}
-%   \begin{tikzpicture}
-%     \node [idef0 box={number=2, inputs=2, controls=1, outputs=1,
-%                       mechanisms=1, call={A42, QA/A3}}]
-%       (brew) {Brew Coffee};
-%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.I1) -- (brew.I1);
-%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.I2) -- (brew.I2);
-%     \draw [idef0 arrow] ([yshift=1cm] brew.C1) -- (brew.C1);
-%     \draw [idef0 arrow] (brew.O1) -- ([xshift=1.5cm] brew.O1);
-%     \draw [idef0 arrow] ([yshift=-1cm] brew.M1)
-%       -- (brew.M1);
-%   \end{tikzpicture}
+% \begin{tikzpicture}
+%   \idefbox[number=2, inputs=2, call={A42, QA/A3}]{brew}{Brew Coffee}
+%   \idefarrow{I}{brew.I1}{Ground Coffee}
+%   \idefarrow{I}{brew.I2}{Water}
+%   \idefarrow{C}{brew.C1}{Recipe}
+%   \idefarrow{brew.O1}{O}{Coffee}
+%   \idefarrow{M}{brew.M1}{Barista}
+% \end{tikzpicture}
 % \end{verbatim}
 % \begin{center}
-%   \begin{tikzpicture}
-%     \node [idef0 box={number=2, inputs=2, controls=1, outputs=1,
-%                       mechanisms=1, call={A42, QA/A3}}]
-%       (brew) {Brew Coffee};
-%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.I1) -- (brew.I1);
-%     \draw [idef0 arrow] ([xshift=-1.5cm] brew.I2) -- (brew.I2);
-%     \draw [idef0 arrow] ([yshift=1cm] brew.C1) -- (brew.C1);
-%     \draw [idef0 arrow] (brew.O1) -- ([xshift=1.5cm] brew.O1);
-%     \draw [idef0 arrow] ([yshift=-1cm] brew.M1)
-%       -- (brew.M1);
-%   \end{tikzpicture}
+% \begin{tikzpicture}
+%   \idefbox[number=2, inputs=2, call={A42, QA/A3}]{brew}{Brew Coffee}
+%   \idefarrow{I}{brew.I1}{Ground Coffee}
+%   \idefarrow{I}{brew.I2}{Water}
+%   \idefarrow{C}{brew.C1}{Recipe}
+%   \idefarrow{brew.O1}{O}{Coffee}
+%   \idefarrow{M}{brew.M1}{Barista}
+% \end{tikzpicture}
 % \end{center}
+% The box is also a TikZ node with the style \texttt{idef0 box}, for a drawing
+% made with TikZ. All the settings go inside the value of that single key, so
+% they never clash with the keys of TikZ or of other packages:
+% \begin{verbatim}
+% \node [idef0 box={number=2, inputs=2}] (brew) at (4,-2) {Brew Coffee};
+% \end{verbatim}
 %
 % The box is a rectangle with square corners and a solid border; these two
 % properties are kept even if \texttt{rounded corners} or \texttt{dashed} are
@@ -484,7 +486,7 @@
 %     tests).
 % \end{description}
 %
-% \section{Arrows (provisional interface)}
+% \section{Arrows}
 %
 % \subsection{The arrow style}
 %
@@ -504,7 +506,8 @@
 % \draw [idef0 arrow] (mix.O1) -| ++(1,-1) |- (bake.I1);
 % \end{verbatim}
 %
-% The value of \texttt{idef0 arrow} takes the keys of a route
+% \cs{idefarrow} uses this style. Without the command, the value of
+% \texttt{idef0 arrow} takes the keys of a route
 % (section~\ref{sec:routes}), and \texttt{to} draws the route. The anchor
 % \texttt{I1 free} of a box, and the same for the other ones, is the free end
 % of a boundary arrow attached to \texttt{I1}:
@@ -512,18 +515,16 @@
 % \draw [idef0 arrow={label=Flour, icom=I1}] (mix.I1 free) to (mix.I1);
 % \draw [idef0 arrow={label=Dough}] (mix.O1) to (bake.I1);
 % \end{verbatim}
-% These keys are for every \texttt{to} of the path. A path with several
-% ones, or with keys of its own for one of them, uses
-% \texttt{to [idef0 route=}\marg{keys}\texttt{]}.
+% These keys are for every \texttt{to} of the path.
 %
 % \subsection{Routes}\label{sec:routes}
 %
 % A route computes the path of an arrow from the sides of the box that its
 % ends are attached to, so that most arrows need no coordinates at all:
 % \begin{verbatim}
-% \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
+% \idefarrow{mix.O1}{bake.I1}{Dough}
 % \end{verbatim}
-% Each end is either an ICOM anchor of a named \texttt{idef0 box} of the
+% Each end is either an ICOM anchor of a named box of the
 % same picture, a junction (section~\ref{sec:junctions}), or a free point
 % (any other coordinate). The package finds
 % the box and the side from the coordinates of the end. An arrow leaves a
@@ -553,7 +554,8 @@
 % R025): when a route crosses a box, move one of its segments with a key,
 % or draw the arrow by hand.
 %
-% Keys of \texttt{idef0 route=\{\ldots\}}:
+% Keys of a route, for \cs{idefarrow}, for one end of a fork or a join, and
+% for the value of \texttt{idef0 arrow}:
 % \begin{description}
 %   \item[\texttt{x=}\meta{length or (coordinate)}] (A coordinate that
 %     contains a comma goes in braces: \texttt{x=\{(2,0)\}}.) Where the vertical
@@ -611,29 +613,31 @@
 %
 % \begin{verbatim}
 % \begin{tikzpicture}
-%   \node [idef0 box={number=1}] (mix) {Mix Dough};
-%   \node [idef0 box={number=2}] (bake) at (4,-2) {Bake Loaves};
-%   \draw [idef0 arrow] (-2,0) to [idef0 route] (mix.I1);
-%   \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
-%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (mix.C1);
-%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (7,-2);
+%   \idefbox[number=1]{mix}{Mix Dough}
+%   \idefbox[number=2, outputs=2, at={(4,-2)}]{bake}{Bake Loaves}
+%   \idefarrow{I}{mix.I1}{Flour}
+%   \idefarrow{mix.O1}{bake.I1}{Dough}
+%   \idefarrow{bake.O1}{mix.C1}{Corrections}
+%   \idefarrow{bake.O2}{O}{Loaves}
 % \end{tikzpicture}
 % \end{verbatim}
 % \begin{center}
 % \begin{tikzpicture}
-%   \node [idef0 box={number=1}] (mix) {Mix Dough};
-%   \node [idef0 box={number=2}] (bake) at (4,-2) {Bake Loaves};
-%   \draw [idef0 arrow] (-2,0) to [idef0 route] (mix.I1);
-%   \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
-%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (mix.C1);
-%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (7,-2);
+%   \idefbox[number=1]{mix}{Mix Dough}
+%   \idefbox[number=2, outputs=2, at={(4,-2)}]{bake}{Bake Loaves}
+%   \idefarrow{I}{mix.I1}{Flour}
+%   \idefarrow{mix.O1}{bake.I1}{Dough}
+%   \idefarrow{bake.O1}{mix.C1}{Corrections}
+%   \idefarrow{bake.O2}{O}{Loaves}
 % \end{tikzpicture}
 % \end{center}
 %
 % \subsection{Branches and joins}\label{sec:junctions}
 %
 % An arrow may branch into several arrows, and several arrows may join
-% into one (rule R027). The point where they meet is a \emph{junction}: a
+% into one (rule R027): \cs{idefarrow} does it with a list of ends
+% (section~\ref{sec:forks}). The point where they meet is a \emph{junction}.
+% With the styles, it is a
 % named coordinate with the direction in which its trunk flows
 % (\texttt{east}, \texttt{west}, \texttt{north} or \texttt{south}):
 % \begin{description}
@@ -649,33 +653,33 @@
 % \begin{tikzpicture}[baseline=(current bounding box.south)]
 %   \begin{scope}
 %     \coordinate [idef0 fork=east] (f) at (1,0);
-%     \draw [idef0 arrow] (0,0) to [idef0 route] (f);
-%     \draw [idef0 arrow] (f) to [idef0 route] (2,0.5);
-%     \draw [idef0 arrow] (f) to [idef0 route] (2,-0.5);
+%     \draw [idef0 arrow] (0,0) to (f);
+%     \draw [idef0 arrow] (f) to (2,0.5);
+%     \draw [idef0 arrow] (f) to (2,-0.5);
 %     \fill [gray!70] (f) circle (1.8pt);
 %     \node [font=\small] at (1,-1) {\texttt{idef0 fork=east}};
 %   \end{scope}
 %   \begin{scope}[xshift=3.2cm]
 %     \coordinate [idef0 fork=south] (f) at (1,0.3);
-%     \draw [idef0 arrow] (1,0.8) to [idef0 route] (f);
-%     \draw [idef0 arrow] (f) to [idef0 route] (0.3,-0.5);
-%     \draw [idef0 arrow] (f) to [idef0 route] (1.7,-0.5);
+%     \draw [idef0 arrow] (1,0.8) to (f);
+%     \draw [idef0 arrow] (f) to (0.3,-0.5);
+%     \draw [idef0 arrow] (f) to (1.7,-0.5);
 %     \fill [gray!70] (f) circle (1.8pt);
 %     \node [font=\small] at (1,-1) {\texttt{idef0 fork=south}};
 %   \end{scope}
 %   \begin{scope}[xshift=6.4cm]
 %     \coordinate [idef0 join=east] (j) at (1,0);
-%     \draw [idef0 arrow] (0,0.5) to [idef0 route] (j);
-%     \draw [idef0 arrow] (0,-0.5) to [idef0 route] (j);
-%     \draw [idef0 arrow] (j) to [idef0 route] (2,0);
+%     \draw [idef0 arrow] (0,0.5) to (j);
+%     \draw [idef0 arrow] (0,-0.5) to (j);
+%     \draw [idef0 arrow] (j) to (2,0);
 %     \fill [gray!70] (j) circle (1.8pt);
 %     \node [font=\small] at (1,-1) {\texttt{idef0 join=east}};
 %   \end{scope}
 %   \begin{scope}[xshift=9.6cm]
 %     \coordinate [idef0 join=north] (j) at (1,0);
-%     \draw [idef0 arrow] (0.3,-0.5) to [idef0 route] (j);
-%     \draw [idef0 arrow] (1.7,-0.5) to [idef0 route] (j);
-%     \draw [idef0 arrow] (j) to [idef0 route] (1,0.8);
+%     \draw [idef0 arrow] (0.3,-0.5) to (j);
+%     \draw [idef0 arrow] (1.7,-0.5) to (j);
+%     \draw [idef0 arrow] (j) to (1,0.8);
 %     \fill [gray!70] (j) circle (1.8pt);
 %     \node [font=\small] at (1,-1) {\texttt{idef0 join=north}};
 %   \end{scope}
@@ -684,9 +688,9 @@
 % Routes start or end at the junction like at a box:
 % \begin{verbatim}
 % \coordinate [idef0 fork=east] (bakers) at (-1,-3);
-% \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
-% \draw [idef0 arrow] (bakers) to [idef0 route] (mix.M1);
-% \draw [idef0 arrow] (bakers) to [idef0 route] (bake.M1);
+% \draw [idef0 arrow] (-2.5,-3) to (bakers);
+% \draw [idef0 arrow] (bakers) to (mix.M1);
+% \draw [idef0 arrow] (bakers) to (bake.M1);
 % \end{verbatim}
 % A route that ends at a junction has no arrowhead: the arrow goes on
 % along the trunk. Where a branch turns, its bend is an arc tangent to the
@@ -714,13 +718,13 @@
 %   \node [idef0 box={number=1}] (mix) {Mix Dough};
 %   \node [idef0 box={number=2}] (bake) at (4,-1.5) {Bake Loaves};
 %   \coordinate [idef0 fork=east] (bakers) at (-1,-3);
-%   \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
-%   \draw [idef0 arrow] (bakers) to [idef0 route] (mix.M1);
-%   \draw [idef0 arrow] (bakers) to [idef0 route] (bake.M1);
+%   \draw [idef0 arrow] (-2.5,-3) to (bakers);
+%   \draw [idef0 arrow] (bakers) to (mix.M1);
+%   \draw [idef0 arrow] (bakers) to (bake.M1);
 %   \coordinate [idef0 join=south] (waste) at (6.5,-2.5);
-%   \draw [idef0 arrow] (mix.O1) to [idef0 route] (waste);
-%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (waste);
-%   \draw [idef0 arrow] (waste) to [idef0 route] (6.5,-3.5);
+%   \draw [idef0 arrow] (mix.O1) to (waste);
+%   \draw [idef0 arrow] (bake.O1) to (waste);
+%   \draw [idef0 arrow] (waste) to (6.5,-3.5);
 % \end{tikzpicture}
 % \end{verbatim}
 % \begin{center}
@@ -728,20 +732,21 @@
 %   \node [idef0 box={number=1}] (mix) {Mix Dough};
 %   \node [idef0 box={number=2}] (bake) at (4,-1.5) {Bake Loaves};
 %   \coordinate [idef0 fork=east] (bakers) at (-1,-3);
-%   \draw [idef0 arrow] (-2.5,-3) to [idef0 route] (bakers);
-%   \draw [idef0 arrow] (bakers) to [idef0 route] (mix.M1);
-%   \draw [idef0 arrow] (bakers) to [idef0 route] (bake.M1);
+%   \draw [idef0 arrow] (-2.5,-3) to (bakers);
+%   \draw [idef0 arrow] (bakers) to (mix.M1);
+%   \draw [idef0 arrow] (bakers) to (bake.M1);
 %   \coordinate [idef0 join=south] (waste) at (6.5,-2.5);
-%   \draw [idef0 arrow] (mix.O1) to [idef0 route] (waste);
-%   \draw [idef0 arrow] (bake.O1) to [idef0 route] (waste);
-%   \draw [idef0 arrow] (waste) to [idef0 route] (6.5,-3.5);
+%   \draw [idef0 arrow] (mix.O1) to (waste);
+%   \draw [idef0 arrow] (bake.O1) to (waste);
+%   \draw [idef0 arrow] (waste) to (6.5,-3.5);
 % \end{tikzpicture}
 % \end{center}
 %
 % \subsection{Labels and ICOM codes}\label{sec:labels}
 %
-% A route can carry a label and, at its free end, an ICOM code. The keys
-% go in \texttt{idef0 route=\{\ldots\}}:
+% A route can carry a label and, at its free end, an ICOM code.
+% \cs{idefarrow} gives both with its arguments; the keys \texttt{label} and
+% \texttt{icom} are for the styles and for the codes that are not an end:
 % \begin{description}
 %   \item[\texttt{label=\meta{text}}] The label of the arrow, in the font of
 %     the surrounding text; |\\| breaks lines.
@@ -783,30 +788,22 @@
 %
 % \begin{verbatim}
 % \begin{tikzpicture}
-%   \node [idef0 box={number=1}] (mix) {Mix Dough};
-%   \node [idef0 box={number=2}] (bake) at (5,-2) {Bake Loaves};
-%   \draw [idef0 arrow] (mix.I1) ++(-2.5,0)
-%     to [idef0 route={label=Flour, icom=I1}] (mix.I1);
-%   \draw [idef0 arrow] (mix.C1) ++(0,1.2)
-%     to [idef0 route={label=Recipe, icom=C1}] (mix.C1);
-%   \draw [idef0 arrow] (mix.O1)
-%     to [idef0 route={label=Dough, squiggle}] (bake.I1);
-%   \draw [idef0 arrow] (bake.O1)
-%     to [idef0 route={label=Loaves, icom=O1}] ++(2.5,0);
+%   \idefbox[number=1]{mix}{Mix Dough}
+%   \idefbox[number=2, at={(5,-2)}]{bake}{Bake Loaves}
+%   \idefarrow{I1}{mix.I1}{Flour}
+%   \idefarrow{C1}{mix.C1}{Recipe}
+%   \idefarrow[squiggle]{mix.O1}{bake.I1}{Dough}
+%   \idefarrow{bake.O1}{O1}{Loaves}
 % \end{tikzpicture}
 % \end{verbatim}
 % \begin{center}
 % \begin{tikzpicture}
-%   \node [idef0 box={number=1}] (mix) {Mix Dough};
-%   \node [idef0 box={number=2}] (bake) at (5,-2) {Bake Loaves};
-%   \draw [idef0 arrow] (mix.I1) ++(-2.5,0)
-%     to [idef0 route={label=Flour, icom=I1}] (mix.I1);
-%   \draw [idef0 arrow] (mix.C1) ++(0,1.2)
-%     to [idef0 route={label=Recipe, icom=C1}] (mix.C1);
-%   \draw [idef0 arrow] (mix.O1)
-%     to [idef0 route={label=Dough, squiggle}] (bake.I1);
-%   \draw [idef0 arrow] (bake.O1)
-%     to [idef0 route={label=Loaves, icom=O1}] ++(2.5,0);
+%   \idefbox[number=1]{mix}{Mix Dough}
+%   \idefbox[number=2, at={(5,-2)}]{bake}{Bake Loaves}
+%   \idefarrow{I1}{mix.I1}{Flour}
+%   \idefarrow{C1}{mix.C1}{Recipe}
+%   \idefarrow[squiggle]{mix.O1}{bake.I1}{Dough}
+%   \idefarrow{bake.O1}{O1}{Loaves}
 % \end{tikzpicture}
 % \end{center}
 %
@@ -818,7 +815,8 @@
 % \subsection{Tunnels}
 %
 % A tunneled arrow (rules R080--R082) is marked by two short, flat arcs,
-% like parentheses, around one of its ends. The route key
+% like parentheses, around one of its ends. \cs{idefarrow} has the key
+% \texttt{tunnel} of an end (section~\ref{sec:cmdnotes}); the route key
 % \texttt{tunnel=head} puts them at the head, \texttt{tunnel=tail} at the
 % tail and \texttt{tunnel=both} at both. At an end attached to a box they stand just off the side of the
 % box, with the arrowhead between them at a head; at a free end they
@@ -832,22 +830,16 @@
 %
 % \begin{verbatim}
 % \begin{tikzpicture}
-%   \node [idef0 box={number=3}] (pack) {Pack Bread};
-%   \draw [idef0 arrow] (pack.M1) ++(0,-1.2)
-%     to [idef0 route={label=Bags, tunnel=head}] (pack.M1);
-%   \draw [idef0 arrow] (pack.O1)
-%     to [idef0 route={label=Receipts, icom=A0.3O2, tunnel=head}]
-%     ++(2.8,0);
+%   \idefbox[number=3]{pack}{Pack Bread}
+%   \idefarrow{M}{pack.M1[tunnel]}{Bags}
+%   \idefarrow{pack.O1}{O[icom=A0.3O2, tunnel]}{Receipts}
 % \end{tikzpicture}
 % \end{verbatim}
 % \begin{center}
 % \begin{tikzpicture}
-%   \node [idef0 box={number=3}] (pack) {Pack Bread};
-%   \draw [idef0 arrow] (pack.M1) ++(0,-1.2)
-%     to [idef0 route={label=Bags, tunnel=head}] (pack.M1);
-%   \draw [idef0 arrow] (pack.O1)
-%     to [idef0 route={label=Receipts, icom=A0.3O2, tunnel=head}]
-%     ++(2.8,0);
+%   \idefbox[number=3]{pack}{Pack Bread}
+%   \idefarrow{M}{pack.M1[tunnel]}{Bags}
+%   \idefarrow{pack.O1}{O[icom=A0.3O2, tunnel]}{Receipts}
 % \end{tikzpicture}
 % \end{center}
 %
@@ -856,20 +848,23 @@
 % A \emph{model note} tells a fact that boxes and arrows do not show, and
 % is part of the diagram. Its number is in a small square (rule R090). A
 % \emph{reader note} is a comment made while the diagram is reviewed, and
-% is not part of it; its number is in a circle (rule R093). Both are
-% nodes: the text of the node is the note, and the number goes to the left
-% of its first line.
+% is not part of it; its number is in a circle (rule R093). The number goes to
+% the left of the first line of the text. The commands of
+% section~\ref{sec:cmdnotes} write them; as TikZ nodes, the text of the node is
+% the note:
 % \begin{description}
 %   \item[\texttt{idef0 model note}, \texttt{idef0 reader note}] The styles
 %     of the nodes. The notes of each kind are numbered from 1 in the order
 %     in which they are written. Options in braces: \texttt{number=}\meta{n}
-%     and \texttt{width=}\meta{length} of the text. The number of the note
+%     and \texttt{width=}\meta{length} of the text. The place of the node is
+%     the upper left corner of its text, so the numbers of notes with the same
+%     abscissa are in one column. The number of the note
 %     |why| is the node |why number|.
 %   \item[\texttt{idef0 model note mark=}\meta{note}, \texttt{idef0 reader
 %     note mark=}\meta{note}] A node that repeats the number of a note at
 %     another place where it applies (rule R092). The note is given by the
 %     name of its node or by its number, and can come later in the picture.
-%   \item[\texttt{note=}\meta{note}] A key of \texttt{idef0 route}: the
+%   \item[\texttt{note=}\meta{note}] A key of the route: the
 %     number of a model note by the arrow. It goes next to the label of the
 %     arrow, or next to its tunnel if that is at a box. \texttt{note
 %     side} (\texttt{above}, \texttt{below}, \texttt{left},
@@ -895,30 +890,24 @@
 %
 % \begin{verbatim}
 % \begin{tikzpicture}
-%   \node [idef0 box={number=1}] (bake) {Bake Loaves};
-%   \draw [idef0 arrow] (bake.C1) ++(0,1.6)
-%     to [idef0 route={label=Health Rules, tunnel=tail, note=rules}]
-%     (bake.C1);
-%   \draw [idef0 arrow] (bake.O1)
-%     to [idef0 route={label=Crumbs, tunnel=tail, note=crumbs}] ++(3,0);
-%   \node [idef0 model note] (rules) at (7,1) {See A-0.0C2.};
-%   \node [idef0 model note] (crumbs) at (7,0.3) {From diagram A34.};
-%   \node [idef0 reader note] (ask) at (7,-1) {Who sweeps the oven?};
-%   \draw (ask number) to [idef0 squiggle] (bake.south east);
+%   \idefbox[number=1]{bake}{Bake Loaves}
+%   \idefarrow[note=rules]{C[tunnel]}{bake.C1}{Health Rules}
+%   \idefarrow[note=crumbs]{bake.O1[tunnel]}{O}{Crumbs}
+%   \idefmodelnote[at={(5,1)}]{rules}{See A-0.0C2.}
+%   \idefmodelnote[at={(5,0.3)}]{crumbs}{From diagram A34.}
+%   \idefreadernote[at={(5,-0.8)}, squiggle to={(bake.south east)}]{ask}
+%     {Who sweeps the oven?}
 % \end{tikzpicture}
 % \end{verbatim}
 % \begin{center}
 % \begin{tikzpicture}
-%   \node [idef0 box={number=1}] (bake) {Bake Loaves};
-%   \draw [idef0 arrow] (bake.C1) ++(0,1.6)
-%     to [idef0 route={label=Health Rules, tunnel=tail, note=rules}]
-%     (bake.C1);
-%   \draw [idef0 arrow] (bake.O1)
-%     to [idef0 route={label=Crumbs, tunnel=tail, note=crumbs}] ++(3,0);
-%   \node [idef0 model note] (rules) at (7,1) {See A-0.0C2.};
-%   \node [idef0 model note] (crumbs) at (7,0.3) {From diagram A34.};
-%   \node [idef0 reader note] (ask) at (7,-1) {Who sweeps the oven?};
-%   \draw (ask number) to [idef0 squiggle] (bake.south east);
+%   \idefbox[number=1]{bake}{Bake Loaves}
+%   \idefarrow[note=rules]{C[tunnel]}{bake.C1}{Health Rules}
+%   \idefarrow[note=crumbs]{bake.O1[tunnel]}{O}{Crumbs}
+%   \idefmodelnote[at={(5,1)}]{rules}{See A-0.0C2.}
+%   \idefmodelnote[at={(5,0.3)}]{crumbs}{From diagram A34.}
+%   \idefreadernote[at={(5,-0.8)}, squiggle to={(bake.south east)}]{ask}
+%     {Who sweeps the oven?}
 % \end{tikzpicture}
 % \end{center}
 %
@@ -926,8 +915,7 @@
 %   \begin{syntax}
 %     \cs{idefnoteref} \oarg{diagram} \marg{note}
 %   \end{syntax}
-%   Cites a note in the text by the name of its node (provisional
-%   interface).
+%   Cites a note in the text by its name.
 % \end{function}
 % A model note is cited between bars, \textbar2\textbar{} (rule R091:
 % only in a text, never as the number in the diagram), a reader note in
@@ -955,24 +943,22 @@
 % The style \texttt{idef0 mid tip=\meta{position}} adds an arrowhead in
 % the middle of an arrow (rule R156), where it helps to read a long or
 % winding arrow; the position goes from 0 to 1 along the path, 0.5 by
-% default.
+% default. With \cs{idefarrow} it goes in the key \texttt{tikz}.
 %
 % \begin{verbatim}
 % \begin{tikzpicture}[idef0={crossings=gap, crossing warnings=false}]
-%   \node [idef0 box={number=1}] (mix) {Mix Dough};
-%   \node [idef0 box={number=2}] (bake) at (5.5,-1.5) {Bake Loaves};
-%   \draw [idef0 arrow] (mix.O1) to [idef0 route={x=3.4cm}]
-%     (bake.I1);
-%   \draw [idef0 arrow, idef0 mid tip] (2.1,1) -- (2.1,-2.5);
+%   \idefbox[number=1, outputs=2]{mix}{Mix Dough}
+%   \idefbox[number=2, at={(6,-2)}]{bake}{Bake Loaves}
+%   \idefarrow[tikz={idef0 mid tip=0.7}]{mix.O1}{bake.I1}{Dough}
+%   \idefarrow[length=5cm]{mix.O2}{O}{Scraps}
 % \end{tikzpicture}
 % \end{verbatim}
 % \begin{center}
 % \begin{tikzpicture}[idef0={crossings=gap, crossing warnings=false}]
-%   \node [idef0 box={number=1}] (mix) {Mix Dough};
-%   \node [idef0 box={number=2}] (bake) at (5.5,-1.5) {Bake Loaves};
-%   \draw [idef0 arrow] (mix.O1) to [idef0 route={x=3.4cm}]
-%     (bake.I1);
-%   \draw [idef0 arrow, idef0 mid tip] (2.1,1) -- (2.1,-2.5);
+%   \idefbox[number=1, outputs=2]{mix}{Mix Dough}
+%   \idefbox[number=2, at={(6,-2)}]{bake}{Bake Loaves}
+%   \idefarrow[tikz={idef0 mid tip=0.7}]{mix.O1}{bake.I1}{Dough}
+%   \idefarrow[length=5cm]{mix.O2}{O}{Scraps}
 % \end{tikzpicture}
 % \end{center}
 %
@@ -982,16 +968,17 @@
 % known to the package: rule checks only cover what is drawn with the
 % styles and commands of the package.
 %
-% \section{Diagrams (provisional interface)}\label{sec:diagrams}
+% \section{Diagrams}\label{sec:diagrams}
 %
 % The environment \texttt{idef0diagram} draws one diagram. It is a
 % \texttt{tikzpicture}: its first optional argument holds the keys of the
 % diagram, its second the options of the picture.
 % \begin{verbatim}
 % \begin{idef0diagram}[number=A0][scale=0.9]
-%   \node [idef0 box] (mix) {Mix Dough};
-%   \node [idef0 box] (bake) {Bake Loaves};
-%   \draw [idef0 arrow] (mix.O1) to [idef0 route] (bake.I1);
+%   \idefbox{mix}{Mix Dough}
+%   \idefbox{bake}{Bake Loaves}
+%   \idefarrow{mix.O1}{bake.I1}{Dough}
+%   ...
 % \end{idef0diagram}
 % \end{verbatim}
 %
@@ -1043,7 +1030,7 @@
 %   \begin{syntax}
 %     \cs{idefnoderef} \oarg{diagram} \marg{box name}
 %   \end{syntax}
-%   Writes the node number of a named box (provisional interface):
+%   Writes the node number of a named box:
 % \end{function}
 % \begin{verbatim}
 % Box \idefnoderef{bake} bakes the bread; its parent is \idefnoderef[A0]{run}.
@@ -1084,26 +1071,20 @@
 % \begin{idef0diagram}[number=A-0, model=BK, model name=Bakery Model,
 %     title=Bakery Operation, viewpoint=Owner of the bakery,
 %     purpose=To show how bread is made and sold.]
-%   \node [idef0 box] (run) {Operate Bakery};
-%   \draw [idef0 arrow] (run.I1) ++(-2,0)
-%     to [idef0 route={label=Flour}] (run.I1);
-%   \draw [idef0 arrow] (run.C1) ++(0,1)
-%     to [idef0 route={label=Recipes}] (run.C1);
-%   \draw [idef0 arrow] (run.O1)
-%     to [idef0 route={label=Bread}] ++(2,0);
+%   \idefbox{run}{Operate Bakery}
+%   \idefarrow{I}{run.I1}{Flour}
+%   \idefarrow{C}{run.C1}{Recipes}
+%   \idefarrow{run.O1}{O}{Bread}
 % \end{idef0diagram}
 % \end{verbatim}
 % \begin{center}
 % \begin{idef0diagram}[number=A-0, model=BK, model name=Bakery Model,
 %     title=Bakery Operation, viewpoint=Owner of the bakery,
 %     purpose=To show how bread is made and sold.]
-%   \node [idef0 box] (run) {Operate Bakery};
-%   \draw [idef0 arrow] (run.I1) ++(-2,0)
-%     to [idef0 route={label=Flour}] (run.I1);
-%   \draw [idef0 arrow] (run.C1) ++(0,1)
-%     to [idef0 route={label=Recipes}] (run.C1);
-%   \draw [idef0 arrow] (run.O1)
-%     to [idef0 route={label=Bread}] ++(2,0);
+%   \idefbox{run}{Operate Bakery}
+%   \idefarrow{I}{run.I1}{Flour}
+%   \idefarrow{C}{run.C1}{Recipes}
+%   \idefarrow{run.O1}{O}{Bread}
 % \end{idef0diagram}
 % \end{center}
 %
@@ -1130,41 +1111,33 @@
 % \end{description}
 %
 % \begin{verbatim}
-% \begin{idef0diagram}[number=A1, step y=0.75cm]
-%   \node [idef0 box={outputs=2, O2 at=0.7}] (mix)
-%     {Mix Dough Manually};
-%   \node [idef0 box={I1 at=(mix.O2)}] (shape) {Shape Loaves};
-%   \node [idef0 box] (proof) {Proof Loaves};
-%   \draw [idef0 arrow] (mix.O2) to [idef0 route] (shape.I1);
-%   \draw [idef0 arrow] (mix.O1)
-%     to [idef0 route={y={([yshift=1em]mix.north)}}] (proof.C1);
-%   \draw [idef0 arrow] (shape.O1) to [idef0 route] (proof.I1);
-%   \draw [idef0 arrow] (shape.C1) ++(0,0.8)
-%     to [idef0 route] (shape.C1);
-%   \draw [idef0 arrow] (mix.C1) ++(0,1.4)
-%     to [idef0 route] (mix.C1);
-%   \draw [idef0 arrow] (proof.O1) to [idef0 route] ++(1.5,0);
+% \begin{idef0diagram}[number=A1, model=RB, step y=0.75cm]
+%   \idefbox[outputs=2, O2 at=0.7]{mix}{Mix Dough Manually}
+%   \idefbox[I1 at=(mix.O2)]{shape}{Shape Loaves}
+%   \idefbox{proof}{Proof Loaves}
+%   \idefarrow[length=4em]{C}{mix.C1}{Recipe}
+%   \idefarrow{mix.O2}{shape.I1}{}
+%   \idefarrow[y={([yshift=1em]mix.north)}]{mix.O1}{proof.C1}{Dough Weight}
+%   \idefarrow[length=1.6em]{C}{shape.C1}{}
+%   \idefarrow{shape.O1}{proof.I1}{}
+%   \idefarrow{proof.O1}{O}{Proofed Loaves}
 % \end{idef0diagram}
 % \end{verbatim}
 % \begin{center}
-% \begin{idef0diagram}[number=A1, step y=0.75cm]
-%   \node [idef0 box={outputs=2, O2 at=0.7}] (mix)
-%     {Mix Dough Manually};
-%   \node [idef0 box={I1 at=(mix.O2)}] (shape) {Shape Loaves};
-%   \node [idef0 box] (proof) {Proof Loaves};
-%   \draw [idef0 arrow] (mix.O2) to [idef0 route] (shape.I1);
-%   \draw [idef0 arrow] (mix.O1)
-%     to [idef0 route={y={([yshift=1em]mix.north)}}] (proof.C1);
-%   \draw [idef0 arrow] (shape.O1) to [idef0 route] (proof.I1);
-%   \draw [idef0 arrow] (shape.C1) ++(0,0.8)
-%     to [idef0 route] (shape.C1);
-%   \draw [idef0 arrow] (mix.C1) ++(0,1.4)
-%     to [idef0 route] (mix.C1);
-%   \draw [idef0 arrow] (proof.O1) to [idef0 route] ++(1.5,0);
+% \begin{idef0diagram}[number=A1, model=RB, step y=0.75cm]
+%   \idefbox[outputs=2, O2 at=0.7]{mix}{Mix Dough Manually}
+%   \idefbox[I1 at=(mix.O2)]{shape}{Shape Loaves}
+%   \idefbox{proof}{Proof Loaves}
+%   \idefarrow[length=4em]{C}{mix.C1}{Recipe}
+%   \idefarrow{mix.O2}{shape.I1}{}
+%   \idefarrow[y={([yshift=1em]mix.north)}]{mix.O1}{proof.C1}{Dough Weight}
+%   \idefarrow[length=1.6em]{C}{shape.C1}{}
+%   \idefarrow{shape.O1}{proof.I1}{}
+%   \idefarrow{proof.O1}{O}{Proofed Loaves}
 % \end{idef0diagram}
 % \end{center}
 %
-% \section{The diagram sheet (provisional interface)}
+% \section{The diagram sheet}
 % \label{sec:sheet}
 %
 % \begin{function}{idef0sheet}
@@ -1271,7 +1244,7 @@
 % one sheet, as in \verb|labels/author=Autor:|.\par}
 %
 % A page of a FEO (\texttt{page type=feo}) is drawn the same way; it is
-% marked so that the checks of the syntax, in a later version, leave it
+% marked so that the checks of the syntax leave it
 % alone (rule R006).
 %
 % With accented letters in the texts and pdf\LaTeX, load
@@ -1307,29 +1280,23 @@
 % \begin{idef0sheet}[number=A3, model=MN, size={\linewidth}{9cm},
 %     new page=false, author=EJ, project=M1, status=working,
 %     notes used={1}, c number=EJ9, title=Finish Loaves]
-%   \node [idef0 box] (cool) {Cool Loaves};
-%   \node [idef0 box] (pack) {Pack Bread};
-%   \draw [idef0 arrow] (cool.O1) to [idef0 route] (pack.I1);
-%   \draw [idef0 arrow] (cool.C1) ++(0,0.8)
-%     to [idef0 route={label=Cooling Time}] (cool.C1);
-%   \draw [idef0 arrow] (pack.C1) ++(0,0.8)
-%     to [idef0 route={label=Orders}] (pack.C1);
-%   \draw [idef0 arrow] (pack.O1)
-%     to [idef0 route={label=Packed Bread}] ++(2.5,0);
+%   \idefbox{cool}{Cool Loaves}
+%   \idefbox{pack}{Pack Bread}
+%   \idefarrow{cool.O1}{pack.I1}{}
+%   \idefarrow{C}{cool.C1}{Cooling Time}
+%   \idefarrow{C}{pack.C1}{Orders}
+%   \idefarrow{pack.O1}{O}{Packed Bread}
 % \end{idef0sheet}
 % \end{verbatim}
 % \begin{idef0sheet}[number=A3, model=MN, size={\linewidth}{9cm},
 %     new page=false, author=EJ, project=M1, status=working,
 %     notes used={1}, c number=EJ9, title=Finish Loaves]
-%   \node [idef0 box] (cool) {Cool Loaves};
-%   \node [idef0 box] (pack) {Pack Bread};
-%   \draw [idef0 arrow] (cool.O1) to [idef0 route] (pack.I1);
-%   \draw [idef0 arrow] (cool.C1) ++(0,0.8)
-%     to [idef0 route={label=Cooling Time}] (cool.C1);
-%   \draw [idef0 arrow] (pack.C1) ++(0,0.8)
-%     to [idef0 route={label=Orders}] (pack.C1);
-%   \draw [idef0 arrow] (pack.O1)
-%     to [idef0 route={label=Packed Bread}] ++(2.5,0);
+%   \idefbox{cool}{Cool Loaves}
+%   \idefbox{pack}{Pack Bread}
+%   \idefarrow{cool.O1}{pack.I1}{}
+%   \idefarrow{C}{cool.C1}{Cooling Time}
+%   \idefarrow{C}{pack.C1}{Orders}
+%   \idefarrow{pack.O1}{O}{Packed Bread}
 % \end{idef0sheet}
 %
 % \section{Checking the rules}\label{sec:rules}
@@ -1417,8 +1384,8 @@
 %     models gives each its own.
 % \end{description}
 %
-% \emph{Arrows.} One |\draw| with the style \texttt{idef0 arrow}, with a
-% route or drawn by hand, is one arrow. The arrows that share a fork or a
+% \emph{Arrows.} One \cs{idefarrow} is one arrow, and so is one |\draw| with
+% the style \texttt{idef0 arrow}, with a route or drawn by hand. The arrows that share a fork or a
 % join count as one: a branch can repeat the label of its trunk or of
 % another branch. An arrow drawn with |\draw| but without the style is not
 % known to the package.
@@ -1445,8 +1412,8 @@
 %     arrows does not matter.
 %   \item[R065] An arrow does not have two free ends.
 %   \item[R066] Two boundary arrows with the same label or the same ICOM
-%     code are one arrow, which branches (\texttt{idef0 fork}) or joins
-%     (\texttt{idef0 join}).
+%     code are one arrow, which branches or joins
+%     (section~\ref{sec:forks}).
 %   \item[R067] If one boundary arrow has an ICOM code, all have one,
 %     except at a tunnel.
 %   \item[R081, R082] An arrow with a tunnel at its free end, in a diagram
@@ -1495,7 +1462,7 @@
 % For example, these two diagrams
 % \begin{verbatim}
 % \begin{idef0diagram}[number=A0, model=BK]
-%   \node [idef0 box={detailed}] (mix) {Mix Dough};
+%   \idefbox[detailed]{mix}{Mix Dough}
 %   ...
 % \end{idef0diagram}
 % \begin{idef0diagram}[number=A1, model=BK, title=Mixing]
@@ -1523,7 +1490,7 @@
 % For example, this diagram
 % \begin{verbatim}
 % \begin{idef0diagram}[number=A5, model=MN, ignore rules={R031, R063}]
-%   \node [idef0 box] {Weigh Flour};
+%   \idefbox{weigh}{Weigh Flour}
 % \end{idef0diagram}
 % \end{verbatim}
 % gives the warning
@@ -1761,7 +1728,8 @@
     \@@_plural:nnn {#2} { segment } { segments } .~
     A~branch~or~a~join~has~at~least~
     three:~the~trunk~and~two~branches~(rule~R027,~IEEE~1320.1~
-    section~5.2).~Only~arrows~drawn~with~'idef0~route'~are~counted.
+    section~5.2).~Only~arrows~drawn~with~'to'~or~\token_to_str:N
+    \idefarrow \c_space_tl are~counted.
   }
 \msg_new:nnn { tikz-idef0 } { junction-against }
   {
@@ -5494,7 +5462,7 @@
 % \end{macro}
 %
 % \begin{macro}{\idefnoderef, \@@_node_ref:nn}
-%   The node number of a box (provisional interface). The optional
+%   The node number of a box. The optional
 %   argument is a diagram number or a page reference. Without it, the box
 %   is looked for in the current diagram, or, outside a diagram, by its
 %   name alone. A key that the \texttt{.aux} file marks as ambiguous stays
@@ -11695,6 +11663,10 @@
 %   A note (rules R090 and R093) is a node with the text. Its number, in a
 %   small square (a model note) or a circle (a reader note), is another
 %   node to the left of the first line, called \meta{name}\texttt{ number}.
+%   The text is placed by its upper left corner, and the centre of the number
+%   is always 0.95em to the left of it, for squares and circles alike: notes
+%   at the same abscissa have their numbers in one column (a design choice, not
+%   normative).
 %   A note without the key \texttt{number} takes the number after that of
 %   the last note of its kind. Each note is kept in \cs{g_@@_notes_seq} as:
 %   kind, name, number, text (a string) and where it was drawn.
@@ -11769,18 +11741,19 @@
     \@@_trace:e
       { #1~note~#2:~'\l_@@_note_text_str' }
     \@@_route_scale:
-    \@@_set_page_length:Nn \l_tmpa_dim { 0.35em }
+    \@@_set_page_length:Nn \l_tmpa_dim { 0.95em }
+    \@@_set_page_length:Nn \l_tmpb_dim { 0.35em }
     \begin{pgfinterruptpath}
       \node
         [
-          idef0~#1~mark , anchor = east ,
+          idef0~#1~mark , anchor = center ,
           name = \tikzlastnode \c_space_tl number
         ]
         at
           ( [
               shift =
                 {
-                  ( - \dim_use:N \l_tmpa_dim , - \dim_use:N \l_tmpa_dim )
+                  ( - \dim_use:N \l_tmpa_dim , - \dim_use:N \l_tmpb_dim )
                 }
             ] \tikzlastnode.north~west )
         {#2} ;
@@ -12944,6 +12917,7 @@
     \@@_check_junctions:
     \@@_check_labels:
     \seq_gclear:N \g_@@_notes_seq
+    \tl_gclear:N \g_@@_cmd_list_tl
     \int_gzero:N \g_@@_model_note_int
     \int_gzero:N \g_@@_reader_note_int
     \prop_gclear:N \g_@@_arrow_notes_prop
@@ -13066,13 +13040,15 @@
 %   \idefreadermark}
 %   The notes and their marks (rules R090, R092 and R093). Without
 %   \texttt{at}, a note goes under all that has been drawn, with its number
-%   at the left side: several notes make a list. A design choice, not
-%   normative. A note without a name gets one that is not written to the
+%   at the left side. The next notes without \texttt{at} keep the column of
+%   the first one, whose name is in \cs{g_@@_cmd_list_tl}: several notes make a
+%   list. A design choice, not normative. A note without a name gets one that is not written to the
 %   \texttt{.aux} file.
 %    \begin{macrocode}
 \tl_new:N \l_@@_cmd_squiggle_tl
 \tl_new:N \l_@@_cmd_note_tl
 \int_new:N \g_@@_cmd_note_int
+\tl_new:N \g_@@_cmd_list_tl
 \dim_new:N \l_@@_cmd_note_x_dim
 \dim_new:N \l_@@_cmd_note_y_dim
 \NewDocumentCommand \idefmodelnote { O{} m m }
@@ -13185,15 +13161,23 @@
                 shift =
                   {
                     (
-                      \dim_use:N \l_@@_cmd_note_x_dim ,
+                      \tl_if_empty:NTF \g_@@_cmd_list_tl
+                        { \dim_use:N \l_@@_cmd_note_x_dim } { 0pt } ,
                       \dim_use:N \l_@@_cmd_note_y_dim
                     )
                   }
               ]
-              current~bounding~box.south~west
+              \tl_if_empty:NTF \g_@@_cmd_list_tl
+                { current~bounding~box.south~west }
+                {
+                  \g_@@_cmd_list_tl .north~west
+                  \c_space_tl |- \c_space_tl current~bounding~box.south
+                }
             )
           }
       }
+    \tl_if_empty:NT \g_@@_cmd_list_tl
+      { \tl_gset_eq:NN \g_@@_cmd_list_tl \l_@@_cmd_note_tl }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -14633,14 +14617,31 @@
 % Styles. The arrowhead is a filled triangle whose size follows the arrow
 % line width (rule R028). The factors 8 and 6 must match
 % \cs{c_@@_tip_length_factor_int} and \cs{c_@@_tip_width_factor_int}: the
-% arrow specification is parsed by TikZ and cannot use those constants.
+% arrow specification is parsed by TikZ and cannot use those constants. The
+% path of every \texttt{to} of an \texttt{idef0 arrow} is computed by
+% \cs{@@_route:}, with the keys given to the style.
 %    \begin{macrocode}
 \tikzset
   {
     idef0~arrow/.default = { } ,
     idef0~arrow/.style =
       {
-        idef0~route = {#1} ,
+        to~path =
+          {
+            \pgfextra
+              {
+                \tl_clear:N \l_@@_route_x_tl
+                \tl_clear:N \l_@@_route_y_tl
+                \tl_set_eq:NN \l_@@_route_clearance_tl
+                  \l_@@_loop_clearance_tl
+                \bool_set_false:N \l_@@_route_x_used_bool
+                \bool_set_false:N \l_@@_route_y_used_bool
+                \@@_route_reset_marks:
+                \pgfqkeys { /idef0/route } {#1}
+                \@@_route:
+              }
+            \g_@@_route_path_tl
+          } ,
         draw ,
         line~width = \l_@@_arrow_line_width_dim ,
         idef0~arrow~lock ,
@@ -14741,30 +14742,6 @@
           } ,
         postaction = { /utils/exec = { \@@_path_end: } }
       } ,
-%    \end{macrocode}
-% \texttt{idef0 route} is the provisional interface for routes: a
-% \texttt{to} operation whose path is computed by \cs{@@_route:}.
-%    \begin{macrocode}
-    idef0~route/.style =
-      {
-        to~path =
-          {
-            \pgfextra
-              {
-                \tl_clear:N \l_@@_route_x_tl
-                \tl_clear:N \l_@@_route_y_tl
-                \tl_set_eq:NN \l_@@_route_clearance_tl
-                  \l_@@_loop_clearance_tl
-                \bool_set_false:N \l_@@_route_x_used_bool
-                \bool_set_false:N \l_@@_route_y_used_bool
-                \@@_route_reset_marks:
-                \pgfqkeys { /idef0/route } {#1}
-                \@@_route:
-              }
-            \g_@@_route_path_tl
-          }
-      } ,
-    idef0~route/.default = { } ,
     idef0~fork/.style =
       {
         shape = coordinate ,
@@ -14792,7 +14769,7 @@
     idef0~reader~note~mark/.code = { \@@_mark:nn { reader } {#1} } ,
     idef0~note~text/.style =
       {
-        shape = rectangle , align = left ,
+        shape = rectangle , align = left , anchor = north~west ,
         inner~sep = 0pt , outer~sep = 0pt
       } ,
     idef0~mark~corners/.code =
@@ -15253,7 +15230,7 @@
 \clist_const:Nn \c_@@_styles_clist
   {
     every~picture , every~node , every~path , every~label ,
-    idef0~box , idef0~arrow , idef0~route , idef0~mid~tip ,
+    idef0~box , idef0~arrow , idef0~mid~tip ,
     idef0~label , idef0~squiggle , idef0~call~reference ,
     idef0~detail~reference , idef0~model~note , idef0~reader~note ,
     idef0~note~text , idef0~model~mark , idef0~reader~mark

@@ -15,6 +15,6 @@
     \draw [idef0 arrow, idef0 mid tip] (0,0) -- (4cm,0);
     \draw [idef0 arrow, idef0 mid tip=0.3, idef0 mid tip=0.7]
       (0,0) -| (4cm,-2cm);
-    \draw [idef0 arrow, idef0 mid tip] (0,-3cm) to [idef0 route] (4cm,-4cm);}
+    \draw [idef0 arrow, idef0 mid tip] (0,-3cm) to (4cm,-4cm);}
 }
 \END

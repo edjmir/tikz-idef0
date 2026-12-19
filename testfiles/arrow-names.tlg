@@ -31,7 +31,7 @@ Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and from box 
 (arrow-names-sub.tex
 Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and from (28.45, 113.81) to (28.45, 56.91) (drawn on line ... of arrow-names-sub.tex) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
 )
-Package tikz-idef0 Warning: Junction 'j' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
+Package tikz-idef0 Warning: Junction 'j' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'to' or \idefarrow are counted.
 ============================================================
 ============================================================
 TEST 3: A box off the diagonal has its final number; a box drawn later

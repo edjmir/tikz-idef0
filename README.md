@@ -1,11 +1,11 @@
 # tikz-idef0 — IDEF0 function diagrams with TikZ
 
-Version 0.1 (2026-12-16) — **early development release; not usable yet.**
+Version 0.1 (2026-12-16) — **development release.**
 
 `tikz-idef0` is a LaTeX package, based on PGF/TikZ, for drawing IDEF0
 function models that follow IEEE Std 1320.1-1998. Its goal is to make drawing
 a correct diagram easy and drawing an incorrect one hard: besides drawing
-boxes and arrows, the package will check the rules of the standard and warn
+boxes and arrows, the package checks the rules of the standard and warns
 when a diagram breaks them.
 
 This package is not affiliated with, nor endorsed by, the IEEE or NIST.
@@ -30,7 +30,19 @@ TeX can find it. The manual is built with `l3build doc`.
 
     \usepackage{tikz-idef0}
 
-The user interface is not defined yet.
+    \begin{idef0diagram}[number=A1]
+      \idefbox{mix}{Mix Dough}
+      \idefbox{bake}{Bake Loaves}
+      \idefarrow{I1}{mix.I1}{Flour}
+      \idefarrow{C1}{mix.C1}{Recipe}
+      \idefarrow{C2}{bake.C1}{Oven Schedule}
+      \idefarrow{mix.O1}{bake.I1}{Dough}
+      \idefarrow{bake.O1}{O1}{Loaves}
+    \end{idef0diagram}
+
+The boxes are placed and numbered by the package, and it finds the path of
+every arrow. Run LaTeX twice. The manual describes the commands, the keys and
+the rules that are checked.
 
 ## License
 

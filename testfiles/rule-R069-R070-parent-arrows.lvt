@@ -9,10 +9,10 @@
 \usepackage{tikz-idef0}
 \input{idefz-test}
 \newcommand\DIAGRAM[2]{\begin{idef0diagram}[model=BK, #1]#2\end{idef0diagram}}
-\newcommand\IN[4][]{\draw [idef0 arrow] (#2) ++(#3)
-  to [idef0 route={label=#4, #1}] (#2);}
-\newcommand\OUT[4][]{\draw [idef0 arrow] (#2)
-  to [idef0 route={label=#4, #1}] ++(#3);}
+\newcommand\IN[4][]{\draw [idef0 arrow={label=#4, #1}] (#2) ++(#3)
+  to (#2);}
+\newcommand\OUT[4][]{\draw [idef0 arrow={label=#4, #1}] (#2)
+  to ++(#3);}
 \newcommand\PARENT{\DIAGRAM{number=A0}{%
   \node [idef0 box={inputs=2, detailed}] (a) {Mix Dough};
   \node [idef0 box={controls=2}] (b) {Bake Loaves};
@@ -20,14 +20,14 @@
   \IN{a.I2}{-2,0}{Water}
   \coordinate [idef0 fork=east] (z) at (-1,2);
   \IN{z}{-2,0}{Recipes}
-  \draw [idef0 arrow] (z) to [idef0 route] (a.C1);
-  \draw [idef0 arrow] (z) to [idef0 route] (b.C2);
-  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}] (b.C1);
+  \draw [idef0 arrow] (z) to (a.C1);
+  \draw [idef0 arrow] (z) to (b.C2);
+  \draw [idef0 arrow={label=Dough}] (a.O1) to (b.C1);
   \OUT{b.O1}{2,0}{Bread}}}
 \newcommand\CHILD[2][]{\DIAGRAM{number=A1, gap x=5em, #1}{%
   \node [idef0 box={inputs=2}] (a) {Weigh Flour};
   \node [idef0 box={inputs=2}] (b) {Knead Dough};
-  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Mix}] (b.I1);
+  \draw [idef0 arrow={label=Mix}] (a.O1) to (b.I1);
   #2}}
 \START
 \TEST{Codes: all right, also with another role (an input is a control)}{

@@ -24,6 +24,15 @@
     \SHOWANCHORS{a number}{center, north, east}}
   \PICTURE{\N{z}{-2}}
 }
+\TEST{Styles: notes at one abscissa have their numbers in one column}{
+  \PICTURE{\node [idef0 model note] (a) at (1,0) {One};
+    \node [idef0 model note={width=3cm}] (b) at (1,-1)
+      {A text that needs two or three lines of this width};
+    \node [idef0 reader note] (r) at (1,-3) {Why?};
+    \SHOWANCHORS{a}{north west}\SHOWANCHORS{b}{north west}
+    \SHOWANCHORS{a number}{center}\SHOWANCHORS{b number}{center}
+    \SHOWANCHORS{r number}{center}}
+}
 \TEST{The size on the page does not change with scale}{
   \PICTURE{\begin{scope}[scale=0.5]\N{a}{-4}\end{scope}
     \SHOWANCHORS{a number}{center, north, east}}
@@ -53,11 +62,11 @@
 }
 \TEST{Marks of a route, a side, a position}{
   \PICTURE{\node [idef0 box={number=1}] (x) {Mix};\N{a}{-3}
-    \draw [idef0 arrow] (x.C1) ++(0,2) to [idef0 route={note=a}] (x.C1);
-    \draw [idef0 arrow] (x.C1) ++(0,2) to [idef0 route={note=a, note side=right, note pos=0.2}] (x.C1);
-    \draw [idef0 arrow] (x.M1) ++(0,-2) to [idef0 route={note=a, tunnel=head}] (x.M1);
-    \draw [idef0 arrow] (x.O1) to [idef0 route={note=a, tunnel=head}] ++(3,0);
-    \draw [idef0 arrow] (x.O1) to [idef0 route={note=a, note side=over}] ++(3,0);}
+    \draw [idef0 arrow={note=a}] (x.C1) ++(0,2) to (x.C1);
+    \draw [idef0 arrow={note=a, note side=right, note pos=0.2}] (x.C1) ++(0,2) to (x.C1);
+    \draw [idef0 arrow={note=a, tunnel=head}] (x.M1) ++(0,-2) to (x.M1);
+    \draw [idef0 arrow={note=a, tunnel=head}] (x.O1) to ++(3,0);
+    \draw [idef0 arrow={note=a, note side=over}] (x.O1) to ++(3,0);}
 }
 \TEST{The reader notes are crossed out on the sheet (R148)}{
   \setbox0\hbox{\begin{idef0sheet}[number=A3, size={500pt}{350pt}, notes used=2,

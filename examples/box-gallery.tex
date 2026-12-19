@@ -9,18 +9,17 @@
 \usepackage[margin=2cm]{geometry}
 \usepackage{tikz-idef0}
 
-% Short stub arrows on every ICOM anchor of a box:
-% \stubs{<node>}{<inputs>}{<controls>}{<outputs>}{<mechanisms>}
-\newcommand\stubs[5]{%
-  \ifnum#2>0 \foreach \k in {1,...,#2}
-    {\draw[idef0 arrow] ([xshift=-1.2cm] #1.I\k) -- (#1.I\k);}\fi
-  \ifnum#3>0 \foreach \k in {1,...,#3}
-    {\draw[idef0 arrow] ([yshift=1cm] #1.C\k) -- (#1.C\k);}\fi
-  \ifnum#4>0 \foreach \k in {1,...,#4}
-    {\draw[idef0 arrow] (#1.O\k) -- ([xshift=1.2cm] #1.O\k);}\fi
-  \ifnum#5>0 \foreach \k in {1,...,#5}
-    {\draw[idef0 arrow] ([yshift=-1cm] #1.M\k) -- (#1.M\k);}\fi
-}
+% Short arrows without a label on every ICOM anchor of a box:
+% \stubs{<box>}{<inputs>}{<controls>}{<outputs>}{<mechanisms>}
+\newcommand\stubs[5]{\tikzset{idef0={boundary length x=1.2cm,
+    boundary length y=1cm}}%
+  \stubside{#2}{\idefarrow{I}{#1.I##1}{}}%
+  \stubside{#3}{\idefarrow{C}{#1.C##1}{}}%
+  \stubside{#4}{\idefarrow{#1.O##1}{O}{}}%
+  \stubside{#5}{\idefarrow{M}{#1.M##1}{}}}
+\ExplSyntaxOn
+\NewDocumentCommand \stubside { m +m } { \int_step_inline:nn {#1} {#2} }
+\ExplSyntaxOff
 
 % Each section of the gallery is kept on one page: its title together with
 % its boxes.
@@ -34,18 +33,16 @@
 \begin{center}
 \begin{tikzpicture}
   % Wider than the default so that the labels of the arrows do not touch.
-  \node [idef0 box={number=1, inputs=2, controls=2, outputs=2,
-                    mechanisms=2, call={A42}, minimum width=12em}] (b)
-    {Brew Coffee};
-  \stubs{b}{2}{2}{2}{2}
-  \node [idef0 label, anchor=east] at ([xshift=-1.2cm] b.I1) {Ground Coffee};
-  \node [idef0 label, anchor=east] at ([xshift=-1.2cm] b.I2) {Water};
-  \node [idef0 label, anchor=south] at ([yshift=1cm] b.C1) {Recipe};
-  \node [idef0 label, anchor=south] at ([yshift=1cm] b.C2) {Taste};
-  \node [idef0 label, anchor=west] at ([xshift=1.2cm] b.O1) {Coffee};
-  \node [idef0 label, anchor=west] at ([xshift=1.2cm] b.O2) {Used Grounds};
-  \node [idef0 label, anchor=north east] at ([yshift=-1cm] b.M1) {Barista};
-  \node [idef0 label, anchor=north west] at ([yshift=-1cm] b.M2) {Machine};
+  \idefbox[number=1, inputs=2, controls=2, outputs=2, mechanisms=2, call=A42,
+    minimum width=12em]{brew}{Brew Coffee}
+  \idefarrow{I1}{brew.I1}{Ground Coffee}
+  \idefarrow{I2}{brew.I2}{Water}
+  \idefarrow{C1}{brew.C1}{Recipe}
+  \idefarrow[length=5em]{C2}{brew.C2}{Taste}
+  \idefarrow{brew.O1}{O1}{Coffee}
+  \idefarrow{brew.O2}{O2}{Used Grounds}
+  \idefarrow{M1}{brew.M1}{Barista}
+  \idefarrow[length=5em]{M2}{brew.M2}{Machine}
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -53,12 +50,10 @@
 \begin{gallerysection}{2. Decomposed box: the three detail markers}
 \begin{center}
 \begin{tikzpicture}
-  \node [idef0 box={number=3}] at (0,0) {Serve Cup};
-  \node [idef0 box={number=3, detail ref=A3}] at (3.5,0) {Serve Cup};
-  \node [idef0 box={number=3, detail ref=A3, detail marker=reference}]
-    at (7,0) {Serve Cup};
-  \node [idef0 box={number=3, detail ref=A3, detail marker=both}]
-    at (10.5,0) {Serve Cup};
+  \idefbox[number=3, at={(0,0)}]{}{Serve Cup}
+  \idefbox[number=3, detail ref=A3, at={(3.5,0)}]{}{Serve Cup}
+  \idefbox[number=3, detail ref=A3, detail marker=reference, at={(7,0)}]{}{Serve Cup}
+  \idefbox[number=3, detail ref=A3, detail marker=both, at={(10.5,0)}]{}{Serve Cup}
   \node [font=\small] at (0,-1.4) {leaf};
   \node [font=\small] at (3.5,-1.4) {corner (default)};
   \node [font=\small] at (7,-1.4) {reference};
@@ -70,11 +65,9 @@
 \begin{gallerysection}{3. Call arrow with one and with three references}
 \begin{center}
 \begin{tikzpicture}
-  \node [idef0 box={number=4, mechanisms=1, call={A5332}}] (za) at (0,0)
-    {Clean Machine};
+  \idefbox[number=4, mechanisms=1, call={A5332}, at={(0,0)}]{za}{Clean Machine}
   \stubs{za}{1}{1}{1}{1}
-  \node [idef0 box={number=4, mechanisms=2, call={A5332, QA/A3, MFG/A21}}]
-    (zb) at (6,0) {Clean Machine};
+  \idefbox[number=4, mechanisms=2, call={A5332, QA/A3, MFG/A21}, at={(6,0)}]{zb}{Clean Machine}
   \stubs{zb}{1}{1}{1}{2}
 \end{tikzpicture}
 \end{center}
@@ -83,8 +76,7 @@
 \begin{gallerysection}{4. Many arrows on each side: the box grows}
 \begin{center}
 \begin{tikzpicture}
-  \node [idef0 box={number=5, inputs=5, controls=4, outputs=3,
-                    mechanisms=3, call={A6}}] (zm) {Roast Beans};
+  \idefbox[number=5, inputs=5, controls=4, outputs=3, mechanisms=3, call={A6}]{zm}{Roast Beans}
   \stubs{zm}{5}{4}{3}{3}
 \end{tikzpicture}
 \end{center}
@@ -96,7 +88,7 @@ The box number is one size step below the text and its corner grows with it.
 \begin{center}
 \newcommand\sizedbox[2]{% #1 = size command, #2 = label
   \begin{tikzpicture}
-    {#1\node [idef0 box={number=2, detailed}] (s) {Grind Beans};}
+    {#1\idefbox[number=2, detailed]{s}{Grind Beans}}
     \stubs{s}{1}{1}{1}{1}
     \node [font=\small, anchor=north] at ([yshift=-1.2cm] s.south) {#2};
   \end{tikzpicture}}
@@ -112,8 +104,8 @@ solid with square corners; colours are allowed.
 
 \begin{center}
 \begin{tikzpicture}
-  \node [idef0 box={number=6, detailed}, dashed, rounded corners,
-         draw=blue, text=blue] (d) {Pour Coffee};
+  \idefbox[number=6, detailed,
+    tikz={dashed, rounded corners, draw=blue, text=blue}]{d}{Pour Coffee}
   \stubs{d}{1}{1}{1}{1}
 \end{tikzpicture}
 \end{center}

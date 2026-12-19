@@ -13,9 +13,9 @@
 \TEST{Orthogonal arrows: no warning}{
   \PICTURE{\node [idef0 box={number=1}] (a) {};
     \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
-    \draw [idef0 arrow] (a.O1) to [idef0 route] (b.I1);
+    \draw [idef0 arrow] (a.O1) to (b.I1);
     \draw [idef0 arrow] (a.O1) -| ++(1cm,-1cm) |- (b.I1);
-    \draw [idef0 arrow] (b.O1) to [idef0 route] (a.C1);}
+    \draw [idef0 arrow] (b.O1) to (a.C1);}
 }
 \TEST{Diagonal segment}{
   \PICTURE{\draw [idef0 arrow] (0,0) -- (1cm,0) -- (2cm,1cm);}

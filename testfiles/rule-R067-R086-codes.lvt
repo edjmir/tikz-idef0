@@ -16,26 +16,26 @@
 \START
 \TEST{All, none, or a tunnel}{
   \BOTH{\DIAGRAM{}{
-    \draw [idef0 arrow] (a.I1) ++(-1,0) to [idef0 route] (a.I1);
-    \draw [idef0 arrow] (b.O1) to [idef0 route] ++(1,0);}}
+    \draw [idef0 arrow] (a.I1) ++(-1,0) to (a.I1);
+    \draw [idef0 arrow] (b.O1) to ++(1,0);}}
   \BOTH{\DIAGRAM{}{
-    \draw [idef0 arrow] (a.I1) ++(-1,0) to [idef0 route={icom=I1}] (a.I1);
-    \draw [idef0 arrow] (a.C1) ++(0,1) to [idef0 route={tunnel=tail, icom=0C1}] (a.C1);
-    \draw [idef0 arrow] (b.O1) to [idef0 route={icom=O1}] ++(1,0);}}
+    \draw [idef0 arrow={icom=I1}] (a.I1) ++(-1,0) to (a.I1);
+    \draw [idef0 arrow={tunnel=tail, icom=0C1}] (a.C1) ++(0,1) to (a.C1);
+    \draw [idef0 arrow={icom=O1}] (b.O1) to ++(1,0);}}
 }
 \TEST{Some}{
   \BOTH{\DIAGRAM{}{
-    \draw [idef0 arrow] (a.I1) ++(-1,0) to [idef0 route={icom=I1}] (a.I1);
-    \draw [idef0 arrow] (a.C1) ++(0,1) to [idef0 route={tunnel=head}] (a.C1);
+    \draw [idef0 arrow={icom=I1}] (a.I1) ++(-1,0) to (a.I1);
+    \draw [idef0 arrow={tunnel=head}] (a.C1) ++(0,1) to (a.C1);
     \draw [idef0 arrow] (b.O1) -- ++(1,0);}}
 }
 \TEST{Tunnels in the diagram A-1}{
   \BOTH{\begin{idef0diagram}[number=A-1]
     \node [idef0 box={number=0}] (a) {};
     \node [idef0 box={number=1}] (b) {};
-    \draw [idef0 arrow] (a.C1) ++(0,1) to [idef0 route={tunnel=head}] (a.C1);
-    \draw [idef0 arrow] (b.C1) ++(0,1) to [idef0 route={tunnel=head}] (b.C1);
-    \draw [idef0 arrow] (a.I1) ++(-1,0) to [idef0 route={tunnel=tail}] (a.I1);
+    \draw [idef0 arrow={tunnel=head}] (a.C1) ++(0,1) to (a.C1);
+    \draw [idef0 arrow={tunnel=head}] (b.C1) ++(0,1) to (b.C1);
+    \draw [idef0 arrow={tunnel=tail}] (a.I1) ++(-1,0) to (a.I1);
   \end{idef0diagram}}
 }
 \END

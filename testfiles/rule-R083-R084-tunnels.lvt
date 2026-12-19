@@ -9,10 +9,10 @@
 \usepackage{tikz-idef0}
 \input{idefz-test}
 \newcommand\DIAGRAM[2]{\begin{idef0diagram}[model=BK, #1]#2\end{idef0diagram}}
-\newcommand\IN[4][]{\draw [idef0 arrow] (#2) ++(#3)
-  to [idef0 route={label=#4, #1}] (#2);}
-\newcommand\OUT[4][]{\draw [idef0 arrow] (#2)
-  to [idef0 route={label=#4, #1}] ++(#3);}
+\newcommand\IN[4][]{\draw [idef0 arrow={label=#4, #1}] (#2) ++(#3)
+  to (#2);}
+\newcommand\OUT[4][]{\draw [idef0 arrow={label=#4, #1}] (#2)
+  to ++(#3);}
 \newcommand\TOP{\DIAGRAM{number=A-0, model name=Bakery, title=Bakery Operation,
     viewpoint=Owner, purpose=Test}{
   \node [idef0 box={detailed, controls=2}] (r) {Operate Bakery};
@@ -24,7 +24,7 @@
   \node [idef0 box={controls=2}] (b) {Bake Loaves};
   \IN[icom=C1]{a.C1}{0,1}{Recipes}
   \IN[tunnel=head]{a.M1}{0,-1}{Bakers}
-  \draw [idef0 arrow] (a.O1) to [idef0 route={label=Dough}] (b.C1);
+  \draw [idef0 arrow={label=Dough}] (a.O1) to (b.C1);
   \OUT[icom=O1]{b.O1}{2,0}{Bread}}}
 \newcommand\CHILD[2][A1]{\DIAGRAM{number=#1, gap x=5em}{%
   \node [idef0 box] (a) {Weigh Flour};

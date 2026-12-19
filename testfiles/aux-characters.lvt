@@ -45,8 +45,8 @@
 \WRITE{%
   \begin{idef0diagram}[number=A1]
     \node [idef0 box] (one) {Sell 50\%\\Loaves \#1};
-    \draw [idef0 arrow] (one.O1) to
-      [idef0 route={label=Money 50\% a@p \#2}] ++(1.2,0);
+    \draw [idef0 arrow={label=Money 50\% a@p \#2}] (one.O1) to
+ ++(1.2,0);
   \end{idef0diagram}}
 \READ
 \END

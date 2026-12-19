@@ -33,7 +33,8 @@
   \idefarrow{bake.O1}{check.I1}{Loaves}
   \idefarrow{check.O1}{bake.C1}{Corrections}
   \idefarrow{check.O2}{O1}{Bread}
-  \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
+  \idefarrow[at={([yshift=-3em]check.south)}]{M1}
+    {mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
   \idefmodelnote{std}{Food safety rules of the region.}
 \end{idef0sheet}
 \end{landscape}
@@ -57,13 +58,15 @@ box that is a control here) and a tunnel:
 \end{gallerysection}
 
 \begin{gallerysection}{3. Forks from the boundary}
-The last one has \texttt{direction=east}: the trunk comes from the left.
+The last one has \texttt{direction=east}: the trunk comes from the left. With
+\texttt{at} it is lower, so there is room for \emph{Inspector}.
 \begin{center}
 \begin{tikzpicture}
   \BOXES
   \idefarrow{I1}{mix.I1=Flour, bake.I1={Butter, eggs}}{Goods}
   \idefarrow{C1}{mix.C1, bake.C2=Times, check.C2=Limits}{Rules}
-  \idefarrow[direction=east]{M1}{bake.M1=Bakers, check.M1=Inspector}{Staff}
+  \idefarrow[direction=east, at={(1.5,-7.1)}]{M1}
+    {bake.M1=Bakers, check.M1=Inspector}{Staff}
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}

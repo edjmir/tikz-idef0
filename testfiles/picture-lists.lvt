@@ -26,18 +26,18 @@
   \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};}
 \START
 \TEST{Two pictures}{
-  \PICTURE{\BOXES\draw [idef0 arrow] (b.O1) to [idef0 route] (a.C1);\LISTS}
+  \PICTURE{\BOXES\draw [idef0 arrow] (b.O1) to (a.C1);\LISTS}
   \LISTS
-  \PICTURE{\BOXES\draw [idef0 arrow] (b.O2) to [idef0 route] (a.C2);\LISTS}
+  \PICTURE{\BOXES\draw [idef0 arrow] (b.O2) to (a.C2);\LISTS}
   \LISTS
 }
 \TEST{A picture inside another}{
-  \PICTURE{\BOXES\draw [idef0 arrow] (b.O1) to [idef0 route] (a.C1);
+  \PICTURE{\BOXES\draw [idef0 arrow] (b.O1) to (a.C1);
     \node at (9,0) {\begin{tikzpicture}
         \node [idef0 box={number=1}] (z) {};\LISTS
       \end{tikzpicture}};
     \LISTS
-    \draw [idef0 arrow] (b.O2) to [idef0 route] (a.C2);}
+    \draw [idef0 arrow] (b.O2) to (a.C2);}
   \LISTS
 }
 \END

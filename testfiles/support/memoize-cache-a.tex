@@ -3,7 +3,7 @@
   \node [idef0 box={detailed}] (make) {Make\\Dough};
   \node [idef0 box={detailed}] (bake) {Bake\\Loaves};
   \IN{make.C1}{(0,1)}{label=Recipe, icom=C1}
-  \draw [idef0 arrow] (make.O1) to [idef0 route={label=Dough}]
+  \draw [idef0 arrow={label=Dough}] (make.O1) to
     (bake.I1);
   \IN{bake.C1}{(0,1)}{label=Oven Plan, icom=C2}
   \OUT{bake.O1}{label=Bread, icom=O1}
@@ -13,7 +13,7 @@
   \node [idef0 box] (mix) {Mix\\Flour};
   \node [idef0 box] (knead) {Knead\\Mass};
   \IN{mix.C1}{(0,1)}{label=Recipe, icom=C1}
-  \draw [idef0 arrow] (mix.O1) to [idef0 route={label=Mass}]
+  \draw [idef0 arrow={label=Mass}] (mix.O1) to
     (knead.I1);
   \IN{knead.C1}{(0,1)}{label=Times, icom=C2}
   \OUT{knead.O1}{label=Dough, icom=O1}
@@ -26,7 +26,7 @@
   \node [idef0 box] (toast) {Toast\\Pieces};
   \IN{cut.I1}{(-1.8,0)}{label=Dough, icom=I1}
   \IN{cut.C1}{(0,1)}{label=Oven Plan, icom=C1}
-  \draw [idef0 arrow] (cut.O1) to [idef0 route={label=Pieces}]
+  \draw [idef0 arrow={label=Pieces}] (cut.O1) to
     (toast.I1);
   \IN{toast.C1}{(0,1)}{label=Colour, icom=C2}
   \OUT{toast.O1}{label=Bread, icom=O1}
