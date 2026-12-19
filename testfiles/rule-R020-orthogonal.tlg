@@ -7,15 +7,15 @@ TEST 1: Orthogonal arrows: no warning
 ============================================================
 TEST 2: Diagonal segment
 ============================================================
-Package tikz-idef0 Warning: An idef0 arrow has a diagonal segment from (31.99, 3.54) to (56.91, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Package tikz-idef0 Warning: The arrow from (0, 0) to (56.91, 28.45) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
 ============================================================
 ============================================================
 TEST 3: Curve that is not a bend
 ============================================================
-Package tikz-idef0 Warning: An idef0 arrow has a curve from (0, 0) to (56.91, 28.45) that is not a 90-degree bend. Arrows are made of horizontal and vertical segments joined by 90-degree arcs (rules R020 and R021, IEEE 1320.1 section 5.2).
+Package tikz-idef0 Warning: The arrow from (0, 0) to (56.91, 28.45) (drawn on line ...) has a curve that is not a 90-degree bend. Arrows are made of horizontal and vertical segments joined by 90-degree arcs (rules R020 and R021, IEEE 1320.1 section 5.2).
 ============================================================
 ============================================================
 TEST 4: Two diagonal segments: one warning
 ============================================================
-Package tikz-idef0 Warning: An idef0 arrow has a diagonal segment from (0, 0) to (24.92, 24.92). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Package tikz-idef0 Warning: The arrow from (0, 0) to (56.91, 0) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
 ============================================================

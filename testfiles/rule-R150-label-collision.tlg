@@ -3,13 +3,13 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: A label over a box
 ============================================================
-Package tikz-idef0 Info: The bends of a route were drawn with radius 1.24pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
-Package tikz-idef0 Warning: Label 'Dough Pieces' overlaps box 'b'. Labels keep a reasonable distance from boxes (rule R150, FIPS 183 section B.2.4.2).
+Package tikz-idef0 Info: The bends of the arrow 'Dough Pieces' (drawn on line ...) were drawn with radius 1.24pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Warning: Label 'Dough Pieces' (drawn on line ...) overlaps box 2. Labels keep a reasonable distance from boxes (rule R150, FIPS 183 section B.2.4.2).
 ============================================================
 ============================================================
 TEST 2: Two labels on top of each other
 ============================================================
-Package tikz-idef0 Warning: Label 'Dough' overlaps label 'Dough' (rule R150).
+Package tikz-idef0 Warning: Label 'Dough' (drawn on line ...) overlaps label 'Dough' (drawn on line ...) (rule R150).
 ============================================================
 ============================================================
 TEST 3: Labels apart: no warning

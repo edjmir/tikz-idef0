@@ -9,14 +9,14 @@ idef0 trace: box 0: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: diagram A-0, box run: node A0
 \idefz@node{A-0}{A-0}{run}{A0}
 idef0 trace: text colour: default
-Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'icom' is ignored.
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'icom' of the arrow 'Flour' (drawn on line ...) is ignored.
 idef0 trace: label 'Flour': (-89.31, 3) anchor south west
 idef0 trace: route straight: (-92.31, 0) (-35.4, 0) 
-Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'icom' is ignored.
-Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'tunnel' is ignored.
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'icom' of the arrow 'Bread' (drawn on line ...) is ignored.
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'tunnel' of the arrow 'Bread' (drawn on line ...) is ignored.
 idef0 trace: label 'Bread': (89.31, 3) anchor south east
 idef0 trace: route straight: (35.4, 0) (92.31, 0) 
-Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'tunnel' is ignored.
+Package tikz-idef0 Warning: The boundary arrows of the context diagram 'A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'tunnel' of the arrow to box 0, control 1 (drawn on line ...) is ignored.
 idef0 trace: route straight: (0, 77.31) (0, 20.4) 
 \idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'A-0': the context diagram lacks 'model name', 'model' (the abbreviation), 'viewpoint' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).

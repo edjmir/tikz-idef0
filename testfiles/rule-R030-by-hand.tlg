@@ -23,30 +23,30 @@ TEST 2: Out of the left, the top and the bottom
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
-Package tikz-idef0 Warning: Diagram 'A1': the arrow drawn by hand from (-35.4, 0) starts at the left side of box 1. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
-Package tikz-idef0 Warning: Diagram 'A1': the arrow drawn by hand from (-11.8, 22.9) starts at the top side of box 1. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
-Package tikz-idef0 Warning: Diagram 'A1': the arrow drawn by hand from (100, -92.9) starts at the bottom side of box 2. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
+Package tikz-idef0 Warning: Diagram 'A1': the arrow from box 1, left side (drawn on line ...) starts at the left side of box 1. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
+Package tikz-idef0 Warning: Diagram 'A1': the arrow from box 1, control 1 (drawn on line ...) starts at the top side of box 1. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
+Package tikz-idef0 Warning: Diagram 'A1': the arrow from box 2, mechanism 1 (drawn on line ...) starts at the bottom side of box 2. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
 ---strict
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
-! Package tikz-idef0 Error: Diagram 'A1': the arrow drawn by hand from (-35.4, 0) starts at the left side of box 1. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
+! Package tikz-idef0 Error: Diagram 'A1': the arrow from box 1, left side (drawn on line ...) starts at the left side of box 1. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
 Type <return> to continue.
  ...                                              
 l. ...}
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package tikz-idef0 Error: Diagram 'A1': the arrow drawn by hand from (-11.8, 22.9) starts at the top side of box 1. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
+! Package tikz-idef0 Error: Diagram 'A1': the arrow from box 1, control 1 (drawn on line ...) starts at the top side of box 1. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
 Type <return> to continue.
  ...                                              
 l. ...}
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package tikz-idef0 Error: Diagram 'A1': the arrow drawn by hand from (100, -92.9) starts at the bottom side of box 2. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
+! Package tikz-idef0 Error: Diagram 'A1': the arrow from box 2, mechanism 1 (drawn on line ...) starts at the bottom side of box 2. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
 Type <return> to continue.
  ...                                              
 l. ...}
@@ -63,22 +63,22 @@ TEST 3: Into the right side, also after a route
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
-Package tikz-idef0 Warning: Diagram 'A1': the arrow drawn by hand from (163.85, -62.37) ends at the right side of box 2. An arrow enters a box by the left side (input), the top (control) or the bottom (mechanism) (rule R030, IEEE 1320.1 section 5.4).
-Package tikz-idef0 Warning: Diagram 'A1': the arrow from (227.62, -28.45) to (170.72, -28.45) ends at the right side of box 2. An arrow enters a box by the left side (input), the top (control) or the bottom (mechanism) (rule R030, IEEE 1320.1 section 5.4).
+Package tikz-idef0 Warning: Diagram 'A1': the arrow to box 2, output 1 (drawn on line ...) ends at the right side of box 2. An arrow enters a box by the left side (input), the top (control) or the bottom (mechanism) (rule R030, IEEE 1320.1 section 5.4).
+Package tikz-idef0 Warning: Diagram 'A1': the arrow to box 2, output 2 (drawn on line ...) ends at the right side of box 2. An arrow enters a box by the left side (input), the top (control) or the bottom (mechanism) (rule R030, IEEE 1320.1 section 5.4).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
 ---strict
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
-! Package tikz-idef0 Error: Diagram 'A1': the arrow drawn by hand from (163.85, -62.37) ends at the right side of box 2. An arrow enters a box by the left side (input), the top (control) or the bottom (mechanism) (rule R030, IEEE 1320.1 section 5.4).
+! Package tikz-idef0 Error: Diagram 'A1': the arrow to box 2, output 1 (drawn on line ...) ends at the right side of box 2. An arrow enters a box by the left side (input), the top (control) or the bottom (mechanism) (rule R030, IEEE 1320.1 section 5.4).
 Type <return> to continue.
  ...                                              
 l. ...}
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package tikz-idef0 Error: Diagram 'A1': the arrow from (227.62, -28.45) to (170.72, -28.45) ends at the right side of box 2. An arrow enters a box by the left side (input), the top (control) or the bottom (mechanism) (rule R030, IEEE 1320.1 section 5.4).
+! Package tikz-idef0 Error: Diagram 'A1': the arrow to box 2, output 2 (drawn on line ...) ends at the right side of box 2. An arrow enters a box by the left side (input), the top (control) or the bottom (mechanism) (rule R030, IEEE 1320.1 section 5.4).
 Type <return> to continue.
  ...                                              
 l. ...}
@@ -94,7 +94,7 @@ TEST 4: A route gives its own error, once
 ---normal
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
-! Package tikz-idef0 Error: An arrow cannot start at anchor 'input 1' of box 'a'.
+! Package tikz-idef0 Error: The arrow from box 1, input 1 (drawn on line ...) cannot start at box 1, input 1.
 For immediate help type H <return>.
  ...                                              
 l. ...}
@@ -105,7 +105,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 ---strict
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
-! Package tikz-idef0 Error: An arrow cannot start at anchor 'input 1' of box 'a'.
+! Package tikz-idef0 Error: The arrow from box 1, input 1 (drawn on line ...) cannot start at box 1, input 1.
 For immediate help type H <return>.
  ...                                              
 l. ...}

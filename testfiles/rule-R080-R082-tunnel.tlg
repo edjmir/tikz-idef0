@@ -28,8 +28,8 @@ idef0 trace: route straight: (35.4, 0) (120.76, 0)
 ============================================================
 TEST 3: Errors
 ============================================================
-Package tikz-idef0 Warning: A tunnel is drawn at an end attached to a box or at a free end, not at a fork or a join (rules R080--R082): it is ignored.
-! Package tikz-idef0 Error: Unknown tunnel 'middle'.
+Package tikz-idef0 Warning: The tunnel of the arrow to fork 'f' (drawn on line ...) is ignored: a tunnel is drawn at an end attached to a box or at a free end, not at a fork or a join (rules R080--R082).
+! Package tikz-idef0 Error: Unknown tunnel 'middle', in the arrow from (0, -56.91) to (113.81, -56.91) (drawn on line ...).
 For immediate help type H <return>.
  ...                                              
 l. ...}

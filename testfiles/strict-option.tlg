@@ -17,12 +17,12 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 ============================================================
 TEST 2: Only a warning in a picture that is not a diagram
 ============================================================
-Package tikz-idef0 Warning: An idef0 arrow has a diagonal segment from (0, 0) to (28.45, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Package tikz-idef0 Warning: The arrow from (0, 0) to (28.45, 28.45) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
 ============================================================
 ============================================================
 TEST 3: An error if the picture itself is strict
 ============================================================
-! Package tikz-idef0 Error: An idef0 arrow has a diagonal segment from (0, 0) to (28.45, 28.45). Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+! Package tikz-idef0 Error: The arrow from (0, 0) to (28.45, 28.45) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
 Type <return> to continue.
  ...                                              
 l. ...}

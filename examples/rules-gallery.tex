@@ -10,8 +10,9 @@
 \usepackage[a4paper, margin=2cm]{geometry}
 \usepackage{tikz-idef0}
 
-% \CATCH{<diagrams>}: draws the diagrams and prints their messages. It
-% redefines the message commands of LaTeX in a group; requests for a new
+% catch: an environment that draws its diagrams and prints their messages.
+% It is not a command, so that the messages give the real line of each
+% arrow. It redefines the message commands of LaTeX in a group; requests for a new
 % run are left out.
 \ExplSyntaxOn
 \seq_new:N \g_gallery_messages_seq
@@ -35,7 +36,7 @@
     \par \noindent \hangindent = 1.5em
     \textbf {#1} : ~ { \small \ttfamily \raggedright #2 \par }
   }
-\NewDocumentCommand \CATCH { +m }
+\NewDocumentEnvironment { catch } { }
   {
     \seq_gclear:N \g_gallery_messages_seq
     \begin {center}
@@ -43,7 +44,8 @@
         { \gallery_add:nnnnnnn { Warning } }
       \cs_set_protected:Npn \msg_error:nnnnnn
         { \gallery_add:nnnnnnn { Error } }
-      #1
+  }
+  {
     \end {center}
     \seq_if_empty:NTF \g_gallery_messages_seq
       { \par \noindent \emph { No~messages. } \par }
@@ -65,7 +67,7 @@ are in the second part.
 \tikzset{idef0={ignore rules={R031,R063}}}
 
 \begin{gallerysection}{1. A correct diagram}
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A1, model=BK]
   \node [idef0 box] (mix) {Mix Dough};
   \node [idef0 box] (bake) {Bake Loaves};
@@ -76,13 +78,14 @@ are in the second part.
     to [idef0 route={label=Oven Schedule}] (bake.control 1);
   \draw [idef0 arrow] (bake.output 1)
     to [idef0 route={label=Bread}] ++(2,0);
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{2. Number of boxes (R060)}
 One box is too few. Two boxes are enough for IEEE~1320.1, but not with
 \verb|box count=fips|.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A2, model=BK]
   \node [idef0 box] {Cool Loaves};
 \end{idef0diagram}
@@ -90,21 +93,23 @@ One box is too few. Two boxes are enough for IEEE~1320.1, but not with
 \begin{idef0diagram}[number=A3, model=BK, box count=fips]
   \node [idef0 box] {Slice Bread};
   \node [idef0 box] {Pack Bread};
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{3. The same with strict}
 A mandatory rule gives an error; the diagram is still drawn.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A4, model=BK, strict]
   \node [idef0 box] {Sell Bread};
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{4. Box numbers (R015, R062)}
 A box 0 outside a context diagram, a number used twice, a gap, and two
 boxes in the wrong order.
-\CATCH{%
+\begin{catch}
 \tikzset{idef0={box/minimum width=5em, box/minimum height=2.5em}}%
 \begin{idef0diagram}[number=A1, model=NA, gap x=1em, gap y=1em]
   \node [idef0 box={number=0}] {};
@@ -124,67 +129,73 @@ boxes in the wrong order.
 \begin{idef0diagram}[number=A4, model=NA, gap x=1em, gap y=1em]
   \node [idef0 box={number=2}] {};
   \node [idef0 box={number=1}] {};
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{5. Call arrows (R018, R036)}
 Box~1 has a call arrow and the corner of a detailed box; box~2 calls a
 context diagram.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A5, model=BK]
   \node [idef0 box={call=A32, detailed}] {Clean Ovens};
   \node [idef0 box={call=QA/A-0}] {Inspect Bread};
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{6. Names of boxes (R046)}
 Box~2 repeats the name of a box of section~1. Box~3 repeats it too, but it
 has a call arrow: the same function can appear in several places.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A6, model=BK]
   \node [idef0 box] {Weigh Flour};
   \node [idef0 box] {Mix\\Dough};
   \node [idef0 box={call=A11}] {Mix Dough};
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{7. The context diagram (R085, R110 to R112)}
 Two boxes, only a viewpoint, no title, and an ICOM code, which is not
 drawn.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A-0, model=CX, viewpoint=Baker]
   \node [idef0 box] {Operate Bakery};
   \node [idef0 box] (sell) {Operate Shop};
   \draw [idef0 arrow] (sell.output 1)
     to [idef0 route={icom=O1, label=Bread}] ++(1.5,0);
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{8. The node letter (R100)}
 The other diagrams of the model BK use the letter A.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=B7, model=BK]
   \node [idef0 box] {Order Flour};
   \node [idef0 box] {Store Flour};
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{9. Names and labels, with lexical checks
     (R043 to R045, R047, R048)}
 Only warnings, also with \verb|strict|, which is active here.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A8, model=BK, strict, lexical checks]
   \node [idef0 box] (a) {Mix \& knead};
   \node [idef0 box] (b) {Control the Process};
   \draw [idef0 arrow] (a.output 1)
     to [idef0 route={label=Data}] (b.input 1);
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{10. Silent checks}
 A diagram with one box, three times: with \verb|validate=false|, with
 \verb|ignore rules={R031,R060,R063}|, and as a FEO page.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A91, model=BK, validate=false]
   \node [idef0 box] {Clean Trays};
 \end{idef0diagram}
@@ -195,7 +206,8 @@ A diagram with one box, three times: with \verb|validate=false|, with
 \quad
 \begin{idef0diagram}[number=A93, model=BK, page type=feo]
   \node [idef0 box] {Clean Floors};
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \clearpage
@@ -210,7 +222,7 @@ From here on no rule is ignored, except where it is said.\par\bigskip
 \begin{gallerysection}{11. An arrow over a box, and one very close to a
     box (R025)}
 The first is against the rule; the second is only advice.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A1, model=FA, ignore rules={R031,R063}]
   \node [idef0 box] (a) {Mix Dough};
   \node [idef0 box] (b) {Shape Loaves};
@@ -225,24 +237,26 @@ The first is against the rule; the second is only advice.
   \node [idef0 box] (c) {Pack Loaves};
   \draw [idef0 arrow] (a.output 1)
     to [idef0 route={x={([xshift=-2pt]b.west)}}] (c.input 1);
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{12. The wrong side, by hand (R030)}
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A3, model=FA, ignore rules={R031,R063}]
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Sift Flour};
   \draw [idef0 arrow] (a.south) |- ++(1,-0.5) -| (b.control 1);
   \draw [idef0 arrow] (b.east) ++(1.5,0) -- (b.east);
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{13. Boxes without a control or an output, and
     boxes that are not connected (R031, R063)}
 The control of box~2 is drawn with \verb|\draw [->]|, without the style
 \verb|idef0 arrow|. Boxes~3 and~4 only feed each other.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A4, model=FA, gap y=1.5em]
   \node [idef0 box] (a) {Buy Flour};
   \node [idef0 box] (b) {Store Flour};
@@ -254,23 +268,25 @@ The control of box~2 is drawn with \verb|\draw [->]|, without the style
   \OUT{b.output 1}{2,0}{Flour}
   \draw [idef0 arrow] (c.output 1) to [idef0 route] (d.control 1);
   \draw [idef0 arrow] (d.output 1) to [idef0 route] (c.control 1);
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{14. Two free ends (R065)}
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A5, model=FA, ignore rules={R031,R063}]
   \node [idef0 box] (a) {Open Shop};
   \node [idef0 box] (b) {Close Shop};
   \draw [idef0 arrow] (a.north west) ++(0,0.8)
     to [idef0 route={label=Opening Hours}] ++(6,0);
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{15. The same label twice (R046, R066)}
 Two boundary mechanisms are \emph{Bakers}, and two arrows are
 \emph{Dough}.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A6, model=FA, gap x=5em, ignore rules={R031,R063}]
   \node [idef0 box] (a) {Knead Dough};
   \node [idef0 box] (b) {Divide Dough};
@@ -279,13 +295,14 @@ Two boundary mechanisms are \emph{Bakers}, and two arrows are
   \IN{b.mechanism 1}{0,-1.5}{Bakers}
   \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}] (b.input 1);
   \draw [idef0 arrow] (b.output 1) to [idef0 route={label=Dough}] (c.input 1);
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{16. One arrow that branches: no message}
 The branches repeat the label of the trunk, \emph{Bakers}: the routes that
 share a fork or a join are one arrow.
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A7, model=FA, gap x=5em]
   \node [idef0 box] (a) {Mix Filling};
   \node [idef0 box] (b) {Fill Pastries};
@@ -300,12 +317,13 @@ share a fork or a join are one arrow.
     to [idef0 route={label=Bakers, label segment=2}] (a.mechanism 1);
   \draw [idef0 arrow] (j)
     to [idef0 route={label=Bakers, label segment=2}] (b.mechanism 1);
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \begin{gallerysection}{17. ICOM codes in some arrows only (R067), and
     tunnels in an optional context diagram (R086)}
-\CATCH{%
+\begin{catch}
 \begin{idef0diagram}[number=A8, model=FA, ignore rules={R031,R063}]
   \node [idef0 box] (a) {Take Orders};
   \node [idef0 box] (b) {Serve Customers};
@@ -317,7 +335,8 @@ share a fork or a join are one arrow.
   \node [idef0 box={number=0}] (a) {Operate Bakery};
   \node [idef0 box={number=1}] (b) {Supply Flour};
   \IN[tunnel=head]{b.control 1}{0,1.3}{Contracts}
-\end{idef0diagram}}
+\end{idef0diagram}
+\end{catch}
 \end{gallerysection}
 
 \end{document}

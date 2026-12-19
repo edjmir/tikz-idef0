@@ -1,0 +1,83 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+--- the line of the command, not of the end of the diagram
+\idefz@node{A1}{A1}{a}{A11}
+Package tikz-idef0 Warning: Box 2 of diagram 'A1' is on the staircase but was placed with 'at'. Use 'nudge' to move it a little, or 'place=free' for a box off the diagonal.
+\idefz@node{A1}{A1}{b}{A12}
+Package tikz-idef0 Warning: Box 3 of diagram 'A1' is on the staircase but was placed with 'at'. Use 'nudge' to move it a little, or 'place=free' for a box off the diagonal.
+\idefz@node{A1}{A1}{c}{A13}
+one line: 1 lines after the reference
+four lines: 3 lines after the reference
+\idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{Mix \\ Dough}}{{2}{106.86}{-77.31}{177.66}{-36.51}{\textbf {Bake} Loaves}}{{3}{220.67}{-134.21}{291.47}{-93.41}{}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{3}{}
+============================================================
+TEST 1: Label, ICOM code, boxes
+============================================================
+Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and 'Old Recipes' (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and with ICOM code C2 (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and to box 3, control 1 (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and from box 1 'Mix Dough', output 2, to box 2 'Bake Loaves', control 1 (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: Route key 'y' has no effect on the arrow from box 2 'Bake Loaves', output 1 (drawn on line ...): its route is of the kind 'straight'.
+============================================================
+============================================================
+TEST 2: By hand: an anchor, a side, a fork, nothing, scaled, another file
+============================================================
+Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and from box 1 'Mix Dough', output 2, to box 2 'Bake Loaves', control 1 (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and from box 2 'Bake Loaves', output 1, to box 3, top side (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and to fork 'j' (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and from (369.89, 113.81) to (369.89, 56.91) (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and from box 1 'Mix Dough', left side (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+(arrow-names-sub.tex
+Package tikz-idef0 Warning: The arrows 'Probe' (drawn on line ...) and from (28.45, 113.81) to (28.45, 56.91) (drawn on line ... of arrow-names-sub.tex) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+)
+Package tikz-idef0 Warning: Junction 'j' joins 0 segments. A branch or a join has at least three: the trunk and two branches (rule R027, IEEE 1320.1 section 5.2). Only arrows drawn with 'idef0 route' are counted.
+============================================================
+============================================================
+TEST 3: A box off the diagonal has its final number; a box drawn later
+============================================================
+\idefz@node{A2}{A2}{x}{A21}
+Package tikz-idef0 Warning: Box 2 of diagram 'A2' is on the staircase but was placed with 'at'. Use 'nudge' to move it a little, or 'place=free' for a box off the diagonal.
+\idefz@node{A2}{A2}{y}{A22}
+\idefz@node{A2}{A2}{z}{A23}
+\idefz@boxes{A2}{{{3}{-35.4}{-134.21}{35.4}{-93.41}{Clean Tools}}{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix Dough}}{{2}{220.67}{-105.76}{291.47}{-64.96}{Bake Loaves}}}
+Package tikz-idef0 Warning: Diagram 'A2': the arrow from box 3 'Clean Tools', input 1 (drawn on line ...) starts at the left side of box 3 'Clean Tools'. An arrow leaves a box only by its right side, as an output (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn with the key 'call'.
+Package tikz-idef0 Warning: Diagram 'A2': both ends of the arrow from (256.07, 0) to (256.07, -56.91) (drawn on line ...) are free. A boundary arrow has one end at a box, a fork or a join (rule R065, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A2': box 3 'Clean Tools' has no control and no output. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Package tikz-idef0 Warning: Diagram 'A2': box 1 'Mix Dough' has no control and no output. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Package tikz-idef0 Warning: Diagram 'A2': box 2 'Bake Loaves' has no output. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have changed. Rerun to get them right.
+\idefz@diagram{A2}{70pt}{40pt}{70pt}{40pt}{2}{free 1}
+============================================================
+============================================================
+TEST 4: Messages of the route keys
+============================================================
+! Package tikz-idef0 Error: The arrow 'Waste' (drawn on line ...) cannot start at box 1 'Mix Dough', input 1.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An arrow leaves a box only by an output, on its right side (rule R030, IEEE 1320.1 section 5.4). The call arrow is drawn by the box itself (key 'call'). The start is treated as a free point.
+! Package tikz-idef0 Error: The arrow to box 2 'Bake Loaves', output 1 (drawn on line ...) cannot end at box 2 'Bake Loaves', output 1.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+An arrow enters a box only by an input (left side), a control (top) or a mechanism (bottom) (rule R030, IEEE 1320.1 section 5.4). The end is treated as a free point.
+Package tikz-idef0 Warning: ICOM code 'O1' of the arrow from box 1 'Mix Dough', output 1, to box 2 'Bake Loaves', input 1 (drawn on line ...) is ignored: it goes at the free end of a boundary arrow, and this arrow has none (rule R157).
+Package tikz-idef0 Warning: The arrows to box 2 'Bake Loaves', output 1 (drawn on line ...) and from box 1 'Mix Dough', output 1, to box 2 'Bake Loaves', input 1 (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+! Package tikz-idef0 Error: 'X1' is not an ICOM code, in the arrow from box 1 'Mix Dough', output 2 (drawn on line ...).
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+A boundary ICOM code is a letter I, C, O or M followed by a positive integer, such as C2 (rule R067, IEEE 1320.1 section 9.3.2). A full box code such as A42.3C3 goes with a tunnel at that end.
+Package tikz-idef0 Warning: Route key 'y' has no effect on the arrow with ICOM code X1 (drawn on line ...): its route is of the kind 'straight'.
+Package tikz-idef0 Warning: The arrows to box 2 'Bake Loaves', output 1 (drawn on line ...) and with ICOM code X1 (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows from box 1 'Mix Dough', output 1, to box 2 'Bake Loaves', input 1 (drawn on line ...) and with ICOM code X1 (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+! Package tikz-idef0 Error: Unknown tunnel 'middle', in the arrow from box 3, output 1 (drawn on line ...).
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use 'tunnel=head' or 'tunnel=tail'.
+Package tikz-idef0 Warning: With its key 'y', the arrow from box 1 'Mix Dough', output 1, to box 2 'Bake Loaves', control 1 (drawn on line ...) enters box 2 'Bake Loaves' from the wrong side (rule R030). Give a 'y' beyond the end of the arrow.
+Package tikz-idef0 Warning: The arrows with ICOM code X1 (drawn on line ...) and from box 1 'Mix Dough', output 1, to box 2 'Bake Loaves', control 1 (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows to box 2 'Bake Loaves', output 1 (drawn on line ...) and from box 1 'Mix Dough', output 1, to box 2 'Bake Loaves', control 1 (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+============================================================

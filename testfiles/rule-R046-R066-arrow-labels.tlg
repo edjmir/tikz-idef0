@@ -6,14 +6,14 @@ TEST 1: Branches and trunk with one label
 ---normal
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
-Package tikz-idef0 Info: The bends of a route were drawn with radius 3.66pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow 'Bakers' (drawn on line ...) were drawn with radius 3.66pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
 ---strict
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
-Package tikz-idef0 Info: The bends of a route were drawn with radius 3.66pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow 'Bakers' (drawn on line ...) were drawn with radius 3.66pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
@@ -24,16 +24,16 @@ TEST 2: Two outputs that join, then branch
 ---normal
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
-Package tikz-idef0 Info: The bends of a route were drawn with radius 1.91pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
-Package tikz-idef0 Info: The bends of a route were drawn with radius 1.91pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 1.91pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 1.91pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{205.32}{-92.9}{276.12}{-47.1}{}}}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
 ---strict
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
-Package tikz-idef0 Info: The bends of a route were drawn with radius 1.91pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
-Package tikz-idef0 Info: The bends of a route were drawn with radius 1.91pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 1.91pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 1.91pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{205.32}{-92.9}{276.12}{-47.1}{}}}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
@@ -45,22 +45,22 @@ TEST 3: Two boundary arrows with one label, two with one code (R066)
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
-Package tikz-idef0 Warning: Diagram 'A1': the boundary arrows from (-11.8, 51.35) to 'a' control 1 and from (88.2, -18.65) to 'b' control 1 have the same label 'Recipes'. Draw one boundary arrow, with an 'idef0 fork' for inputs, controls and mechanisms or an 'idef0 join' for outputs (rule R066, IEEE 1320.1 section 9.3).
-Package tikz-idef0 Warning: Diagram 'A1': the boundary arrows from (-120.76, 7.63) to 'a' input 1 and from (-120.76, -7.63) to 'a' input 2 have the same ICOM code 'I1'. Draw one boundary arrow, with an 'idef0 fork' for inputs, controls and mechanisms or an 'idef0 join' for outputs (rule R066, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A1': the boundary arrows to box 1, control 1 (drawn on line ...) and to box 2, control 1 (drawn on line ...) have the same label 'Recipes'. Draw one boundary arrow, with an 'idef0 fork' for inputs, controls and mechanisms or an 'idef0 join' for outputs (rule R066, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A1': the boundary arrows 'Flour' (drawn on line ...) and 'Water' (drawn on line ...) have the same ICOM code 'I1'. Draw one boundary arrow, with an 'idef0 fork' for inputs, controls and mechanisms or an 'idef0 join' for outputs (rule R066, IEEE 1320.1 section 9.3).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
 ---strict
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
-! Package tikz-idef0 Error: Diagram 'A1': the boundary arrows from (-11.8, 51.35) to 'a' control 1 and from (88.2, -18.65) to 'b' control 1 have the same label 'Recipes'. Draw one boundary arrow, with an 'idef0 fork' for inputs, controls and mechanisms or an 'idef0 join' for outputs (rule R066, IEEE 1320.1 section 9.3).
+! Package tikz-idef0 Error: Diagram 'A1': the boundary arrows to box 1, control 1 (drawn on line ...) and to box 2, control 1 (drawn on line ...) have the same label 'Recipes'. Draw one boundary arrow, with an 'idef0 fork' for inputs, controls and mechanisms or an 'idef0 join' for outputs (rule R066, IEEE 1320.1 section 9.3).
 Type <return> to continue.
  ...                                              
 l. ...}
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package tikz-idef0 Error: Diagram 'A1': the boundary arrows from (-120.76, 7.63) to 'a' input 1 and from (-120.76, -7.63) to 'a' input 2 have the same ICOM code 'I1'. Draw one boundary arrow, with an 'idef0 fork' for inputs, controls and mechanisms or an 'idef0 join' for outputs (rule R066, IEEE 1320.1 section 9.3).
+! Package tikz-idef0 Error: Diagram 'A1': the boundary arrows 'Flour' (drawn on line ...) and 'Water' (drawn on line ...) have the same ICOM code 'I1'. Draw one boundary arrow, with an 'idef0 fork' for inputs, controls and mechanisms or an 'idef0 join' for outputs (rule R066, IEEE 1320.1 section 9.3).
 Type <return> to continue.
  ...                                              
 l. ...}
@@ -76,17 +76,17 @@ TEST 4: Other arrows with one label (R046), told once
 ---normal
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
-Package tikz-idef0 Info: The bends of a route were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
-Package tikz-idef0 Warning: Diagram 'A1': the arrows from (-120.76, 7.63) to 'a' input 1 and from 'a' output 1 to 'b' control 1 have the same label 'Dough'. Different arrows have different labels (rule R046, IEEE 1320.1 section 5.3). If they are parts of one arrow, join them with an 'idef0 fork' or an 'idef0 join'.
+Package tikz-idef0 Warning: Diagram 'A1': the arrows to box 1, input 1 (drawn on line ...) and from box 1, output 1, to box 2, control 1 (drawn on line ...) have the same label 'Dough'. Different arrows have different labels (rule R046, IEEE 1320.1 section 5.3). If they are parts of one arrow, join them with an 'idef0 fork' or an 'idef0 join'.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
 ---strict
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
-Package tikz-idef0 Info: The bends of a route were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
-! Package tikz-idef0 Error: Diagram 'A1': the arrows from (-120.76, 7.63) to 'a' input 1 and from 'a' output 1 to 'b' control 1 have the same label 'Dough'. Different arrows have different labels (rule R046, IEEE 1320.1 section 5.3). If they are parts of one arrow, join them with an 'idef0 fork' or an 'idef0 join'.
+! Package tikz-idef0 Error: Diagram 'A1': the arrows to box 1, input 1 (drawn on line ...) and from box 1, output 1, to box 2, control 1 (drawn on line ...) have the same label 'Dough'. Different arrows have different labels (rule R046, IEEE 1320.1 section 5.3). If they are parts of one arrow, join them with an 'idef0 fork' or an 'idef0 join'.
 Type <return> to continue.
  ...                                              
 l. ...}
@@ -99,14 +99,14 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
-Package tikz-idef0 Warning: Diagram 'A1': the arrows from (-120.76, 7.63) to 'a' input 1 and from 'b' output 1 to (220.76, -62.37) have the same label 'Dough'. Different arrows have different labels (rule R046, IEEE 1320.1 section 5.3). If they are parts of one arrow, join them with an 'idef0 fork' or an 'idef0 join'.
+Package tikz-idef0 Warning: Diagram 'A1': the arrows to box 1, input 1 (drawn on line ...) and from box 2, output 1 (drawn on line ...) have the same label 'Dough'. Different arrows have different labels (rule R046, IEEE 1320.1 section 5.3). If they are parts of one arrow, join them with an 'idef0 fork' or an 'idef0 join'.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
 ---strict
 \idefz@node{A1}{A1}{a}{A11}
 \idefz@node{A1}{A1}{b}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
-! Package tikz-idef0 Error: Diagram 'A1': the arrows from (-120.76, 7.63) to 'a' input 1 and from 'b' output 1 to (220.76, -62.37) have the same label 'Dough'. Different arrows have different labels (rule R046, IEEE 1320.1 section 5.3). If they are parts of one arrow, join them with an 'idef0 fork' or an 'idef0 join'.
+! Package tikz-idef0 Error: Diagram 'A1': the arrows to box 1, input 1 (drawn on line ...) and from box 2, output 1 (drawn on line ...) have the same label 'Dough'. Different arrows have different labels (rule R046, IEEE 1320.1 section 5.3). If they are parts of one arrow, join them with an 'idef0 fork' or an 'idef0 join'.
 Type <return> to continue.
  ...                                              
 l. ...}

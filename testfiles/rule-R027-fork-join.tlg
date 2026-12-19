@@ -70,7 +70,7 @@ TEST 7: The same names in another picture: counted again
 ============================================================
 TEST 8: Against the direction of the trunk; unknown direction
 ============================================================
-Package tikz-idef0 Warning: An arrow at junction 'x' runs against the direction of its trunk (east). Move the junction or change its direction.
+Package tikz-idef0 Warning: The arrow to fork 'x' (drawn on line ...) runs against the direction of the trunk (east) of junction 'x'. Move the junction or change its direction.
 idef0 trace: route straight: (113.81, 0) (56.91, 0) 
 idef0 trace: route z: (51.91, 0) (56.91, 0) (56.91, 28.45) (113.81, 28.45) 
 idef0 trace: route z: (51.91, 0) (56.91, 0) (56.91, -28.45) (113.81, -28.45) 

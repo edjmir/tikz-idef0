@@ -20,21 +20,21 @@ arc from (46.91, 0) to (56.91, -10)
 ============================================================
 TEST 4: Short middle segment: smaller radius, half of it straight
 ============================================================
-Package tikz-idef0 Info: The bends of a route were drawn with radius 1.24pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow from box 1, output 1, to box 2, input 1 (drawn on line ...) were drawn with radius 1.24pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 arc from (41.44, 0) to (42.68, -1.24)
 arc from (42.68, -4.45) to (43.92, -5.69)
 ============================================================
 ============================================================
 TEST 5: Short first and last segments: half of each straight
 ============================================================
-Package tikz-idef0 Info: The bends of a route were drawn with radius 1.24pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow from box 1, output 1, to box 2, input 1 (drawn on line ...) were drawn with radius 1.24pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 arc from (41.44, 0) to (42.68, -1.24)
 arc from (42.68, -27.21) to (43.92, -28.45)
 ============================================================
 ============================================================
 TEST 6: Scaled picture: lengths are compared on the page
 ============================================================
-Package tikz-idef0 Info: The bends of a route were drawn with radius 1.24pt instead of 5pt, because one of its segments is too short. If the two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Info: The bends of the arrow from box 1, output 1, to box 2, input 1 (drawn on line ...) were drawn with radius 1.24pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 arc from (41.44, 0) to (42.68, -1.24)
 arc from (42.68, -10.14) to (43.92, -11.38)
 ============================================================

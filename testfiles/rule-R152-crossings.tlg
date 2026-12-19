@@ -3,9 +3,9 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Warning once for each pair of arrows
 ============================================================
-Package tikz-idef0 Warning: The arrows drawn by hand from (0, 0) and drawn by hand from (56.91, 28.45) cross at (56.91, 0). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
-Package tikz-idef0 Warning: The arrows drawn by hand from (56.91, 28.45) and drawn by hand from (0, 14.23) cross at (56.91, 14.23). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
-Package tikz-idef0 Warning: The arrows drawn by hand from (0, 0) and drawn by hand from (0, 14.23) cross at (85.36, 0). Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows from (0, 0) to (113.81, 0) (drawn on line ...) and from (56.91, 28.45) to (56.91, -28.45) (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows from (56.91, 28.45) to (56.91, -28.45) (drawn on line ...) and from (0, 14.23) to (85.36, -28.45) (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: The arrows from (0, 0) to (113.81, 0) (drawn on line ...) and from (0, 14.23) to (85.36, -28.45) (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
 ============================================================
 ============================================================
 TEST 2: Ends that meet, arrows along each other: no warning
