@@ -11,7 +11,7 @@ figuras copiadas. Para el texto exacto hay que consultar la norma citada.
 ## Identificadores de las reglas
 
 - Los IDs se asignan **por bloques de diez por sección** (§2 → R010–R019, §3 → R020–R029…),
-  para poder añadir reglas a una sección sin renumerar. Por eso hay 106 reglas aunque el
+  para poder añadir reglas a una sección sin renumerar. Por eso hay 107 reglas aunque el
   último ID sea R157.
 - Los números libres de cada bloque quedan **reservados** para esa sección. El bloque
   R120–R139 se reserva para los diagramas de contexto opcionales A-1…A-9 (v1.1).
@@ -143,8 +143,8 @@ Sí se comprueba una flecha hecha a mano con el estilo `idef0 arrow`.
 | ID | Regla | Fuente | Clase | Paquete |
 |---|---|---|---|---|
 | R080 | Dos arcos pequeños, como paréntesis, en un extremo del tramo marcan el túnel. | IEEE §9.4.1, §2.1.107 | O | D |
-| R081 | Para meter un input, control o mechanism en el túnel: paréntesis en la punta unida a la caja. Al reaparecer en un diagrama descendiente, paréntesis en la cola de la flecha de frontera, con código ICOM de caja completo o con una nota de modelo. | IEEE §9.4.1a | O | D |
-| R082 | Para sacar un output: paréntesis en la punta del output de frontera, con código ICOM de caja completo o con una nota de modelo. Al reaparecer, paréntesis en la cola unida a la caja ancestro. | IEEE §9.4.1b | O | D |
+| R081 | Para meter un input, control o mechanism en el túnel: paréntesis en la punta unida a la caja. Al reaparecer en un diagrama descendiente, paréntesis en la cola de la flecha de frontera, con código ICOM de caja completo o con una nota de modelo. | IEEE §9.4.1a | O | D + V |
+| R082 | Para sacar un output: paréntesis en la punta del output de frontera, con código ICOM de caja completo o con una nota de modelo. Al reaparecer, paréntesis en la cola unida a la caja ancestro. | IEEE §9.4.1b | O | D + V |
 | R083 | Una flecha en túnel se salta al menos un diagrama antes de volver a verse: no aparece en el diagrama vecino del punto donde desaparece (el que detalla la caja, si entra en una caja; el padre, si sale por el borde de un diagrama). | IEEE §9.4 | O | V× |
 | R084 | Código ICOM de caja completo: número de diagrama, punto, número de caja, letra ICOM y número (p. ej. `A42.3C3`). Para la caja 0 se usa `A-0.0Ln`, abreviable a `0Ln`, o `0L` si la flecha no aparece en el contexto. `A-1` no se usa en estos códigos. | IEEE §9.4.2 | O | V |
 | R085 | En el A-0 los extremos libres de las flechas de frontera no llevan códigos ICOM ni túneles. | IEEE §7.2 | O | V |
@@ -158,6 +158,7 @@ Sí se comprueba una flecha hecha a mano con el estilo `idef0 arrow`.
 | R091 | La forma `|n|` sirve solo para citar una nota en el texto, no dentro del diagrama. | IEEE §9.5, Tabla 6a | O | D |
 | R092 | Si una nota se refiere a un elemento concreto, lo identifica con una referencia; su número puede repetirse junto a cada elemento al que se aplica. | IEEE §9.5 | O | D |
 | R093 | Las notas de lector llevan su número en un círculo; son comentarios de una revisión, aparte del contenido, y no forman parte del diagrama. | IEEE §9.5, Tabla 6b (inf.); FIPS §B.2.5.2 | E | D |
+| R094 | El número de una nota de modelo está en el mismo diagrama que la nota a la que se refiere. | IEEE §9.5 | O | V |
 
 ## 10. Numeración y referencias
 

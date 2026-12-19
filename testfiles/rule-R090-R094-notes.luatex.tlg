@@ -1,0 +1,320 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Numbers in order, model and reader notes apart
+============================================================
+idef0 trace: model note 1: 'Text a.'
+idef0 trace: model note 2: 'Text b.'
+idef0 trace: reader note 1: 'Why so long?'
+idef0 trace: reader note 7: 'Seven.'
+idef0 trace: reader note 8: 'Eight.'
+node 'a number': exists
+node 'r number': exists
+a number.center = (-25.06, -56.97)
+a number.north = (-25.06, -50.97)
+a number.east = (-19.06, -56.97)
+idef0 trace: model note 1: 'Text c.'
+============================================================
+============================================================
+TEST 2: The size on the page does not change with scale
+============================================================
+idef0 trace: model note 1: 'Text a.'
+a number.center = (-25.06, -56.97)
+a number.north = (-25.06, -50.97)
+a number.east = (-19.06, -56.97)
+============================================================
+============================================================
+TEST 3: Marks: by name, by number, before the note
+============================================================
+idef0 trace: model note 1: 'Text a.'
+idef0 trace: model note 2: 'Text b.'
+idef0 trace: reader note 1: 'Why?'
+idef0 trace: mark of model note 1
+idef0 trace: mark of reader note 1
+idef0 trace: mark of model note 2
+============================================================
+============================================================
+TEST 4: A mark without its note (R094), also of the other kind
+============================================================
+---normal
+idef0 trace: diagram A1: reference A1, context unknown, title ''
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text a.'
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: Diagram 'A1': there is no model note 'zz' for its mark (drawn on line ...). A mark is in the same diagram as its note (rule R094, IEEE 1320.1 section 9.5).
+idef0 trace: mark of model note ?
+Package tikz-idef0 Warning: Diagram 'A1': there is no reader note 'a' for its mark (drawn on line ...). A mark is in the same diagram as its note (rule R094, IEEE 1320.1 section 9.5).
+idef0 trace: mark of reader note ?
+\idefz@note{A1}{A1}{a}{{model}{1}}
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+idef0 trace: diagram A1: reference A1, context unknown, title ''
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text a.'
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+! Package tikz-idef0 Error: Diagram 'A1': there is no model note 'zz' for its mark (drawn on line ...). A mark is in the same diagram as its note (rule R094, IEEE 1320.1 section 9.5).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+idef0 trace: mark of model note ?
+! Package tikz-idef0 Error: Diagram 'A1': there is no reader note 'a' for its mark (drawn on line ...). A mark is in the same diagram as its note (rule R094, IEEE 1320.1 section 9.5).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+idef0 trace: mark of reader note ?
+\idefz@note{A1}{A1}{a}{{model}{1}}
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 5: Numbers with a gap, twice, and a wrong one (R090)
+============================================================
+---normal
+idef0 trace: diagram A1: reference A1, context unknown, title ''
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text a.'
+idef0 trace: model note 3: 'Text b.'
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A1}{A1}{a}{{model}{1}}
+\idefz@note{A1}{A1}{b}{{model}{3}}
+Package tikz-idef0 Warning: Diagram 'A1': the numbers of its model notes are 1, 3. They are consecutive, from 1, and each note has its own (rule R090, IEEE 1320.1 section 9.5).
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+idef0 trace: diagram A1: reference A1, context unknown, title ''
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text a.'
+idef0 trace: model note 3: 'Text b.'
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A1}{A1}{a}{{model}{1}}
+\idefz@note{A1}{A1}{b}{{model}{3}}
+! Package tikz-idef0 Error: Diagram 'A1': the numbers of its model notes are 1, 3. They are consecutive, from 1, and each note has its own (rule R090, IEEE 1320.1 section 9.5).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+idef0 trace: diagram A1: reference A1, context unknown, title ''
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text a.'
+idef0 trace: model note 1: 'Text b.'
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A1}{A1}{a}{{model}{1}}
+\idefz@note{A1}{A1}{b}{{model}{1}}
+Package tikz-idef0 Warning: Diagram 'A1': the numbers of its model notes are 1, 1. They are consecutive, from 1, and each note has its own (rule R090, IEEE 1320.1 section 9.5).
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+idef0 trace: diagram A1: reference A1, context unknown, title ''
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text a.'
+idef0 trace: model note 1: 'Text b.'
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A1}{A1}{a}{{model}{1}}
+\idefz@note{A1}{A1}{b}{{model}{1}}
+! Package tikz-idef0 Error: Diagram 'A1': the numbers of its model notes are 1, 1. They are consecutive, from 1, and each note has its own (rule R090, IEEE 1320.1 section 9.5).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+! Package tikz-idef0 Error: The number of a note is a positive integer, not 'x'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+The note takes the next number.
+idef0 trace: model note 1: 'Text a.'
+---normal
+idef0 trace: diagram A1: reference A1, context unknown, title ''
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 3: 'Text b.'
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A1}{A1}{b}{{model}{3}}
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+idef0 trace: diagram A1: reference A1, context unknown, title ''
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 3: 'Text b.'
+\idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A1}{A1}{b}{{model}{3}}
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
+\idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+idef0 trace: diagram A1: FEO, the rules of the syntax are not checked
+idef0 trace: diagram A1: reference A1F1, context unknown, title ''
+idef0 trace: model note 3: 'Text b.'
+\idefz@boxes{A1F1}{}
+\idefz@note{A1F1}{A1}{b}{{model}{3}}
+idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A1F1}{}{}{}{}{0}{}
+---strict
+idef0 trace: diagram A1: FEO, the rules of the syntax are not checked
+idef0 trace: diagram A1: reference A1F1, context unknown, title ''
+idef0 trace: model note 3: 'Text b.'
+\idefz@boxes{A1F1}{}
+\idefz@note{A1F1}{A1}{b}{{model}{3}}
+idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A1F1}{}{}{}{}{0}{}
+============================================================
+============================================================
+TEST 6: Marks of a route, a side, a position
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text a.'
+idef0 trace: note mark: (-9, 48.85)
+idef0 trace: route straight: (0, 77.31) (0, 20.4) 
+idef0 trace: note mark: (9, 65.92)
+idef0 trace: route straight: (0, 77.31) (0, 20.4) 
+idef0 trace: tunnel at the end: centre (0, -25.9), pointing north
+idef0 trace: note mark: (-9, -39.4)
+idef0 trace: route straight: (0, -77.31) (0, -20.4) 
+idef0 trace: tunnel at the end: centre (118.76, 0), pointing east
+idef0 trace: note mark: (104.76, -9)
+idef0 trace: route straight: (35.4, 0) (120.76, 0) 
+! Package tikz-idef0 Error: The side of a note mark cannot be 'over'.
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+Use above, below, left or right.
+idef0 trace: note mark: (78.08, -9)
+idef0 trace: route straight: (35.4, 0) (120.76, 0) 
+idef0 trace: mark of model note 1
+idef0 trace: mark of model note 1
+idef0 trace: mark of model note 1
+idef0 trace: mark of model note 1
+idef0 trace: mark of model note 1
+============================================================
+============================================================
+TEST 7: The reader notes are crossed out on the sheet (R148)
+============================================================
+Package tikz-idef0 Warning: The diagram sheet (500pt x 350pt) is larger than the text area (345pt x 550pt). For a landscape sheet in a portrait document, use the 'landscape' environment of the package pdflscape (rule R149).
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 500pt x 350pt, working zone 47.5pt, identification 32.3pt, message field 500pt x 270.2pt
+idef0 trace: diagram A3: reference A3, context unknown, title ''
+idef0 trace: diagram A3, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A3, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text a.'
+idef0 trace: reader note 1: 'Why?'
+\idefz@boxes{A3}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A3}{A3}{a}{{model}{1}}
+idef0 trace: diagram A3: room around the staircase 1pt x 36pt
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
+idef0 trace: diagram A3: next steps 130, 90, reruns 1
+\idefz@extent{A3}{1pt}{36pt}
+\idefz@settle{A3}{{1}{130pt}{90pt}{2;70;40;500;270.2}}
+idef0 trace: diagram A3: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
+\idefz@diagram{A3}{70pt}{40pt}{70pt}{40pt}{2}{}
+idef0 trace: sheet: node 'A3', title '', c-number '', status working, notes used 2
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 170.8pt x 140.47pt
+idef0 trace: sheet: crossed out 2,1
+idef0 trace: sheet: drawing moved by 0, -17.34
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 8: References in the text
+============================================================
+idef0 trace: diagram A1: reference BK/A1, context unknown, title ''
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text a.'
+\idefz@boxes{BK/A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: The number of note 'a' of diagram 'BK/A1' has changed. Rerun to get the references right.
+\idefz@note{BK/A1}{A1}{a}{{model}{1}}
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
+\idefz@diagram{BK/A1}{70pt}{40pt}{70pt}{40pt}{2}{}
+idef0 trace: diagram A2: reference BK/A2, context unknown, title ''
+idef0 trace: diagram A2, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: diagram A2, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: model note 1: 'Text c.'
+idef0 trace: model note 2: 'Text a.'
+\idefz@boxes{BK/A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Cut}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Pack}}}
+\idefz@note{BK/A2}{A2}{c}{{model}{1}}
+\idefz@note{BK/A2}{A2}{a}{{model}{2}}
+idef0 trace: diagram A2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A2' have changed. Rerun to get them right.
+\idefz@diagram{BK/A2}{70pt}{40pt}{70pt}{40pt}{2}{}
+Package tikz-idef0 Warning: The note 'none' is not known. It may need another run, or the note has no name.
+Package tikz-idef0 Warning: Several diagrams have a note 'a'. Give the diagram, as in \idefnote[A0]{a}.
+A2.{model}{2}
+BK/A1.{model}{1}
+{reader}{4}
+============================================================

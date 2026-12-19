@@ -1,7 +1,7 @@
 % Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
 % LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
 %
-% Gallery of broken rules (Phase 5, deliveries 5a to 5c). Most diagrams
+% Gallery of broken rules (Phase 5, deliveries 5a to 5d). Most diagrams
 % break a rule on purpose, and the messages of the package are printed
 % below them. The messages are caught here, so they do
 % not appear in the log file. Run LaTeX twice.
@@ -436,7 +436,7 @@ The labels are compared.
 it. \emph{Recipes} has a tunnel in the child, but the parent box shows it.
 \begin{catch}
 \BAKERY{FG}
-\begin{idef0diagram}[number=A1, model=FG, gap x=7em, ignore rules={R069}]
+\begin{idef0diagram}[number=A1, model=FG, gap x=7em, ignore rules={R069,R081}]
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Knead Dough};
   \IN{a.control 1}{0,1.3}{Mixing Times}
@@ -462,6 +462,56 @@ of the parent box, not complete; the output has the code of a control.
   \IN[icom=C3, tunnel=tail]{b.control 2}{0,1.3}{Orders}
   \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Weight}] (b.input 1);
   \OUT[icom=C1]{b.output 1}{3,0}{Weighed Flour}
+\end{idef0diagram}
+\end{catch}
+\end{gallerysection}
+
+\clearpage
+\part*{Notes}
+
+\begin{gallerysection}{24. Numbers and marks of notes (R090, R094)}
+The second note has the number 3, and a mark refers to a note that does not
+exist.
+\begin{catch}
+\begin{idef0diagram}[number=A1, model=FH, ignore rules={R031,R063}]
+  \node [idef0 box] (a) {Weigh Flour};
+  \node [idef0 box] (b) {Knead Dough};
+  \node [idef0 model note] at (5.5,0.4) {The scale is calibrated daily.};
+  \node [idef0 model note={number=3}] at (5.5,-0.2) {Only by hand.};
+  \node [idef0 model note mark=salt] at (1.8,0) {};
+\end{idef0diagram}
+\end{catch}
+\end{gallerysection}
+
+\begin{gallerysection}{25. Notes at the tunnels (R081, R082): no message}
+Without ICOM codes, the notes say where the arrows go on.
+\begin{catch}
+\begin{idef0diagram}[number=A12, model=FI, gap x=7em]
+  \node [idef0 box] (a) {Weigh Flour};
+  \node [idef0 box] (b) {Knead Dough};
+  \IN[tunnel=tail, note=rules]{a.control 1}{0,1.6}{Health Rules}
+  \IN{b.control 1}{0,1}{Mixing Times}
+  \draw [idef0 arrow] (a.output 1)
+    to [idef0 route={label=Weighed Flour}] (b.input 1);
+  \OUT[tunnel=tail, note=dough]{b.output 1}{3,0}{Dough}
+  \node [idef0 model note] (rules) at (-0.5,-2) {See A-0.0C2.};
+  \node [idef0 model note] (dough) at (-0.3,-2.7) {From diagram A122.};
+\end{idef0diagram}
+\end{catch}
+\end{gallerysection}
+
+\begin{gallerysection}{26. Tunnels without a note, or with one that does not
+    help (R081, R082)}
+\begin{catch}
+\begin{idef0diagram}[number=A12, model=FJ, gap x=7em]
+  \node [idef0 box] (a) {Weigh Flour};
+  \node [idef0 box] (b) {Knead Dough};
+  \IN[tunnel=tail]{a.control 1}{0,1.6}{Health Rules}
+  \IN{b.control 1}{0,1}{Mixing Times}
+  \draw [idef0 arrow] (a.output 1)
+    to [idef0 route={label=Weighed Flour}] (b.input 1);
+  \OUT[tunnel=tail, note=dough]{b.output 1}{3,0}{Dough}
+  \node [idef0 model note] (dough) at (-0.3,-2.5) {It comes from below.};
 \end{idef0diagram}
 \end{catch}
 \end{gallerysection}

@@ -21,22 +21,22 @@ TEST 2: A call arrow and a detail reference
 \idefz@node{A1}{A1}{tikz@f@3}{A11}
 \idefz@node{A1}{A1}{tikz@f@4}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-22.59}{35.4}{22.59}{Mix\\Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
-Package tikz-idef0 Warning: Diagram 'A1': box 1 'Mix Dough' has a call arrow and a detail reference (key 'detailed' or 'detail ref'). A box with a call arrow is detailed by the diagram it calls (rule R018, IEEE 1320.1 section 5.5).
-Package tikz-idef0 Warning: Diagram 'A1': box 2 has a call arrow and a detail reference (key 'detailed' or 'detail ref'). A box with a call arrow is detailed by the diagram it calls (rule R018, IEEE 1320.1 section 5.5).
+Package tikz-idef0 Warning: Diagram 'A1': box 1 'Mix Dough' has a call arrow and is marked as detailed (key 'detailed' or 'detail ref'). A box with a call arrow is detailed by the diagram it calls (rule R018, IEEE 1320.1 section 5.5).
+Package tikz-idef0 Warning: Diagram 'A1': box 2 has a call arrow and is marked as detailed (key 'detailed' or 'detail ref'). A box with a call arrow is detailed by the diagram it calls (rule R018, IEEE 1320.1 section 5.5).
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{44.38pt}{70pt}{44.38pt}{2}{}
 ---strict
 \idefz@node{A1}{A1}{tikz@f@5}{A11}
 \idefz@node{A1}{A1}{tikz@f@6}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-22.59}{35.4}{22.59}{Mix\\Dough}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
-! Package tikz-idef0 Error: Diagram 'A1': box 1 'Mix Dough' has a call arrow and a detail reference (key 'detailed' or 'detail ref'). A box with a call arrow is detailed by the diagram it calls (rule R018, IEEE 1320.1 section 5.5).
+! Package tikz-idef0 Error: Diagram 'A1': box 1 'Mix Dough' has a call arrow and is marked as detailed (key 'detailed' or 'detail ref'). A box with a call arrow is detailed by the diagram it calls (rule R018, IEEE 1320.1 section 5.5).
 Type <return> to continue.
  ...                                              
 l. ...}
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package tikz-idef0 Error: Diagram 'A1': box 2 has a call arrow and a detail reference (key 'detailed' or 'detail ref'). A box with a call arrow is detailed by the diagram it calls (rule R018, IEEE 1320.1 section 5.5).
+! Package tikz-idef0 Error: Diagram 'A1': box 2 has a call arrow and is marked as detailed (key 'detailed' or 'detail ref'). A box with a call arrow is detailed by the diagram it calls (rule R018, IEEE 1320.1 section 5.5).
 Type <return> to continue.
  ...                                              
 l. ...}

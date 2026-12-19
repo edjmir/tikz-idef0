@@ -1,0 +1,400 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Tunnels with their notes: no message
+============================================================
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 2: No note, a note without the code
+============================================================
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: Diagram 'A42': the boundary arrow 'Rules' (drawn on line ...) has a tunnel at its free end, but it has no note. It needs the complete ICOM code of the box at the other end of the tunnel, as in A42.3C3, in the key 'icom' or in the text of a model note given with the key 'note' (rule R081, IEEE 1320.1 section 9.4.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+! Package tikz-idef0 Error: Diagram 'A42': the boundary arrow 'Rules' (drawn on line ...) has a tunnel at its free end, but it has no note. It needs the complete ICOM code of the box at the other end of the tunnel, as in A42.3C3, in the key 'icom' or in the text of a model note given with the key 'note' (rule R081, IEEE 1320.1 section 9.4.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: Diagram 'A42': the boundary arrow 'Rules' (drawn on line ...) has a tunnel at its free end, but its note 1 has no complete code. It needs the complete ICOM code of the box at the other end of the tunnel, as in A42.3C3, in the key 'icom' or in the text of a model note given with the key 'note' (rule R081, IEEE 1320.1 section 9.4.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+! Package tikz-idef0 Error: Diagram 'A42': the boundary arrow 'Rules' (drawn on line ...) has a tunnel at its free end, but its note 1 has no complete code. It needs the complete ICOM code of the box at the other end of the tunnel, as in A42.3C3, in the key 'icom' or in the text of a model note given with the key 'note' (rule R081, IEEE 1320.1 section 9.4.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: Diagram 'A42': the boundary arrow 'Crumbs' (drawn on line ...) has a tunnel at its free end, but it has no note. It needs the complete ICOM code of the box at the other end of the tunnel, as in A42.3C3, in the key 'icom' or in the text of a model note given with the key 'note' (rule R082, IEEE 1320.1 section 9.4.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+! Package tikz-idef0 Error: Diagram 'A42': the boundary arrow 'Crumbs' (drawn on line ...) has a tunnel at its free end, but it has no note. It needs the complete ICOM code of the box at the other end of the tunnel, as in A42.3C3, in the key 'icom' or in the text of a model note given with the key 'note' (rule R082, IEEE 1320.1 section 9.4.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: Diagram 'A42': the arrow 'Crumbs' (drawn on line ...) comes out of a tunnel at its box, but it has no note. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+! Package tikz-idef0 Error: Diagram 'A42': the arrow 'Crumbs' (drawn on line ...) comes out of a tunnel at its box, but it has no note. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: Diagram 'A42': the arrow 'Crumbs' (drawn on line ...) comes out of a tunnel at its box, but its note 1 names no diagram. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+! Package tikz-idef0 Error: Diagram 'A42': the arrow 'Crumbs' (drawn on line ...) comes out of a tunnel at its box, but its note 1 names no diagram. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 3: The code in the note is checked (R070, R083, R084)
+============================================================
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: Diagram 'A42': 'A4.2C1', the code of the boundary arrow 'Rules' (drawn on line ...), is of its own parent box. An arrow in a tunnel passes at least one diagram before it appears again (rule R083, IEEE 1320.1 section 9.4).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+! Package tikz-idef0 Error: Diagram 'A42': 'A4.2C1', the code of the boundary arrow 'Rules' (drawn on line ...), is of its own parent box. An arrow in a tunnel passes at least one diagram before it appears again (rule R083, IEEE 1320.1 section 9.4).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: Diagram 'A42': 'A3.2C1', the code of the boundary arrow 'Rules' (drawn on line ...), is not of a box above this diagram. The tunnel joins the diagram to a box that contains it (rule R084, IEEE 1320.1 section 9.4.2).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+! Package tikz-idef0 Error: Diagram 'A42': 'A3.2C1', the code of the boundary arrow 'Rules' (drawn on line ...), is not of a box above this diagram. The tunnel joins the diagram to a box that contains it (rule R084, IEEE 1320.1 section 9.4.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: Diagram 'A42': the boundary arrow 'Rules' (drawn on line ...) has the ICOM code 'A0.4O1', but it comes in. An output of the parent box goes out of the diagram; an input, a control or a mechanism comes in (rule R070, IEEE 1320.1 section 9.3.2).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+! Package tikz-idef0 Error: Diagram 'A42': the boundary arrow 'Rules' (drawn on line ...) has the ICOM code 'A0.4O1', but it comes in. An output of the parent box goes out of the diagram; an input, a control or a mechanism comes in (rule R070, IEEE 1320.1 section 9.3.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: Diagram 'A42': 'A-1.0C1', the code of the boundary arrow 'Rules' (drawn on line ...), is not a complete ICOM code. At a tunnel it is the number of a diagram, a period, a box number, an ICOM letter and a number, as in A42.3C3; for box 0, A-0.0C2 or 0C2, or 0C if diagram A-0 does not show the arrow; never A-1 (rule R084, IEEE 1320.1 section 9.4.2).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+! Package tikz-idef0 Error: Diagram 'A42': 'A-1.0C1', the code of the boundary arrow 'Rules' (drawn on line ...), is not a complete ICOM code. At a tunnel it is the number of a diagram, a period, a box number, an ICOM letter and a number, as in A42.3C3; for box 0, A-0.0C2 or 0C2, or 0C if diagram A-0 does not show the arrow; never A-1 (rule R084, IEEE 1320.1 section 9.4.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 4: With ICOM codes: the code at the tunnel, not in a note (R084)
+============================================================
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: Diagram 'A42': the boundary arrow 'Rules' (drawn on line ...) has a tunnel at its free end but no ICOM code, and other arrows have one. Give it the complete code of the box at the other end of the tunnel, as in A42.3C3 (rule R084, IEEE 1320.1 section 9.4.2).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+! Package tikz-idef0 Error: Diagram 'A42': the boundary arrow 'Rules' (drawn on line ...) has a tunnel at its free end but no ICOM code, and other arrows have one. Give it the complete code of the box at the other end of the tunnel, as in A42.3C3 (rule R084, IEEE 1320.1 section 9.4.2).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 5: An output of box 0 in the context diagram
+============================================================
+---normal
+\idefz@node{BK/A-0}{A-0}{b}{A0}
+\idefz@boxes{BK/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{Run}}}
+Package tikz-idef0 Warning: Diagram 'BK/A-0': the arrow 'Crumbs' (drawn on line ...) comes out of a tunnel at its box, but it has no note. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+---strict
+\idefz@node{BK/A-0}{A-0}{b}{A0}
+\idefz@boxes{BK/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{Run}}}
+! Package tikz-idef0 Error: Diagram 'BK/A-0': the arrow 'Crumbs' (drawn on line ...) comes out of a tunnel at its box, but it has no note. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' have changed. Rerun to get them right.
+\idefz@diagram{BK/A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 6: The box of a code in a note, at the end of the document (R083)
+============================================================
+---normal
+\idefz@node{A0}{A0}{a}{A1}
+\idefz@node{A0}{A0}{b}{A4}
+\idefz@boxes{A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{4}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: Diagram 'A0': its box numbers are 1, 4. They go from 1 to 2, without gaps (rule R062, IEEE 1320.1 section 10.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have changed. Rerun to get them right.
+\idefz@diagram{A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+Package tikz-idef0 Warning: Diagram 'A42': box 1 'Mix' has the same name as box 1 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its 'model'.
+Package tikz-idef0 Warning: Diagram 'A42': box 2 'Bake' has the same name as box 4 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its 'model'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+end of the document
+Package tikz-idef0 Warning: Diagram 'A42': the code 'A0.4C1' of the boundary arrow 'Rules' (drawn on line ...) is of box 4 of diagram 'A0', which has that arrow without a tunnel (rule R083, IEEE 1320.1 section 9.4). An arrow has a tunnel at both ends: at the box and at the diagram.
+---strict
+\idefz@node{A0}{A0}{a}{A1}
+\idefz@node{A0}{A0}{b}{A4}
+\idefz@boxes{A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{4}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+! Package tikz-idef0 Error: Diagram 'A0': its box numbers are 1, 4. They go from 1 to 2, without gaps (rule R062, IEEE 1320.1 section 10.1).
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have changed. Rerun to get them right.
+\idefz@diagram{A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+\idefz@note{A42}{A42}{n}{{model}{1}}
+! Package tikz-idef0 Error: Diagram 'A42': box 1 'Mix' has the same name as box 1 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its 'model'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tikz-idef0 Error: Diagram 'A42': box 2 'Bake' has the same name as box 4 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its 'model'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+end of the document
+! Package tikz-idef0 Error: Diagram 'A42': the code 'A0.4C1' of the boundary arrow 'Rules' (drawn on line ...) is of box 4 of diagram 'A0', which has that arrow without a tunnel (rule R083, IEEE 1320.1 section 9.4). An arrow has a tunnel at both ends: at the box and at the diagram.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 7: Turned off
+============================================================
+---normal
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{A42}{A42}{a}{A421}
+\idefz@node{A42}{A42}{b}{A422}
+\idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
+\idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================

@@ -42,6 +42,7 @@ idef0 trace: route straight: (35.4, 0) (92.31, 0)
 \idefz@boxes{A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'A-0': the context diagram lacks 'model name', 'model' (the abbreviation), 'viewpoint' and 'purpose'. It shows the name of the model with its abbreviation, the viewpoint and the purpose (rule R111, IEEE 1320.1 section 7.2).
 Package tikz-idef0 Warning: Diagram 'A-0': the context diagram has no 'title'. Give the noun form of the name of its box (rule R112, IEEE 1320.1 section 7.1).
+Package tikz-idef0 Warning: Diagram 'A-0': the arrow from box 0, output 1 (drawn on line ...) comes out of a tunnel at its box, but it has no note. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
 idef0 trace: diagram A-0: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-0' have changed. Rerun to get them right.
 \idefz@diagram{A-0}{70pt}{40pt}{70pt}{40pt}{1}{}

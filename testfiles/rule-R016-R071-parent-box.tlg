@@ -67,7 +67,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' ha
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
 \idefz@diagram{BK/A1}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
 end of the document
-Package tikz-idef0 Warning: Diagram 'BK/A0': box 1 'Mix Dough' is detailed by diagram 'BK/A1', but it has no detail reference (rule R016, IEEE 1320.1 section 5.1). Give the box the key 'detailed'.
+Package tikz-idef0 Warning: Diagram 'BK/A0': box 1 'Mix Dough' is detailed by diagram 'BK/A1', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
 Package tikz-idef0 Warning: Diagram 'BK/A1': its title 'Mixing Dough' is not the name of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
 ---strict
 \idefz@node{BK/A0}{A0}{a}{A1}
@@ -81,7 +81,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' ha
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
 \idefz@diagram{BK/A1}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
 end of the document
-! Package tikz-idef0 Error: Diagram 'BK/A0': box 1 'Mix Dough' is detailed by diagram 'BK/A1', but it has no detail reference (rule R016, IEEE 1320.1 section 5.1). Give the box the key 'detailed'.
+! Package tikz-idef0 Error: Diagram 'BK/A0': box 1 'Mix Dough' is detailed by diagram 'BK/A1', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
 Type <return> to continue.
  ...                                              
 l. ...}
@@ -107,7 +107,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A4' ha
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A41' have changed. Rerun to get them right.
 \idefz@diagram{BK/A41}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
 end of the document
-Package tikz-idef0 Warning: Diagram 'BK/A4': box 1 'Mix Dough' is detailed by diagram 'BK/A41', but it has no detail reference (rule R016, IEEE 1320.1 section 5.1). Give the box the key 'detailed'.
+Package tikz-idef0 Warning: Diagram 'BK/A4': box 1 'Mix Dough' is detailed by diagram 'BK/A41', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
 Package tikz-idef0 Warning: Diagram 'BK/A41': its title 'Mixing Dough' is not the name of its parent box, box 1 'Mix Dough' of diagram 'BK/A4'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
 ---strict
 \idefz@node{BK/A4}{A4}{a}{A41}
@@ -121,7 +121,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A4' ha
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A41' have changed. Rerun to get them right.
 \idefz@diagram{BK/A41}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
 end of the document
-! Package tikz-idef0 Error: Diagram 'BK/A4': box 1 'Mix Dough' is detailed by diagram 'BK/A41', but it has no detail reference (rule R016, IEEE 1320.1 section 5.1). Give the box the key 'detailed'.
+! Package tikz-idef0 Error: Diagram 'BK/A4': box 1 'Mix Dough' is detailed by diagram 'BK/A41', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
 Type <return> to continue.
  ...                                              
 l. ...}
@@ -150,7 +150,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' h
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
 \idefz@diagram{BK/A0}{70pt}{44.38pt}{70pt}{44.38pt}{2}{}
 end of the document
-Package tikz-idef0 Warning: Diagram 'BK/A-0': box 0 'Operate Bakery' is detailed by diagram 'BK/A0', but it has no detail reference (rule R016, IEEE 1320.1 section 5.1). Give the box the key 'detailed'.
+Package tikz-idef0 Warning: Diagram 'BK/A-0': box 0 'Operate Bakery' is detailed by diagram 'BK/A0', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
 Package tikz-idef0 Warning: Diagram 'BK/A0': its title 'Run Bakery' is not the name of its parent box, box 0 'Operate Bakery' of diagram 'BK/A-0'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
 ---strict
 \idefz@node{BK/A-0}{A-0}{r}{A0}
@@ -163,7 +163,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' h
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
 \idefz@diagram{BK/A0}{70pt}{44.38pt}{70pt}{44.38pt}{2}{}
 end of the document
-! Package tikz-idef0 Error: Diagram 'BK/A-0': box 0 'Operate Bakery' is detailed by diagram 'BK/A0', but it has no detail reference (rule R016, IEEE 1320.1 section 5.1). Give the box the key 'detailed'.
+! Package tikz-idef0 Error: Diagram 'BK/A-0': box 0 'Operate Bakery' is detailed by diagram 'BK/A0', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
 Type <return> to continue.
  ...                                              
 l. ...}
@@ -339,7 +339,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' ha
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
 \idefz@diagram{BK/A1}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
 end of the document
-Package tikz-idef0 Warning: Diagram 'BK/A0': box 1 'Mix Dough' is detailed by diagram 'BK/A1', but it has no detail reference (rule R016, IEEE 1320.1 section 5.1). Give the box the key 'detailed'.
+Package tikz-idef0 Warning: Diagram 'BK/A0': box 1 'Mix Dough' is detailed by diagram 'BK/A1', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
 ---strict
 \idefz@node{BK/A0}{A0}{a}{A1}
 \idefz@node{BK/A0}{A0}{b}{A2}
@@ -352,7 +352,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' ha
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
 \idefz@diagram{BK/A1}{70pt}{44.49pt}{70pt}{44.49pt}{2}{}
 end of the document
-! Package tikz-idef0 Error: Diagram 'BK/A0': box 1 'Mix Dough' is detailed by diagram 'BK/A1', but it has no detail reference (rule R016, IEEE 1320.1 section 5.1). Give the box the key 'detailed'.
+! Package tikz-idef0 Error: Diagram 'BK/A0': box 1 'Mix Dough' is detailed by diagram 'BK/A1', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
 Type <return> to continue.
  ...                                              
 l. ...}

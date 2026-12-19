@@ -30,7 +30,7 @@
   \node [idef0 box] (a) {Weigh Flour};
   \node [idef0 box] (b) {Knead Dough};
   #2}}
-\tikzset{idef0={ignore rules={R031,R063,R067,R069}}}
+\tikzset{idef0={ignore rules={R031,R063,R067,R069,R081}}}
 \START
 \TEST{The forms of the complete code}{
   \FAMILY{\CHILD[A42]{

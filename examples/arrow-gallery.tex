@@ -249,7 +249,8 @@ Box 2: the control Oven Log comes from a distant part of the model
 (tunnel at the free tail, with the full code). Its output Loaves was
 tunneled out of a diagram below box 2 and reappears here, at the
 ancestor box: the tunnel is at its tail, next to the box (rule R082).
-This is the only tunnel at a tail attached to a box.
+This is the only tunnel at a tail attached to a box, and it needs a model
+note with the number of the diagram below (key \verb|note|).
 \begin{center}
 \begin{tikzpicture}
   \node [idef0 box={number=1, outputs=2}] (mix) {Mix Dough};
@@ -266,7 +267,8 @@ This is the only tunnel at a tail attached to a box.
     to [idef0 route={label=Oven Log, icom=A3.2C1, tunnel=tail}]
     (bake.control 1);
   \draw [idef0 arrow] (bake.output 1)
-    to [idef0 route={label=Loaves, icom=O1, tunnel=tail}] ++(2.6,0);
+    to [idef0 route={label=Loaves, icom=O1, tunnel=tail, note=loaves}] ++(2.6,0);
+  \node [idef0 model note] (loaves) at (7,-4.2) {From diagram A23.};
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}
@@ -292,6 +294,38 @@ arrowhead in the middle (rule R156, \verb|idef0 mid tip|).
     (bake.input 1);
   \draw [idef0 arrow, idef0 mid tip] (2.2,1.2) to [idef0 route]
     (2.2,-3.4);
+\end{tikzpicture}
+\end{center}
+\end{gallerysection}
+
+\begin{gallerysection}{13. Notes}
+Model notes have their number in a square, reader notes in a circle (rules
+R090, R093). The diagram has no ICOM codes, so the tunnel of \emph{Health
+Rules} needs note~1, with the complete code of the box at its other end
+(rule R081). The number of note~2 is repeated at the two places where it
+applies (rule R092): by an arrow, with \verb|note|, and next to box~2,
+with \verb|idef0 model note mark| and a squiggle.
+\begin{center}
+\begin{tikzpicture}
+  \node [idef0 box={number=1}] (mix) {Mix Dough};
+  \node [idef0 box={number=2}] (bake) at (5,-2.2) {Bake Loaves};
+  \draw [idef0 arrow] (mix.input 1) ++(-2.6,0)
+    to [idef0 route={label=Flour}] (mix.input 1);
+  \draw [idef0 arrow] (mix.control 1) ++(0,1.6)
+    to [idef0 route={label=Health Rules, tunnel=tail, note=rules}]
+    (mix.control 1);
+  \draw [idef0 arrow] (mix.output 1)
+    to [idef0 route={label=Dough, note=warm}] (bake.input 1);
+  \draw [idef0 arrow] (bake.control 1) ++(0,1.6)
+    to [idef0 route={label=Oven Schedule}] (bake.control 1);
+  \draw [idef0 arrow] (bake.output 1) to [idef0 route={label=Loaves}] ++(2.6,0);
+  \node [idef0 model note mark=warm] (m) at (6.5,-3.6) {};
+  \draw (m) to [idef0 squiggle] (bake.south east);
+  \node [idef0 model note] (rules) at (-1.5,-3) {See A-0.0C2.};
+  \node [idef0 model note={width=4cm}] (warm) at (-0.1,-4)
+    {The room and the dough stay above 24 degrees.};
+  \node [idef0 reader note] (ask) at (8,-1) {Who writes this?};
+  \draw (ask number) to [idef0 squiggle] (5,-1.2);
 \end{tikzpicture}
 \end{center}
 \end{gallerysection}

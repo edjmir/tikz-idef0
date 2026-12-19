@@ -579,6 +579,94 @@
 % \end{tikzpicture}
 % \end{center}
 %
+% \subsection{Notes}\label{sec:notes}
+%
+% A \emph{model note} tells a fact that boxes and arrows do not show, and
+% is part of the diagram. Its number is in a small square (rule R090). A
+% \emph{reader note} is a comment made while the diagram is reviewed, and
+% is not part of it; its number is in a circle (rule R093). Both are
+% nodes: the text of the node is the note, and the number goes to the left
+% of its first line.
+% \begin{description}
+%   \item[\texttt{idef0 model note}, \texttt{idef0 reader note}] The styles
+%     of the nodes. The notes of each kind are numbered from 1 in the order
+%     in which they are written. Options in braces: \texttt{number=}\meta{n}
+%     and \texttt{width=}\meta{length} of the text. The number of the note
+%     |why| is the node |why number|.
+%   \item[\texttt{idef0 model note mark=}\meta{note}, \texttt{idef0 reader
+%     note mark=}\meta{note}] A node that repeats the number of a note at
+%     another place where it applies (rule R092). The note is given by the
+%     name of its node or by its number, and can come later in the picture.
+%   \item[\texttt{note=}\meta{note}] A key of \texttt{idef0 route}: the
+%     number of a model note by the arrow. It goes next to the tunnel, if
+%     the route has one, or at the middle of the longest segment; below a
+%     horizontal segment or to the left of a vertical one. \texttt{note
+%     side} (\texttt{above}, \texttt{below}, \texttt{left},
+%     \texttt{right}) and \texttt{note pos} (from 0 to 1 along the
+%     segment) move it.
+%   \item[\texttt{idef0 squiggle}] Draws a \texttt{to} as a squiggle, to
+%     join a number to the thing it is about.
+%   \item[\texttt{idef0 model mark}, \texttt{idef0 reader mark},
+%     \texttt{idef0 note text}] The look of the numbers and of the text, for
+%     \texttt{/.append style}.
+% \end{description}
+%
+% \emph{Notes and tunnels.} A diagram can do without ICOM codes, but then a
+% boundary arrow with a tunnel at its free end needs a model note with the
+% complete code of the box at the other end of the tunnel (rules R081 and
+% R082). An output with a tunnel at its box always needs a note, with the
+% number of the diagram below from which it comes (rule R082). An arrow
+% that enters a tunnel at its box may have one; it needs it if the diagram
+% where the arrow would appear again does not exist, which the package
+% cannot know. Give these notes with the key \texttt{note} of the route:
+% the package looks for the code or the diagram in their text.
+%
+% \begin{verbatim}
+% \begin{tikzpicture}
+%   \node [idef0 box={number=1}] (bake) {Bake Loaves};
+%   \draw [idef0 arrow] (bake.control 1) ++(0,1.6)
+%     to [idef0 route={label=Health Rules, tunnel=tail, note=rules}]
+%     (bake.control 1);
+%   \draw [idef0 arrow] (bake.output 1)
+%     to [idef0 route={label=Crumbs, tunnel=tail, note=crumbs}] ++(3,0);
+%   \node [idef0 model note] (rules) at (7,1) {See A-0.0C2.};
+%   \node [idef0 model note] (crumbs) at (7,0.3) {From diagram A34.};
+%   \node [idef0 reader note] (ask) at (7,-1) {Who sweeps the oven?};
+%   \draw (ask number) to [idef0 squiggle] (bake.south east);
+% \end{tikzpicture}
+% \end{verbatim}
+% \begin{center}
+% \begin{tikzpicture}
+%   \node [idef0 box={number=1}] (bake) {Bake Loaves};
+%   \draw [idef0 arrow] (bake.control 1) ++(0,1.6)
+%     to [idef0 route={label=Health Rules, tunnel=tail, note=rules}]
+%     (bake.control 1);
+%   \draw [idef0 arrow] (bake.output 1)
+%     to [idef0 route={label=Crumbs, tunnel=tail, note=crumbs}] ++(3,0);
+%   \node [idef0 model note] (rules) at (7,1) {See A-0.0C2.};
+%   \node [idef0 model note] (crumbs) at (7,0.3) {From diagram A34.};
+%   \node [idef0 reader note] (ask) at (7,-1) {Who sweeps the oven?};
+%   \draw (ask number) to [idef0 squiggle] (bake.south east);
+% \end{tikzpicture}
+% \end{center}
+%
+% \begin{function}{\idefnote}
+%   \begin{syntax}
+%     \cs{idefnote} \oarg{diagram} \marg{note}
+%   \end{syntax}
+%   Cites a note in the text by the name of its node (provisional
+%   interface).
+% \end{function}
+% A model note is cited between bars, \textbar2\textbar{} (rule R091:
+% only in a text, never as the number in the diagram), a reader note in
+% parentheses, (2). With the optional argument, the diagram goes before it:
+% A42.\textbar2\textbar. The note is found as \cs{idefnode} finds a box,
+% also with the \texttt{.aux} file, in \texttt{idef0diagram} and
+% \texttt{idef0sheet} with a number.
+%
+% On a diagram sheet, the numbers of the reader notes are crossed out in
+% the NOTES field, as those of \texttt{notes used} (rule R148).
+%
 % \subsection{Crossings and arrowheads in the middle}\label{sec:crossings}
 %
 % Neither standard says how to draw two arrows that cross, and their
@@ -1045,6 +1133,9 @@
 %   \item[R060] The number of boxes, in every diagram except A-0.
 %   \item[R062] The boxes are numbered 1, 2, 3\ldots{} without gaps or
 %     repetitions, in the order of the staircase.
+%   \item[R090] The model notes are numbered 1, 2, 3\ldots{} without gaps
+%     or repetitions. Those of the reader notes are not checked.
+%   \item[R094] The note of every mark is in the same diagram.
 %   \item[R085, R110 to R112] The context diagram A-0 has one box,
 %     numbered 0, no ICOM codes and no tunnels; it shows the name of the
 %     model, its abbreviation, the viewpoint and the purpose, and has a
@@ -1086,6 +1177,10 @@
 %     (\texttt{idef0 join}).
 %   \item[R067] If one boundary arrow has an ICOM code, all have one,
 %     except at a tunnel.
+%   \item[R081, R082] An arrow with a tunnel at its free end, in a diagram
+%     without ICOM codes, has a model note with the complete code, which is
+%     then checked like a code; an output with a tunnel at its box has a
+%     note with the number of a diagram (section~\ref{sec:notes}).
 %   \item[R086] The optional context diagrams have no tunnels, except at
 %     box 0, where they can come from A-0.
 % \end{description}
@@ -1616,8 +1711,8 @@
   }
 \msg_new:nnn { tikz-idef0 } { call-detailed }
   {
-    \@@_where: #1~has~a~call~arrow~and~a~detail~reference~(key~
-    'detailed'~or~'detail~ref').~A~box~with~a~call~arrow~is~detailed~by~
+    \@@_where: #1~has~a~call~arrow~and~is~marked~as~detailed~
+    (key~'detailed'~or~'detail~ref').~A~box~with~a~call~arrow~is~detailed~by~
     the~diagram~it~calls~(rule~R018,~IEEE~1320.1~section~5.5).
   }
 \msg_new:nnn { tikz-idef0 } { call-context }
@@ -1766,6 +1861,53 @@
     the~box~at~the~other~end~of~the~tunnel,~as~in~A42.3C3~(rule~R084,~
     IEEE~1320.1~section~9.4.2).
   }
+\msg_new:nnn { tikz-idef0 } { tunnel-no-note }
+  {
+    \@@_where: the~boundary~arrow~#1~has~a~tunnel~at~its~free~end,~but~
+    #2.~It~needs~the~complete~ICOM~code~of~the~box~at~the~other~end~of~
+    the~tunnel,~as~in~A42.3C3,~in~the~key~'icom'~or~in~the~text~of~a~
+    model~note~given~with~the~key~'note'~(rule~#3,~IEEE~1320.1~section~
+    9.4.1).
+  }
+\msg_new:nnn { tikz-idef0 } { tunnel-output-note }
+  {
+    \@@_where: the~arrow~#1~comes~out~of~a~tunnel~at~its~box,~but~#2.~
+    It~needs~a~model~note,~given~with~the~key~'note',~whose~text~has~
+    the~number~of~the~diagram~where~the~arrow~enters~the~tunnel,~as~in~
+    A42~(rule~R082,~IEEE~1320.1~section~9.4.1).
+  }
+\msg_new:nnnn { tikz-idef0 } { note-number }
+  { The~number~of~a~note~is~a~positive~integer,~not~'#1'. }
+  { The~note~takes~the~next~number. }
+\msg_new:nnn { tikz-idef0 } { note-numbers }
+  {
+    \@@_where: the~numbers~of~its~model~notes~are~#1.~They~are~
+    consecutive,~from~1,~and~each~note~has~its~own~(rule~R090,~IEEE~
+    1320.1~section~9.5).
+  }
+\msg_new:nnn { tikz-idef0 } { note-missing }
+  {
+    \@@_where: there~is~no~#1~note~'#2'~for~its~mark~(#3).~A~mark~is~in~
+    the~same~diagram~as~its~note~(rule~R094,~IEEE~1320.1~section~9.5).
+  }
+\msg_new:nnnn { tikz-idef0 } { note-side-value }
+  { The~side~of~a~note~mark~cannot~be~'#1'. }
+  { Use~above,~below,~left~or~right. }
+\msg_new:nnn { tikz-idef0 } { note-unknown }
+  {
+    The~note~'#1'~is~not~known.~It~may~need~another~run,~or~the~note~has~
+    no~name.
+  }
+\msg_new:nnn { tikz-idef0 } { note-ambiguous }
+  {
+    Several~diagrams~have~a~note~'#1'.~Give~the~diagram,~as~in~
+    \token_to_str:N \idefnote [A0] {#1}.
+  }
+\msg_new:nnn { tikz-idef0 } { note-rerun }
+  {
+    The~number~of~note~'#1'~of~diagram~'#2'~has~changed.~Rerun~to~get~
+    the~references~right.
+  }
 \msg_new:nnn { tikz-idef0 } { tunnel-code-form }
   {
     \@@_where: '#2',~the~code~of~the~boundary~arrow~#1,~is~not~a~
@@ -1795,9 +1937,9 @@
   }
 \msg_new:nnn { tikz-idef0 } { family-detail }
   {
-    \@@_where: #1~is~detailed~by~diagram~'#2',~but~it~has~no~detail~
-    reference~(rule~R016,~IEEE~1320.1~section~5.1).~Give~the~box~the~
-    key~'detailed'.
+    \@@_where: #1~is~detailed~by~diagram~'#2',~but~it~is~not~
+    marked~as~detailed~(key~'detailed';~rule~R016,~IEEE~1320.1~section~
+    5.1).
   }
 \msg_new:nnn { tikz-idef0 } { family-missing }
   {
@@ -3331,6 +3473,8 @@
     \bool_set_true:N \l_@@_dg_ordered_bool
     \@@_free_nodes:
     \@@_boxes_write:
+    \@@_notes_finish:
+    \@@_notes_write:
     \@@_check_diagram:
     \bool_if:NT \l_@@_in_sheet_bool
       {
@@ -4826,32 +4970,8 @@
   { \@@_node_ref:nn {#1} {#2} }
 \cs_new_protected:Npn \@@_node_ref:nn #1#2
   {
-    \tl_set:Ne \l_@@_ref_name_tl { \tl_trim_spaces:n {#2} }
-    \IfNoValueTF {#1}
-      {
-        \bool_lazy_and:nnTF
-          { \l_@@_in_diagram_bool }
-          { \l_@@_dg_valid_bool }
-          {
-            \tl_set:Ne \l_@@_ref_key_tl
-              { \l_@@_dg_page_tl | \l_@@_ref_name_tl }
-          }
-          { \tl_set_eq:NN \l_@@_ref_key_tl \l_@@_ref_name_tl }
-      }
-      {
-        \tl_set:Ne \l_@@_ref_key_tl
-          { \tl_trim_spaces:n {#1} | \l_@@_ref_name_tl }
-      }
-    \prop_get:NVNF \g_@@_nodes_prop \l_@@_ref_key_tl \l_tmpa_tl
-      { \tl_clear:N \l_tmpa_tl }
-    \prop_get:NVNF \g_@@_aux_nodes_prop \l_@@_ref_key_tl
-      \l_tmpb_tl
-      { \tl_clear:N \l_tmpb_tl }
-    \bool_lazy_or:nnTF
-      { \tl_if_empty_p:N \l_tmpa_tl }
-      { \str_if_eq_p:Vn \l_tmpb_tl { * } }
-      { \tl_set_eq:NN \l_tmpa_tl \l_tmpb_tl }
-      { }
+    \@@_ref_find:NNnn \g_@@_nodes_prop \g_@@_aux_nodes_prop
+      {#1} {#2}
     \str_case:VnF \l_tmpa_tl
       {
         { * }
@@ -4871,6 +4991,40 @@
       }
       { \tl_use:N \l_tmpa_tl }
     \tl_gset_eq:NN \g_@@_last_node_tl \l_tmpa_tl
+  }
+%    \end{macrocode}
+% The search, also for the notes (\cs{idefnote}): in the values |#1| of
+% this run and |#2| of the last one. The result is in \cs{l_tmpa_tl}:
+% empty if it is not known, |*| if it is ambiguous.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ref_find:NNnn #1#2#3#4
+  {
+    \tl_set:Ne \l_@@_ref_name_tl { \tl_trim_spaces:n {#4} }
+    \IfNoValueTF {#3}
+      {
+        \bool_lazy_and:nnTF
+          { \l_@@_in_diagram_bool }
+          { \l_@@_dg_valid_bool }
+          {
+            \tl_set:Ne \l_@@_ref_key_tl
+              { \l_@@_dg_page_tl | \l_@@_ref_name_tl }
+          }
+          { \tl_set_eq:NN \l_@@_ref_key_tl \l_@@_ref_name_tl }
+      }
+      {
+        \tl_set:Ne \l_@@_ref_key_tl
+          { \tl_trim_spaces:n {#3} | \l_@@_ref_name_tl }
+      }
+    \prop_get:NVNF #1 \l_@@_ref_key_tl \l_tmpa_tl
+      { \tl_clear:N \l_tmpa_tl }
+    \prop_get:NVNF #2 \l_@@_ref_key_tl
+      \l_tmpb_tl
+      { \tl_clear:N \l_tmpb_tl }
+    \bool_lazy_or:nnTF
+      { \tl_if_empty_p:N \l_tmpa_tl }
+      { \str_if_eq_p:Vn \l_tmpb_tl { * } }
+      { \tl_set_eq:NN \l_tmpa_tl \l_tmpb_tl }
+      { }
   }
 \tl_new:N \g_@@_last_node_tl
 \tl_new:N \l_@@_ref_key_tl
@@ -4929,6 +5083,7 @@
           { \@@_check_context: } { \@@_check_count: }
         \@@_check_letter:
         \@@_check_boxes:
+        \@@_check_notes:
         \@@_check_arrows:
         \bool_if:NT \l_@@_lexical_bool { \@@_lexical_diagram: }
       }
@@ -5228,6 +5383,42 @@
   }
 \cs_generate_variant:Nn \@@_identifier:Nn { NV }
 \cs_generate_variant:Nn \text_purify:n { V }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_check_notes:}
+%   The numbers of the model notes are 1, 2, 3 and so on (rule R090). Those
+%   of the reader notes are not checked: they are comments that come and go
+%   while a diagram is reviewed (rule R093).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_check_notes:
+  {
+    \seq_clear:N \l_tmpa_seq
+    \seq_map_inline:Nn \g_@@_notes_seq
+      {
+        \str_if_eq:eeT { \tl_item:nn {##1} { 1 } } { model }
+          {
+            \seq_put_right:Ne \l_tmpa_seq
+              { \tl_item:nn {##1} { 3 } }
+          }
+      }
+    \seq_sort:Nn \l_tmpa_seq
+      {
+        \int_compare:nNnTF {##1} > {##2}
+          { \sort_return_swapped: } { \sort_return_same: }
+      }
+    \bool_set_true:N \l_tmpa_bool
+    \seq_map_indexed_inline:Nn \l_tmpa_seq
+      {
+        \int_compare:nNnF {##1} = {##2}
+          { \bool_set_false:N \l_tmpa_bool }
+      }
+    \bool_if:NF \l_tmpa_bool
+      {
+        \@@_report:nnneeee { O } { R090 } { note-numbers }
+          { \seq_use:Nn \l_tmpa_seq { ,~ } } { } { } { }
+      }
+  }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -5873,6 +6064,7 @@
       {
         \bool_if:nT { \@@_ck_one_free_p:n {##1} }
           { \@@_ck_code:n {##1} }
+        \@@_ck_output_note:n {##1}
       }
     \regex_match:nVT { \A [A-Z] - [1-9] \Z } \l_@@_dg_id_tl
       {
@@ -5897,12 +6089,16 @@
       {
         \tl_if_blank:VTF \l_@@_code_tl
           {
-            \bool_lazy_and:nnT
-              { \l_@@_ck_coded_bool } { ! \l_@@_dg_top_bool }
+            \bool_if:NTF \l_@@_ck_coded_bool
               {
-                \@@_report:nnneeee { O } { R084 } { tunnel-no-code }
-                  { \@@_ck_data:nn {#1} { 1 } } { } { } { }
+                \bool_if:NF \l_@@_dg_top_bool
+                  {
+                    \@@_report:nnneeee { O } { R084 }
+                      { tunnel-no-code }
+                      { \@@_ck_data:nn {#1} { 1 } } { } { } { }
+                  }
               }
+              { \@@_ck_note_code:n {#1} }
           }
           { \@@_ck_full_code:n {#1} }
       }
@@ -5916,6 +6112,87 @@
       }
   }
 \cs_generate_variant:Nn \tl_to_str:n { e }
+%    \end{macrocode}
+% In a diagram without codes, the complete code of a free end with a tunnel
+% is in the text of a model note by the arrow (rules R081 and R082, IEEE
+% 1320.1 \S 9.4.1), and is checked like the others. The optional context
+% diagrams have no such tunnels (rule R086).
+%    \begin{macrocode}
+\regex_const:Nn \c_@@_note_code_regex
+  {
+    \b (?: [A-Z] (?: 0 | [1-9]+ | -\d ) \. \d [ICOM] \d*
+    | 0 [ICOM] \d* ) \b
+  }
+\regex_const:Nn \c_@@_note_diagram_regex
+  { \b [A-Z] (?: 0 | [1-9]+ ) \b }
+\cs_new_protected:Npn \@@_ck_note_code:n #1
+  {
+    \@@_arrow_note:n {#1}
+    \regex_extract_once:NVNTF \c_@@_note_code_regex
+      \l_@@_note_text_str \l_tmpa_seq
+      {
+        \tl_set:Ne \l_@@_code_tl { \seq_item:Nn \l_tmpa_seq { 1 } }
+        \@@_ck_full_code:n {#1}
+      }
+      {
+        \bool_lazy_or:nnF
+          { \str_if_empty_p:N \l_@@_dg_id_tl }
+          {
+            \str_if_eq_p:ee { - }
+              { \str_range:Nnn \l_@@_dg_id_tl { 2 } { 2 } }
+          }
+          {
+            \@@_ck_kind:nnnTF {#1} { start } { free }
+              { \@@_ck_no_note:nnn { R081 } }
+              { \@@_ck_no_note:nnn { R082 } }
+                { tunnel-no-note } {#1}
+          }
+      }
+  }
+\prg_generate_conditional_variant:Nnn \regex_extract_once:NnN
+  { NV } { T , TF }
+\cs_new_protected:Npn \@@_ck_no_note:nnn #1#2#3
+  {
+    \@@_report:nnneeee { O } {#1} {#2}
+      { \@@_ck_data:nn {#3} { 1 } }
+      {
+        \tl_if_empty:NTF \l_@@_note_number_tl
+          { it~has~no~note }
+          {
+            its~note~\l_@@_note_number_tl \c_space_tl
+            \str_if_eq:nnTF {#2} { tunnel-no-note }
+              { has~no~complete~code } { names~no~diagram }
+          }
+      }
+      {#1} { }
+  }
+%    \end{macrocode}
+% An output with a tunnel at its box came out of a diagram below. Its note
+% names that diagram, with codes or without them (rule R082).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_output_note:n #1
+  {
+    \bool_lazy_and:nnT
+      { \@@_ck_kind_p:nnn {#1} { start } { output } }
+      { \str_if_eq_p:ee { \@@_ck_tunnel_end:n {#1} } { start } }
+      {
+        \@@_arrow_note:n {#1}
+        \regex_match:NVF \c_@@_note_diagram_regex
+          \l_@@_note_text_str
+          { \@@_ck_no_note:nnn { R082 } { tunnel-output-note } {#1} }
+      }
+  }
+\prg_generate_conditional_variant:Nnn \regex_match:Nn { NV } { F }
+%    \end{macrocode}
+% The text and the number of the note of an arrow (key \texttt{note}).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_arrow_note:n #1
+  {
+    \@@_note_find:ne { model }
+      { \prop_item:Nn \g_@@_arrow_notes_prop {#1} }
+  }
+%    \end{macrocode}
+%    \begin{macrocode}
 \cs_new_protected:Npn \@@_ck_role:nn #1#2
   {
     \@@_ck_kind:nnnTF {#1} { start } { free }
@@ -6356,6 +6633,20 @@
       }
       {
         \@@_family_label:n {#1}
+        \tl_set:Ne \l_@@_code_tl
+          { \tl_to_str:e { \@@_ck_data:nn {#1} { 2 } } }
+        \bool_lazy_and:nnT
+          { \tl_if_blank_p:V \l_@@_code_tl }
+          { \@@_ck_tunnel_free_p:n {#1} }
+          {
+            \@@_arrow_note:n {#1}
+            \regex_extract_once:NVNT \c_@@_note_code_regex
+              \l_@@_note_text_str \l_tmpa_seq
+              {
+                \tl_set:Ne \l_@@_code_tl
+                  { \seq_item:Nn \l_tmpa_seq { 1 } }
+              }
+          }
         \tl_put_right:Ne \l_@@_fm_boundary_tl
           {
             {
@@ -6363,7 +6654,7 @@
                 \@@_ck_kind:nnnTF {#1} { start } { free }
                   { in } { out }
               }
-              { \tl_to_str:e { \@@_ck_data:nn {#1} { 2 } } }
+              { \l_@@_code_tl }
               {
                 \bool_if:nTF { \@@_ck_tunnel_free_p:n {#1} }
                   { 1 } { 0 }
@@ -6488,6 +6779,9 @@
     \seq_map_inline:Nn \g_@@_family_seq
       {
         \prop_get:NnN \g_@@_family_prop {##1} \l_@@_fm_child_tl
+        \tl_set:Nn \l_@@_fm_ref_tl {##1}
+        \tl_set:Ne \l_tmpa_tl { \tl_item:Nn \l_@@_fm_child_tl { 8 } }
+        \tl_map_inline:Nn \l_tmpa_tl { \@@_family_target:nnnnn ####1 }
         \exp_args:Ne \@@_family_parent:n
           { \tl_item:Nn \l_@@_fm_child_tl { 1 } }
         \tl_if_empty:NF \l_@@_fm_box_tl
@@ -6623,8 +6917,8 @@
   }
 %    \end{macrocode}
 % A boundary arrow with a tunnel: without a code, the parent box must not
-% have an arrow with its label; with one, the box of the code has that
-% arrow, with a tunnel. A boundary arrow with a code and no tunnel is the
+% have an arrow with its label (with one, see
+% \cs{@@_family_target:nn}). A boundary arrow with a code and no tunnel is the
 % arrow of the parent box that the code says. The rest is matched by the
 % labels.
 %    \begin{macrocode}
@@ -6632,9 +6926,8 @@
   {
     \str_if_eq:nnTF {#3} { 1 }
       {
-        \tl_if_blank:nTF {#2}
+        \tl_if_blank:nT {#2}
           { \@@_family_visible:nn {#4} {#5} }
-          { \@@_family_target:nn {#2} {#5} }
       }
       {
         \regex_match:nnTF { \A [ICOM] [1-9] \d* \Z } {#2}
@@ -6759,13 +7052,19 @@
   }
 \cs_generate_variant:Nn \@@_family_role:n { e }
 %    \end{macrocode}
-% The box named by a complete code, if its diagram is in the document: it
-% has that arrow, with a tunnel. A code without a number is of an arrow
+% The box named by a complete code, if its diagram is in the document (the
+% parent of this diagram need not be): it has that arrow, with a tunnel. A code without a number is of an arrow
 % that A-0 does not show; a code with a wrong form or box already gave a
 % message.
 %    \begin{macrocode}
 \tl_new:N \l_@@_fm_target_tl
 \tl_new:N \l_@@_fm_target_ref_tl
+\cs_new_protected:Npn \@@_family_target:nnnnn #1#2#3#4#5
+  {
+    \bool_lazy_and:nnT
+      { \str_if_eq_p:nn {#3} { 1 } } { ! \tl_if_blank_p:n {#2} }
+      { \@@_family_target:nn {#2} {#5} }
+  }
 \cs_new_protected:Npn \@@_family_target:nn #1#2
   {
     \tl_set:Ne \l_@@_dg_id_tl { \tl_item:Nn \l_@@_fm_child_tl { 1 } }
@@ -7180,7 +7479,17 @@
     \tl_gset_eq:NN \g_@@_sh_parent_box_tl \l_@@_dg_parent_box_tl
     \tl_gset_eq:NN \g_@@_sh_parent_boxes_tl
       \l_@@_dg_parent_boxes_tl
+    \clist_gclear:N \g_@@_sh_reader_clist
+    \seq_map_inline:Nn \g_@@_notes_seq
+      {
+        \str_if_eq:eeT { \tl_item:nn {##1} { 1 } } { reader }
+          {
+            \clist_gput_right:Ne \g_@@_sh_reader_clist
+              { \tl_item:nn {##1} { 3 } }
+          }
+      }
   }
+\clist_new:N \g_@@_sh_reader_clist
 %    \end{macrocode}
 % \end{variable}
 %
@@ -7737,8 +8046,19 @@
     \hbox_set:Nn #1
       { \pgfinterruptpicture #2 \endpgfinterruptpicture }
   }
+\clist_new:N \l_@@_sh_crossed_clist
 \cs_new_protected:Npn \@@_sheet_notes:
   {
+    \clist_concat:NNN \l_@@_sh_crossed_clist
+      \l_@@_sh_notes_clist \g_@@_sh_reader_clist
+    \clist_if_empty:NF \g_@@_sh_reader_clist
+      {
+        \@@_trace:e
+          {
+            sheet:~crossed~out~
+            \clist_use:Nn \l_@@_sh_crossed_clist { , }
+          }
+      }
     \@@_sh_hbox:Nn \l_tmpa_box
       { \scriptsize \l_@@_label_notes_tl \ }
     \dim_set:Nn \l_@@_sh_x_dim
@@ -7776,7 +8096,7 @@
         \@@_sh_text:nnnn { base } { \l_tmpb_dim } {
           \l_@@_sh_y_dim }
           { \box_use:N \l_tmpb_box }
-        \clist_if_in:NeT \l_@@_sh_notes_clist {##1}
+        \clist_if_in:NeT \l_@@_sh_crossed_clist {##1}
           {
             \@@_sh_line:nnnn
               {
@@ -9711,7 +10031,13 @@
     \bool_set_false:N \l_@@_route_squiggle_bool
     \tl_clear:N \l_@@_route_icom_tl
     \tl_clear:N \l_@@_route_tunnel_tl
+    \tl_clear:N \l_@@_route_note_tl
+    \tl_clear:N \l_@@_route_note_side_tl
+    \tl_clear:N \l_@@_route_note_pos_tl
   }
+\tl_new:N \l_@@_route_note_tl
+\tl_new:N \l_@@_route_note_side_tl
+\tl_new:N \l_@@_route_note_pos_tl
 %    \end{macrocode}
 %
 % \begin{macro}{\@@_set_page_length:Nn}
@@ -9777,6 +10103,7 @@
           { \@@_route_boundary_label: }
           { \@@_route_segment_label: }
       }
+    \tl_if_blank:VF \l_@@_route_note_tl { \@@_route_note: }
   }
 %    \end{macrocode}
 % Which end is the boundary end (|start|, |end| or |none|), and the
@@ -10287,6 +10614,418 @@
         \pgfusepath { stroke }
         \tl_gclear:N \g_@@_route_marks_tl
       }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{Notes}
+%
+% \begin{macro}{\@@_note:nn}
+%   A note (rules R090 and R093) is a node with the text. Its number, in a
+%   small square (a model note) or a circle (a reader note), is another
+%   node to the left of the first line, called \meta{name}\texttt{ number}.
+%   A note without the key \texttt{number} takes the number after that of
+%   the last note of its kind. Each note is kept in \cs{g_@@_notes_seq} as:
+%   kind, name, number, text (a string) and where it was drawn.
+%    \begin{macrocode}
+\seq_new:N \g_@@_notes_seq
+\seq_new:N \g_@@_marks_seq
+\int_new:N \g_@@_model_note_int
+\int_new:N \g_@@_reader_note_int
+\int_new:N \g_@@_mark_int
+\prop_new:N \g_@@_arrow_notes_prop
+\tl_new:N \l_@@_note_number_tl
+\str_new:N \l_@@_note_text_str
+\tl_new:N \g_@@_note_text_tl
+\cs_new_protected:Npn \@@_note:nn #1#2
+  {
+    \tl_clear:N \l_@@_note_number_tl
+    \pgfkeysalso { /tikz/idef0~note~text }
+    \pgfqkeys { /idef0/note } {#2}
+    \tl_if_blank:VF \l_@@_note_number_tl
+      {
+        \regex_match:nVF { \A \s* [1-9] \d* \s* \Z }
+          \l_@@_note_number_tl
+          {
+            \msg_error:nnV { tikz-idef0 } { note-number }
+              \l_@@_note_number_tl
+            \tl_clear:N \l_@@_note_number_tl
+          }
+      }
+    \tl_if_blank:VTF \l_@@_note_number_tl
+      { \int_gincr:c { g_@@_#1_note_int } }
+      {
+        \int_gset:cn { g_@@_#1_note_int } { \l_@@_note_number_tl }
+      }
+    \@@_name_where:
+    \@@_note_grab:
+    \exp_args:Ne \pgfkeysalso
+      {
+        /tikz/append~after~command =
+          {
+            \exp_not:N \pgfextra
+              {
+                \exp_not:N \@@_note_register:nn {#1}
+                  { \int_use:c { g_@@_#1_note_int } }
+              }
+          }
+      }
+  }
+\prg_generate_conditional_variant:Nnn \regex_match:nn { nV } { F }
+\cs_generate_variant:Nn \msg_error:nnn { nnV }
+\cs_new_protected:Npn \@@_note_grab:
+  {
+    \tl_gclear:N \g_@@_note_text_tl
+    \cs_set_eq:NN \@@_tikz_fig_main: \tikz@fig@main
+    \cs_set:Npn \tikz@fig@main ##1
+      {
+        \cs_set_eq:NN \tikz@fig@main \@@_tikz_fig_main:
+        \tl_gset:Nn \g_@@_note_text_tl {##1}
+        \tikz@fig@main {##1}
+      }
+  }
+\cs_new_protected:Npn \@@_note_register:nn #1#2
+  {
+    \@@_identifier:NV \l_@@_note_text_str \g_@@_note_text_tl
+    \seq_gput_right:Ne \g_@@_notes_seq
+      {
+        {#1} { \tikzlastnode } {#2} { \l_@@_note_text_str }
+        { \g_@@_arrow_where_tl }
+      }
+    \@@_trace:e
+      { #1~note~#2:~'\l_@@_note_text_str' }
+    \@@_route_scale:
+    \@@_set_page_length:Nn \l_tmpa_dim { 0.35em }
+    \begin{pgfinterruptpath}
+      \node
+        [
+          idef0~#1~mark , anchor = east ,
+          name = \tikzlastnode \c_space_tl number
+        ]
+        at
+          ( [
+              shift =
+                {
+                  ( - \dim_use:N \l_tmpa_dim , - \dim_use:N \l_tmpa_dim )
+                }
+            ] \tikzlastnode.north~west )
+        {#2} ;
+    \end{pgfinterruptpath}
+    \str_if_eq:nnT {#1} { model }
+      {
+        \@@_label_record:een { \tikzlastnode } { note~#2 }
+          { \g_@@_arrow_where_tl }
+        \@@_label_record:een { \tikzlastnode \c_space_tl number }
+          { note~#2 } { \g_@@_arrow_where_tl }
+      }
+  }
+%    \end{macrocode}
+% The model notes are compared with the boxes and the labels too (rule
+% R150), but not the text of a note with its own number.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_label_record:nnn #1#2#3
+  { \seq_gput_right:Ne \g_@@_labels_seq { {#1} {#2} {#3} } }
+\cs_generate_variant:Nn \@@_label_record:nnn { ee }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_mark:nn, \@@_notes_finish:}
+%   A copy of the number of a note, at another place to which the note
+%   applies (rule R092). |#2| is the name or the number of the note, which
+%   can come later in the picture: the square or the circle is drawn now,
+%   and the number at the end of the picture.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_mark:nn #1#2
+  {
+    \@@_name_where:
+    \pgfkeysalso
+      {
+        /tikz/idef0~#1~mark ,
+        /tikz/append~after~command =
+          {
+            \pgfextra
+              { \@@_mark_register:nnn {#1} {#2} { \tikzlastnode } }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_mark_register:nnn #1#2#3
+  {
+    \seq_gput_right:Ne \g_@@_marks_seq
+      {
+        {#1} { \tl_trim_spaces:n {#2} } {#3} { \g_@@_arrow_where_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_notes_finish:
+  {
+    \seq_map_inline:Nn \g_@@_marks_seq { \@@_mark_number:nnnn ##1 }
+    \seq_gclear:N \g_@@_marks_seq
+  }
+\cs_new_protected:Npn \@@_mark_number:nnnn #1#2#3#4
+  {
+    \@@_note_find:nn {#1} {#2}
+    \tl_if_empty:NT \l_@@_note_number_tl
+      {
+        \@@_report:nnneeee { O } { R094 } { note-missing }
+          {#1} { \tl_to_str:n {#2} } {#4} { }
+        \tl_set:Nn \l_@@_note_number_tl { ? }
+      }
+    \@@_trace:e { mark~of~#1~note~\l_@@_note_number_tl }
+    \node
+      [
+        idef0~#1~mark , draw = none , fill = none ,
+        shape = rectangle , minimum~size = 0pt
+      ]
+      at ( #3.center ) { \l_@@_note_number_tl } ;
+    \str_if_eq:nnT {#1} { model }
+      {
+        \@@_label_record:nnn {#3}
+          { note~\l_@@_note_number_tl } {#4}
+      }
+  }
+%    \end{macrocode}
+% Finds a note of the picture by its kind and its name or number: sets
+% \cs{l_@@_note_number_tl} and \cs{l_@@_note_text_str}, empty if there is
+% none.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_note_find:nn #1#2
+  {
+    \tl_clear:N \l_@@_note_number_tl
+    \str_clear:N \l_@@_note_text_str
+    \tl_if_blank:nF {#2}
+      {
+        \seq_map_inline:Nn \g_@@_notes_seq
+          { \@@_note_find:nnnnnnn {#1} {#2} ##1 }
+      }
+  }
+\cs_generate_variant:Nn \@@_note_find:nn { ne }
+\cs_new_protected:Npn \@@_note_find:nnnnnnn #1#2#3#4#5#6#7
+  {
+    \bool_lazy_and:nnT
+      { \str_if_eq_p:nn {#1} {#3} }
+      {
+        \str_if_eq_p:ee { \tl_trim_spaces:n {#2} } {#4}
+        || \str_if_eq_p:ee { \tl_trim_spaces:n {#2} } {#5}
+      }
+      {
+        \tl_set:Nn \l_@@_note_number_tl {#5}
+        \str_set:Nn \l_@@_note_text_str {#6}
+        \seq_map_break:
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_route_note:}
+%   The mark of a model note by an arrow. Next to the tunnel, if the route
+%   has one (rules R081 and R082), or else at the middle of its longest
+%   segment; below a horizontal segment, or to the left of a vertical one,
+%   opposite to the label (a design choice, not normative).
+%    \begin{macrocode}
+\dim_new:N \l_@@_mark_dim
+\cs_new_protected:Npn \@@_route_note:
+  {
+    \prop_gput:NeV \g_@@_arrow_notes_prop
+      { \int_use:N \g_@@_arrow_int } \l_@@_route_note_tl
+    \@@_set_page_length:Nn \l_@@_mark_dim { 1.2em }
+    \str_case:VnF \l_@@_route_tunnel_tl
+      {
+        { head } { \@@_route_note_end:nnn { end } { -2 } { -1 } }
+        { tail } { \@@_route_note_end:nnn { start } { 2 } { 1 } }
+      }
+      { \@@_route_note_segment: }
+    \str_case:VnF \l_@@_route_note_side_tl
+      {
+        { }
+          {
+            \int_compare:nNnTF { \@@_dir_h:V \l_@@_out_tl } = { 1 }
+              { \tl_set:Nn \l_tmpb_tl { south } }
+              { \tl_set:Nn \l_tmpb_tl { west } }
+          }
+        { above } { \tl_set:Nn \l_tmpb_tl { north } }
+        { below } { \tl_set:Nn \l_tmpb_tl { south } }
+        { left } { \tl_set:Nn \l_tmpb_tl { west } }
+        { right } { \tl_set:Nn \l_tmpb_tl { east } }
+      }
+      {
+        \msg_error:nnV { tikz-idef0 } { note-side-value }
+          \l_@@_route_note_side_tl
+        \tl_set:Nn \l_tmpb_tl { south }
+      }
+    \dim_set:Nn \l_tmpa_dim { \l_@@_sep_dim + 0.5 \l_@@_mark_dim }
+    \dim_set:Nn \l_@@_qx_dim
+      { \l_@@_qx_dim + \@@_dir_dx:V \l_tmpb_tl \l_tmpa_dim }
+    \dim_set:Nn \l_@@_qy_dim
+      { \l_@@_qy_dim + \@@_dir_dy:V \l_tmpb_tl \l_tmpa_dim }
+    \@@_trace:e
+      {
+        note~mark:~( \@@_pt:n { \l_@@_qx_dim } ,~
+          \@@_pt:n { \l_@@_qy_dim } )
+      }
+    \int_gincr:N \g_@@_mark_int
+    \@@_mark_register:nVe { model } \l_@@_route_note_tl
+      { idef0~mark~\int_use:N \g_@@_mark_int }
+    \tl_gput_right:Ne \g_@@_route_path_tl
+      {
+        node
+          [
+            idef0~model~mark , anchor = center ,
+            name = idef0~mark~\int_use:N \g_@@_mark_int ,
+            at =
+              {
+                ( \dim_use:N \l_@@_qx_dim , \dim_use:N \l_@@_qy_dim )
+              }
+          ]
+          { }
+      }
+  }
+\cs_generate_variant:Nn \@@_mark_register:nnn { nVe }
+\cs_generate_variant:Nn \prop_gput:Nnn { NeV }
+%    \end{macrocode}
+% The point on the arrow: after the arcs of the tunnel at the end |#1|,
+% whose points are |#3| and its neighbour |#2|; or on the longest segment.
+% \texttt{note pos} goes from 0 to 1 along that segment.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_route_note_end:nnn #1#2#3
+  {
+    \str_if_eq:eeTF { \use:c { l_@@_ #1 _side_tl } } { junction }
+      { \@@_route_note_segment: }
+      {
+        \tl_if_blank:VTF \l_@@_route_note_pos_tl
+          {
+            \@@_route_end_point:nn {#2} {#3}
+            \@@_set_page_length:Nn \l_tmpb_dim { 0.4em }
+            \dim_set:Nn \l_tmpa_dim
+              {
+                \l_@@_tg_dim + 2 \l_@@_td_dim + \l_tmpb_dim
+                + 0.5 \l_@@_mark_dim
+              }
+            \str_if_eq:eeT { \use:c { l_@@_ #1 _side_tl } } { free }
+              { \dim_sub:Nn \l_tmpa_dim { 0.5 \l_@@_tg_dim } }
+            \dim_set:Nn \l_@@_qx_dim
+              {
+                \l_@@_px_dim
+                - \@@_dir_dx:V \l_@@_out_tl \l_tmpa_dim
+              }
+            \dim_set:Nn \l_@@_qy_dim
+              {
+                \l_@@_py_dim
+                - \@@_dir_dy:V \l_@@_out_tl \l_tmpa_dim
+              }
+          }
+          {
+            \str_if_eq:nnTF {#1} { start }
+              { \@@_route_note_point:nn { 1 } { 2 } }
+              { \@@_route_note_point:nn { -2 } { -1 } }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_route_note_segment:
+  {
+    \@@_longest_segment:
+    \@@_route_note_point:nn { \l_tmpa_int } { \l_tmpa_int + 1 }
+  }
+\cs_new_protected:Npn \@@_route_note_point:nn #1#2
+  {
+    \@@_route_end_point:nn {#1} {#2}
+    \exp_last_unbraced:Ne \@@_route_note_point:nnn
+      { \seq_item:Nn \l_@@_route_seq {#1} }
+      {
+        \tl_if_blank:VTF \l_@@_route_note_pos_tl
+          { 0.5 } { \l_@@_route_note_pos_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_route_note_point:nnn #1#2#3
+  {
+    \dim_set:Nn \l_@@_qx_dim
+      { \fp_to_dim:n { #1 + (#3) * ( \l_@@_px_dim - #1 ) } }
+    \dim_set:Nn \l_@@_qy_dim
+      { \fp_to_dim:n { #2 + (#3) * ( \l_@@_py_dim - #2 ) } }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_notes_write:, \idefnote}
+%   The number of every note with a name, for \cs{idefnote}, which writes
+%   it as a reference in the text: 2 between vertical bars for a model note
+%   (rule R091) and in parentheses for a reader note, after the diagram and
+%   a period if the diagram is given. Notes are found like the boxes of
+%   \cs{idefnode}. The result is kept in \cs{g_@@_last_note_tl} too, for
+%   the tests.
+%    \begin{macrocode}
+\prop_new:N \g_@@_note_refs_prop
+\prop_new:N \g_@@_aux_note_refs_prop
+\prop_new:N \g_@@_aux_note_prop
+\cs_new_protected:cpn { idefz@note } #1#2#3#4
+  {
+    \@@_node_store:Nnnnn \g_@@_aux_note_refs_prop
+      {#1} {#2} {#3} {#4}
+    \prop_gput:Nnn \g_@@_aux_note_prop { #1 | #3 } {#4}
+  }
+\cs_new_protected:Npn \@@_notes_write:
+  {
+    \bool_if:NT \l_@@_dg_valid_bool
+      {
+        \seq_map_inline:Nn \g_@@_notes_seq
+          { \@@_note_write:nnnnn ##1 }
+      }
+  }
+\cs_new_protected:Npn \@@_note_write:nnnnn #1#2#3#4#5
+  {
+    \str_if_in:nnF {#2} { tikz@ }
+      {
+        \@@_node_store:NVVnn \g_@@_note_refs_prop
+          \l_@@_dg_page_tl \l_@@_dg_id_tl {#2} { {#1} {#3} }
+        \prop_get:NeNT \g_@@_aux_note_prop
+          { \l_@@_dg_page_tl | #2 } \l_tmpa_tl
+          {
+            \str_if_eq:VnF \l_tmpa_tl { {#1} {#3} }
+              {
+                \msg_warning:nnee { tikz-idef0 } { note-rerun }
+                  {#2} { \l_@@_dg_page_tl }
+              }
+          }
+        \legacy_if:nT { @filesw }
+          {
+            \iow_now:Ne \@auxout
+              {
+                \c_backslash_str idefz@note
+                { \l_@@_dg_page_tl } { \l_@@_dg_id_tl } {#2}
+                { {#1} {#3} }
+              }
+          }
+      }
+  }
+\NewDocumentCommand \idefnote { o m }
+  {
+    \@@_ref_find:NNnn \g_@@_note_refs_prop
+      \g_@@_aux_note_refs_prop {#1} {#2}
+    \str_case:VnF \l_tmpa_tl
+      {
+        { * }
+          {
+            \msg_warning:nnV { tikz-idef0 } { note-ambiguous }
+              \l_@@_ref_name_tl
+            \textbf { ?? }
+          }
+        { }
+          {
+            \msg_warning:nne { tikz-idef0 } { note-unknown }
+              { \l_@@_ref_name_tl \IfValueT {#1} { ~ in ~ #1 } }
+            \textbf { ?? }
+          }
+      }
+      {
+        \tl_gset:Ne \g_@@_last_note_tl
+          { \IfValueT {#1} { #1 . } \tl_to_str:N \l_tmpa_tl }
+        \IfValueT {#1} { #1 . }
+        \exp_last_unbraced:NV \@@_note_print:nn \l_tmpa_tl
+      }
+  }
+\tl_new:N \g_@@_last_note_tl
+\cs_new_protected:Npn \@@_note_print:nn #1#2
+  {
+    \str_if_eq:nnTF {#1} { model }
+      { \textbar #2 \textbar } { ( #2 ) }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -11031,8 +11770,13 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_end_picture:
   {
+    \@@_notes_finish:
     \@@_check_junctions:
     \@@_check_labels:
+    \seq_gclear:N \g_@@_notes_seq
+    \int_gzero:N \g_@@_model_note_int
+    \int_gzero:N \g_@@_reader_note_int
+    \prop_gclear:N \g_@@_arrow_notes_prop
     \seq_gclear:N \g_@@_segments_seq
     \seq_gclear:N \g_@@_crossings_seq
     \seq_gclear:N \g_@@_arrows_seq
@@ -11277,6 +12021,15 @@
       {#1} } ,
     /idef0/route/tunnel/.code = { \tl_set:Nn \l_@@_route_tunnel_tl
       {#1} } ,
+    /idef0/route/note/.code =
+      { \tl_set:Nn \l_@@_route_note_tl {#1} } ,
+    /idef0/route/note~side/.code =
+      { \tl_set:Nn \l_@@_route_note_side_tl {#1} } ,
+    /idef0/route/note~pos/.code =
+      { \tl_set:Nn \l_@@_route_note_pos_tl {#1} } ,
+    /idef0/note/number/.code =
+      { \tl_set:Nn \l_@@_note_number_tl {#1} } ,
+    /idef0/note/width/.code = { \pgfkeysalso { /tikz/text~width = {#1} } } ,
     /idef0/label~sep/.code = { \tl_set:Nn \l_@@_label_sep_tl {#1} } ,
     /idef0/label~distance/.code =
       { \tl_set:Nn \l_@@_label_distance_tl {#1} } ,
@@ -11493,6 +12246,32 @@
         /utils/exec = { \bool_set_false:N \l_@@_strict_here_bool } ,
         execute~at~end~picture = { \@@_end_picture: }
       } ,
+    idef0~model~note/.code = { \@@_note:nn { model } {#1} } ,
+    idef0~model~note/.default = { } ,
+    idef0~reader~note/.code = { \@@_note:nn { reader } {#1} } ,
+    idef0~reader~note/.default = { } ,
+    idef0~model~note~mark/.code = { \@@_mark:nn { model } {#1} } ,
+    idef0~reader~note~mark/.code = { \@@_mark:nn { reader } {#1} } ,
+    idef0~note~text/.style =
+      {
+        shape = rectangle , align = left ,
+        inner~sep = 0pt , outer~sep = 0pt
+      } ,
+    idef0~mark~corners/.code =
+      { \tikz@addoption { \pgfsetcornersarced { \pgfpointorigin } } } ,
+    idef0~model~mark/.style =
+      {
+        shape = rectangle , draw , line~width = 0.4pt ,
+        idef0~mark~corners ,
+        minimum~size = 1.2em ,
+        inner~sep = 0pt , outer~sep = 0pt ,
+        font = \l_@@_number_font_tl
+      } ,
+    idef0~reader~mark/.style =
+      {
+        idef0~model~mark , shape = circle , minimum~size = 1.35em
+      } ,
+    idef0~squiggle/.style = { relative , out = 40 , in = 220 } ,
     idef0~label/.style =
       { align = center , inner~sep = 0pt , outer~sep = 0pt } ,
     idef0~call~reference/.style =

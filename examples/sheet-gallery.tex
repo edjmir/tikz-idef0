@@ -267,6 +267,12 @@ its own page (rule R002) and in the \texttt{landscape} environment of
   \draw [idef0 arrow] (c) to [idef0 route] (weigh.control 1);
   \draw [idef0 arrow] (c) to [idef0 route] (knead.control 1);
   \draw [idef0 arrow] (c) to [idef0 route] (rest.control 1);
+  \node [idef0 model note={width=11em}] (water)
+    at ([shift={(0.5,-2)}]weigh.south west)
+    {The water is weighed too, after the flour.};
+  \node [idef0 reader note] (trays) at ([shift={(1.5,1.2)}]rest.north east)
+    {How many trays?};
+  \draw (trays number) to [idef0 squiggle] (rest.north east);
 \end{idef0sheet}
 
 \begin{idef0sheet}[number=A1, page type=feo, date=2026-12-18,
