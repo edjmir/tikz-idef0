@@ -12,9 +12,12 @@ Package tikz-idef0 Warning: Diagram 'A2': the boundary arrow 'Colour' (drawn on 
 lines of A0: 'Recipe' 7, 'Dough' 8, 'Oven Plan' 10, 'Bread' 11
 lines of A1: 'Recipe' 17, 'Mass' 18, 'Times' 20, 'Dough' 21
 lines of A2: 'Dough' 29, 'Oven Plan' 30, 'Pieces' 31, 'Colour' 33, 'Bread' 34
-lines of A3: 'Prices' 95
+lines of A3: 'Prices' 97
 run 1, drawn: A0 A1 A2 A3
 run 2, drawn: A0 A1 A2 A3
 run 3, drawn:
 run 4, drawn: A0 A1
 run 5, drawn:
+run 6, drawn:
+run 7, drawn:
+run 8, drawn:

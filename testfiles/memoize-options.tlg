@@ -1,0 +1,110 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: The options
+============================================================
+strict: seen
+validate: seen
+ignore rules: seen
+box count: seen
+box clearance: seen
+clearance warnings: seen
+lexical checks: seen
+forbidden words: seen
+forbidden box words: seen
+forbidden labels: seen
+context prefix: seen
+detail marker: seen
+box line width: seen
+arrow line width: seen
+corner radius: seen
+loop clearance: seen
+label sep: seen
+label distance: seen
+tunnel height: seen
+tunnel depth: seen
+tunnel gap: seen
+crossings: seen
+crossing gap: seen
+crossing gap color: seen
+crossing warnings: seen
+trace: seen
+box/text width: seen
+box/inner sep: seen
+box/minimum width: seen
+box/minimum height: seen
+box/number font: seen
+box/number sep: seen
+box/arrow sep: seen
+box/call length: seen
+box/call reference sep: seen
+box/detail ref sep: seen
+diagram/number: seen
+diagram/model: seen
+diagram/model name: seen
+diagram/viewpoint: seen
+diagram/purpose: seen
+diagram/title: seen
+diagram/page type: seen
+diagram/page sequence: seen
+diagram/box size: seen
+diagram/step x: seen
+diagram/step y: seen
+diagram/gap x: seen
+diagram/gap y: seen
+sheet/size: seen
+sheet/print margin: seen
+sheet/max gap x: seen
+sheet/max gap y: seen
+sheet/context highlight: seen
+sheet/publication: seen
+sheet/notes used: seen
+sheet/status: seen
+sheet/used at: seen
+sheet/author: seen
+sheet/project: seen
+sheet/date: seen
+sheet/rev: seen
+sheet/reader: seen
+sheet/reader date: seen
+sheet/c number: seen
+sheet/kit page: seen
+sheet/node: seen
+labels/model: seen
+labels/viewpoint: seen
+labels/purpose: seen
+labels/used at: seen
+labels/author: seen
+labels/project: seen
+labels/notes: seen
+labels/date: seen
+labels/rev: seen
+labels/working: seen
+labels/draft: seen
+labels/recommended: seen
+labels/publication: seen
+labels/reader: seen
+labels/reader date: seen
+labels/context: seen
+labels/top: seen
+labels/none: seen
+labels/node: seen
+labels/title: seen
+labels/number: seen
+labels/kit page: seen
+============================================================
+============================================================
+TEST 2: Keys of the code that are not in the list
+============================================================
+keys found: 94
+============================================================
+============================================================
+TEST 3: Styles
+============================================================
+idef0 label: seen
+idef0 arrow: seen
+idef0 box: seen
+every node: seen
+every picture: seen
+nothing: NOT SEEN
+============================================================

@@ -1,0 +1,171 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The options that memoize has to know (\idefzoptions, issue 13).
+% TEST 1: every key that can be given outside of a diagram changes
+%   \idefzoptions, also if it is given with \pgfkeys.
+% TEST 2: no key of the package is missing in the list of TEST 1: the names
+%   of the keys are looked for in the code. The keys of one box, one route or
+%   one note are not options, and "externalize" and "new page" do not change
+%   a diagram in the cache.
+% TEST 3: the styles that the user can change.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\ExplSyntaxOn
+\seq_new:N \g_KNOWN_seq
+\tl_new:N \l_BEFORE_tl
+\cs_new_protected:Npn \CHANGES #1#2
+  {
+    \group_begin:
+      \tl_set:Ne \l_BEFORE_tl { \idefzoptions }
+      #2
+      \str_if_eq:eeTF { \l_BEFORE_tl } { \idefzoptions }
+        { \TYPE { #1:~NOT~SEEN } } { \TYPE { #1:~seen } }
+    \group_end:
+  }
+\cs_new_protected:Npn \KEY #1#2
+  {
+    \seq_gput_right:Ne \g_KNOWN_seq { \tl_to_str:n {#1} }
+    \CHANGES {#1} { \pgfkeys { /idef0/#1 = {#2} } }
+  }
+\cs_new_protected:Npn \SKIPKEYS #1
+  { \clist_map_inline:nn {#1} { \seq_gput_right:Ne \g_KNOWN_seq { \tl_to_str:n {##1} } } }
+\cs_new_protected:Npn \MISSING
+  {
+    \int_zero:N \l_tmpa_int
+    \ior_open:Nn \g_tmpa_ior { tikz-idef0.sty }
+    \ior_str_map_inline:Nn \g_tmpa_ior
+      {
+        \regex_extract_once:nnNT
+          { \A \s* /idef0/ ([a-z~\~/]+) /\.(code|is\~choice) }
+          {##1} \l_tmpa_seq
+          {
+            \str_set:Ne \l_tmpa_str { \seq_item:Nn \l_tmpa_seq { 2 } }
+            \str_replace_all:Nnn \l_tmpa_str { ~ } { }
+            \str_replace_all:Nen \l_tmpa_str { \c_tilde_str } { ~ }
+            \int_incr:N \l_tmpa_int
+            \seq_if_in:NVF \g_KNOWN_seq \l_tmpa_str
+              { \TYPE { MISSING:~\l_tmpa_str } }
+          }
+      }
+    \ior_close:N \g_tmpa_ior
+    \TYPE { keys~found:~\int_use:N \l_tmpa_int }
+  }
+\cs_generate_variant:Nn \str_replace_all:Nnn { Nen }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{The options}{%
+  \KEY{strict}{true}
+  \KEY{validate}{false}
+  \KEY{ignore rules}{R060}
+  \KEY{box count}{fips}
+  \KEY{box clearance}{1em}
+  \KEY{clearance warnings}{false}
+  \KEY{lexical checks}{true}
+  \KEY{forbidden words}{x}
+  \KEY{forbidden box words}{x}
+  \KEY{forbidden labels}{x}
+  \KEY{context prefix}{x}
+  \KEY{detail marker}{both}
+  \KEY{box line width}{2pt}
+  \KEY{arrow line width}{2pt}
+  \KEY{corner radius}{2pt}
+  \KEY{loop clearance}{2pt}
+  \KEY{label sep}{2pt}
+  \KEY{label distance}{2pt}
+  \KEY{tunnel height}{2pt}
+  \KEY{tunnel depth}{2pt}
+  \KEY{tunnel gap}{2pt}
+  \KEY{crossings}{gap}
+  \KEY{crossing gap}{2pt}
+  \KEY{crossing gap color}{red}
+  \KEY{crossing warnings}{false}
+  \KEY{trace}{true}
+  \KEY{box/text width}{2em}
+  \KEY{box/inner sep}{2pt}
+  \KEY{box/minimum width}{2em}
+  \KEY{box/minimum height}{2em}
+  \KEY{box/number font}{x}
+  \KEY{box/number sep}{2pt}
+  \KEY{box/arrow sep}{2pt}
+  \KEY{box/call length}{2pt}
+  \KEY{box/call reference sep}{2pt}
+  \KEY{box/detail ref sep}{2pt}
+  \KEY{diagram/number}{A7}
+  \KEY{diagram/model}{XY}
+  \KEY{diagram/model name}{x}
+  \KEY{diagram/viewpoint}{x}
+  \KEY{diagram/purpose}{x}
+  \KEY{diagram/title}{x}
+  \KEY{diagram/page type}{feo}
+  \KEY{diagram/page sequence}{2}
+  \KEY{diagram/box size}{natural}
+  \KEY{diagram/step x}{2em}
+  \KEY{diagram/step y}{2em}
+  \KEY{diagram/gap x}{2em}
+  \KEY{diagram/gap y}{2em}
+  \KEY{sheet/size}{a4-landscape}
+  \KEY{sheet/print margin}{2mm}
+  \KEY{sheet/max gap x}{2em}
+  \KEY{sheet/max gap y}{2em}
+  \KEY{sheet/context highlight}{red}
+  \KEY{sheet/publication}{true}
+  \KEY{sheet/notes used}{2}
+  \KEY{sheet/status}{draft}
+  \KEY{sheet/used at}{x}
+  \KEY{sheet/author}{x}
+  \KEY{sheet/project}{x}
+  \KEY{sheet/date}{x}
+  \KEY{sheet/rev}{x}
+  \KEY{sheet/reader}{x}
+  \KEY{sheet/reader date}{x}
+  \KEY{sheet/c number}{x}
+  \KEY{sheet/kit page}{x}
+  \KEY{sheet/node}{x}
+  \KEY{labels/model}{x}
+  \KEY{labels/viewpoint}{x}
+  \KEY{labels/purpose}{x}
+  \KEY{labels/used at}{x}
+  \KEY{labels/author}{x}
+  \KEY{labels/project}{x}
+  \KEY{labels/notes}{x}
+  \KEY{labels/date}{x}
+  \KEY{labels/rev}{x}
+  \KEY{labels/working}{x}
+  \KEY{labels/draft}{x}
+  \KEY{labels/recommended}{x}
+  \KEY{labels/publication}{x}
+  \KEY{labels/reader}{x}
+  \KEY{labels/reader date}{x}
+  \KEY{labels/context}{x}
+  \KEY{labels/top}{x}
+  \KEY{labels/none}{x}
+  \KEY{labels/node}{x}
+  \KEY{labels/title}{x}
+  \KEY{labels/number}{x}
+  \KEY{labels/kit page}{x}
+}
+\TEST{Keys of the code that are not in the list}{%
+  \SKIPKEYS{externalize, sheet/new page,
+    box/number, box/size, box/place, box/nudge, box/inputs, box/controls,
+    box/outputs, box/mechanisms, box/call, box/detailed, box/detail ref,
+    box/detail marker, detail marker/corner, detail marker/reference,
+    detail marker/both, diagram/page type/diagram, diagram/page type/feo,
+    route/x, route/y, route/loop clearance, route/label, route/label pos,
+    route/label segment, route/label side, route/squiggle, route/icom,
+    route/tunnel, route/note, route/note side, route/note pos,
+    note/number, note/width}%
+  \MISSING}
+\TEST{Styles}{%
+  \CHANGES{idef0 label}{\tikzset{idef0 label/.append style={red}}}%
+  \CHANGES{idef0 arrow}{\tikzset{idef0 arrow/.append style={red}}}%
+  \CHANGES{idef0 box}{\tikzset{idef0 box/.append style={red}}}%
+  \CHANGES{every node}{\tikzset{every node/.style={red}}}%
+  \CHANGES{every picture}{%
+    \tikzset{every picture/.append style={idef0={strict}}}}%
+  \CHANGES{nothing}{}}
+\END
+\end{document}

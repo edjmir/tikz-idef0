@@ -1,15 +1,17 @@
 % Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
 % LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
 %
-% Diagrams kept by memoize. The test runs five times, and this is the log of
+% Diagrams kept by memoize. The test runs eight times, and this is the log of
 % the last one; the .aux file keeps which diagrams were drawn in each run.
 %
 % Runs 1 to 3: everything is stable in run 3, where no diagram is drawn.
 % A3 breaks rules R043 and R060: its warnings come back from the cache.
+% (With LuaTeX, the staircase of A2 still moves by a fraction of a point in
+% run 2, because the fonts are others, so A2 is kept in run 3.)
 % Run 4: two lines more before the diagrams, and the parent box of A1 has
 % another name. A0 is drawn, and A1, because it shows the name of its parent
 % box; A2 is not, although its arrows are now on other lines.
-% Run 5: as run 3 with the new text. The numbers of the boxes are known, also
+% Runs 5 to 8: as run 3 with the new text. The numbers of the boxes are known, also
 % before their diagrams; the checks of the end of the document (rules R069
 % and R071) know the diagrams that were not drawn, and the present line of
 % their arrows.

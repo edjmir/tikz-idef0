@@ -10,4 +10,4 @@
 testfiledir  = "testfiles-memoize"
 checkengines = {"pdftex", "luatex"}
 testsuppdir  = "testfiles/support"
-checkruns    = 5
+checkruns    = 8

@@ -1,0 +1,163 @@
+#!/usr/bin/env texlua
+--[[
+  Is the PDF file with memoize the same as without it? Development tool, not
+  part of the CTAN distribution. Run it from the root of the repository:
+
+      texlua bench/identity.lua [options] [file.tex ...]
+
+  -e ENG   engine (default pdflatex)
+  -d DPI   resolution of the comparison (default 600: a pixel is 0.04 mm)
+
+  Without files, the galleries of examples/. Each document is compiled from
+  scratch, with and without memoize, until its .aux file does not change (and
+  memoize has nothing new to cut out); then the pages are drawn with
+  pdftoppm and compared, and so are the messages of the package and what it
+  writes to the .aux file, except the room around a staircase (\idefz@extent),
+  which can differ by a value without effect. The exit code is 1 if something differs.
+
+  memoize puts a diagram in the page as a separate PDF file, with its
+  position rounded, so the smoothed edge of a line can have another shade
+  of grey. This is not a difference: a pixel is only counted if its value is
+  not between those of the pixel and its neighbours in the other page.
+]]
+local engine, dpi, files = "pdflatex", 600, {}
+local maxruns = 8
+local i = 1
+while arg[i] do
+  local a = arg[i]
+  if a == "-e" then i = i + 1; engine = arg[i]
+  elseif a == "-d" then i = i + 1; dpi = tonumber(arg[i])
+  elseif a:sub(1, 1) == "-" then
+    io.stderr:write("unknown option " .. a .. "\n"); os.exit(2)
+  else files[#files + 1] = a end
+  i = i + 1
+end
+if not (dpi and engine and engine:match("^%w+$")) then
+  io.stderr:write("bad option\n"); os.exit(2)
+end
+if #files == 0 then
+  for _, g in ipairs { "box", "arrow", "sheet", "rules" } do
+    files[#files + 1] = "examples/" .. g .. "-gallery.tex"
+  end
+end
+
+local dir = "build/identity"
+local function read(name)
+  local f = io.open(name, "rb"); if not f then return "" end
+  local t = f:read("*a"); f:close(); return t
+end
+local function write(name, text)
+  local f = assert(io.open(name, "wb")); f:write(text); f:close()
+end
+local function sh(cmd) return os.execute(cmd .. " > /dev/null 2>&1") end
+
+-- compiles until nothing changes; returns the number of runs, or nil
+local function settle(where)
+  local last
+  for run = 1, maxruns do
+    sh(("cd %s && %s -interaction=nonstopmode doc.tex"):format(where, engine))
+    local now = read(where .. "/doc.aux")
+    local new = read(where .. "/doc.mmz"):find("\\mmzNewExtern", 1, true)
+    if now == last and not new then return run end
+    last = now
+  end
+end
+-- the messages of the package, without the breaks of the lines
+local function messages(where)
+  local t = read(where .. "/doc.log"):gsub("\n%(tikz%-idef0%) *", " ")
+  local r = {}
+  for m in t:gmatch("\n(Package tikz%-idef0 Warning.-)\n\n") do
+    r[#r + 1] = m:gsub("%s+", "")
+  end
+  for m in t:gmatch("\n(! [^\n]*)") do r[#r + 1] = m end
+  return table.concat(r, "\n")
+end
+local function exported(where)
+  local r = {}
+  for l in read(where .. "/doc.aux"):gmatch("[^\n]+") do
+    if l:find("\\idefz@", 1, true)
+      and not l:find("\\idefz@extent", 1, true) then r[#r + 1] = l end
+  end
+  table.sort(r)
+  return table.concat(r, "\n")
+end
+-- a page as a PGM file: width, height, and where its pixels begin
+local function page(where, p)
+  local out = where .. "/page"
+  os.remove(out .. ".pgm")
+  sh(("pdftoppm -gray -r %d -f %d -l %d -singlefile %s/doc.pdf %s")
+    :format(dpi, p, p, where, out))
+  local t = read(out .. ".pgm")
+  local w, h, from = t:match("^P5%s+(%d+)%s+(%d+)%s+%d+%s()")
+  return t, tonumber(w), tonumber(h), from
+end
+-- number of pixels of a that the surroundings in b do not explain
+local slack = 8
+local function unexplained(a, b, w, h, from)
+  local n = 0
+  for y = 0, h - 1 do
+    local s = from + y * w
+    if a:sub(s, s + w - 1) ~= b:sub(s, s + w - 1) then
+      for x = 0, w - 1 do
+        local v = a:byte(s + x)
+        if v ~= b:byte(s + x) then
+          local lo, hi = 255, 0
+          for dy = math.max(y - 1, 0), math.min(y + 1, h - 1) do
+            for dx = math.max(x - 1, 0), math.min(x + 1, w - 1) do
+              local u = b:byte(from + dy * w + dx)
+              if u < lo then lo = u end
+              if u > hi then hi = u end
+            end
+          end
+          if v < lo - slack or v > hi + slack then n = n + 1 end
+        end
+      end
+    end
+  end
+  return n
+end
+local function pages(where)
+  local n = read(where .. "/doc.log"):match("Output written on.-%((%d+) page")
+  return tonumber(n or 0)
+end
+
+assert(sh("l3build unpack"), "l3build unpack failed")
+local bad = false
+local function fail(text) bad = true; print("  DIFFERENT: " .. text) end
+for k, f in ipairs(files) do
+  local text = read(f)
+  assert(text:find("\\usepackage[^\n]-{tikz%-idef0}"), "no package in " .. f)
+  local at = {}
+  for _, kind in ipairs { "plain", "memoize" } do
+    local d = ("%s/%d-%s"):format(dir, k, kind)
+    at[kind] = d
+    sh("rm -rf " .. d); sh("mkdir -p " .. d)
+    sh(("cp build/unpacked/tikz-idef0.sty %s/"):format(d))
+    local t = text
+    if kind == "memoize" then
+      t = "\\RequirePackage{memoize}" .. t   -- in one line: same numbers
+    end
+    write(d .. "/doc.tex", t)
+  end
+  local r1, r2 = settle(at.plain), settle(at.memoize)
+  local n1, n2 = pages(at.plain), pages(at.memoize)
+  local _, used = read(at.memoize .. "/doc.mmz"):gsub("\\mmzUsedCCMemo", "")
+  print(("%s: %d pages; stable in run %s, with memoize in run %s; "
+    .. "%d pictures from the cache"):format(f, n1, r1 or "-", r2 or "-", used))
+  if not (r1 and r2) then fail("not stable after " .. maxruns .. " runs") end
+  if n1 == 0 or n1 ~= n2 then fail(n1 .. " and " .. n2 .. " pages") end
+  if messages(at.plain) ~= messages(at.memoize) then fail("messages") end
+  if exported(at.plain) ~= exported(at.memoize) then fail(".aux files") end
+  for p = 1, math.min(n1, n2) do
+    local a, w, h, from = page(at.plain, p)
+    local b, w2, h2, from2 = page(at.memoize, p)
+    if not w or w ~= w2 or h ~= h2 or from ~= from2 then
+      fail("size of page " .. p)
+    elseif a ~= b then
+      local n = unexplained(a, b, w, h, from) + unexplained(b, a, w, h, from)
+      if n > 0 then fail(("page %d, %d pixels"):format(p, n)) end
+    end
+  end
+end
+print(bad and "NOT the same" or "the same with and without memoize")
+os.exit(bad and 1 or 0)

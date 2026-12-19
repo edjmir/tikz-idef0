@@ -1,7 +1,7 @@
 % Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
 % LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
 %
-% Which diagrams memoize keeps. The test runs five times, and this is the log
+% Which diagrams memoize keeps. The test runs eight times, and this is the log
 % of the last one; the .aux file keeps which diagrams were drawn in each run.
 %
 % A1  in the argument of a command;

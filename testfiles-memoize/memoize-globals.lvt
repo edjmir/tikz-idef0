@@ -1,0 +1,99 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% A change of a global option with a full cache. The test runs eight times, and
+% this is the log of the last one; the .aux file keeps, for each run, which
+% diagrams were drawn and which messages came.
+%
+% Runs 1 to 3: the cache is filled, and in run 3 nothing is drawn. A1 has only
+% one box: its warning (rule R060) comes back from the cache.
+% Run 4: "strict" is given. Both diagrams are drawn, and the warning of A1 is
+% an error now.
+% Run 5: "ignore rules" instead: no message.
+% Run 6: "validate=false" and another label and prefix, with \pgfkeys, which
+% does not go through the key "idef0".
+% Run 7: as run 6. Nothing is drawn.
+% Run 8: "validate=false" is gone: the warning is back.
+\input{idefz-fresh}
+\documentclass{article}
+\input{regression-test}
+\textwidth=450pt
+\usepackage{memoize}
+\AtEndDocument{\SAVERUN}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\IGNORE{}
+\ExplSyntaxOn
+\int_new:N \g_RUN_int
+\tl_new:N \g_HISTORY_tl
+\cs_new_protected:Npn \RUN #1#2
+  { \int_gset:Nn \g_RUN_int {#1} \tl_gset:Nn \g_HISTORY_tl {#2} }
+\tl_new:N \g_DRAWN_tl
+\cs_new_protected:Npn \DRAW #1#2
+  {
+    \cs_new_eq:NN #2 #1
+    \cs_set_protected:Npn #1
+      {
+        \tl_gput_right:Ne \g_DRAWN_tl { ~ \l__idefz_dg_page_tl }
+        #2
+      }
+  }
+\DRAW \__idefz_picture_open: \OPENPICTURE
+% each message is noted instead of written
+\cs_set_protected:Npn \msg_warning:nnnnnn #1#2#3#4#5#6
+  { \tl_gput_right:Nn \g_DRAWN_tl { ~ (warning~#2) } }
+\cs_set_protected:Npn \msg_error:nnnnnn #1#2#3#4#5#6
+  { \tl_gput_right:Nn \g_DRAWN_tl { ~ (error~#2) } }
+\cs_new_protected:Npn \SETTINGS
+  {
+    \int_case:nn { \g_RUN_int + 1 }
+      {
+        { 4 } { \tikzset { idef0 = { strict } } }
+        { 5 } { \tikzset { idef0 = { ignore~rules = { R060 } } } }
+        { 6 } { \LABELS \pgfkeys { /idef0/validate = false } }
+        { 7 } { \LABELS \pgfkeys { /idef0/validate = false } }
+        { 8 } { \LABELS }
+      }
+  }
+\cs_new_protected:Npn \LABELS
+  {
+    \pgfkeys { /idef0/labels/author = Autor: }
+    \pgfkeys { /idef0/context~prefix = Contexto~de }
+  }
+\cs_generate_variant:Nn \iow_now:Nn { ce }
+\cs_new_protected:Npn \SAVERUN
+  {
+    \tl_gput_right:Ne \g_HISTORY_tl
+      { { run~ \int_eval:n { \g_RUN_int + 1 } ,~drawn: \g_DRAWN_tl } }
+    \iow_now:ce { @auxout }
+      { \RUN { \int_eval:n { \g_RUN_int + 1 } } { \g_HISTORY_tl } }
+    \tl_map_inline:Nn \g_HISTORY_tl { \TIMO \TYPE {##1} \OMIT }
+  }
+\cs_new_protected:Npn \CITE #1#2
+  {
+    \hbox_set:Nn \l_tmpa_box { \idefnode[#1]{#2} }
+    \TIMO
+    \TYPE { #2~of~#1:~\g__idefz_last_node_tl }
+    \OMIT
+  }
+\ExplSyntaxOff
+\newcommand\IN[3]{\draw [idef0 arrow] (#1) ++#2 to [idef0 route={#3}] (#1);}
+\newcommand\OUT[2]{\draw [idef0 arrow] (#1) to [idef0 route={#2}] ++(1.2,0);}
+\begin{document}
+\START
+\OMIT
+\SETTINGS
+\begin{idef0sheet}[number=A-0, title=Bakery, size={440pt}{300pt},
+    model name=Bakery, model=BK, viewpoint=Owner, purpose=Test]
+  \node [idef0 box] (zero) {Operate\\Bakery};
+  \IN{zero.control 1}{(0,1)}{label=Rules}
+  \OUT{zero.output 1}{label=Bread}
+\end{idef0sheet}
+
+\begin{idef0diagram}[number=A1]
+  \node [idef0 box] (one) {Mix\\Dough};
+  \IN{one.control 1}{(0,1)}{label=Recipe}
+  \OUT{one.output 1}{label=Dough}
+\end{idef0diagram}
+\TIMO
+\end{document}

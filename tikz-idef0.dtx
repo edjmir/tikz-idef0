@@ -25,6 +25,13 @@
 % \iffalse
 %<*driver>
 \documentclass[full]{l3doc}
+% The code needs a wide left margin for the names of the commands, and 79
+% characters in a line; the manual has ordinary margins.
+\usepackage[a4paper, textwidth=400pt, hcentering, top=30mm, bottom=32mm,
+  footskip=12mm]{geometry}
+\newcommand\CodeMargins
+  {\newgeometry{textwidth=388pt, right=14mm, top=30mm, bottom=32mm,
+    footskip=12mm, marginparwidth=143pt, marginparsep=7pt}}
 \usepackage{tikz-idef0}
 \begin{document}
   \DocInput{\jobname.dtx}
@@ -176,7 +183,10 @@
 % distance between two arrows on a side and between an arrow and a corner),
 % \texttt{call length} (3em), \texttt{call reference sep} (0.3em) and
 % \texttt{detail ref sep} (0.3em). They can be given for one box or for
-% all boxes with \verb|\tikzset{idef0={box/text width=8em}}|.
+% all boxes, with \cs{tikzset}:
+% \begin{verbatim}
+% \tikzset{idef0={box/text width=8em}}
+% \end{verbatim}
 %
 % \subsection{Global keys}
 %
@@ -1299,7 +1309,9 @@
 % boxes are not known yet. The second one draws the final diagrams and keeps
 % them; its PDF file has additional pages, which \pkg{memoize} cuts out at
 % the next compilation. The third one takes the diagrams from the cache, and
-% its PDF file is the good one. After a change in a diagram, this diagram
+% its PDF file is the good one. A sheet whose staircase still moves a little
+% is kept one compilation later: only a final drawing goes to the cache, the
+% same as without \pkg{memoize}. After a change in a diagram, this diagram
 % is drawn again, and also its child diagrams if the change can be seen in
 % them (the place or the size of a box, or the name of their parent box).
 %
@@ -1310,9 +1322,12 @@
 %
 % \emph{What is not noticed.} A diagram is drawn again if its text, the keys
 % of this package, the font, the colour, the size of the sheet or the engine
-% change. \pkg{memoize} does not look inside the commands of the user, nor
-% at the styles and keys of TikZ: after a change in one of them, delete
-% the directory of the cache.
+% change. This includes the global keys and the options of the package, as
+% \texttt{strict}, \texttt{ignore rules} or the labels of the sheet, the
+% \texttt{idef0} styles, and |every picture|, |every node|, |every path| and
+% |every label| of TikZ. \pkg{memoize} does not look inside the commands of
+% the user, nor at other styles and colours: after a change in one of them,
+% delete the directory of the cache.
 %
 % \begin{description}
 %   \item[\texttt{externalize}] |externalize=false| draws the diagrams in
@@ -1341,6 +1356,7 @@
 %
 % \end{documentation}
 %
+% \CodeMargins
 % \begin{implementation}
 %
 % \section{\pkg{tikz-idef0} implementation}
@@ -2278,6 +2294,7 @@
 \bool_new:N \l_@@_number_ordered_bool
 \cs_new_protected:Npn \@@_box_reset:
   {
+    \@@_memo_options:
     \bool_set_false:N \l_@@_number_ordered_bool
     \int_set:Nn \l_@@_inputs_int { 1 }
     \int_set:Nn \l_@@_controls_int { 1 }
@@ -4237,7 +4254,7 @@
   }
 \cs_new:Npn \@@_moved_p:nn #1#2
   { \dim_compare_p:nNn { \dim_abs:n { #1 - ( #2 ) } } > { 1pt } }
-\cs_new_protected:Npn \@@_sheet_settle:
+\cs_new_protected:Npn \@@_next_steps:n #1
   {
     \dim_set_eq:NN \l_@@_next_x_dim \g_@@_dg_sx_dim
     \dim_set_eq:NN \l_@@_next_y_dim \g_@@_dg_sy_dim
@@ -4245,7 +4262,7 @@
       {
         \@@_fill_step:Nnnnnnn \l_@@_next_x_dim
           { \l_@@_sh_msg_w_dim }
-          { \tl_item:Nn \l_@@_dg_room_tl { 1 } + 4 \l_@@_dg_em_dim }
+          { \tl_item:nn {#1} { 1 } + 4 \l_@@_dg_em_dim }
           { \g_@@_dg_sw_dim } { \g_@@_dg_stair_int }
           { \l_@@_dg_gap_x_tl } { \l_@@_sh_max_gap_x_tl }
       }
@@ -4253,10 +4270,15 @@
       {
         \@@_fill_step:Nnnnnnn \l_@@_next_y_dim
           { \l_@@_sh_msg_h_dim }
-          { \tl_item:Nn \l_@@_dg_room_tl { 2 } + 4 \l_@@_dg_em_dim }
+          { \tl_item:nn {#1} { 2 } + 4 \l_@@_dg_em_dim }
           { \g_@@_dg_sh_dim } { \g_@@_dg_stair_int }
           { \l_@@_dg_gap_y_tl } { \l_@@_sh_max_gap_y_tl }
       }
+  }
+\cs_generate_variant:Nn \@@_next_steps:n { V }
+\cs_new_protected:Npn \@@_sheet_settle:
+  {
+    \@@_next_steps:V \l_@@_dg_room_tl
     \tl_set:Ne \l_@@_dg_signature_tl
       {
         \int_use:N \g_@@_dg_stair_int ;
@@ -11178,6 +11200,7 @@
 \tl_new:N \g_@@_note_text_tl
 \cs_new_protected:Npn \@@_note:nn #1#2
   {
+    \@@_memo_options:
     \tl_clear:N \l_@@_note_number_tl
     \pgfkeysalso { /tikz/idef0~note~text }
     \pgfqkeys { /idef0/note } {#2}
@@ -11277,6 +11300,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_mark:nn #1#2
   {
+    \@@_memo_options:
     \@@_name_where:
     \pgfkeysalso
       {
@@ -12342,6 +12366,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_end_picture:
   {
+    \bool_gset_false:N \g_@@_memo_options_bool
     \@@_notes_finish:
     \@@_check_junctions:
     \@@_check_labels:
@@ -12771,6 +12796,7 @@
         \tikz@addoption { \pgfsetdash { } { 0pt } }
         \bool_gset_false:N \g_@@_route_no_tip_bool
         \int_gincr:N \g_@@_arrow_int
+        \@@_memo_options:
         \@@_name_where:
         \tl_gclear:N \g_@@_route_marks_tl
         \tikz@addoption
@@ -13244,19 +13270,110 @@
 %
 % \begin{macro}{\@@_memo_extent:}
 %   The room around the staircase (rule R149) only matters for the steps
-%   of the next compilation. If these are settled, the room of the last
-%   compilation stays in the \texttt{.aux} file: a difference without
-%   effect would draw the diagram again.
+%   of the next compilation. If these are exactly the present ones, the
+%   drawing is final. Then the room of the last compilation stays in the
+%   \texttt{.aux} file: a difference without effect would draw the diagram
+%   again. Otherwise the drawing is not kept, although a small difference
+%   does not ask for a rerun: the diagram in the cache has to be the one
+%   that the document shows without \pkg{memoize}.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_memo_extent:
   {
-    \bool_lazy_all:nT
+    \bool_lazy_and:nnT
+      { \l_@@_memo_bool } { ! \l_@@_dg_frozen_bool }
       {
-        { \l_@@_memo_bool }
-        { ! \l_@@_dg_moving_bool }
-        { ! \tl_if_blank_p:V \l_@@_dg_extent_tl }
+        \tl_if_blank:VTF \l_@@_dg_extent_tl
+          { \@@_uncached: }
+          {
+            \@@_next_steps:V \l_@@_dg_extent_tl
+            \dim_set_eq:NN \l_tmpa_dim \l_@@_next_x_dim
+            \dim_set_eq:NN \l_tmpb_dim \l_@@_next_y_dim
+            \@@_next_steps:V \l_@@_dg_room_tl
+            \bool_lazy_and:nnTF
+              { \dim_compare_p:nNn \l_tmpa_dim = \l_@@_next_x_dim }
+              { \dim_compare_p:nNn \l_tmpb_dim = \l_@@_next_y_dim }
+              { \tl_set_eq:NN \l_@@_dg_room_tl \l_@@_dg_extent_tl }
+              { \@@_uncached: }
+          }
       }
-      { \tl_set_eq:NN \l_@@_dg_room_tl \l_@@_dg_extent_tl }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[no-user-doc]{\idefzoptions, \@@_memo_options:}
+%   The present value of every option of the package that can be given
+%   outside of a diagram, and the meaning of its styles and of the general
+%   styles of TikZ, however they were given: with \cs{tikzset}, with
+%   \cs{pgfkeys} or with an option of the package. A picture that is not a
+%   diagram, but has a box, an arrow or a note of this package, gets them
+%   in its context too. \texttt{new page} and \texttt{externalize} do not
+%   change a diagram in the cache. (The test \texttt{memoize-options}
+%   compares this list with the keys.)
+%    \begin{macrocode}
+\clist_const:Nn \c_@@_options_clist
+  {
+    strict_bool , validate_bool , ignore_rules_clist , box_count_tl ,
+    box_clearance_tl , clearance_warn_bool , lexical_bool , words_clist ,
+    box_words_clist , label_words_clist , context_prefix_tl ,
+    label_model_tl , label_viewpoint_tl , label_purpose_tl ,
+    label_used_at_tl , label_author_tl , label_project_tl ,
+    label_notes_tl , label_date_tl , label_rev_tl , label_working_tl ,
+    label_draft_tl , label_recommended_tl , label_publication_tl ,
+    label_reader_tl , label_reader_date_tl , label_context_tl ,
+    label_top_tl , label_none_tl , label_node_tl , label_title_tl ,
+    label_number_tl , label_kit_page_tl ,
+    text_width_tl , inner_sep_tl , min_width_tl , min_height_tl ,
+    number_font_tl , number_sep_tl , arrow_sep_tl , call_length_tl ,
+    call_ref_sep_tl , detail_marker_tl , detail_ref_sep_tl ,
+    box_line_width_dim , arrow_line_width_dim , corner_radius_tl ,
+    loop_clearance_tl , label_sep_tl , label_distance_tl ,
+    tunnel_height_tl , tunnel_depth_tl , tunnel_gap_tl ,
+    crossing_gap_bool , crossing_gap_tl , crossing_color_tl ,
+    crossing_warn_bool , trace_bool ,
+    dg_number_tl , dg_model_tl , dg_model_name_tl , dg_viewpoint_tl ,
+    dg_purpose_tl , dg_title_tl , dg_page_type_tl , dg_page_seq_tl ,
+    dg_box_size_tl , dg_step_x_tl , dg_step_y_tl , dg_gap_x_tl ,
+    dg_gap_y_tl ,
+    sh_size_tl , sh_print_margin_tl , sh_max_gap_x_tl ,
+    sh_max_gap_y_tl , sh_highlight_tl , sh_publication_bool ,
+    sh_notes_clist , sh_status_tl , sh_used_at_tl , sh_author_tl ,
+    sh_project_tl , sh_date_tl , sh_rev_tl , sh_reader_tl ,
+    sh_reader_date_tl , sh_c_number_tl , sh_kit_page_tl , sh_node_tl
+  }
+\clist_const:Nn \c_@@_styles_clist
+  {
+    every~picture , every~node , every~path , every~label ,
+    idef0~box , idef0~arrow , idef0~route , idef0~mid~tip ,
+    idef0~label , idef0~squiggle , idef0~call~reference ,
+    idef0~detail~reference , idef0~model~note , idef0~reader~note ,
+    idef0~note~text , idef0~model~mark , idef0~reader~mark
+  }
+\cs_new:Npn \idefzoptions
+  {
+    \clist_map_function:NN \c_@@_options_clist \@@_option_value:n
+    \clist_map_function:NN \c_@@_styles_clist \@@_option_style:n
+  }
+\cs_new:Npn \@@_option_value:n #1
+  { \tl_to_str:v { l_@@_ #1 } | }
+\cs_new:Npn \@@_option_style:n #1
+  {
+    \cs_if_exist:cT { pgfk@/tikz/#1/.@cmd }
+      { \cs_meaning:c { pgfk@/tikz/#1/.@cmd } }
+    |
+  }
+\cs_generate_variant:Nn \tl_to_str:n { v }
+\bool_new:N \g_@@_memo_options_bool
+\cs_new_protected:Npn \@@_memo_options:
+  {
+    \bool_lazy_or:nnF
+      { \l_@@_in_diagram_bool } { \g_@@_memo_options_bool }
+      {
+        \@@_if_flag:nT { memoizing }
+          {
+            \bool_gset_true:N \g_@@_memo_options_bool
+            \use:c { mmzset } { context = { \idefzoptions } }
+          }
+      }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -13275,7 +13392,7 @@
       {
         \use:c { ver@tikz-idef0.sty } ;
         \c_sys_engine_str ;
-        \tl_to_str:N \l_@@_settings_tl ;
+        \tl_to_str:N \l_@@_settings_tl ; \idefzoptions ;
         \tl_to_str:N \CurrentFile ;
         \bool_if:NT \l_@@_strict_bool { strict } ;
         \bool_if:NT \l_@@_dg_again_bool { again } ;
@@ -13624,4 +13741,5 @@
 %
 % \end{implementation}
 %
+% \restoregeometry
 % \PrintIndex

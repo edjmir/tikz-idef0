@@ -26,7 +26,7 @@ Parte 1: sin memoize
      número que funciona. Usa cada vez "Recompile from scratch".
 
 Parte 2: con memoize
-  4. Main document = con-memoize.tex y \HOJAS = 5. Compila tres veces; para
+  4. Main document = con-memoize.tex y \HOJAS = 5. Compila cuatro veces; para
      forzar cada compilación, añade un espacio en hojas.tex, en una línea
      vacía al final.
   5. Abre "Logs and output files" y después "Raw logs". Busca "memoize" y
