@@ -1,0 +1,18 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Two pictures
+============================================================
+boxes: a b; loopback segments: 4
+boxes:; loopback segments: 0
+boxes: a b; loopback segments: 4
+boxes:; loopback segments: 0
+============================================================
+============================================================
+TEST 2: A picture inside another
+============================================================
+boxes: a b c; loopback segments: 4
+boxes: a b; loopback segments: 4
+Package tikz-idef0 Warning: The loopback from box 2, output 2, to box 1, control 2 (drawn on line ...) runs on top of the loopback from box 2, output 1, to box 1, control 1 (drawn on line ...). Give one of them its own 'loop clearance' (rule R064).
+boxes:; loopback segments: 0
+============================================================

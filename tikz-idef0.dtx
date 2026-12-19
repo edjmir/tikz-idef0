@@ -12202,7 +12202,10 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_end_picture:}
-%   The checks at the end of a picture.
+%   The checks at the end of a picture. The boxes and the loopbacks of the
+%   picture are then forgotten: every route searches these lists, and in a
+%   document with many diagrams they would grow without end. Those of
+%   other pictures stay, because a picture can be inside another one.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_end_picture:
   {
@@ -12218,6 +12221,20 @@
     \seq_gclear:N \g_@@_arrows_seq
     \seq_gclear:N \g_@@_rects_seq
     \prop_gclear:N \g_@@_arrow_descs_prop
+    \@@_forget_boxes:
+    \seq_gset_filter:NNn \g_@@_loops_seq \g_@@_loops_seq
+      { ! \str_if_eq_p:ee { \tl_head:n {##1} } { \pgfpictureid } }
+  }
+\cs_new_protected:Npn \@@_forget_boxes:
+  {
+    \prop_map_inline:Nn \g_@@_boxes_prop
+      {
+        \cs_if_exist:cT { pgf@sh@pi@ ##1 }
+          {
+            \str_if_eq:eeT { \use:c { pgf@sh@pi@ ##1 } } { \pgfpictureid }
+              { \prop_gremove:Nn \g_@@_boxes_prop {##1} }
+          }
+      }
   }
 %    \end{macrocode}
 % \end{macro}

@@ -1,0 +1,43 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The boxes and the loopbacks of a picture are forgotten at its end, or the
+% work for each route would grow with every diagram of the document
+% (TEST 1). A picture inside a node of another one only forgets its own:
+% the outer loopbacks that overlap still give their warning (TEST 2).
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\tikzset{idef0={crossing warnings=false}}
+\ExplSyntaxOn
+\cs_new_protected:Npn \LISTS
+  {
+    \TYPE
+      {
+        boxes: \prop_map_function:NN \g__idefz_boxes_prop \__idefztest_key:nn ;~
+        loopback~segments:~\seq_count:N \g__idefz_loops_seq
+      }
+  }
+\cs_new:Npn \__idefztest_key:nn #1#2 { ~ #1 }
+\ExplSyntaxOff
+\newcommand\BOXES{
+  \node [idef0 box={number=1, controls=2}] (a) {};
+  \node [idef0 box={number=2, outputs=2}] (b) at (4cm,-2cm) {};}
+\START
+\TEST{Two pictures}{
+  \PICTURE{\BOXES\draw [idef0 arrow] (b.output 1) to [idef0 route] (a.control 1);\LISTS}
+  \LISTS
+  \PICTURE{\BOXES\draw [idef0 arrow] (b.output 2) to [idef0 route] (a.control 2);\LISTS}
+  \LISTS
+}
+\TEST{A picture inside another}{
+  \PICTURE{\BOXES\draw [idef0 arrow] (b.output 1) to [idef0 route] (a.control 1);
+    \node at (9,0) {\begin{tikzpicture}
+        \node [idef0 box={number=1}] (c) {};\LISTS
+      \end{tikzpicture}};
+    \LISTS
+    \draw [idef0 arrow] (b.output 2) to [idef0 route] (a.control 2);}
+  \LISTS
+}
+\END
