@@ -1,0 +1,128 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: The list of pgf
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (74.13, -28.45) anchor west
+idef0 trace: route z: (35.4, 0) (71.13, 0) (71.13, -56.91) (106.86, -56.91) 
+Package tikz-idef0 Warning: The arrow from (0, 56.91) to (56.91, 113.81) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Package tikz-idef0 Warning: The arrow from (0, 142.26) to (56.91, 256.07) (drawn on line ...) has a curve that is not a 90-degree bend. Arrows are made of horizontal and vertical segments joined by 90-degree arcs (rules R020 and R021, IEEE 1320.1 section 5.2).
+Package tikz-idef0 Warning: The arrow from (5, -85.36) to (5, -85.36) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+segment of arrow 1, 35.4, 0, 66.13, 0
+segment of arrow 1, 71.13, -5, 71.13, -51.91
+segment of arrow 1, 76.13, -56.91, 106.86, -56.91
+segment of arrow 2, 85.36, 28.45, 85.36, -28.45
+segment of arrow 3, 33.45, 85.36, 51.91, 85.36
+segment of arrow 3, 56.91, 90.36, 56.91, 113.81
+segment of arrow 5, 5, -85.36, 23.45, -85.36
+segment of arrow 5, 28.45, -90.36, 28.45, -108.81
+============================================================
+============================================================
+TEST 2: An unknown token
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (74.13, -28.45) anchor west
+idef0 trace: route z: (35.4, 0) (71.13, 0) (71.13, -56.91) (106.86, -56.91) 
+Package tikz-idef0 Info: The paths of pgf do not have the expected form: the arrows are read with a decoration, which is slower. The result is the same.
+idef0 trace: path read with the decoration
+idef0 trace: path read with the decoration
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (0, 56.91) to (56.91, 113.81) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (0, 142.26) to (56.91, 256.07) (drawn on line ...) has a curve that is not a 90-degree bend. Arrows are made of horizontal and vertical segments joined by 90-degree arcs (rules R020 and R021, IEEE 1320.1 section 5.2).
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (5, -85.36) to (5, -85.36) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+segment of arrow 6, 35.4, 0, 66.13, 0
+segment of arrow 6, 71.13, -5, 71.13, -51.91
+segment of arrow 6, 76.13, -56.91, 106.86, -56.91
+segment of arrow 7, 85.36, 28.45, 85.36, -28.45
+segment of arrow 8, 33.45, 85.36, 51.91, 85.36
+segment of arrow 8, 56.91, 90.36, 56.91, 113.81
+segment of arrow 10, 5, -85.36, 23.45, -85.36
+segment of arrow 10, 28.45, -90.36, 28.45, -108.81
+============================================================
+============================================================
+TEST 3: A token without its coordinates
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (74.13, -28.45) anchor west
+idef0 trace: route z: (35.4, 0) (71.13, 0) (71.13, -56.91) (106.86, -56.91) 
+idef0 trace: path read with the decoration
+idef0 trace: path read with the decoration
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (0, 56.91) to (56.91, 113.81) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (0, 142.26) to (56.91, 256.07) (drawn on line ...) has a curve that is not a 90-degree bend. Arrows are made of horizontal and vertical segments joined by 90-degree arcs (rules R020 and R021, IEEE 1320.1 section 5.2).
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (5, -85.36) to (5, -85.36) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+segment of arrow 11, 35.4, 0, 66.13, 0
+segment of arrow 11, 71.13, -5, 71.13, -51.91
+segment of arrow 11, 76.13, -56.91, 106.86, -56.91
+segment of arrow 12, 85.36, 28.45, 85.36, -28.45
+segment of arrow 13, 33.45, 85.36, 51.91, 85.36
+segment of arrow 13, 56.91, 90.36, 56.91, 113.81
+segment of arrow 15, 5, -85.36, 23.45, -85.36
+segment of arrow 15, 28.45, -90.36, 28.45, -108.81
+============================================================
+============================================================
+TEST 4: Curves in another order
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (74.13, -28.45) anchor west
+idef0 trace: route z: (35.4, 0) (71.13, 0) (71.13, -56.91) (106.86, -56.91) 
+idef0 trace: path read with the decoration
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (0, 56.91) to (56.91, 113.81) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (0, 142.26) to (56.91, 256.07) (drawn on line ...) has a curve that is not a 90-degree bend. Arrows are made of horizontal and vertical segments joined by 90-degree arcs (rules R020 and R021, IEEE 1320.1 section 5.2).
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (5, -85.36) to (5, -85.36) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+segment of arrow 16, 35.4, 0, 66.13, 0
+segment of arrow 16, 71.13, -5, 71.13, -51.91
+segment of arrow 16, 76.13, -56.91, 106.86, -56.91
+segment of arrow 17, 85.36, 28.45, 85.36, -28.45
+segment of arrow 18, 33.45, 85.36, 51.91, 85.36
+segment of arrow 18, 56.91, 90.36, 56.91, 113.81
+segment of arrow 20, 5, -85.36, 23.45, -85.36
+segment of arrow 20, 28.45, -90.36, 28.45, -108.81
+============================================================
+============================================================
+TEST 5: The known path gives other points
+============================================================
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough': (74.13, -28.45) anchor west
+idef0 trace: route z: (35.4, 0) (71.13, 0) (71.13, -56.91) (106.86, -56.91) 
+idef0 trace: path read with the decoration
+idef0 trace: path read with the decoration
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (0, 56.91) to (56.91, 113.81) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (0, 142.26) to (56.91, 256.07) (drawn on line ...) has a curve that is not a 90-degree bend. Arrows are made of horizontal and vertical segments joined by 90-degree arcs (rules R020 and R021, IEEE 1320.1 section 5.2).
+idef0 trace: path read with the decoration
+Package tikz-idef0 Warning: The arrow from (5, -85.36) to (5, -85.36) (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+segment of arrow 21, 35.4, 0, 66.13, 0
+segment of arrow 21, 71.13, -5, 71.13, -51.91
+segment of arrow 21, 76.13, -56.91, 106.86, -56.91
+segment of arrow 22, 85.36, 28.45, 85.36, -28.45
+segment of arrow 23, 33.45, 85.36, 51.91, 85.36
+segment of arrow 23, 56.91, 90.36, 56.91, 113.81
+segment of arrow 25, 5, -85.36, 23.45, -85.36
+segment of arrow 25, 28.45, -90.36, 28.45, -108.81
+form known: no
+============================================================

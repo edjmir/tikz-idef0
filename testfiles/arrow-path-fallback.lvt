@@ -1,0 +1,92 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The path of an arrow is read from the internal list of pgf. If the list
+% does not have the expected form, the arrow is read with a decoration: the
+% messages, the crossings and the records must be the same. TEST 1 is the
+% normal case. Then the fallback is forced, as if pgf had changed: an
+% unknown token in the list (TEST 2), a token without its coordinates (TEST
+% 3), curves in another order (TEST 4), and a known path that gives other
+% points (TEST 5). The note in the log (Info) appears only once.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\tikzset{idef0={trace}}
+\makeatletter
+\ExplSyntaxOn
+\cs_new_eq:NN \ORIGROUND \pgfprocessround
+% \CHANGE{<code>}: changes the list that the package gets, and only that one:
+% the decoration and the drawing use the original.
+\cs_new_protected:Npn \CHANGE #1
+  {
+    \cs_set_protected:Npn \pgfprocessround ##1##2
+      {
+        \ORIGROUND {##1} {##2}
+        \tl_if_eq:nnT {##2} { \l__idefz_soft_path_tl } {#1}
+      }
+  }
+\cs_new_protected:Npn \SHOWSEGMENTS
+  {
+    \seq_map_inline:Nn \g__idefz_segments_seq
+      { \TYPE { segment~of~arrow~\__idefztest_segment:nnnnn ##1 } }
+  }
+\cs_new:Npn \__idefztest_segment:nnnnn #1#2#3#4#5
+  {
+    #1 \tl_map_function:nN { {#2} {#3} {#4} {#5} } \__idefztest_round:n
+  }
+\cs_new:Npn \__idefztest_round:n #1
+  { ,~\fp_eval:n { round ( \dim_to_fp:n {#1} , 2 ) } }
+\ExplSyntaxOff
+\newcommand\ARROWS{%
+  \FORGET
+  \PICTURE{\node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=2}] (b) at (5cm,-2cm) {};
+    \draw [idef0 arrow] (a.output 1) to [idef0 route={label=Dough}] (b.input 1);
+    \draw [idef0 arrow] (3cm,1cm) -- (3cm,-1cm);
+    \draw [idef0 arrow] (0,2cm) -- (1cm,3cm) -| (2cm,4cm);
+    \draw [idef0 arrow] (0,5cm) .. controls (1cm,5cm) and (2cm,6cm) .. (2cm,9cm);
+    \draw [idef0 arrow] (0,-3cm) -| (1cm,-4cm) -- cycle;
+    \SHOWSEGMENTS}}
+\makeatother
+\START
+\TEST{The list of pgf}{\ARROWS}
+\makeatletter\ExplSyntaxOn
+\TEST{An~unknown~token}
+  {
+    \CHANGE
+      { \tl_put_left:Nn \l__idefz_soft_path_tl { \UNKNOWN {1pt} {2pt} } }
+    \ARROWS
+  }
+\TEST{A~token~without~its~coordinates}
+  {
+    \CHANGE
+      {
+        \tl_put_right:Nn \l__idefz_soft_path_tl
+          { \pgfsyssoftpath@linetotoken }
+      }
+    \ARROWS
+  }
+\TEST{Curves~in~another~order}
+  {
+    \CHANGE
+      {
+        \tl_replace_all:Nnn \l__idefz_soft_path_tl
+          { \pgfsyssoftpath@curvetosupportatoken }
+          { \pgfsyssoftpath@curvetosupportbtoken }
+      }
+    \ARROWS
+  }
+\TEST{The~known~path~gives~other~points}
+  {
+    \tl_gclear:N \g__idefz_path_known_tl
+    \CHANGE
+      {
+        \tl_put_right:Nn \l__idefz_soft_path_tl
+          { \pgfsyssoftpath@linetotoken {1pt} {2pt} }
+      }
+    \ARROWS
+    \TYPE { form~known:~\g__idefz_path_known_tl }
+  }
+\ExplSyntaxOff\makeatother
+\END

@@ -1648,6 +1648,11 @@
     The~loopback~#1~runs~on~top~of~the~loopback~#2.~
     Give~one~of~them~its~own~'loop~clearance'~(rule~R064).
   }
+\msg_new:nnn { tikz-idef0 } { path-decoration }
+  {
+    The~paths~of~pgf~do~not~have~the~expected~form:~the~arrows~are~read~with~
+    a~decoration,~which~is~slower.~The~result~is~the~same.
+  }
 \msg_new:nnn { tikz-idef0 } { radius-reduced }
   {
     The~bends~of~the~arrow~#3~were~drawn~with~radius~#1pt~instead~of~
@@ -9878,9 +9883,9 @@
 %
 % \subsubsection{Checking arrows drawn by hand}
 %
-% \begin{macro}{\@@_check_lineto:, \@@_check_curveto:}
-%   Every \texttt{idef0 arrow} is checked after it is built, with the
-%   \texttt{show path construction} decoration: a straight piece must be
+% \begin{macro}{\@@_check_lineto:nnnn, \@@_check_curveto:nnnnnnnn}
+%   Every \texttt{idef0 arrow} is checked after it is built, piece by piece
+%   (see \cs{@@_path_read:TF}): a straight piece must be
 %   horizontal or vertical (rule R020); a curved piece must be one of the
 %   90\textdegree{} bends made by rounded corners (rule R021): it leaves
 %   along one axis, arrives along the other, and moves as far horizontally
@@ -9892,47 +9897,41 @@
 %   known (\cs{@@_path_finish:}).
 %    \begin{macrocode}
 \bool_new:N \g_@@_check_warned_bool
-\cs_new_protected:Npn \@@_check_lineto:
+\cs_new_protected:Npn \@@_check_lineto:nnnn #1#2#3#4
   {
-    \pgfpointdecoratedinputsegmentfirst \scan_stop:
-    \dim_set_eq:NN \l_@@_xs_dim \pgf@x
-    \dim_set_eq:NN \l_@@_ys_dim \pgf@y
-    \pgfpointdecoratedinputsegmentlast \scan_stop:
-    \dim_set_eq:NN \l_@@_xe_dim \pgf@x
-    \dim_set_eq:NN \l_@@_ye_dim \pgf@y
+    \dim_set:Nn \l_@@_xs_dim {#1}
+    \dim_set:Nn \l_@@_ys_dim {#2}
+    \dim_set:Nn \l_@@_xe_dim {#3}
+    \dim_set:Nn \l_@@_ye_dim {#4}
     \@@_path_segment:
     \bool_lazy_or:nnTF
       {
         \dim_compare_p:n
-          { \dim_abs:n { \pgf@x - \l_@@_xs_dim } < 0.01pt }
+          { \dim_abs:n { \l_@@_xe_dim - \l_@@_xs_dim } < 0.01pt }
       }
       {
         \dim_compare_p:n
-          { \dim_abs:n { \pgf@y - \l_@@_ys_dim } < 0.01pt }
+          { \dim_abs:n { \l_@@_ye_dim - \l_@@_ys_dim } < 0.01pt }
       }
       { \@@_record_segment: }
       { \@@_check_warn:nn { R020 } { diagonal-segment } }
   }
-\cs_new_protected:Npn \@@_check_curveto:
+\cs_new_protected:Npn \@@_check_curveto:nnnnnnnn #1#2#3#4#5#6#7#8
   {
-    \pgfpointdecoratedinputsegmentfirst \scan_stop:
-    \dim_set_eq:NN \l_@@_xs_dim \pgf@x
-    \dim_set_eq:NN \l_@@_ys_dim \pgf@y
-    \pgfpointdecoratedinputsegmentsupporta \scan_stop:
+    \dim_set:Nn \l_@@_xs_dim {#1}
+    \dim_set:Nn \l_@@_ys_dim {#2}
+    \dim_set:Nn \l_@@_xe_dim {#7}
+    \dim_set:Nn \l_@@_ye_dim {#8}
+    \@@_path_segment:
     \tl_set:Ne \l_@@_check_a_tl
       {
         \@@_check_axis:nn
-          { \pgf@x - \l_@@_xs_dim } { \pgf@y - \l_@@_ys_dim }
+          { #3 - \l_@@_xs_dim } { #4 - \l_@@_ys_dim }
       }
-    \pgfpointdecoratedinputsegmentlast \scan_stop:
-    \dim_set_eq:NN \l_@@_xe_dim \pgf@x
-    \dim_set_eq:NN \l_@@_ye_dim \pgf@y
-    \@@_path_segment:
-    \pgfpointdecoratedinputsegmentsupportb \scan_stop:
     \tl_set:Ne \l_@@_check_b_tl
       {
         \@@_check_axis:nn
-          { \l_@@_xe_dim - \pgf@x } { \l_@@_ye_dim - \pgf@y }
+          { \l_@@_xe_dim - #5 } { \l_@@_ye_dim - #6 }
       }
     \bool_lazy_or:nnF
       { \str_if_eq_p:Vn \l_@@_check_a_tl { d } }
@@ -9993,6 +9992,234 @@
         \bool_gset_true:N \g_@@_check_warned_bool
         \tl_gset:Nn \g_@@_path_bad_tl { {#1} {#2} }
       }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[TF]{\@@_path_read:}
+% \begin{variable}{\l_@@_pieces_tl, \g_@@_path_known_tl}
+%   Gets the pieces of the arrow just drawn. TikZ keeps its path in
+%   \cs{tikz@actions@path}, as a list of tokens of \pkg{pgf} with two
+%   coordinates each. To read that list is much faster than the
+%   \texttt{show path construction} decoration, but its form is an internal
+%   matter of \pkg{pgf}. So the form is checked: once per document, with a
+%   path whose pieces are known (\cs{@@_path_probe:}), and then token by
+%   token in every path. If anything is not as expected the conditional is
+%   false and the arrow is read with the decoration, which is slower and
+%   gives the same pieces; a note goes to the log once.
+%
+%   \cs{l_@@_pieces_tl} is a list of calls of the two macros above. Rounded
+%   corners are applied with \cs{pgfprocessround}, as the decoration does.
+%   The close of a path gives no piece, as with the decoration.
+%    \begin{macrocode}
+\tl_new:N \l_@@_pieces_tl
+\tl_new:N \l_@@_soft_path_tl
+\tl_new:N \l_@@_soft_token_tl
+\tl_new:N \l_@@_soft_last_tl
+\tl_new:N \l_@@_soft_curve_tl
+\int_new:N \l_@@_soft_curve_int
+\bool_new:N \l_@@_soft_ok_bool
+\tl_new:N \g_@@_path_known_tl
+\prg_new_protected_conditional:Npnn \@@_path_read: { TF }
+  {
+    \tl_if_empty:NT \g_@@_path_known_tl { \@@_path_probe: }
+    \bool_set_false:N \l_@@_soft_ok_bool
+    \bool_lazy_and:nnT
+      { \str_if_eq_p:Vn \g_@@_path_known_tl { yes } }
+      { \cs_if_exist_p:N \tikz@actions@path }
+      { \@@_soft_read:N \tikz@actions@path }
+    \bool_if:NTF \l_@@_soft_ok_bool
+      { \prg_return_true: }
+      {
+        \@@_path_note:
+        \prg_return_false:
+      }
+  }
+\cs_new_protected:Npn \@@_path_note:
+  {
+    \msg_info:nn { tikz-idef0 } { path-decoration }
+    \cs_gset_protected:Npn \@@_path_note: { }
+  }
+%    \end{macrocode}
+% The path that is known has one bend of 4pt. Its points are compared
+% rounded to 1pt. It must not change the size of the picture.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_path_probe:
+  {
+    \tl_gset:Nn \g_@@_path_known_tl { no }
+    \cs_if_exist:NT \pgfprocessround
+      {
+        \pgfinterruptpath
+          \pgf@relevantforpicturesizefalse
+          \pgftransformreset
+          \pgfsetcornersarced { \pgfqpoint { 4pt } { 4pt } }
+          \pgfpathmoveto { \pgfqpoint { 0pt } { 0pt } }
+          \pgfpathlineto { \pgfqpoint { 20pt } { 0pt } }
+          \pgfpathlineto { \pgfqpoint { 20pt } { 30pt } }
+          \pgfgetpath \l_tmpa_tl
+          \@@_soft_read:N \l_tmpa_tl
+          \bool_if:NT \l_@@_soft_ok_bool
+            {
+              \cs_set:Npn \@@_check_lineto:nnnn ##1##2##3##4
+                { line \clist_map_function:nN { ##1,##2,##3,##4 }
+                    \@@_path_probe:n }
+              \cs_set:Npn \@@_check_curveto:nnnnnnnn
+                ##1##2##3##4##5##6##7##8
+                {
+                  curve \clist_map_function:nN
+                    { ##1,##2,##3,##4,##5,##6,##7,##8 } \@@_path_probe:n
+                }
+              \str_if_eq:eeT { \l_@@_pieces_tl }
+                {
+                  line /0/0/16/0 curve /16/0/18/0/20/2/20/4
+                  line /20/4/20/30
+                }
+                { \tl_gset:Nn \g_@@_path_known_tl { yes } }
+            }
+        \endpgfinterruptpath
+      }
+  }
+\cs_new:Npn \@@_path_probe:n #1
+  { / \fp_eval:n { round ( \dim_to_fp:n {#1} , 0 ) } }
+%    \end{macrocode}
+% One token and its two coordinates at a time. A curve is three tokens in a
+% fixed order. The end mark is repeated, so that a list that is out of step
+% also ends.
+%    \begin{macrocode}
+\tl_const:Nn \c_@@_soft_move_tl { \pgfsyssoftpath@movetotoken }
+\tl_const:Nn \c_@@_soft_line_tl { \pgfsyssoftpath@linetotoken }
+\tl_const:Nn \c_@@_soft_a_tl { \pgfsyssoftpath@curvetosupportatoken }
+\tl_const:Nn \c_@@_soft_b_tl { \pgfsyssoftpath@curvetosupportbtoken }
+\tl_const:Nn \c_@@_soft_curve_tl { \pgfsyssoftpath@curvetotoken }
+\tl_const:Nn \c_@@_soft_close_tl { \pgfsyssoftpath@closepathtoken }
+\cs_new_protected:Npn \@@_soft_read:N #1
+  {
+    \bool_set_true:N \l_@@_soft_ok_bool
+    \tl_clear:N \l_@@_pieces_tl
+    \tl_clear:N \l_@@_soft_last_tl
+    \int_zero:N \l_@@_soft_curve_int
+    \pgfprocessround {#1} { \l_@@_soft_path_tl }
+    \exp_after:wN \@@_soft_next:nnn \l_@@_soft_path_tl
+      \q_recursion_tail { } { } \q_recursion_tail { } { }
+      \q_recursion_tail { } { } \q_recursion_stop
+  }
+\cs_new_protected:Npn \@@_soft_next:nnn #1#2#3
+  {
+    \quark_if_recursion_tail_stop:n {#1}
+    \tl_set:Nn \l_@@_soft_token_tl {#1}
+    \int_case:nnF { \l_@@_soft_curve_int }
+      {
+        { 0 } { \@@_soft_piece:nn {#2} {#3} }
+        { 1 }
+          {
+            \tl_if_eq:NNTF \l_@@_soft_token_tl \c_@@_soft_b_tl
+              {
+                \tl_put_right:Nn \l_@@_soft_curve_tl { {#2} {#3} }
+                \int_set:Nn \l_@@_soft_curve_int { 2 }
+              }
+              { \bool_set_false:N \l_@@_soft_ok_bool }
+          }
+      }
+      {
+        \tl_if_eq:NNTF \l_@@_soft_token_tl \c_@@_soft_curve_tl
+          {
+            \tl_put_right:Nn \l_@@_soft_curve_tl { {#2} {#3} }
+            \@@_soft_add:NV \@@_check_curveto:nnnnnnnn \l_@@_soft_curve_tl
+            \tl_set:Nn \l_@@_soft_last_tl { {#2} {#3} }
+            \int_zero:N \l_@@_soft_curve_int
+          }
+          { \bool_set_false:N \l_@@_soft_ok_bool }
+      }
+    \bool_if:NF \l_@@_soft_ok_bool { \use_none_delimit_by_q_recursion_stop:w }
+    \@@_soft_next:nnn
+  }
+\cs_new_protected:Npn \@@_soft_piece:nn #1#2
+  {
+    \tl_if_eq:NNTF \l_@@_soft_token_tl \c_@@_soft_line_tl
+      {
+        \@@_soft_add:Nn \@@_check_lineto:nnnn { {#1} {#2} }
+        \tl_set:Nn \l_@@_soft_last_tl { {#1} {#2} }
+      }
+      {
+        \tl_if_eq:NNTF \l_@@_soft_token_tl \c_@@_soft_a_tl
+          {
+            \tl_set:Nn \l_@@_soft_curve_tl { {#1} {#2} }
+            \int_set:Nn \l_@@_soft_curve_int { 1 }
+          }
+          {
+            \bool_lazy_or:nnTF
+              { \tl_if_eq_p:NN \l_@@_soft_token_tl \c_@@_soft_move_tl }
+              { \tl_if_eq_p:NN \l_@@_soft_token_tl \c_@@_soft_close_tl }
+              { \tl_set:Nn \l_@@_soft_last_tl { {#1} {#2} } }
+              { \bool_set_false:N \l_@@_soft_ok_bool }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_soft_add:Nn #1#2
+  {
+    \tl_if_empty:NTF \l_@@_soft_last_tl
+      { \bool_set_false:N \l_@@_soft_ok_bool }
+      {
+        \tl_put_right:Ne \l_@@_pieces_tl
+          { \exp_not:N #1 \exp_not:V \l_@@_soft_last_tl \exp_not:n {#2} }
+      }
+  }
+\cs_generate_variant:Nn \@@_soft_add:Nn { NV }
+%    \end{macrocode}
+% \end{variable}
+% \end{macro}
+%
+% \begin{macro}{\@@_path_check:}
+%   The checks of an arrow, as a postaction of its path: first its pieces,
+%   then the marks at its ends and what is known only when it is finished.
+%   With the decoration the second part waits for a postaction of its own.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_path_check:
+  {
+    \bool_gset_false:N \g_@@_check_warned_bool
+    \@@_path_read:TF
+      {
+        \group_begin:
+          \l_@@_pieces_tl
+        \group_end:
+        \@@_path_end:
+      }
+      {
+        \@@_trace:e { path~read~with~the~decoration }
+        \pgfkeysalso { idef0~arrow~decoration }
+      }
+  }
+\cs_new_protected:Npn \@@_path_end:
+  {
+    \@@_draw_marks:
+    \@@_path_finish:
+  }
+%    \end{macrocode}
+% The pieces from the decoration.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_decoration_point:NN #1#2
+  {
+    #1 \scan_stop:
+    \tl_set:Ne #2
+      { \exp_not:V #2 { \dim_use:N \pgf@x } { \dim_use:N \pgf@y } }
+  }
+\cs_new_protected:Npn \@@_decoration_lineto:
+  {
+    \tl_clear:N \l_tmpa_tl
+    \@@_decoration_point:NN \pgfpointdecoratedinputsegmentfirst \l_tmpa_tl
+    \@@_decoration_point:NN \pgfpointdecoratedinputsegmentlast \l_tmpa_tl
+    \exp_after:wN \@@_check_lineto:nnnn \l_tmpa_tl
+  }
+\cs_new_protected:Npn \@@_decoration_curveto:
+  {
+    \tl_clear:N \l_tmpa_tl
+    \@@_decoration_point:NN \pgfpointdecoratedinputsegmentfirst \l_tmpa_tl
+    \@@_decoration_point:NN \pgfpointdecoratedinputsegmentsupporta
+      \l_tmpa_tl
+    \@@_decoration_point:NN \pgfpointdecoratedinputsegmentsupportb
+      \l_tmpa_tl
+    \@@_decoration_point:NN \pgfpointdecoratedinputsegmentlast \l_tmpa_tl
+    \exp_after:wN \@@_check_curveto:nnnnnnnn \l_tmpa_tl
   }
 %    \end{macrocode}
 % \end{macro}
@@ -12108,9 +12335,7 @@
         idef0~arrow~lock ,
         -{ Triangle [ length = 0pt~8 , width = 0pt~6 ] } ,
         idef0~arrow~gaps ,
-        postaction = { idef0~arrow~check } ,
-        postaction =
-          { /utils/exec = { \@@_draw_marks: \@@_path_finish: } }
+        postaction = { idef0~arrow~check }
       } ,
     idef0~arrow~gaps/.code =
       {
@@ -12161,8 +12386,9 @@
 % box. TikZ applies dash patterns when the path is drawn, in the order the
 % keys were given, so the solid pattern is queued the same way, after any
 % pattern given before \texttt{idef0 arrow}. The keys are redefined locally: they work again after the path.
-% \texttt{idef0 arrow check} (internal) runs the checks of arrows drawn by
-% hand.
+% \texttt{idef0 arrow check} (internal) runs the checks of the finished
+% path; \texttt{idef0 arrow decoration} (internal) reads the path when
+% \cs{@@_path_read:TF} cannot.
 %    \begin{macrocode}
     idef0~arrow~lock/.code =
       {
@@ -12191,17 +12417,17 @@
       } ,
     idef0~arrow~call/.code =
       { \tl_gset:Ne \g_@@_path_call_tl { \tikzlastnode } } ,
-    idef0~arrow~check/.style =
+    idef0~arrow~check/.code = { \@@_path_check: } ,
+    idef0~arrow~decoration/.style =
       {
-        /utils/exec =
-          { \bool_gset_false:N \g_@@_check_warned_bool } ,
         decorate ,
         decoration =
           {
             show~path~construction ,
-            lineto~code = { \@@_check_lineto: } ,
-            curveto~code = { \@@_check_curveto: }
-          }
+            lineto~code = { \@@_decoration_lineto: } ,
+            curveto~code = { \@@_decoration_curveto: }
+          } ,
+        postaction = { /utils/exec = { \@@_path_end: } }
       } ,
 %    \end{macrocode}
 % \texttt{idef0 route} is the provisional interface for routes: a
