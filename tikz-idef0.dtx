@@ -5483,9 +5483,6 @@
 %   Boxes are identified by their order in the diagram; arrows by the
 %   number of \cs{g_@@_arrow_int}; a net by one of its arrows.
 %    \begin{macrocode}
-\prop_new:N \l_@@_ck_start_prop
-\prop_new:N \l_@@_ck_end_prop
-\prop_new:N \l_@@_ck_data_prop
 \prop_new:N \l_@@_ck_net_prop
 \prop_new:N \l_@@_ck_junction_prop
 \prop_new:N \l_@@_ck_group_prop
@@ -5497,9 +5494,6 @@
     \seq_clear:N \l_@@_ck_arrows_seq
     \seq_clear:N \l_@@_ck_controls_seq
     \seq_clear:N \l_@@_ck_outputs_seq
-    \prop_clear:N \l_@@_ck_start_prop
-    \prop_clear:N \l_@@_ck_end_prop
-    \prop_clear:N \l_@@_ck_data_prop
     \prop_clear:N \l_@@_ck_net_prop
     \prop_clear:N \l_@@_ck_junction_prop
     \prop_clear:N \l_@@_ck_group_prop
@@ -5515,6 +5509,35 @@
     \@@_family_record:
   }
 \cs_generate_variant:Nn \prop_item:Nn { Ne }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_ck_put:nnn, \@@_ck_get:n}
+%   What is known of an arrow: |data|, |start| or |end|, the arrow, and a
+%   list of items. The list and each item are kept in a macro of their own,
+%   because the rules ask for them many times. An arrow number is never used
+%   twice, so nothing has to be cleared. \cs{@@_ck_get:n} gives the list,
+%   |data/|\meta{arrow}, or an item, |data/|\meta{arrow}|/|\meta{item}, and
+%   nothing if there is none.
+%    \begin{macrocode}
+\int_new:N \l_@@_ck_item_int
+\cs_new_protected:Npn \@@_ck_put:nnn #1#2#3
+  {
+    \cs_set_nopar:cpn { l_@@_ck_ #1 / #2 _tl } {#3}
+    \int_zero:N \l_@@_ck_item_int
+    \tl_map_inline:nn {#3}
+      {
+        \int_incr:N \l_@@_ck_item_int
+        \cs_set_nopar:cpn
+          { l_@@_ck_ #1 / #2 / \int_use:N \l_@@_ck_item_int _tl } {##1}
+      }
+  }
+\cs_generate_variant:Nn \@@_ck_put:nnn { nne , nnV }
+\cs_new:Npn \@@_ck_get:n #1
+  {
+    \cs_if_exist:cT { l_@@_ck_ #1 _tl }
+      { \exp_not:v { l_@@_ck_ #1 _tl } }
+  }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -5537,7 +5560,7 @@
         \@@_name_call:n {#7}
       }
     \seq_put_right:Nn \l_@@_ck_arrows_seq {#1}
-    \prop_put:Nne \l_@@_ck_data_prop {#1}
+    \@@_ck_put:nne { data } {#1}
       {
         { \g_@@_name_tl }
         { \tl_map_function:nN {#4} \@@_ck_icom:n }
@@ -5553,7 +5576,7 @@
         \exp_last_unbraced:NV \@@_ck_route_start:nnnnnn \l_tmpa_tl
       }
     \@@_ck_find:nn {#2} { start }
-    \prop_put:NnV \l_@@_ck_start_prop {#1} \l_@@_ck_end_tl
+    \@@_ck_put:nnV { start } {#1} \l_@@_ck_end_tl
     \@@_ck_side:nn {#1} { start }
     \tl_clear:N \l_@@_ck_end_tl
     \tl_set:Ne \l_tmpa_tl { \tl_item:nn {#4} { -1 } }
@@ -5563,7 +5586,7 @@
         \exp_last_unbraced:NV \@@_ck_route_end:nnnnnn \l_tmpa_tl
       }
     \@@_ck_find:nn {#3} { end }
-    \prop_put:NnV \l_@@_ck_end_prop {#1} \l_@@_ck_end_tl
+    \@@_ck_put:nnV { end } {#1} \l_@@_ck_end_tl
     \@@_ck_side:nn {#1} { end }
     \bool_lazy_and:nnT
       { \@@_ck_kind_p:nnn {#1} { start } { free } }
@@ -5573,7 +5596,6 @@
           { \g_@@_name_tl } { } { } { }
       }
   }
-\cs_generate_variant:Nn \prop_put:Nnn { Nne , NnV }
 \cs_new:Npn \@@_ck_icom:n #1 { \@@_ck_icom:nnnnnn #1 }
 \cs_new:Npn \@@_ck_icom:nnnnnn #1#2#3#4#5#6 { \exp_not:n {#5} }
 \cs_new:Npn \@@_ck_tunnel:n #1 { \@@_ck_tunnel:nnnnnn #1 }
@@ -5721,11 +5743,7 @@
 % is attached to.
 %    \begin{macrocode}
 \cs_new:Npn \@@_ck_end:nnn #1#2#3
-  {
-    \exp_args:Ne \tl_item:nn
-      { \prop_item:cn { l_@@_ck_#2_prop } {#1} } {#3}
-  }
-\cs_generate_variant:Nn \prop_item:Nn { c }
+  { \@@_ck_get:n { #2 / #1 / #3 } }
 \prg_new_conditional:Npnn \@@_ck_kind:nnn #1#2#3 { p , T , TF }
   {
     \str_if_eq:eeTF { \@@_ck_end:nnn {#1} {#2} { 1 } } {#3}
@@ -5762,10 +5780,9 @@
               { } { }
           }
         \@@_ck_kind:n { wrong }
-        \prop_put:cnV { l_@@_ck_#2_prop } {#1} \l_@@_ck_end_tl
+        \@@_ck_put:nnV {#2} {#1} \l_@@_ck_end_tl
       }
   }
-\cs_generate_variant:Nn \prop_put:Nnn { cnV }
 \cs_generate_variant:Nn \str_case:nnT { e }
 \cs_new:Npn \@@_ck_desc:n #1
   { \seq_item:Nn \l_@@_ck_descs_seq {#1} }
@@ -5787,10 +5804,10 @@
     \seq_map_inline:Nn \l_@@_ck_arrows_seq
       {
         \str_if_eq:eeT
-          { \prop_item:Nn \l_@@_ck_end_prop {##1} } { {control} {#1} }
+          { \@@_ck_get:n { end / ##1 } } { {control} {#1} }
           { \bool_set_true:N \l_tmpa_bool }
         \str_if_eq:eeT
-          { \prop_item:Nn \l_@@_ck_start_prop {##1} } { {output} {#1} }
+          { \@@_ck_get:n { start / ##1 } } { {output} {#1} }
           { \bool_set_true:N \l_tmpb_bool }
       }
     \bool_lazy_and:nnF { \l_tmpa_bool } { \l_tmpb_bool }
@@ -5984,10 +6001,7 @@
       }
   }
 \cs_new:Npn \@@_ck_data:nn #1#2
-  {
-    \exp_args:Ne \tl_item:nn
-      { \prop_item:Nn \l_@@_ck_data_prop {#1} } {#2}
-  }
+  { \@@_ck_get:n { data / #1 / #2 } }
 \prg_new_conditional:Npnn \@@_ck_if_free:n #1 { p , T }
   {
     \bool_lazy_or:nnTF
@@ -6655,7 +6669,7 @@
     \seq_map_inline:Nn \l_@@_ck_arrows_seq
       {
         \str_if_eq:eeT
-          { \prop_item:cn { l_@@_ck_#2_prop } {##1} } { {#3} {#1} }
+          { \@@_ck_get:n { #2 / ##1 } } { {#3} {#1} }
           {
             \seq_put_right:Ne \l_@@_fm_side_seq
               {
@@ -6808,7 +6822,7 @@
             \seq_map_inline:Nn \l_@@_ck_arrows_seq
               {
                 \str_if_eq:eeT
-                  { \prop_item:cn { l_@@_ck_#2_prop } {##1} }
+                  { \@@_ck_get:n { #2 / ##1 } }
                   { {junction} { \l_tmpb_tl } }
                   { \tl_set:Nn \l_tmpa_tl {##1} }
               }
