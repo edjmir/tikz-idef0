@@ -5410,7 +5410,8 @@
 \tl_new:N \l_@@_identifier_tl
 \cs_new_protected:Npn \@@_identifier:Nn #1#2
   {
-    \tl_set:Ne \l_@@_identifier_tl { g_@@_id_ \tl_to_str:n {#2} _str }
+    \tl_set:Ne \l_@@_identifier_tl
+      { g_@@_id_ \tl_to_str:n {#2} _str }
     \str_if_exist:cTF { \l_@@_identifier_tl }
       { \str_set_eq:Nc #1 { \l_@@_identifier_tl } }
       {
@@ -5529,7 +5530,8 @@
       {
         \int_incr:N \l_@@_ck_item_int
         \cs_set_nopar:cpn
-          { l_@@_ck_ #1 / #2 / \int_use:N \l_@@_ck_item_int _tl } {##1}
+          { l_@@_ck_ #1 / #2 / \int_use:N \l_@@_ck_item_int _tl }
+          {##1}
       }
   }
 \cs_generate_variant:Nn \@@_ck_put:nnn { nne , nnV }
@@ -6493,11 +6495,16 @@
     \dim_set:Nn \l_@@_ck_ya_dim { \dim_min:nn {#3} {#5} }
     \dim_set:Nn \l_@@_ck_xb_dim { \dim_max:nn {#2} {#4} }
     \dim_set:Nn \l_@@_ck_yb_dim { \dim_max:nn {#3} {#5} }
-    \dim_set:Nn \l_tmpa_dim { \dim_max:nn { \l_@@_ck_clearance_dim } { 0pt } }
-    \dim_set:Nn \l_@@_ck_near_xa_dim { \l_@@_ck_xa_dim - \l_tmpa_dim }
-    \dim_set:Nn \l_@@_ck_near_ya_dim { \l_@@_ck_ya_dim - \l_tmpa_dim }
-    \dim_set:Nn \l_@@_ck_near_xb_dim { \l_@@_ck_xb_dim + \l_tmpa_dim }
-    \dim_set:Nn \l_@@_ck_near_yb_dim { \l_@@_ck_yb_dim + \l_tmpa_dim }
+    \dim_set:Nn \l_tmpa_dim
+      { \dim_max:nn { \l_@@_ck_clearance_dim } { 0pt } }
+    \dim_set:Nn \l_@@_ck_near_xa_dim
+      { \l_@@_ck_xa_dim - \l_tmpa_dim }
+    \dim_set:Nn \l_@@_ck_near_ya_dim
+      { \l_@@_ck_ya_dim - \l_tmpa_dim }
+    \dim_set:Nn \l_@@_ck_near_xb_dim
+      { \l_@@_ck_xb_dim + \l_tmpa_dim }
+    \dim_set:Nn \l_@@_ck_near_yb_dim
+      { \l_@@_ck_yb_dim + \l_tmpa_dim }
   }
 \dim_new:N \l_@@_ck_near_xa_dim
 \dim_new:N \l_@@_ck_near_ya_dim
@@ -8657,8 +8664,8 @@
 %
 % \begin{macro}{\@@_box_rect:nN}
 % \begin{variable}{\g_@@_rect_int}
-%   The rectangle of a box of the current picture in the current
-%   coordinates, |{x1}{y1}{x2}{y2}|, from its anchors |south west| and
+%   The rectangle of a box of this picture in the current coordinates,
+%   |{x1}{y1}{x2}{y2}|, from its anchors |south west| and
 %   |north east|. The rectangle is asked for many times, so it is kept. What
 %   it depends on is part of the name under which it is kept: the box (a
 %   number of its own, because a later box can take the same name), the
@@ -8740,10 +8747,14 @@
   {
     \bool_set:Nn \l_tmpa_bool
       { \tl_if_exist_p:c { \l_@@_rect_key_tl _skew_tl } }
-    \@@_match_near:NNn \l_@@_match_input_bool \l_@@_match_x_dim {#1}
-    \@@_match_near:NNn \l_@@_match_control_bool \l_@@_match_y_dim {#4}
-    \@@_match_near:NNn \l_@@_match_output_bool \l_@@_match_x_dim {#3}
-    \@@_match_near:NNn \l_@@_match_mechanism_bool \l_@@_match_y_dim {#2}
+    \@@_match_near:NNn \l_@@_match_input_bool
+      \l_@@_match_x_dim {#1}
+    \@@_match_near:NNn \l_@@_match_control_bool
+      \l_@@_match_y_dim {#4}
+    \@@_match_near:NNn \l_@@_match_output_bool
+      \l_@@_match_x_dim {#3}
+    \@@_match_near:NNn \l_@@_match_mechanism_bool
+      \l_@@_match_y_dim {#2}
   }
 \cs_new_protected:Npn \@@_match_near:NNn #1#2#3
   {
@@ -9123,7 +9134,10 @@
 \prg_new_conditional:Npnn \@@_if_only_shift: { TF }
   {
     \str_if_eq:eeTF
-      { \l_@@_ta_tl / \l_@@_tb_tl / \l_@@_tc_tl / \l_@@_td_tl }
+      {
+        \l_@@_ta_tl / \l_@@_tb_tl /
+        \l_@@_tc_tl / \l_@@_td_tl
+      }
       { 1.0/0.0/0.0/1.0 }
       { \prg_return_true: } { \prg_return_false: }
   }
@@ -10312,13 +10326,15 @@
         \tl_if_eq:NNTF \l_@@_soft_token_tl \c_@@_soft_curve_tl
           {
             \tl_put_right:Nn \l_@@_soft_curve_tl { {#2} {#3} }
-            \@@_soft_add:NV \@@_check_curveto:nnnnnnnn \l_@@_soft_curve_tl
+            \@@_soft_add:NV \@@_check_curveto:nnnnnnnn
+              \l_@@_soft_curve_tl
             \tl_set:Nn \l_@@_soft_last_tl { {#2} {#3} }
             \int_zero:N \l_@@_soft_curve_int
           }
           { \bool_set_false:N \l_@@_soft_ok_bool }
       }
-    \bool_if:NF \l_@@_soft_ok_bool { \use_none_delimit_by_q_recursion_stop:w }
+    \bool_if:NF \l_@@_soft_ok_bool
+      { \use_none_delimit_by_q_recursion_stop:w }
     \@@_soft_next:nnn
   }
 \cs_new_protected:Npn \@@_soft_piece:nn #1#2
@@ -10336,8 +10352,14 @@
           }
           {
             \bool_lazy_or:nnTF
-              { \tl_if_eq_p:NN \l_@@_soft_token_tl \c_@@_soft_move_tl }
-              { \tl_if_eq_p:NN \l_@@_soft_token_tl \c_@@_soft_close_tl }
+              {
+                \tl_if_eq_p:NN \l_@@_soft_token_tl
+                  \c_@@_soft_move_tl
+              }
+              {
+                \tl_if_eq_p:NN \l_@@_soft_token_tl
+                  \c_@@_soft_close_tl
+              }
               { \tl_set:Nn \l_@@_soft_last_tl { {#1} {#2} } }
               { \bool_set_false:N \l_@@_soft_ok_bool }
           }
@@ -10394,19 +10416,23 @@
 \cs_new_protected:Npn \@@_decoration_lineto:
   {
     \tl_clear:N \l_tmpa_tl
-    \@@_decoration_point:NN \pgfpointdecoratedinputsegmentfirst \l_tmpa_tl
-    \@@_decoration_point:NN \pgfpointdecoratedinputsegmentlast \l_tmpa_tl
+    \@@_decoration_point:NN
+      \pgfpointdecoratedinputsegmentfirst \l_tmpa_tl
+    \@@_decoration_point:NN
+      \pgfpointdecoratedinputsegmentlast \l_tmpa_tl
     \exp_after:wN \@@_check_lineto:nnnn \l_tmpa_tl
   }
 \cs_new_protected:Npn \@@_decoration_curveto:
   {
     \tl_clear:N \l_tmpa_tl
-    \@@_decoration_point:NN \pgfpointdecoratedinputsegmentfirst \l_tmpa_tl
+    \@@_decoration_point:NN
+      \pgfpointdecoratedinputsegmentfirst \l_tmpa_tl
     \@@_decoration_point:NN \pgfpointdecoratedinputsegmentsupporta
       \l_tmpa_tl
     \@@_decoration_point:NN \pgfpointdecoratedinputsegmentsupportb
       \l_tmpa_tl
-    \@@_decoration_point:NN \pgfpointdecoratedinputsegmentlast \l_tmpa_tl
+    \@@_decoration_point:NN
+      \pgfpointdecoratedinputsegmentlast \l_tmpa_tl
     \exp_after:wN \@@_check_curveto:nnnnnnnn \l_tmpa_tl
   }
 %    \end{macrocode}
@@ -11874,11 +11900,17 @@
       {
         {
           \fp_to_dim:n
-            { \l_@@_ta_tl * (#1) + \l_@@_tc_tl * (#2) + \l_@@_tx_tl }
+            {
+              \l_@@_ta_tl * (#1) + \l_@@_tc_tl * (#2)
+              + \l_@@_tx_tl
+            }
         }
         {
           \fp_to_dim:n
-            { \l_@@_tb_tl * (#1) + \l_@@_td_tl * (#2) + \l_@@_ty_tl }
+            {
+              \l_@@_tb_tl * (#1) + \l_@@_td_tl * (#2)
+              + \l_@@_ty_tl
+            }
         }
       }
   }
