@@ -1549,7 +1549,22 @@
 % A diagram with an error (also because of \texttt{strict}) or with a
 % ``Rerun'' is not kept.
 %
-% \emph{Overleaf.} \pkg{memoize} works there without any setting. When the
+% \emph{\pkg{latexmk}.} \pkg{latexmk} runs \LaTeX\ again when an auxiliary
+% file changes, but it does not know about the additional pages of
+% \pkg{memoize}. After a change that leaves the \texttt{.aux} file as it was
+% (the author of a sheet, for example) it stops one compilation too early,
+% and the PDF file keeps an additional page with the diagram alone. The
+% remedy comes with \pkg{latexmk} and is the one that the manual of
+% \pkg{memoize} recommends: copy the file \texttt{memoize\_latexmkrc}, in
+% the directory \texttt{doc/support/latexmk/example\_rcfiles} of \TeX\ Live,
+% as \texttt{latexmkrc} next to the document (or add it to the
+% \texttt{latexmkrc} that is there already). Then \pkg{latexmk} cuts out the
+% additional pages and compiles again by itself.
+%
+% \emph{Overleaf.} \pkg{memoize} works there. Overleaf compiles with
+% \pkg{latexmk} and reads a file \texttt{latexmkrc} at the top of the
+% project: upload \texttt{memoize\_latexmkrc} under this name, so that no
+% PDF file has an additional page. When the
 % time of a compilation is limited, add the diagrams of a long document a
 % few at a time: those in the cache take almost no time. With the limit of
 % 10 seconds of the free plan (December 2026), a document of typical sheets
