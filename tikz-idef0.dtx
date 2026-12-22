@@ -810,7 +810,8 @@
 % At the end of the picture every label and ICOM code of a route is
 % compared with the boxes and with the other labels; an overlap gives a
 % warning (rule R150). Notes and their marks count as labels. A label that
-% lies over another arrow gives a warning too (rule R041).
+% lies over another arrow gives a warning too (rule R041); see
+% section~\ref{sec:overlaps}.
 %
 % \subsection{Tunnels}
 %
@@ -1493,7 +1494,8 @@
 % R041). The arrows of the same fork or join do not count, so a branch can
 % have its label beside the trunk. The straight pieces of the arrows are
 % compared, not their rounded bends. This is also advice of the package,
-% never an error. Its key, also global or for one diagram:
+% never an error; section~\ref{sec:overlaps} shows how to remove such an
+% overlap. Its key, also global or for one diagram:
 % \begin{description}
 %   \item[\texttt{overlap warnings}] \texttt{overlap warnings=false} turns
 %     the warning off (\texttt{true}).
@@ -1529,6 +1531,91 @@
 %   forbidden labels={entrada, control, salida, mecanismo, llamada,
 %     objeto, datos}}}
 % \end{verbatim}
+%
+% \section{Resolving overlaps within the standard}\label{sec:overlaps}
+%
+% The package warns when a label, an ICOM code or a note touches a box
+% (rule R150) or lies over another arrow (rule R041). Each warning can be
+% removed without breaking a rule. First ask what kind of problem it is:
+% \emph{if the problem is the text, change the text} (break the label into
+% lines); \emph{if it is the space, move things} (a label, an anchor, a
+% segment or a box). These are the remedies, from the smallest change to
+% the largest, with the rule that allows each one:
+% \begin{enumerate}
+%   \item \emph{Break the label into lines} with |\\|. The label stays the
+%     same noun phrase (rule R040) at its usual place, beside its own
+%     segment, so the relation is still obvious and needs no squiggle
+%     (rule R041). Nothing else moves.
+%   \item \emph{Move the label along its arrow} with \texttt{label pos},
+%     \texttt{label segment} or \texttt{label side}. The label stays beside
+%     a segment of its own arrow (rule R041). Look at the new place: it may
+%     come close to a box (rule R150) or to another arrow.
+%   \item \emph{Move the label away} with \texttt{squiggle}: the squiggle
+%     shows which segment the label names (rule R041). It moves the label
+%     1em away, which only helps if there is room there.
+%   \item \emph{Move an anchor} with the key \texttt{at} of the box, such
+%     as |C1 at=0.8|. The order of the anchors on a side must not change
+%     (rule R038). For the branches of a fork, FIPS 183 recommends the same
+%     relative ICOM position on each box (rule R153).
+%   \item \emph{Move a segment of another arrow} with \texttt{x=} or
+%     \texttt{y=}; the route still goes around the boxes (rule R025). The
+%     segment that ends at an anchor cannot move.
+%   \item \emph{Move a box} with the key
+%     \texttt{nudge=\{\meta{x}\}\{\meta{y}\}}.
+%     The box stays on the staircase (rule R061) and keeps its number (rule
+%     R062). An \texttt{xshift} or a \texttt{yshift} given with
+%     \texttt{tikz=} also moves the box, but the package then counts it as
+%     placed by hand, off the staircase, and gives the warning
+%     \texttt{stair-moved}; \texttt{nudge} is the key for this.
+% \end{enumerate}
+%
+% In this diagram the label \emph{Kneaded Dough} lies over the branch of
+% \emph{Recipe} that goes to box 2:
+% \begin{verbatim}
+% \begin{idef0diagram}[number=A0, model=KN, step x=5cm, step y=3cm]
+%   \idefbox[detailed]{knead}{Knead Dough}
+%   \idefbox[detailed]{bake}{Bake Bread}
+%   \idefarrow{I1}{knead.I1}{Flour}
+%   \idefarrow{C1}{knead.C1, bake.C1}{Recipe}
+%   \idefarrow{M1}{knead.M1, bake.M1}{Baker}
+%   \idefarrow{knead.O1}{bake.I1}{Kneaded Dough}
+%   \idefarrow{bake.O1}{O1}{Bread}
+% \end{idef0diagram}
+% \end{verbatim}
+% The package says:
+% \begin{verbatim}
+% Package tikz-idef0 Warning: Diagram 'KN/A0': Label 'Kneaded Dough'
+% (drawn on line 7) lies over the arrow from its fork, to box 2 'Bake
+% Bread', anchor C1 (drawn on line 5): it is not obvious which segment
+% it names (rule R041, IEEE 1320.1 section 5.2). [...]
+% \end{verbatim}
+% The problem is the text: the label is wider than the room between the
+% two arrows. The smallest remedy is enough, |{Kneaded\\Dough}|. Before
+% (the warning is turned off in this manual):
+% \begin{center}
+% \begin{idef0diagram}[number=A0, model=KN, step x=5cm, step y=3cm,
+%   overlap warnings=false]
+%   \idefbox[detailed]{knead}{Knead Dough}
+%   \idefbox[detailed]{bake}{Bake Bread}
+%   \idefarrow{I1}{knead.I1}{Flour}
+%   \idefarrow{C1}{knead.C1, bake.C1}{Recipe}
+%   \idefarrow{M1}{knead.M1, bake.M1}{Baker}
+%   \idefarrow{knead.O1}{bake.I1}{Kneaded Dough}
+%   \idefarrow{bake.O1}{O1}{Bread}
+% \end{idef0diagram}
+% \end{center}
+% After:
+% \begin{center}
+% \begin{idef0diagram}[number=A0, model=KD, step x=5cm, step y=3cm]
+%   \idefbox[detailed]{knead}{Knead Dough}
+%   \idefbox[detailed]{bake}{Bake Bread}
+%   \idefarrow{I1}{knead.I1}{Flour}
+%   \idefarrow{C1}{knead.C1, bake.C1}{Recipe}
+%   \idefarrow{M1}{knead.M1, bake.M1}{Baker}
+%   \idefarrow{knead.O1}{bake.I1}{Kneaded\\Dough}
+%   \idefarrow{bake.O1}{O1}{Bread}
+% \end{idef0diagram}
+% \end{center}
 %
 % \section{Faster compilations: \pkg{memoize} and \texttt{external}}\label{sec:cache}
 %
