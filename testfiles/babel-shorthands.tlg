@@ -36,6 +36,8 @@ idef0 trace: route straight: (177.66, -85.36) (237, -85.36)
 idef0 trace: model note 1: 'From A32; why?'
 idef0 trace: reader note 1: 'So: hot!'
 idef0 trace: mark of model note 1
+Package tikz-idef0 Warning: Label 'Bakers, Helpers' (drawn on line ... of babel-commands.tex) lies over the arrow 'Dough' (drawn on line ... of babel-commands.tex): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
+Package tikz-idef0 Warning: Label 'Waste' (drawn on line ... of babel-commands.tex) lies over the arrow 'Dough' (drawn on line ... of babel-commands.tex): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
 --- styles
 idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
 idef0 trace: text colour: default
@@ -114,6 +116,8 @@ idef0 trace: route straight: (177.66, -85.36) (237, -85.36)
 idef0 trace: model note 1: 'From A32; why?'
 idef0 trace: reader note 1: 'So: hot!'
 idef0 trace: mark of model note 1
+Package tikz-idef0 Warning: Label 'Bakers, Helpers' (drawn on line ... of babel-commands.tex) lies over the arrow 'Dough' (drawn on line ... of babel-commands.tex): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
+Package tikz-idef0 Warning: Label 'Waste' (drawn on line ... of babel-commands.tex) lies over the arrow 'Dough' (drawn on line ... of babel-commands.tex): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
 --- styles
 idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
 idef0 trace: text colour: default
@@ -190,6 +194,8 @@ idef0 trace: route straight: (177.66, -85.36) (237, -85.36)
 idef0 trace: model note 1: 'From A32; why?'
 idef0 trace: reader note 1: 'So: hot!'
 idef0 trace: mark of model note 1
+Package tikz-idef0 Warning: Label 'Bakers, Helpers' (drawn on line ... of babel-commands.tex) lies over the arrow 'Dough' (drawn on line ... of babel-commands.tex): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
+Package tikz-idef0 Warning: Label 'Waste' (drawn on line ... of babel-commands.tex) lies over the arrow 'Dough' (drawn on line ... of babel-commands.tex): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
 --- styles
 idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
 idef0 trace: text colour: default

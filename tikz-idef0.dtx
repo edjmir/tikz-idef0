@@ -809,8 +809,8 @@
 %
 % At the end of the picture every label and ICOM code of a route is
 % compared with the boxes and with the other labels; an overlap gives a
-% warning (rule R150). Notes and their marks count as labels. Labels are not
-% compared with arrows.
+% warning (rule R150). Notes and their marks count as labels. A label that
+% lies over another arrow gives a warning too (rule R041).
 %
 % \subsection{Tunnels}
 %
@@ -1487,6 +1487,18 @@
 %     turns the warning off (\texttt{true}).
 % \end{description}
 %
+% \emph{Labels over other arrows.} The package also warns about a label,
+% an ICOM code, a note or the mark of a note that lies over a segment of
+% another arrow: then it is not obvious which segment the label names (rule
+% R041). The arrows of the same fork or join do not count, so a branch can
+% have its label beside the trunk. The straight pieces of the arrows are
+% compared, not their rounded bends. This is also advice of the package,
+% never an error. Its key, also global or for one diagram:
+% \begin{description}
+%   \item[\texttt{overlap warnings}] \texttt{overlap warnings=false} turns
+%     the warning off (\texttt{true}).
+% \end{description}
+%
 % For example, this diagram
 % \begin{verbatim}
 % \begin{idef0diagram}[number=A5, model=MN, ignore rules={R031, R063}]
@@ -1791,6 +1803,13 @@
     \@@_where: 
     Label~'#1'~(#2)~overlaps~#3.~Labels~keep~a~reasonable~distance~
     from~boxes~(rule~R150,~FIPS~183~section~B.2.4.2).
+  }
+\msg_new:nnn { tikz-idef0 } { label-over-arrow }
+  {
+    \@@_where: 
+    Label~'#1'~(#2)~lies~over~the~arrow~#3:~it~is~not~obvious~which~
+    segment~it~names~(rule~R041,~IEEE~1320.1~section~5.2).~This~
+    warning~can~be~turned~off~with~'overlap~warnings=false'.
   }
 \msg_new:nnn { tikz-idef0 } { label-label }
   {
@@ -3996,6 +4015,7 @@
     \@@_notes_finish:
     \@@_notes_write:
     \@@_check_diagram:
+    \bool_gset_true:N \g_@@_label_arrows_done_bool
     \bool_if:NT \l_@@_in_sheet_bool
       {
         \@@_sheet_extent:
@@ -6007,6 +6027,7 @@
     \@@_ck_labels:
     \@@_ck_codes:
     \@@_ck_over:
+    \@@_ck_label_arrows:n { true }
     \@@_family_record:
   }
 \cs_generate_variant:Nn \prop_item:Nn { Ne }
@@ -10271,6 +10292,7 @@
 \cs_new_protected:Npn \@@_route_junction_start:
   {
     \@@_junction_count:V \l_@@_start_box_tl
+    \@@_route_net:V \l_@@_start_box_tl
     \prop_get:NVN \g_@@_junction_roles_prop \l_@@_start_box_tl
       \l_@@_junction_role_tl
     \tl_set:Ne \l_@@_seg_dir_tl
@@ -10315,6 +10337,7 @@
 \cs_new_protected:Npn \@@_route_junction_end:
   {
     \@@_junction_count:V \l_@@_end_box_tl
+    \@@_route_net:V \l_@@_end_box_tl
     \bool_gset_true:N \g_@@_route_no_tip_bool
     \bool_set_false:N \l_@@_route_exact_end_bool
     \prop_get:NVN \g_@@_junction_roles_prop \l_@@_end_box_tl
@@ -11173,6 +11196,9 @@
         { idef0~label~\int_use:N \g_@@_label_int }
         { \exp_not:V #4 } { \g_@@_arrow_where_tl }
       }
+    \prop_gput:Nee \g_@@_label_owner_prop
+      { idef0~label~\int_use:N \g_@@_label_int }
+      { \int_use:N \g_@@_arrow_int }
     \tl_gput_right:Ne \g_@@_route_path_tl
       {
         node
@@ -11891,6 +11917,9 @@
     \int_gincr:N \g_@@_mark_int
     \@@_mark_register:nVe { model } \l_@@_route_note_tl
       { idef0~mark~\int_use:N \g_@@_mark_int }
+    \prop_gput:Nee \g_@@_label_owner_prop
+      { idef0~mark~\int_use:N \g_@@_mark_int }
+      { \int_use:N \g_@@_arrow_int }
     \bool_lazy_any:nTF
       {
         { \tl_if_blank_p:V \l_@@_route_label_tl }
@@ -12831,11 +12860,161 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}{\@@_ck_label_arrows:n}
+%   A label, an ICOM code, a note or the mark of a note that lies over a
+%   segment of another arrow: it is no longer obvious which segment the
+%   label names (rule R041, IEEE 1320.1 \S 5.2; FIPS 183 \S B.2.4.3, item
+%   6, asks to keep labelled segments clear). The warning is a design
+%   choice, not normative, and never an error, not even with
+%   \texttt{strict}; the key \texttt{overlap warnings} turns it off.
+%   The arrows of the net of the label are left out, so a branch can
+%   carry its label beside the trunk. In a diagram (|#1| is
+%   \texttt{true}) the nets are already known; in another picture they are
+%   those of the routes that meet at forks and joins
+%   (\cs{@@_route_net:n}). Notes and the marks of
+%   \cs{idefmodelmark} belong to no arrow. The segments are the straight
+%   pieces of the arrows: their rounded bends are not compared. A segment
+%   is as wide as the line, and it overlaps a label if it enters its
+%   rectangle by more than 0.1pt. One warning for each label and net; the
+%   mark of a note and its number, at the same place, are one label.
+%    \begin{macrocode}
+\bool_new:N \l_@@_overlap_warn_bool
+\bool_set_true:N \l_@@_overlap_warn_bool
+\bool_new:N \g_@@_label_arrows_done_bool
+\prop_new:N \g_@@_label_owner_prop
+\seq_new:N \l_@@_ck_overlap_seq
+\tl_new:N \l_@@_ck_owner_tl
+\dim_new:N \l_@@_ck_half_dim
+\cs_new_protected:Npn \@@_ck_label_arrows:n #1
+  {
+    \bool_if:NT \l_@@_overlap_warn_bool
+      {
+        \str_if_eq:nnF {#1} { true }
+          {
+            \prop_set_eq:NN \l_@@_ck_net_prop \g_@@_route_net_prop
+          }
+        \dim_set:Nn \l_@@_ck_half_dim
+          { 0.5 \l_@@_arrow_line_width_dim - 0.1pt }
+        \seq_clear:N \l_@@_ck_overlap_seq
+        \seq_map_inline:Nn \g_@@_labels_seq
+          { \@@_ck_label_arrow:nnn ##1 }
+      }
+  }
+\cs_new_protected:Npn \@@_ck_label_arrow:nnn #1#2#3
+  {
+    \cs_if_exist:cT { pgf@sh@ns@ #1 }
+      {
+        \pgfpointtransformed { \pgfpointanchor {#1} { south~west } }
+        \dim_set:Nn \l_@@_ck_xa_dim { \pgf@x - \l_@@_ck_half_dim }
+        \dim_set:Nn \l_@@_ck_ya_dim { \pgf@y - \l_@@_ck_half_dim }
+        \pgfpointtransformed { \pgfpointanchor {#1} { north~east } }
+        \dim_set:Nn \l_@@_ck_xb_dim { \pgf@x + \l_@@_ck_half_dim }
+        \dim_set:Nn \l_@@_ck_yb_dim { \pgf@y + \l_@@_ck_half_dim }
+        \prop_get:NnNF \g_@@_label_owner_prop {#1} \l_@@_ck_owner_tl
+          { \tl_clear:N \l_@@_ck_owner_tl }
+        \tl_if_empty:NF \l_@@_ck_owner_tl
+          {
+            \tl_set:Ne \l_@@_ck_owner_tl
+              { \@@_ck_net_of:V \l_@@_ck_owner_tl }
+          }
+        \seq_map_inline:Nn \g_@@_segments_seq
+          { \@@_ck_label_segment:nnnnnnnn {#1} {#2} {#3} ##1 }
+      }
+  }
+\cs_new:Npn \@@_ck_net_of:n #1
+  {
+    \prop_if_in:NnTF \l_@@_ck_net_prop {#1}
+      { \prop_item:Nn \l_@@_ck_net_prop {#1} } {#1}
+  }
+\cs_generate_variant:Nn \@@_ck_net_of:n { V }
+%    \end{macrocode}
+% The nets of a picture that is not a diagram. A route that starts or ends
+% at a junction (|#1|) joins the net of its arrow to that of the first
+% arrow that reached the junction.
+%    \begin{macrocode}
+\prop_new:N \g_@@_route_net_prop
+\prop_new:N \g_@@_junction_net_prop
+\tl_new:N \l_@@_net_a_tl
+\tl_new:N \l_@@_net_b_tl
+\cs_new_protected:Npn \@@_route_net:n #1
+  {
+    \tl_set:Ne \l_@@_net_a_tl
+      { \@@_route_net_of:e { \int_use:N \g_@@_arrow_int } }
+    \prop_get:NnNTF \g_@@_junction_net_prop {#1} \l_@@_net_b_tl
+      {
+        \tl_set:Ne \l_@@_net_b_tl
+          { \@@_route_net_of:V \l_@@_net_b_tl }
+        \tl_if_eq:NNF \l_@@_net_a_tl \l_@@_net_b_tl
+          {
+            \prop_gput:NVV \g_@@_route_net_prop
+              \l_@@_net_a_tl \l_@@_net_b_tl
+            \prop_map_inline:Nn \g_@@_route_net_prop
+              {
+                \str_if_eq:nVT {##2} \l_@@_net_a_tl
+                  {
+                    \prop_gput:NnV \g_@@_route_net_prop {##1}
+                      \l_@@_net_b_tl
+                  }
+              }
+          }
+        \prop_gput:NeV \g_@@_route_net_prop
+          { \int_use:N \g_@@_arrow_int } \l_@@_net_b_tl
+      }
+      {
+        \prop_gput:NnV \g_@@_junction_net_prop {#1} \l_@@_net_a_tl
+        \prop_gput:NeV \g_@@_route_net_prop
+          { \int_use:N \g_@@_arrow_int } \l_@@_net_a_tl
+      }
+  }
+\cs_generate_variant:Nn \@@_route_net:n { V }
+\cs_new:Npn \@@_route_net_of:n #1
+  {
+    \prop_if_in:NnTF \g_@@_route_net_prop {#1}
+      { \prop_item:Nn \g_@@_route_net_prop {#1} } {#1}
+  }
+\cs_generate_variant:Nn \@@_route_net_of:n { e , V }
+%    \end{macrocode}
+% |#4| is the arrow of the segment, from (|#5|,|#6|) to (|#7|,|#8|).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ck_label_segment:nnnnnnnn #1#2#3#4#5#6#7#8
+  {
+    \if_dim:w \dim_max:nn {#5} {#7} > \l_@@_ck_xa_dim
+      \if_dim:w \dim_min:nn {#5} {#7} < \l_@@_ck_xb_dim
+        \if_dim:w \dim_max:nn {#6} {#8} > \l_@@_ck_ya_dim
+          \if_dim:w \dim_min:nn {#6} {#8} < \l_@@_ck_yb_dim
+            \@@_ck_label_over:nnnn {#1} {#2} {#3} {#4}
+          \fi:
+        \fi:
+      \fi:
+    \fi:
+  }
+\cs_new_protected:Npn \@@_ck_label_over:nnnn #1#2#3#4
+  {
+    \tl_set:Ne \l_tmpa_tl { \@@_ck_net_of:n {#4} }
+    \tl_if_eq:NNF \l_tmpa_tl \l_@@_ck_owner_tl
+      {
+        \tl_set:Ne \l_tmpb_tl
+          { { \exp_not:n {#2} } {#3} { \l_tmpa_tl } }
+        \seq_if_in:NVF \l_@@_ck_overlap_seq \l_tmpb_tl
+          {
+            \seq_put_right:NV \l_@@_ck_overlap_seq \l_tmpb_tl
+            \@@_report:nnneeee { E } { R041 } { label-over-arrow }
+              { \exp_not:n {#2} } {#3}
+              { \prop_item:Nn \g_@@_arrow_descs_prop {#4} } { }
+          }
+      }
+  }
+\prg_generate_conditional_variant:Nnn \seq_if_in:Nn { NV } { F }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}{\@@_check_labels:}
 %   At the end of the picture, every label and ICOM code of a route is
 %   compared with the boxes of the picture and with the other labels, and
-%   so are the notes and their marks: an overlap gives a warning (rule R150, FIPS 183 \S B.2.4.2). Labels are not
-%   compared with arrows.
+%   so are the notes and their marks: an overlap gives a warning (rule
+%   R150, FIPS 183 \S B.2.4.2). Before that, those of a picture that is
+%   not a diagram are compared with its arrows (\cs{@@_ck_label_arrows:n});
+%   a diagram does it in its checks.
 %    \begin{macrocode}
 \dim_new:N \l_@@_ax_dim
 \dim_new:N \l_@@_ay_dim
@@ -12844,6 +13023,12 @@
 \tl_new:N \l_@@_rect_b_tl
 \cs_new_protected:Npn \@@_check_labels:
   {
+    \bool_if:NF \g_@@_label_arrows_done_bool
+      { \@@_ck_label_arrows:n { false } }
+    \bool_gset_false:N \g_@@_label_arrows_done_bool
+    \prop_gclear:N \g_@@_label_owner_prop
+    \prop_gclear:N \g_@@_route_net_prop
+    \prop_gclear:N \g_@@_junction_net_prop
     \seq_clear:N \l_@@_label_rects_seq
     \seq_map_inline:Nn \g_@@_labels_seq {
       \@@_check_label:nnn ##1 }
@@ -14587,6 +14772,12 @@
           \l_@@_crossing_warn_bool {#1}
       } ,
     /idef0/crossing~warnings/.default = true ,
+    /idef0/overlap~warnings/.code =
+      {
+        \@@_set_bool:nNn { overlap~warnings }
+          \l_@@_overlap_warn_bool {#1}
+      } ,
+    /idef0/overlap~warnings/.default = true ,
     /idef0/boundary~length~x/.code =
       { \tl_set:Nn \l_@@_boundary_x_tl {#1} } ,
     /idef0/boundary~length~y/.code =
@@ -14603,7 +14794,7 @@
   {
     externalize ,
     strict , validate , ignore~rules , box~count , lexical~checks ,
-    box~clearance , clearance~warnings ,
+    box~clearance , clearance~warnings , overlap~warnings ,
     forbidden~words , forbidden~box~words , forbidden~labels
   }
   {
@@ -15231,7 +15422,8 @@
     loop_clearance_tl , label_sep_tl , label_distance_tl ,
     tunnel_height_tl , tunnel_depth_tl , tunnel_gap_tl ,
     crossing_gap_bool , crossing_gap_tl , crossing_color_tl ,
-    crossing_warn_bool , trace_bool , boundary_x_tl , boundary_y_tl ,
+    crossing_warn_bool , overlap_warn_bool , trace_bool , boundary_x_tl ,
+    boundary_y_tl ,
     dg_number_tl , dg_model_tl , dg_model_name_tl , dg_viewpoint_tl ,
     dg_purpose_tl , dg_title_tl , dg_page_type_tl , dg_page_seq_tl ,
     dg_box_size_tl , dg_step_x_tl , dg_step_y_tl , dg_gap_x_tl ,

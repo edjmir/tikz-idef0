@@ -20,6 +20,7 @@ segment of arrow 3, 33.45, 85.36, 51.91, 85.36
 segment of arrow 3, 56.91, 90.36, 56.91, 113.81
 segment of arrow 5, 5, -85.36, 23.45, -85.36
 segment of arrow 5, 28.45, -90.36, 28.45, -108.81
+Package tikz-idef0 Warning: Label 'Dough' (drawn on line ...) lies over the arrow from (85.36, 28.45) to (85.36, -28.45) (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
 ============================================================
 ============================================================
 TEST 2: An unknown token
@@ -47,6 +48,7 @@ segment of arrow 8, 33.45, 85.36, 51.91, 85.36
 segment of arrow 8, 56.91, 90.36, 56.91, 113.81
 segment of arrow 10, 5, -85.36, 23.45, -85.36
 segment of arrow 10, 28.45, -90.36, 28.45, -108.81
+Package tikz-idef0 Warning: Label 'Dough' (drawn on line ...) lies over the arrow from (85.36, 28.45) to (85.36, -28.45) (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
 ============================================================
 ============================================================
 TEST 3: A token without its coordinates
@@ -73,6 +75,7 @@ segment of arrow 13, 33.45, 85.36, 51.91, 85.36
 segment of arrow 13, 56.91, 90.36, 56.91, 113.81
 segment of arrow 15, 5, -85.36, 23.45, -85.36
 segment of arrow 15, 28.45, -90.36, 28.45, -108.81
+Package tikz-idef0 Warning: Label 'Dough' (drawn on line ...) lies over the arrow from (85.36, 28.45) to (85.36, -28.45) (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
 ============================================================
 ============================================================
 TEST 4: Curves in another order
@@ -98,6 +101,7 @@ segment of arrow 18, 33.45, 85.36, 51.91, 85.36
 segment of arrow 18, 56.91, 90.36, 56.91, 113.81
 segment of arrow 20, 5, -85.36, 23.45, -85.36
 segment of arrow 20, 28.45, -90.36, 28.45, -108.81
+Package tikz-idef0 Warning: Label 'Dough' (drawn on line ...) lies over the arrow from (85.36, 28.45) to (85.36, -28.45) (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
 ============================================================
 ============================================================
 TEST 5: The known path gives other points
@@ -124,5 +128,6 @@ segment of arrow 23, 33.45, 85.36, 51.91, 85.36
 segment of arrow 23, 56.91, 90.36, 56.91, 113.81
 segment of arrow 25, 5, -85.36, 23.45, -85.36
 segment of arrow 25, 28.45, -90.36, 28.45, -108.81
+Package tikz-idef0 Warning: Label 'Dough' (drawn on line ...) lies over the arrow from (85.36, 28.45) to (85.36, -28.45) (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
 form known: no
 ============================================================

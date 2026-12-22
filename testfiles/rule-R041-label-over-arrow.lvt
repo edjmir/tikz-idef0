@@ -1,0 +1,86 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% A label, an ICOM code, a note or the mark of a note that lies over a
+% segment of another arrow gives a warning: it is no longer obvious which
+% segment the label names (rule R041, IEEE 1320.1 §5.2; FIPS 183
+% §B.2.4.3, item 6). This is a design choice, not normative: always a
+% warning, also with 'strict'. In a diagram the arrows of the net of the
+% label are left out, also in another picture (forks and joins). The key
+% 'overlap warnings=false' turns it off, and so does 'validate=false'.
+% The overlaps here are large, so the result does not depend on the fonts.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\START
+\newcommand\WATER[2][]{%
+  \begin{idef0diagram}[number=A0, model=WT, step x=5cm, step y=3cm, #1]
+    \idefbox[detailed]{b1}{Pump Water}
+    \idefbox[detailed]{b2}{Heat Water}
+    \idefarrow{I1}{b1.I1}{Water}
+    \idefarrow{C1}{b1.C1, b2.C1}{Rules}
+    \idefarrow{M1}{b1.M1}{Staff}
+    \idefarrow{b1.O1}{b2.I1}{#2}
+    \idefarrow{b2.O1}{O1}{Hot Water}
+  \end{idef0diagram}}
+\TEST{A label over a branch of another arrow, normal and strict}{
+  \BOTH{\WATER{Water under Pressure}}
+}
+\TEST{The same label on two lines: no warning}{
+  \BOTH{\WATER{Water under\\Pressure}}
+}
+\TEST{overlap warnings=false; validate=false}{
+  \BOTH{\WATER[overlap warnings=false]{Water under Pressure}
+    \FORGET
+    \WATER[validate=false]{Water under Pressure}}
+}
+\TEST{A global overlap warnings=false}{
+  \FORGET
+  \begingroup
+  \tikzset{idef0={overlap warnings=false}}
+  \setbox0=\hbox{\WATER{Water under Pressure}}
+  \endgroup
+}
+\TEST{Picture: a label over another arrow; over its own arrow, no}{
+  \PICTURE{\draw [idef0 arrow={label=Dough Pieces}] (0,0) to (4cm,0);
+    \draw [idef0 arrow] (2cm,1cm) -- (2cm,-1cm);
+    \draw [idef0 arrow={label=Salt, label pos=0.1}] (6cm,1cm) |- (9cm,0);}
+}
+\TEST{Picture: an ICOM code over another arrow}{
+  \PICTURE{\node [idef0 box={number=1}] (a) at (3cm,0) {};
+    \draw [idef0 arrow={icom=I1}] (0,0 |- a.I1) to (a.I1);
+    \draw [idef0 arrow] (-0.15cm,1.5cm) -- (-0.15cm,-1.5cm);}
+}
+\TEST{Picture: a mark over another arrow; the mark of 'note' beside its
+  own arrow, no}{
+  \PICTURE{\node [idef0 model note] (n) at (0,-4) {Text.};
+    \node [idef0 model note mark=n] at (2cm,0) {};
+    \draw [idef0 arrow] (0,0) -- (4cm,0);
+    \draw [idef0 arrow={label=Salt, note=n}] (5cm,0) to (9cm,0);}
+}
+\newcommand\FORK{\coordinate [idef0 fork=east] (f) at (3cm,-5cm);
+  \draw [idef0 arrow={label=Flour and Salt, label pos=1}] (0,-5cm) to (f);
+  \draw [idef0 arrow] (f) to (6cm,-5cm);
+  \draw [idef0 arrow] (f) to (6cm,-3cm);}
+\TEST{A label over a branch of its own fork: no warning, in a picture or
+  in a diagram}{
+  \PICTURE{\FORK}
+  \FORGET
+  \TYPE{--- diagram}
+  \setbox0=\hbox{%
+    \begin{idef0diagram}[number=A0, model=WT, ignore rules={R031, R063, R060}]
+      \idefbox{b1}{Pump Water}
+      \FORK
+    \end{idef0diagram}}
+}
+\TEST{Picture: the label of a root over a branch of its own join; the
+  label of a fork over another arrow}{
+  \PICTURE{\coordinate [idef0 join=east] (j) at (3cm,-8cm);
+    \draw [idef0 arrow] (0,-8cm) to (j);
+    \draw [idef0 arrow] (0,-6cm) to (j);
+    \draw [idef0 arrow={label=Mixed Grain, label pos=0}] (j) to (7cm,-8cm);}
+  \PICTURE{\FORK
+    \draw [idef0 arrow] (2.6cm,-3.5cm) -- (2.6cm,-4.8cm);}
+}
+\END

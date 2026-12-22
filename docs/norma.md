@@ -102,7 +102,7 @@ Sí se comprueba una flecha hecha a mano con el estilo `idef0 arrow`.
 | ID | Regla | Fuente | Clase | Paquete |
 |---|---|---|---|---|
 | R040 | Por regla general, cada tramo tiene su etiqueta, un sustantivo o frase nominal; basta una para toda la flecha si es evidente que la cubre entera. En las flechas de llamada, en lugar de etiqueta van referencias de llamada. | IEEE §5.2, §5.3b | O | M |
-| R041 | Cuando no es evidente a qué tramo pertenece una etiqueta, un squiggle (trazo corto en forma de «s») los conecta. | IEEE §5.2, §2.1.101 | O | D |
+| R041 | Cuando no es evidente a qué tramo pertenece una etiqueta, un squiggle (trazo corto en forma de «s») los conecta. | IEEE §5.2, §2.1.101 | O | D + aviso (decisión 6) |
 | R042 | Etiqueta ICOM: en una flecha de frontera, la etiqueta va pegada a la punta (output) o a la cola (input, control, mechanism) y nunca lleva squiggle. | IEEE §5.2, §2.1.59 | O | D |
 | R043 | Los identificadores (nombre del modelo, nombres de caja, etiquetas) solo usan letras, dígitos, espacio y guion; se admiten otros caracteres solo en nombres propios. | IEEE §5.3 | O | Vo |
 | R044 | En *title case* y con espacios simples: así se escriben nombres, etiquetas y demás identificadores. | IEEE §5.3 | O | Vo |
@@ -245,6 +245,14 @@ todas estas reglas son de estilo.
 5. **Comprobación caja padre ↔ diagrama hijo (V×)**: entra en v1.0. Se hace al final del
    documento, con los datos de la misma compilación; el `.aux` solo se usa para los capítulos
    que excluye `\includeonly` (Fase 5, entrega 5c, 2026-12-18).
+6. **Etiqueta encima de otra flecha (R041)** (2026-12-21): decisión de diseño, no de la norma.
+   Ninguna de las dos normas habla de una etiqueta, un código ICOM, una nota o una marca de nota
+   que se encima con un tramo de otra flecha; se toma como un caso en que la relación entre la
+   etiqueta y su tramo ya no se ve a simple vista (IEEE §5.2). Apoyo: FIPS §B.2.4.3, punto 6,
+   pide dejar despejados los tramos con etiqueta. Siempre es aviso, nunca error con `strict`; se
+   apaga con la llave `overlap warnings=false` (y con `validate=false`). No se compara con las
+   flechas de la propia red (ramificaciones y uniones) ni con los codos redondeados. R150 no
+   cambia: sigue tratando solo la distancia a las cajas.
 
 **Dentro de v1.0**
 - Caja de actividad: número, esquina de detalle, DRE opcional y nombre que ajusta el tamaño

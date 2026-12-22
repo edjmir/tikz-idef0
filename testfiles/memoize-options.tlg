@@ -9,6 +9,7 @@ ignore rules: seen
 box count: seen
 box clearance: seen
 clearance warnings: seen
+overlap warnings: seen
 lexical checks: seen
 forbidden words: seen
 forbidden box words: seen
@@ -98,7 +99,7 @@ labels/kit page: seen
 ============================================================
 TEST 2: Keys of the code that are not in the list
 ============================================================
-keys found: 97
+keys found: 98
 ============================================================
 ============================================================
 TEST 3: Styles

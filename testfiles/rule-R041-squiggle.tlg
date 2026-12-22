@@ -33,6 +33,7 @@ idef0 trace: squiggle: (56.84, 0) to (59.84, -7)
 idef0 trace: label 'Dough': (59.84, -10) anchor north
 idef0 trace: route straight: (35.4, 0) (106.86, 0) 
 curve to (59.84, -7)
+Package tikz-idef0 Warning: Label 'Dough' (drawn on line ...) lies over the arrow 'Crumbs' (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
 ============================================================
 ============================================================
 TEST 3: Global label distance

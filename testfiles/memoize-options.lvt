@@ -64,6 +64,7 @@
   \KEY{box count}{fips}
   \KEY{box clearance}{1em}
   \KEY{clearance warnings}{false}
+  \KEY{overlap warnings}{false}
   \KEY{lexical checks}{true}
   \KEY{forbidden words}{x}
   \KEY{forbidden box words}{x}

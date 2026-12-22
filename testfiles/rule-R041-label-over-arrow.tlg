@@ -1,0 +1,101 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: A label over a branch of another arrow, normal and strict
+============================================================
+---normal
+\idefz@node{WT/A0}{A0}{b1}{A1}
+\idefz@node{WT/A0}{A0}{b2}{A2}
+\idefz@boxes{WT/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Pump Water}}{{2}{106.86}{-105.76}{177.66}{-64.96}{Heat Water}}}
+Package tikz-idef0 Warning: Diagram 'WT/A0': Label 'Water under Pressure' (drawn on line ...) lies over the arrow from its fork, to box 2 'Heat Water', anchor C1 (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'WT/A0' have changed. Rerun to get them right.
+\idefz@diagram{WT/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{WT/A0}{A0}{b1}{A1}
+\idefz@node{WT/A0}{A0}{b2}{A2}
+\idefz@boxes{WT/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Pump Water}}{{2}{106.86}{-105.76}{177.66}{-64.96}{Heat Water}}}
+Package tikz-idef0 Warning: Diagram 'WT/A0': Label 'Water under Pressure' (drawn on line ...) lies over the arrow from its fork, to box 2 'Heat Water', anchor C1 (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'WT/A0' have changed. Rerun to get them right.
+\idefz@diagram{WT/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 2: The same label on two lines: no warning
+============================================================
+---normal
+\idefz@node{WT/A0}{A0}{b1}{A1}
+\idefz@node{WT/A0}{A0}{b2}{A2}
+\idefz@boxes{WT/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Pump Water}}{{2}{106.86}{-105.76}{177.66}{-64.96}{Heat Water}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'WT/A0' have changed. Rerun to get them right.
+\idefz@diagram{WT/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{WT/A0}{A0}{b1}{A1}
+\idefz@node{WT/A0}{A0}{b2}{A2}
+\idefz@boxes{WT/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Pump Water}}{{2}{106.86}{-105.76}{177.66}{-64.96}{Heat Water}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'WT/A0' have changed. Rerun to get them right.
+\idefz@diagram{WT/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 3: overlap warnings=false; validate=false
+============================================================
+---normal
+\idefz@node{WT/A0}{A0}{b1}{A1}
+\idefz@node{WT/A0}{A0}{b2}{A2}
+\idefz@boxes{WT/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Pump Water}}{{2}{106.86}{-105.76}{177.66}{-64.96}{Heat Water}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'WT/A0' have changed. Rerun to get them right.
+\idefz@diagram{WT/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@node{WT/A0}{A0}{b1}{A1}
+\idefz@node{WT/A0}{A0}{b2}{A2}
+\idefz@boxes{WT/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Pump Water}}{{2}{106.86}{-105.76}{177.66}{-64.96}{Heat Water}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'WT/A0' have changed. Rerun to get them right.
+\idefz@diagram{WT/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+---strict
+\idefz@node{WT/A0}{A0}{b1}{A1}
+\idefz@node{WT/A0}{A0}{b2}{A2}
+\idefz@boxes{WT/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Pump Water}}{{2}{106.86}{-105.76}{177.66}{-64.96}{Heat Water}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'WT/A0' have changed. Rerun to get them right.
+\idefz@diagram{WT/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+\idefz@node{WT/A0}{A0}{b1}{A1}
+\idefz@node{WT/A0}{A0}{b2}{A2}
+\idefz@boxes{WT/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Pump Water}}{{2}{106.86}{-105.76}{177.66}{-64.96}{Heat Water}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'WT/A0' have changed. Rerun to get them right.
+\idefz@diagram{WT/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 4: A global overlap warnings=false
+============================================================
+\idefz@node{WT/A0}{A0}{b1}{A1}
+\idefz@node{WT/A0}{A0}{b2}{A2}
+\idefz@boxes{WT/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Pump Water}}{{2}{106.86}{-105.76}{177.66}{-64.96}{Heat Water}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'WT/A0' have changed. Rerun to get them right.
+\idefz@diagram{WT/A0}{70pt}{40pt}{70pt}{40pt}{2}{}
+============================================================
+============================================================
+TEST 5: Picture: a label over another arrow; over its own arrow, no
+============================================================
+Package tikz-idef0 Warning: The arrows 'Dough Pieces' (drawn on line ...) and from (56.91, 28.45) to (56.91, -28.45) (drawn on line ...) cross. Crossings are kept few (rule R152, FIPS 183 section B.2.4.3). This warning can be turned off with 'crossing warnings=false'.
+Package tikz-idef0 Warning: Label 'Dough Pieces' (drawn on line ...) lies over the arrow from (56.91, 28.45) to (56.91, -28.45) (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
+============================================================
+============================================================
+TEST 6: Picture: an ICOM code over another arrow
+============================================================
+Package tikz-idef0 Warning: Label 'I1' (drawn on line ...) lies over the arrow from (-4.27, 42.68) to (-4.27, -42.68) (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
+============================================================
+============================================================
+TEST 7: Picture: a mark over another arrow; the mark of 'note' beside its own arrow, no
+============================================================
+Package tikz-idef0 Warning: Label 'note 1' (drawn on line ...) lies over the arrow from (0, 0) to (113.81, 0) (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
+============================================================
+============================================================
+TEST 8: A label over a branch of its own fork: no warning, in a picture or in a diagram
+============================================================
+--- diagram
+\idefz@node{WT/A0}{A0}{b1}{A1}
+\idefz@boxes{WT/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Pump Water}}}
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'WT/A0' have changed. Rerun to get them right.
+\idefz@diagram{WT/A0}{70pt}{40pt}{70pt}{40pt}{1}{}
+============================================================
+============================================================
+TEST 9: Picture: the label of a root over a branch of its own join; the label of a fork over another arrow
+============================================================
+Package tikz-idef0 Warning: Label 'Flour and Salt' (drawn on line ...) lies over the arrow from (73.98, -99.58) to (73.98, -136.57) (drawn on line ...): it is not obvious which segment it names (rule R041, IEEE 1320.1 section 5.2). This warning can be turned off with 'overlap warnings=false'.
+============================================================
