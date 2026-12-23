@@ -53,7 +53,7 @@
 \usepackage[skins, breakable]{tcolorbox}
 \usepackage{tabularray}
 \usepackage{capt-of}
-\usetikzlibrary{positioning, fit}
+\usetikzlibrary{positioning, fit, calc}
 \definecolor{idefhead}{RGB}{31,73,125}
 \definecolor{idefrow}{RGB}{234,241,249}
 \definecolor{idefcode}{RGB}{243,246,250}
@@ -75,7 +75,9 @@
 % goes under the code, or at its right with idefexampleside. (No optional
 % argument: looking for it would read the next line too early.)
 \newcommand\IdefzExFile{\jobname-example.tex}
-\newtcolorbox{IdefzExBox}[1]{idef code, colbacklower=white, breakable,
+\newtcolorbox{IdefzExBox}[1]{idef code, bicolor, colbacklower=white,
+  breakable,
+  left=2pt, right=2pt,
   segmentation style={solid, idefhead!30}, #1}
 \newcommand\IdefzExBegin
   {\VerbatimEnvironment
@@ -105,11 +107,61 @@
   cell{1}{1-Z}={bg=idefhead, fg=white, font=\small\sffamily\bfseries},
   row{even}={bg=idefrow}, rowhead=1, rowsep=2pt,
 }
-% A mark on an anchor, for the figures.
+% Other tables, with the column specification as the argument:
+% \begin{ideftable}[caption=..., label=...]{colspec={...}}.
+\NewTblrEnviron{ideftable}
+\NewTblrEnviron{ideftablelong}
+\SetTblrOuter[ideftable]{tall}
+\SetTblrOuter[ideftablelong]{long}
+\AddToHook{env/ideftable/before}{\par\medskip\noindent}
+\AddToHook{env/ideftable/after}{\par\medskip}
+\AddToHook{env/ideftablelong/before}{\par\medskip\noindent}
+\SetTblrInner[ideftable, ideftablelong]{
+  cells={font=\small},
+  cell{1}{1-Z}={bg=idefhead, fg=white, font=\small\sffamily\bfseries},
+  row{even}={bg=idefrow}, rowhead=1, rowsep=2pt,
+}
+% Code and messages in a box, without running them.
+\newcommand\IdefzSnipFile{\jobname-snippet.tex}
+\newenvironment{idefcodebox}
+  {\VerbatimEnvironment\begin{VerbatimOut}{\IdefzSnipFile}}
+  {\end{VerbatimOut}%
+   \begin{tcolorbox}[idef code]
+     {\small\verbatiminput{\IdefzSnipFile}}%
+   \end{tcolorbox}}
+\newenvironment{ideflogbox}
+  {\VerbatimEnvironment\begin{VerbatimOut}{\IdefzSnipFile}}
+  {\end{VerbatimOut}%
+   \begin{tcolorbox}[idef log]
+     {\footnotesize\verbatiminput{\IdefzSnipFile}}%
+   \end{tcolorbox}}
+% Marks, measures and callouts, for the figures.
 \tikzset{
   idef mark/.style={idefmark, line width=0.5pt},
   idef mark name/.style={idefmark, font=\scriptsize\ttfamily, inner sep=1pt},
+  idef dim/.style={idefmark, line width=0.4pt, |<->|, >=stealth},
+  idef dim text/.style={idefmark, font=\scriptsize\ttfamily, inner sep=1pt},
+  idef guide/.style={idefmark, densely dashed, line width=0.4pt},
+  idef lead/.style={idefmark, line width=0.4pt, ->, >=stealth,
+    shorten >=1pt},
 }
+\newsavebox\IdefzSheetBox
+% A callout of the figure of the sheet: fraction of the width, level
+% (above if positive, below if negative), text.
+\newcommand\IdefzCallout[3]{%
+  \coordinate (t) at ($(s.south west)!#1!(s.south east)$);
+  \ifnum#2>0
+    \node [idef dim text, anchor=south, align=center] (c) at (t |- s.north)
+      [yshift=#2*0.9em] {#3};
+    \draw [idef lead] (c.south) -- (t |- s.north);
+  \else
+    \node [idef dim text, anchor=north, align=center] (c) at (t |- s.south)
+      [yshift=#2*0.9em] {#3};
+    \draw [idef lead] (c.north) -- (t |- s.south);
+  \fi}
+% A small drawing with its caption, for a row of drawings.
+\newcommand\IdefzPanel[3]{% width, drawing, caption
+  \begin{minipage}[b]{#1}\centering #2\par\smallskip\small #3\end{minipage}}
 \newcommand\IdefzMark[3]{% point, position of the name, name
   \draw [idef mark] (#1) +(-2pt,-2pt) -- +(2pt,2pt) +(-2pt,2pt) -- +(2pt,-2pt);
   \node [idef mark name, #2=2pt] at (#1) {#3};}
@@ -527,8 +579,8 @@
 % more are for notes (section~\ref{sec:cmdnotes}). They work
 % in the environments \texttt{idef0sheet} and \texttt{idef0diagram}, and in
 % any \texttt{tikzpicture}. This is a complete diagram:
-% \begin{verbatim}
-% \begin{idef0diagram}[number=A0, gap x=2.1em]
+% \begin{idefexample}
+% \begin{idef0diagram}[number=A0, gap x=1.5em]
 %   \idefbox{mix}{Mix\\Dough}
 %   \idefbox{bake}{Bake\\Loaves}
 %   \idefbox[outputs=2, C1 at=0.4]{check}{Check\\Quality}
@@ -542,37 +594,20 @@
 %   \idefarrow[at={([yshift=-3em]check.south)}]{M1}
 %     {mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
 % \end{idef0diagram}
-% \end{verbatim}
-% \begin{center}
-%   \begin{idef0diagram}[number=A0, gap x=2.1em]
-%     \idefbox{mix}{Mix\\Dough}
-%     \idefbox{bake}{Bake\\Loaves}
-%     \idefbox[outputs=2, C1 at=0.4]{check}{Check\\Quality}
-%     \idefarrow{I1}{mix.I1}{Ingredients}
-%     \idefarrow{C1}{mix.C1}{Recipe}
-%     \idefarrow{C2}{check.C1}{Rules}
-%     \idefarrow{mix.O1}{bake.I1}{Dough}
-%     \idefarrow{bake.O1}{check.I1}{Loaves}
-%     \idefarrow{check.O1}{bake.C1}{Corrections}
-%     \idefarrow{check.O2}{O1}{Bread}
-%     \idefarrow[at={([yshift=-3em]check.south)}]{M1}
-%       {mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
-%   \end{idef0diagram}
-% \end{center}
+% \end{idefexample}
 %
-% The commands write the TikZ styles of the next sections, so both can be
-% used in the same diagram: a special arrow can be drawn with \cs{draw}.
+% The commands write the TikZ styles of section~\ref{sec:styles}, so both
+% can be used in the same diagram: a special arrow can be drawn with
+% \cs{draw}.
 %
 % \begin{function}{\idefbox}
 %   \begin{syntax}
 %     \cs{idefbox} \oarg{keys} \marg{name} \marg{text}
 %   \end{syntax}
-%   A box. The keys are those of a box (section~\ref{sec:boxes}) and also
-%   \texttt{at=}\meta{point}, for a box outside of the staircase, and
-%   \texttt{tikz=}\marg{options}, for options of the TikZ node, such as
-%   \texttt{tikz=\{fill=yellow\}}. The anchors \texttt{I1}, \texttt{C1},
-%   \texttt{O1} and \texttt{M1}, and so on, are the places for the inputs,
-%   controls, outputs and mechanisms (figure~\ref{fig:anchors}).
+%   A box. The keys are those of a box (table~\ref{tab:box}). The anchors
+%   \texttt{I1}, \texttt{C1}, \texttt{O1} and \texttt{M1}, and so on, are
+%   the places for the inputs, controls, outputs and mechanisms
+%   (figure~\ref{fig:anchors}).
 % \end{function}
 %
 % \begin{center}
@@ -592,97 +627,112 @@
 %
 % A box has as many anchors on a side as its keys \texttt{inputs},
 % \texttt{controls}, \texttt{outputs} and \texttt{mechanisms} say (one
-% by default), spread evenly; the key \meta{anchor}\texttt{ at} moves one
-% (section~\ref{sec:boxes}).
+% by default), spread evenly; the key \meta{anchor}\texttt{ at} moves one.
 %
 % \begin{function}{\idefarrow}
 %   \begin{syntax}
 %     \cs{idefarrow} \oarg{keys} \marg{origin} \marg{target} \marg{label}
 %   \end{syntax}
-%   An arrow; the label can be empty. The keys are those of a route
-%   (section~\ref{sec:routes}) and the ones below.
+%   An arrow; the label can be empty. The keys are those of
+%   table~\ref{tab:arrow} and those of a route (table~\ref{tab:route}).
 % \end{function}
 %
 % \subsection{The ends of an arrow}\label{sec:ends}
 %
-% What an end is follows only from how it is written:
-% \begin{center}
-%   \small
-%   \begin{tabular}{@{}lll@{}}
-%     \hline
-%     Form & Examples & Meaning \\ \hline
-%     \meta{box}\texttt{.}\meta{anchor} & \texttt{mix.I1}, \texttt{bake.O2}
-%       & An anchor of a box \\
-%     A letter & \texttt{I}, \texttt{C}, \texttt{O}, \texttt{M}
-%       & A boundary end without an ICOM code \\
-%     A letter and a number & \texttt{I1}, \texttt{C2}, \texttt{O1}
-%       & A boundary end with that ICOM code \\
-%     Another name & \texttt{crew}
-%       & A fork, a join or a TikZ coordinate \\ \hline
-%   \end{tabular}
-% \end{center}
+% What an end is follows only from how it is written
+% (table~\ref{tab:ends}).
+% \begin{ideftable}[caption={The ends of an arrow}, label={tab:ends}]
+%   {colspec={Q[l] Q[l,font=\small\ttfamily] X[l]},
+%    cell{1}{1-Z}={font=\small\sffamily\bfseries}}
+%   Form & Examples & Meaning \\
+%   \meta{box}\texttt{.}\meta{anchor} & mix.I1, bake.O2
+%     & An anchor of a box \\
+%   A letter & I, C, O, M & A boundary end without an ICOM code \\
+%   A letter and a number & I1, C2, O1 & A boundary end with that ICOM code \\
+%   Another name & crew & A fork, a join or a TikZ coordinate \\
+% \end{ideftable}
 % A letter without a number is for the arrows of A-0, which have no codes
-% (rule R085), and for models without codes. These rules go with the table;
-% breaking one gives an error, and the arrow is not drawn:
-% \begin{center}
-%   \small
-%   \begin{tabular}{@{}p{0.44\textwidth}p{0.45\textwidth}@{}}
-%     \hline
-%     Rule & Example \\ \hline
-%     The names \texttt{I}, \texttt{C}, \texttt{O}, \texttt{M}, alone or with
-%       a number, in upper or lower case, are reserved. No box, fork, join or
-%       note can have one, nor a coordinate used as an end.
-%       & \verb|\idefbox{c2}{Bake}| is wrong: rename the box \\[2pt]
-%     \texttt{O} is always a target; \texttt{I}, \texttt{C} and \texttt{M}
-%       are always origins.
-%       & \verb|\idefarrow{mix.O1}{O1}{Dough}| \\[2pt]
-%     The letters are in upper case.
-%       & \texttt{i1} is wrong: write \texttt{I1} \\[2pt]
-%     The letter is the role of the arrow at the parent box, which can be
-%       another one here (rule R070).
-%       & \verb|\idefarrow{I2}{mix.C1}{Water}| \\[2pt]
-%     A complete code, for a tunnel (rule R084), goes in the key
-%       \texttt{icom}, and the end is its letter.
-%       & \verb|\idefarrow[icom=A42.3C3,| \newline
-%         \verb|  tunnel=tail]{C}{mix.C1}{Rules}| \\[2pt]
-%     At least one end is not at the boundary (rule R065).
-%       & \verb|\idefarrow{I1}{O1}{Flour}| is wrong \\ \hline
-%   \end{tabular}
-% \end{center}
+% (rule R085), and for models without codes. The rules of
+% table~\ref{tab:endrules} go with the ends; breaking one gives an error,
+% and the arrow is not drawn.
+% \begin{ideftable}[caption={The rules of the ends}, label={tab:endrules}]
+%   {colspec={X[1.1,l] X[l,font=\small\ttfamily]},
+%    cell{1}{1-Z}={font=\small\sffamily\bfseries}}
+%   Rule & Example \\
+%   The names I, C, O, M, alone or with a number, in upper or lower case,
+%     are reserved. No box, fork, join or note can have one, nor a
+%     coordinate used as an end.
+%     & {\textbackslash idefbox\{c2\}\{Bake\}\\
+%       is wrong: rename the box} \\
+%   O is always a target; I, C and M are always origins.
+%     & \textbackslash idefarrow\{mix.O1\}\{O1\}\{Dough\} \\
+%   The letters are in upper case. & i1 is wrong: write I1 \\
+%   The letter is the role of the arrow at the parent box, which can be
+%     another one here (rule R070).
+%     & \textbackslash idefarrow\{I2\}\{mix.C1\}\{Water\} \\
+%   A complete code, for a tunnel (rule R084), goes in the key
+%     \texttt{icom} of the end, and the end is its letter.
+%     & {\textbackslash idefarrow\{C[icom=A42.3C3,\\
+%       ~~tunnel]\}\{mix.C1\}\{Rules\}} \\
+%   At least one end is not at the boundary (rule R065).
+%     & {\textbackslash idefarrow\{I1\}\{O1\}\{Flour\}\\ is wrong} \\
+% \end{ideftable}
 %
 % The boundary end is placed straight before or after the other one, at
-% \texttt{boundary length x} (5.5em) or \texttt{boundary length y} (3em),
-% two global keys. A horizontal one is longer if its label needs it. The key
-% \texttt{length=}\meta{length} sets the length for one arrow.
+% \texttt{boundary length x} or \texttt{boundary length y}
+% (table~\ref{tab:global}). A horizontal one is longer if its label needs
+% it. The keys of table~\ref{tab:arrow} change the place of the boundary
+% end, of a fork or of a join.
+%
+% \begin{idefkeys}[caption={Keys of \cs{idefarrow} and of its ends},
+%     label={tab:arrow}]{}
+%   Key & Description and values & Default \\
+%   length=\meta{length}
+%     & The length of the boundary arrow. & \\
+%   at=\meta{point}
+%     & The place of the fork or join, as in \texttt{at=\{(1,-3)\}}. & \\
+%   direction=\meta{direction}
+%     & Where the trunk flows at the fork or join (section~\ref{sec:junctions}):
+%       \texttt{east}, \texttt{north}, \texttt{south} or \texttt{west}. With
+%       \texttt{direction=east} the trunk of some mechanisms comes from the
+%       left. & \\
+%   name=\meta{name}
+%     & The name of the fork or join, for other arrows: after
+%       \texttt{name=crew}, \texttt{\textbackslash idefarrow\{crew\}\{pack.M1\}\{Packers\}}
+%       adds a branch. & \\
+%   tikz=\marg{options}
+%     & TikZ options of the whole arrow, such as \texttt{tikz=red}. & \\
+%   {\meta{end}[tunnel]}
+%     & A key of an end: the parentheses of a tunnel there (rule R080). & \\
+%   {\meta{letter}[icom=\meta{code}]}
+%     & A key of a boundary end: its complete ICOM code, for a tunnel
+%       (rule R084). & \\
+% \end{idefkeys}
 %
 % \subsection{Forks and joins}\label{sec:forks}
 %
 % With several targets, the arrow has a fork; with several origins, a join
 % (rule R027):
-% \begin{verbatim}
-% \idefarrow[at={(4.95,-5.4)}]{mix.O2[x=1.5cm], bake.O2}{O2}{Waste}
-%
-% \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
-% \end{verbatim}
-% \begin{center}
-%   \begin{tikzpicture}
-%     \idefbox[number=1, outputs=2]{mix}{Mix Dough}
-%     \idefbox[number=2, outputs=2, at={(3.4,-2)}]{bake}{Bake Loaves}
-%     \idefbox[number=3, at={(6.8,-4)}]{check}{Check Quality}
-%     \idefarrow{mix.O1}{bake.I1}{Dough}
-%     \idefarrow{bake.O1}{check.I1}{Loaves}
-%     \idefarrow[at={(4.95,-5.4)}]{mix.O2[x=1.5cm], bake.O2}{O2}{Waste}
-%   \end{tikzpicture}
-%   \par\bigskip
-%   \begin{tikzpicture}
-%     \idefbox[number=1]{mix}{Mix Dough}
-%     \idefbox[number=2, at={(3.4,-2)}]{bake}{Bake Loaves}
-%     \idefbox[number=3, at={(6.8,-4)}]{check}{Check Quality}
-%     \idefarrow{mix.O1}{bake.I1}{Dough}
-%     \idefarrow{bake.O1}{check.I1}{Loaves}
-%     \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
-%   \end{tikzpicture}
-% \end{center}
+% \begin{idefexample}
+% \begin{tikzpicture}
+%   \idefbox[number=1, outputs=2]{mix}{Mix Dough}
+%   \idefbox[number=2, outputs=2, at={(3.4,-2)}]{bake}{Bake Loaves}
+%   \idefbox[number=3, at={(6.8,-4)}]{check}{Check Quality}
+%   \idefarrow{mix.O1}{bake.I1}{Dough}
+%   \idefarrow{bake.O1}{check.I1}{Loaves}
+%   \idefarrow[at={(4.95,-5.4)}]{mix.O2[x=1.5cm], bake.O2}{O2}{Waste}
+% \end{tikzpicture}
+% \end{idefexample}
+% \begin{idefexample}
+% \begin{tikzpicture}
+%   \idefbox[number=1]{mix}{Mix Dough}
+%   \idefbox[number=2, at={(3.4,-2)}]{bake}{Bake Loaves}
+%   \idefbox[number=3, at={(6.8,-4)}]{check}{Check Quality}
+%   \idefarrow{mix.O1}{bake.I1}{Dough}
+%   \idefarrow{bake.O1}{check.I1}{Loaves}
+%   \idefarrow{M1}{mix.M1=Bakers, bake.M1, check.M1=Inspector}{Staff}
+% \end{tikzpicture}
+% \end{idefexample}
 % The last argument is the label of the trunk. Each end of the list can have
 % its own keys and label, \meta{end}\texttt{[}\meta{keys}\texttt{]=}\meta{label},
 % and its label goes on the segment that no other branch shares. The keys of
@@ -690,27 +740,16 @@
 %
 % \textbf{A label with a comma, an equals sign or a bracket goes in braces}, so
 % that it is not taken for another end or for keys:
-% \begin{verbatim}
-% \idefarrow{M1}{mix.M1={Bakers, Helpers}, bake.M1[label pos=0.3]=Cooks}{Staff}
-% \end{verbatim}
+% \begin{idefcodebox}
+% \idefarrow{M1}
+%   {mix.M1={Bakers, Helpers}, bake.M1[label pos=0.3]=Cooks}{Staff}
+% \end{idefcodebox}
 % In the last argument, braces are not needed.
 %
 % The package chooses the place of the fork or join: near the box, when the
 % trunk is at a box; before the first branch, when it is at the boundary. It
-% does not look for other boxes or arrows on the way. These keys change it:
-% \begin{description}
-%   \item[\texttt{at=}\meta{point}] The place of the fork or join, as in
-%     \texttt{at=\{(1,-3)\}}.
-%   \item[\texttt{direction=east\textbar north\textbar south\textbar west}]
-%     Where the trunk flows there (section~\ref{sec:junctions}). For
-%     instance, with \texttt{direction=east} the trunk of some mechanisms
-%     comes from the left.
-%   \item[\texttt{name=}\meta{name}] Its name, for other arrows:
-%     after \texttt{name=crew}, this adds a
-%     branch:\\ \verb|\idefarrow{crew}{pack.M1}{Packers}|.
-%   \item[\texttt{tikz=}\marg{options}] TikZ options of the whole arrow
-%     (also of an arrow with two ends), such as \texttt{tikz=red}.
-% \end{description}
+% does not look for other boxes or arrows on the way. The keys \texttt{at},
+% \texttt{direction} and \texttt{name} of table~\ref{tab:arrow} change it.
 %
 % \subsection{Tunnels, calls and notes}\label{sec:cmdnotes}
 %
@@ -719,20 +758,17 @@
 % the complete code of the box at the other side of the tunnel, in the key
 % \texttt{icom}, or a note with it (rules R081 and R082). An arrow can come out
 % of a tunnel and enter another one:
-% \begin{verbatim}
+% \begin{idefcodebox}
 % \idefarrow{C1}{mix.C1[tunnel]}{Recipe}
 % \idefarrow{C[icom=A-0.0C2, tunnel]}{bake.C1}{Rules}
 % \idefarrow{I[icom=A-0.0I2, tunnel]}{mix.I1[tunnel]}{Salt}
-% \end{verbatim}
+% \end{idefcodebox}
 % The keys \texttt{tunnel=tail}, \texttt{tunnel=head} and
 % \texttt{tunnel=both} of the arrow do the same.
 %
 % \textbf{Calls.} A call arrow belongs to its box and has no label: it is the
 % key \texttt{call} of \cs{idefbox}, with one or more references
-% (section~\ref{sec:boxes}).
-% \begin{verbatim}
-% \idefbox[call=MD/A3]{bake}{Bake Loaves}
-% \end{verbatim}
+% (table~\ref{tab:box}), as in \verb|\idefbox[call=MD/A3]{bake}{Bake Loaves}|.
 %
 % \textbf{Notes.} The number of a note is put by an arrow with its key
 % \texttt{note}.
@@ -745,11 +781,8 @@
 %   A model note, with its number in a square, or a reader note, in a circle
 %   (section~\ref{sec:notes}). The name can be empty. Without the key
 %   \texttt{at}, the note goes under all that has been drawn before, so the
-%   notes at the end of a diagram make a list. Keys:
-%   \texttt{at=}\meta{point}, the upper left corner of the text;
-%   \texttt{width=}\meta{length} of the text; \texttt{number=}\meta{n};
-%   \texttt{squiggle to=}\meta{point}, which joins the number to what the note
-%   is about; and \texttt{tikz=}\marg{options}.
+%   notes at the end of a diagram make a list. The keys are those of
+%   table~\ref{tab:notes}.
 % \end{function}
 %
 % \begin{function}{\idefmodelmark, \idefreadermark}
@@ -759,10 +792,26 @@
 %   \end{syntax}
 %   Repeats the number of a note at another place (rule R092). The note is
 %   given by its name or its number, and can come later. The key \texttt{at}
-%   is necessary; \texttt{squiggle to} and \texttt{tikz} are as above.
+%   is necessary; \texttt{squiggle to} and \texttt{tikz} are as for notes.
 % \end{function}
 %
-% \begin{verbatim}
+% \begin{idefkeys}[caption={Keys of notes and marks}, label={tab:notes}]{}
+%   Key & Description and values & Default \\
+%   at=\meta{point}
+%     & The upper left corner of the text of a note, or the place of a
+%       mark. & \\
+%   width=\meta{length}
+%     & The width of the text of a note; without it, the text has its
+%       natural width. & \\
+%   number=\meta{n}
+%     & The number of a note; without it, the notes of each kind are
+%       numbered 1, 2, 3\ldots{} in the order in which they are written. & \\
+%   squiggle to=\meta{point}
+%     & Joins the number to what the note is about. & \\
+%   tikz=\marg{options} & TikZ options of the node. & \\
+% \end{idefkeys}
+%
+% \begin{idefexample}
 % \begin{tikzpicture}
 %   \idefbox[number=1]{mix}{Mix Dough}
 %   \idefbox[number=2, call=MD/A3, at={(4,-2)}]{bake}{Bake Loaves}
@@ -774,26 +823,13 @@
 %   \idefreadernote[at={(7.2,0.1)}, squiggle to={(bake.north east)}]
 %     {ask}{Which oven?}
 % \end{tikzpicture}
-% \end{verbatim}
-% \begin{center}
-% \begin{tikzpicture}
-%   \idefbox[number=1]{mix}{Mix Dough}
-%   \idefbox[number=2, call=MD/A3, at={(4,-2)}]{bake}{Bake Loaves}
-%   \idefarrow{C1}{mix.C1[tunnel]}{Recipe}
-%   \idefarrow[note=std]{C[icom=A-0.0C2, tunnel]}{bake.C1}{Rules}
-%   \idefarrow{mix.O1}{bake.I1}{Dough}
-%   \idefarrow{bake.O1}{O1}{Loaves}
-%   \idefmodelnote{std}{Food safety rules of the region.}
-%   \idefreadernote[at={(7.2,0.1)}, squiggle to={(bake.north east)}]
-%     {ask}{Which oven?}
-% \end{tikzpicture}
-% \end{center}
+% \end{idefexample}
 %
 % \section{Activity boxes}\label{sec:boxes}
 %
 % An activity box is drawn by \cs{idefbox}, with its keys in the optional
 % argument:
-% \begin{verbatim}
+% \begin{idefexample}
 % \begin{tikzpicture}
 %   \idefbox[number=2, inputs=2, call={A42, QA/A3}]{brew}{Brew Coffee}
 %   \idefarrow{I}{brew.I1}{Ground Coffee}
@@ -802,23 +838,14 @@
 %   \idefarrow{brew.O1}{O}{Coffee}
 %   \idefarrow{M}{brew.M1}{Barista}
 % \end{tikzpicture}
-% \end{verbatim}
-% \begin{center}
-% \begin{tikzpicture}
-%   \idefbox[number=2, inputs=2, call={A42, QA/A3}]{brew}{Brew Coffee}
-%   \idefarrow{I}{brew.I1}{Ground Coffee}
-%   \idefarrow{I}{brew.I2}{Water}
-%   \idefarrow{C}{brew.C1}{Recipe}
-%   \idefarrow{brew.O1}{O}{Coffee}
-%   \idefarrow{M}{brew.M1}{Barista}
-% \end{tikzpicture}
-% \end{center}
+% \end{idefexample}
 % The box is also a TikZ node with the style \texttt{idef0 box}, for a drawing
 % made with TikZ. All the settings go inside the value of that single key, so
 % they never clash with the keys of TikZ or of other packages:
-% \begin{verbatim}
-% \node [idef0 box={number=2, inputs=2}] (brew) at (4,-2) {Brew Coffee};
-% \end{verbatim}
+% \begin{idefcodebox}
+% \node [idef0 box={number=2, inputs=2}] (brew) at (4,-2)
+%   {Brew Coffee};
+% \end{idefcodebox}
 %
 % The box is a rectangle with square corners and a solid border; these two
 % properties are kept even if \texttt{rounded corners} or \texttt{dashed} are
@@ -826,118 +853,143 @@
 % detail reference take the colour given by \texttt{text=}, like the name.
 % The box grows to hold its name and its arrows.
 %
-% \subsection{Keys of a box}
+% \begin{idefkeyslong}[caption={Keys of a box}, label={tab:box}]{}
+%   Key & Description and values & Default \\
+%   number=\meta{digit}
+%     & Box number, drawn inside the lower right corner: a single digit from 0
+%       to 9 (0 only for the A0 function in context diagrams); $-1$ to $-8$
+%       are accepted for the optional context diagrams planned for a later
+%       version. In a diagram, the staircase numbers the boxes. A box without
+%       a number gives a warning. & \\
+%   {inputs=\meta{n}\\ controls=\meta{n}\\ outputs=\meta{n}\\
+%     mechanisms=\meta{n}}
+%     & Number of arrows on each side, from 0 to 9. They define the anchors
+%       \texttt{I1}\ldots\texttt{I}\meta{n} (left side, top to bottom),
+%       \texttt{C1}\ldots{} (top side, left to right), \texttt{O1}\ldots{}
+%       (right side, top to bottom) and \texttt{M1}\ldots{} (bottom side, left
+%       to right). The anchors are evenly spaced and never fall on a corner.
+%       & 1 \\
+%   \meta{side}\meta{k} at=\meta{position}
+%     & Moves an anchor along its side, as in \texttt{I2 at=0.3}. The
+%       position is a fraction of the side, strictly between 0 and 1, counted
+%       like the arrows (rule R038). It can also be a point in parentheses, as
+%       in \texttt{I1 at=(mix.O2)}: the anchor takes the height of the point
+%       (left and right sides) or its abscissa (top and bottom sides), so that
+%       the arrow between the two anchors is straight. A point with a comma
+%       goes in braces, \texttt{M1 at=\{(2,-3)\}}, and must exist when the box
+%       is drawn. Warnings: a point beyond the side (the anchor stays 1em
+%       from the corner), anchors in the wrong order, anchors less than 1em
+%       apart. & \\
+%   call=\meta{references}
+%     & Draws the call arrow: a straight arrow pointing down from the bottom
+%       side, to the right of all mechanism arrows, with the call references
+%       stacked to its right, just above the arrowhead. It defines the
+%       anchors \texttt{call}, \texttt{call end} and \texttt{call reference}.
+%       A box has at most one call arrow. & \\
+%   detailed
+%     & The box is decomposed by a child diagram: its number is framed by a
+%       closed corner (rule R016). & \\
+%   detail ref=\meta{reference}
+%     & Reference to the child diagram (the detail reference expression of
+%       FIPS~183). It implies \texttt{detailed}. Whether it is drawn depends
+%       on \texttt{detail marker}. & \\
+%   detail marker=\meta{choice}
+%     & The same as the global key (table~\ref{tab:global}), for this box
+%       only. & \\
+%   at=\meta{point}
+%     & The place of a box outside of the staircase, as in
+%       \texttt{at=\{(4,-2)\}}. & \\
+%   tikz=\marg{options}
+%     & Options of the TikZ node, such as \texttt{tikz=\{fill=yellow\}}. & \\
+%   size=\meta{size}
+%     & Only in a diagram (section~\ref{sec:diagrams}): the size of this box,
+%       \texttt{natural}, \texttt{uniform} or
+%       \texttt{\{\meta{width}\}\{\meta{height}\}}. & uniform \\
+%   place=stair\textbar free
+%     & Only in a diagram: whether the box is on the staircase. & stair \\
+%   nudge=\marg{x}\marg{y}
+%     & Only in a diagram: a small shift from the place of the box on the
+%       staircase. & \\
+% \end{idefkeyslong}
 %
-% \begin{description}
-%   \item[\texttt{number=}\meta{digit}] Box number, drawn inside the lower
-%     right corner. It must be a single digit from 0 to 9 (0 only for the
-%     A0 function in context diagrams); $-1$ to $-8$ are accepted for the
-%     optional context diagrams planned for a later version. A box without
-%     a number gives a warning.
-%   \item[\texttt{inputs=}, \texttt{controls=}, \texttt{outputs=},
-%     \texttt{mechanisms=}\meta{n}] Number of arrows on each side, from 0
-%     to 9 (default~1). They define the anchors
-%     \texttt{I1}\ldots\texttt{I}\meta{n} (left side, top to
-%     bottom), \texttt{C1}\ldots (top side, left to right),
-%     \texttt{O1}\ldots (right side, top to bottom) and
-%     \texttt{M1}\ldots (bottom side, left to right). The anchors
-%     are evenly spaced and never fall on a corner.
-%   \item[\texttt{call=}\meta{list of references}] Draws the call arrow: a
-%     straight arrow pointing down from the bottom side, to the right of all
-%     mechanism arrows, with the call references stacked to its right, just
-%     above the arrowhead. It defines the anchors \texttt{call},
-%     \texttt{call end} and \texttt{call reference}. A box has at most one
-%     call arrow.
-%   \item[\texttt{detailed}] The box is decomposed by a child diagram: its
-%     number is framed by a closed corner (IEEE Std~1320.1-1998, 5.1).
-%   \item[\texttt{detail marker=}\meta{choice}] The same as the global key
-%     (see below), for this box only.
-%   \item[\texttt{detail ref=}\meta{reference}] Reference to the child
-%     diagram (the detail reference expression of FIPS~183). It implies
-%     \texttt{detailed}. Whether it is drawn depends on
-%     \texttt{detail marker}.
-%   \item[\meta{side}~\meta{k}~\texttt{at=}\meta{position}] Moves
-%     an anchor along its side (for instance, \texttt{I2 at=0.3}). The
-%     position is a fraction of the side, strictly between 0 and 1, counted
-%     like the arrows (rule R038): from top to bottom for inputs and
-%     outputs, from left to right for controls and mechanisms. It can also
-%     be a point in parentheses, as in
-%     \texttt{I1 at=(mix.O2)}. Then the anchor takes the height of the point (on the left and right
-%     sides) or its abscissa (on the top and bottom sides), so that the
-%     arrow between the two anchors is straight. A point with a comma
-%     goes in braces: \verb|M1 at={(2,-3)}|. The point must exist when
-%     the box is drawn. Warnings: a point beyond the side (the anchor stays
-%     1em from the corner), anchors in the wrong order, anchors less than
-%     1em apart.
-%   \item[\texttt{size=natural\textbar uniform\textbar}\marg{width}\marg{height}]
-%     Only in a diagram (section~\ref{sec:diagrams}): the size of this box.
-%   \item[\texttt{place=stair\textbar free}, \texttt{nudge=}\marg{x}\marg{y}]
-%     Only in a diagram: whether the box is on the staircase, and a small
-%     shift from its place on the staircase.
-% \end{description}
-%
-% Appearance keys of a box, with their defaults: \texttt{text width}
-% (6em), \texttt{inner sep} (0.5em), \texttt{minimum width} (7em),
-% \texttt{minimum height} (4em), \texttt{number font} (one size step
-% below the surrounding text, for example \cs{small} for \cs{normalsize}),
-% \texttt{number sep} (0.3em), \texttt{arrow sep} (1.5em, the minimum
-% distance between two arrows on a side and between an arrow and a corner),
-% \texttt{call length} (3em), \texttt{call reference sep} (0.3em) and
-% \texttt{detail ref sep} (0.3em). They can be given for one box or for
-% all boxes, with \cs{tikzset}:
-% \begin{verbatim}
+% The keys of table~\ref{tab:boxlook} set the appearance of a box. They can
+% be given for one box or, with \cs{tikzset}, for all boxes:
+% \begin{idefcodebox}
 % \tikzset{idef0={box/text width=8em}}
-% \end{verbatim}
+% \end{idefcodebox}
+% \begin{idefkeys}[caption={Keys for the appearance of a box},
+%     label={tab:boxlook}]{}
+%   Key & Description and values & Default \\
+%   text width=\meta{length} & The width of the name. & 6em \\
+%   inner sep=\meta{length} & The space around the name. & 0.5em \\
+%   minimum width=\meta{length} & The smallest width of the box. & 7em \\
+%   minimum height=\meta{length} & The smallest height of the box. & 4em \\
+%   number font=\meta{font}
+%     & The font of the box number. & {one size\\smaller} \\
+%   number sep=\meta{length}
+%     & The space around the box number. & 0.3em \\
+%   arrow sep=\meta{length}
+%     & The smallest distance between two arrows of a side, and between an
+%       arrow and a corner. & 1.5em \\
+%   call length=\meta{length} & The length of the call arrow. & 3em \\
+%   call reference sep=\meta{length}
+%     & The distance between the call arrow and its references. & 0.3em \\
+%   detail ref sep=\meta{length}
+%     & The distance between the box and its detail reference. & 0.3em \\
+% \end{idefkeys}
 %
 % \subsection{Global keys}
 %
 % Global keys go inside \texttt{idef0=\{\ldots\}}, for example in the
-% options of a \texttt{tikzpicture} or in \cs{tikzset}.
-% \begin{description}
-%   \item[\texttt{detail marker=corner\textbar reference\textbar both}] How a decomposed
-%     box is marked: the closed corner of IEEE Std~1320.1-1998
-%     (\texttt{corner}, the default), the detail reference written under
-%     the lower right corner as in FIPS~183 (\texttt{reference}), or both.
-%   \item[\texttt{box line width}] Line width of boxes (0.8pt).
-%   \item[\texttt{arrow line width}] Line width of arrows (0.6pt).
-%   \item[\texttt{corner radius}] Radius of the rounded bends of arrows
-%     (0.5em).
-%   \item[\texttt{loop clearance}] Default distance between boxes and the
-%     legs of loopbacks (1.5em); see section~\ref{sec:routes}.
-%   \item[\texttt{label sep}] Distance between a label or an ICOM code and
-%     its arrow (0.3em); see section~\ref{sec:labels}.
-%   \item[\texttt{label distance}] Distance between a label with a squiggle
-%     and its segment (1em).
-%   \item[\texttt{tunnel height}, \texttt{tunnel depth},
-%     \texttt{tunnel gap}] Height of the arcs of a tunnel (0.8em), how much
-%     they bulge (0.15em), and the distance between them (0.6em).
-%   \item[\texttt{crossings=none\textbar gap}] How crossing arrows are drawn
-%     (\texttt{none}); see section~\ref{sec:crossings}.
-%   \item[\texttt{crossing gap}] Width of the gap on each side of the arrow
-%     drawn later (0.15em).
-%   \item[\texttt{crossing gap color}] Colour of the gaps, that of the page
-%     (\texttt{white}).
-%   \item[\texttt{crossing warnings}] Warns about every pair of arrows that
-%     cross (\texttt{true}).
-%   \item[\texttt{context prefix=}\meta{text}] The prefix of the title of
-%     a context diagram (\texttt{Context of}); a space follows it. Empty,
-%     no prefix.
-%   \item[\texttt{labels/model}, \texttt{labels/viewpoint},
-%     \texttt{labels/purpose}] The labels of the texts of the context
-%     diagram (\texttt{Model:}, \texttt{Viewpoint:}, \texttt{Purpose:}).
-%   \item[\texttt{labels/}\meta{field}] The labels of the fields of the
-%     diagram sheet (section~\ref{sec:sheet}).
-%   \item[\texttt{sheet/}\meta{key}] A default for a key of the diagram
-%     sheet, such as \texttt{sheet/author=EJ}.
-%   \item[\texttt{strict}, \texttt{validate}, \ldots] The checks of the
-%     rules: see section~\ref{sec:rules}.
-%   \item[\texttt{boundary length x}, \texttt{boundary length y}] Length of a
-%     boundary arrow, horizontal (5.5em) and vertical (3em); see
-%     section~\ref{sec:ends}.
-%   \item[\texttt{trace}] Writes to the log file what is drawn for each box
-%     and the points of each route (for debugging and for the regression
-%     tests).
-% \end{description}
+% options of a \texttt{tikzpicture} or in \cs{tikzset}. Those that draw are
+% in table~\ref{tab:global}; those of the checks are in
+% table~\ref{tab:checks}, and the labels of the sheet in
+% table~\ref{tab:labels}. A key of the sheet can be given a default with
+% \texttt{sheet/}\meta{key}, such as \texttt{sheet/author=EJ}.
+%
+% \begin{idefkeyslong}[caption={Global keys of the drawing}, label={tab:global}]{}
+%   Key & Description and values & Default \\
+%   detail marker=\meta{choice}
+%     & How a decomposed box is marked: the closed corner of IEEE~1320.1
+%       (\texttt{corner}), the detail reference written under the lower right
+%       corner as in FIPS~183 (\texttt{reference}), or \texttt{both}.
+%       & corner \\
+%   box line width=\meta{length} & The line width of boxes. & 0.8pt \\
+%   arrow line width=\meta{length} & The line width of arrows. & 0.6pt \\
+%   corner radius=\meta{length}
+%     & The radius of the rounded bends of arrows (figure~\ref{fig:measures}).
+%       & 0.5em \\
+%   loop clearance=\meta{length}
+%     & The distance between the boxes and the legs of loopbacks
+%       (figure~\ref{fig:routes}). & 1.5em \\
+%   label sep=\meta{length}
+%     & The distance between a label or an ICOM code and its arrow. & 0.3em \\
+%   label distance=\meta{length}
+%     & The distance between a label with a squiggle and its segment. & 1em \\
+%   boundary length x=\meta{length}
+%     & The length of a horizontal boundary arrow of \cs{idefarrow}. & 5.5em \\
+%   boundary length y=\meta{length}
+%     & The length of a vertical boundary arrow of \cs{idefarrow}. & 3em \\
+%   tunnel height=\meta{length}
+%     & The height of the arcs of a tunnel. & 0.8em \\
+%   tunnel depth=\meta{length} & How much the arcs of a tunnel bulge. & 0.15em \\
+%   tunnel gap=\meta{length}
+%     & The distance between the two arcs of a tunnel. & 0.6em \\
+%   crossings=none\textbar gap
+%     & How crossing arrows are drawn (section~\ref{sec:crossings}). & none \\
+%   crossing gap=\meta{length}
+%     & The width of the gap on each side of the arrow drawn later. & 0.15em \\
+%   crossing gap color=\meta{colour}
+%     & The colour of the gaps, that of the page. & white \\
+%   crossing warnings=true\textbar false
+%     & Warns about every pair of arrows that cross. & true \\
+%   context prefix=\meta{text}
+%     & The prefix of the title of a context diagram; a space follows it.
+%       Empty, no prefix. & {Context of} \\
+%   trace
+%     & Writes to the log file what is drawn for each box and the points of
+%       each route (for debugging and for the regression tests). & \\
+% \end{idefkeyslong}
 %
 % \section{Arrows}
 %
@@ -955,51 +1007,97 @@
 % Every \texttt{idef0 arrow} is checked after it is built: a diagonal
 % segment, or a curve that is not a 90\textdegree{} bend, gives a warning
 % (rules R020 and R021). This also covers arrows drawn by hand, as in
-% \begin{verbatim}
-% \draw [idef0 arrow] (mix.O1) -| ++(1,-1) |- (bake.I1);
-% \end{verbatim}
+% \verb|\draw [idef0 arrow] (mix.O1) -| \verb/++(1,-1) |- (bake.I1);/.
 %
 % \cs{idefarrow} uses this style. Without the command, the value of
-% \texttt{idef0 arrow} takes the keys of a route
-% (section~\ref{sec:routes}), and \texttt{to} draws the route. The anchor
-% \texttt{I1 free} of a box, and the same for the other ones, is the free end
-% of a boundary arrow attached to \texttt{I1}:
-% \begin{verbatim}
+% \texttt{idef0 arrow} takes the keys of a route (table~\ref{tab:route}),
+% and \texttt{to} draws the route. The anchor \texttt{I1 free} of a box,
+% and the same for the other ones, is the free end of a boundary arrow
+% attached to \texttt{I1}:
+% \begin{idefcodebox}
 % \draw [idef0 arrow={label=Flour, icom=I1}] (mix.I1 free) to (mix.I1);
 % \draw [idef0 arrow={label=Dough}] (mix.O1) to (bake.I1);
-% \end{verbatim}
+% \end{idefcodebox}
 % These keys are for every \texttt{to} of the path.
 %
 % \subsection{Routes}\label{sec:routes}
 %
 % A route computes the path of an arrow from the sides of the box that its
-% ends are attached to, so that most arrows need no coordinates at all:
-% \begin{verbatim}
-% \idefarrow{mix.O1}{bake.I1}{Dough}
-% \end{verbatim}
-% Each end is either an ICOM anchor of a named box of the
-% same picture, a junction (section~\ref{sec:junctions}), or a free point
-% (any other coordinate). The package finds
-% the box and the side from the coordinates of the end. An arrow leaves a
-% box only by an output and enters it only by an input, a control or a
-% mechanism (rule R030): any other end is an error, and the end is then
-% treated as a free point. The call arrow is drawn by the box itself.
+% ends are attached to, so that most arrows need no coordinates at
+% all. Each end is either an
+% ICOM anchor of a named box of the same picture, a junction
+% (section~\ref{sec:junctions}), or a free point (any other coordinate). The
+% package finds the box and the side from the coordinates of the end. An
+% arrow leaves a box only by an output and enters it only by an input, a
+% control or a mechanism (rule R030): any other end is an error, and the end
+% is then treated as a free point. The call arrow is drawn by the box itself.
+% Table~\ref{tab:kinds} lists the kinds of route, and
+% figure~\ref{fig:routes} shows them with the keys that move their segments.
 %
-% \begin{center}
-% \begin{tabular}{p{0.17\linewidth}p{0.33\linewidth}p{0.4\linewidth}}
-%   From & To & Route \\ \hline
+% \begin{ideftable}[caption={The kinds of route}, label={tab:kinds}]
+%   {colspec={X[0.7,l] X[l] X[1.2,l]}}
+%   From & To & Route \\
 %   output & input to the right & straight, or right--down--right (\texttt{z}) \\
 %   output & control or mechanism to the right & one bend (\texttt{bend}),
-%     or over/under the target (\texttt{over}, \texttt{under}) \\
+%     or over or under the target (\texttt{over}, \texttt{under}) \\
 %   output & control behind & loopback over the boxes (\texttt{loop-over}) \\
 %   output & input or mechanism behind & loopback under the boxes
 %     (\texttt{loop-under}) \\
 %   output or free & input or free & straight or \texttt{z} \\
 %   free & control or mechanism & straight or \texttt{vertical-z} \\
-%   junction, or to a junction & any & straight, \texttt{z},
+%   {junction, or\\ to a junction} & any & straight, \texttt{z},
 %     \texttt{vertical-z}, \texttt{bend}, \texttt{detour} or
 %     \texttt{u-turn} (section~\ref{sec:junctions}) \\
-% \end{tabular}
+% \end{ideftable}
+%
+% \begin{center}
+% \tikzset{idef0={box/minimum width=3.6em, box/minimum height=2.4em,
+%   box/text width=3em}}%
+% \IdefzPanel{0.32\linewidth}{\begin{tikzpicture}
+%   \idefbox[number=1]{mx}{Mix}
+%   \idefbox[number=2, at={(2.2,-1.5)}]{bk}{Bake}
+%   \idefarrow[x=1.2cm]{mx.O1}{bk.I1}{}
+%   \draw [idef guide] (1.2,0.6) -- (1.2,-2.1) node [idef dim text, below] {x};
+% \end{tikzpicture}}{\texttt{z}, moved by \texttt{x}}\hfill
+% \IdefzPanel{0.32\linewidth}{\begin{tikzpicture}
+%   \idefbox[number=1]{mx}{Mix}
+%   \idefbox[number=2, at={(2.2,-1.5)}]{bk}{Bake}
+%   \idefarrow{mx.O1}{bk.C1}{}
+% \end{tikzpicture}}{\texttt{bend}}\hfill
+% \IdefzPanel{0.32\linewidth}{\begin{tikzpicture}
+%   \idefbox[number=1]{mx}{Mix}
+%   \idefbox[number=2, at={(2.2,-1.5)}]{bk}{Bake}
+%   \idefarrow[x=1.1cm, y=1cm]{mx.O1}{bk.C1}{}
+%   \draw [idef guide] (1.1,1.3) -- (1.1,-2.1) node [idef dim text, below] {x};
+%   \draw [idef guide] (-0.7,1) -- (3,1) node [idef dim text, right] {y};
+% \end{tikzpicture}}{\texttt{over}, moved by \texttt{x} and \texttt{y}}
+%
+% \bigskip
+% \IdefzPanel{0.32\linewidth}{\begin{tikzpicture}
+%   \idefbox[number=1]{mx}{Mix}
+%   \idefbox[number=2, at={(2.2,-1.2)}]{bk}{Bake}
+%   \idefarrow[x=1.1cm, y=-2.2cm]{mx.O1}{bk.M1}{}
+%   \draw [idef guide] (1.1,0.6) -- (1.1,-2.4) node [idef dim text, below] {x};
+%   \draw [idef guide] (-0.7,-2.2) -- (3,-2.2) node [idef dim text, right] {y};
+% \end{tikzpicture}}{\texttt{under}, moved by \texttt{x} and \texttt{y}}\hfill
+% \IdefzPanel{0.32\linewidth}{\begin{tikzpicture}
+%   \idefbox[number=1]{mx}{Mix}
+%   \idefbox[number=2, at={(1.9,-1.2)}]{bk}{Bake}
+%   \idefarrow{bk.O1}{mx.C1}{}
+%   \draw [idef dim] ([xshift=0.8em]mx.north east) --
+%     node [idef dim text, right=1pt, align=left] {loop\\clearance}
+%     ([xshift=0.8em, yshift=1.5em]mx.north east);
+% \end{tikzpicture}}{\texttt{loop-over}, moved by \texttt{y}}\hfill
+% \IdefzPanel{0.32\linewidth}{\begin{tikzpicture}
+%   \idefbox[number=1]{mx}{Mix}
+%   \idefbox[number=2, at={(1.9,-1.2)}]{bk}{Bake}
+%   \idefarrow{bk.O1}{mx.I1}{}
+%   \draw [idef dim] ([xshift=0.8em]mx.south east |- bk.south) --
+%     node [idef dim text, right=1pt, align=left] {loop\\clearance}
+%     ([xshift=0.8em, yshift=-1.5em]mx.south east |- bk.south);
+% \end{tikzpicture}}{\texttt{loop-under}, moved by \texttt{y}}
+% \captionof{figure}{Kinds of route, and the segments that the keys
+%   \texttt{x} and \texttt{y} move}\label{fig:routes}
 % \end{center}
 %
 % Loopbacks follow rule R064: towards a control they go up and over, towards
@@ -1007,30 +1105,60 @@
 % R025): when a route crosses a box, move one of its segments with a key,
 % or draw the arrow by hand.
 %
-% Keys of a route, for \cs{idefarrow}, for one end of a fork or a join, and
-% for the value of \texttt{idef0 arrow}:
-% \begin{description}
-%   \item[\texttt{x=}\meta{length or (coordinate)}] (A coordinate that
-%     contains a comma goes in braces: \texttt{x=\{(2,0)\}}.) Where the vertical
-%     segment of a \texttt{z} route goes (default: halfway), or the first
-%     vertical segment of an \texttt{over}, \texttt{under} or
-%     \texttt{detour} route.
-%   \item[\texttt{y=}\meta{length or (coordinate)}] Where the horizontal
-%     segment of a \texttt{vertical-z}, \texttt{over}, \texttt{under},
-%     \texttt{detour} or loopback route goes.
-%   \item[\texttt{loop clearance=}\meta{length}] Distance between the boxes
-%     and the legs of a loopback, or the segments that go over or under a
-%     box. The default is the global key \texttt{loop clearance} (1.5em).
-% \end{description}
-% A route of one bend has no segment to move: with \texttt{x} or
-% \texttt{y} it becomes a route of four segments, whose middle ones are
-% where the keys say. Towards a control it becomes an \texttt{over}
-% route, towards a mechanism an \texttt{under} route, and to or from a
-% junction a \texttt{detour}. So every route with a bend can be moved off
-% a box that it crosses (rule R025). A \texttt{y} that would make the
-% arrow enter its box from the wrong side gives a warning. A key that has
-% no effect on the chosen route (on a straight one, for example) gives a
-% warning.
+% The keys of table~\ref{tab:route} are for \cs{idefarrow}, for one end of a
+% fork or a join, and for the value of \texttt{idef0 arrow}. A route of one
+% bend has no segment to move: with \texttt{x} or \texttt{y} it becomes a
+% route of four segments, whose middle ones are where the keys say. Towards
+% a control it becomes an \texttt{over} route, towards a mechanism an
+% \texttt{under} route, and to or from a junction a \texttt{detour}. So
+% every route with a bend can be moved off a box that it crosses (rule
+% R025). A \texttt{y} that would make the arrow enter its box from the wrong
+% side gives a warning. A key that has no effect on the chosen route (on a
+% straight one, for example) gives a warning.
+%
+% \begin{idefkeyslong}[caption={Keys of a route}, label={tab:route}]{}
+%   Key & Description and values & Default \\
+%   x=\meta{length or point}
+%     & Where the vertical segment of a \texttt{z} route goes, or the first
+%       vertical segment of an \texttt{over}, \texttt{under} or
+%       \texttt{detour} route. A point with a comma goes in braces:
+%       \texttt{x=\{(2,0)\}}. & halfway \\
+%   y=\meta{length or point}
+%     & Where the horizontal segment of a \texttt{vertical-z}, \texttt{over},
+%       \texttt{under}, \texttt{detour} or loopback route goes. & \\
+%   loop clearance=\meta{length}
+%     & The distance between the boxes and the legs of a loopback, or the
+%       segments that go over or under a box. & {global\\key} \\
+%   label=\meta{text}
+%     & The label of the arrow, in the font of the surrounding text;
+%       \texttt{\textbackslash\textbackslash} breaks lines.
+%       \cs{idefarrow} gives it in its last argument. & \\
+%   icom=\meta{code}
+%     & The ICOM code of a boundary arrow, such as \texttt{I1} or
+%       \texttt{C2}: a letter I, C, O or M and a positive integer (rule R067);
+%       otherwise an error. With a tunnel at the free end, a complete code
+%       such as \texttt{A42.3C3} is accepted. & \\
+%   label pos=\meta{fraction}
+%     & Where the label goes along its segment, from 0 (start) to 1 (end). & 0.5 \\
+%   label segment=\meta{n}
+%     & The segment of the label, counted from the start of the route. & \\
+%   label side=\meta{side}
+%     & The side of the segment: \texttt{above}, \texttt{below},
+%       \texttt{left} or \texttt{right}. & \\
+%   squiggle
+%     & Joins the label to its segment with a squiggle (rule R041). & \\
+%   note=\meta{note}
+%     & The number of a model note by the arrow (section~\ref{sec:notes}):
+%       next to its label, or next to its tunnel if that is at a box. & \\
+%   note side=\meta{side}
+%     & Puts the number of the note by the longest segment, on this side. & \\
+%   note pos=\meta{fraction}
+%     & Puts the number of the note by the longest segment, at this place,
+%       from 0 to 1. & \\
+%   tunnel=\meta{end}
+%     & The parentheses of a tunnel at the \texttt{head}, at the
+%       \texttt{tail} or at \texttt{both} ends (rules R080--R082). & \\
+% \end{idefkeyslong}
 %
 % \textbf{Several loopbacks.} Loopbacks around the same boxes with the same
 % \texttt{loop clearance} are drawn on top of each other. Give each one its
@@ -1064,7 +1192,7 @@
 % \texttt{transform shape} scales the boxes too; the radius of the bends,
 % like the line width, is never scaled.
 %
-% \begin{verbatim}
+% \begin{idefexample}
 % \begin{tikzpicture}
 %   \idefbox[number=1]{mix}{Mix Dough}
 %   \idefbox[number=2, outputs=2, at={(4,-2)}]{bake}{Bake Loaves}
@@ -1073,33 +1201,19 @@
 %   \idefarrow{bake.O1}{mix.C1}{Corrections}
 %   \idefarrow{bake.O2}{O}{Loaves}
 % \end{tikzpicture}
-% \end{verbatim}
-% \begin{center}
-% \begin{tikzpicture}
-%   \idefbox[number=1]{mix}{Mix Dough}
-%   \idefbox[number=2, outputs=2, at={(4,-2)}]{bake}{Bake Loaves}
-%   \idefarrow{I}{mix.I1}{Flour}
-%   \idefarrow{mix.O1}{bake.I1}{Dough}
-%   \idefarrow{bake.O1}{mix.C1}{Corrections}
-%   \idefarrow{bake.O2}{O}{Loaves}
-% \end{tikzpicture}
-% \end{center}
+% \end{idefexample}
 %
 % \subsection{Branches and joins}\label{sec:junctions}
 %
 % An arrow may branch into several arrows, and several arrows may join
 % into one (rule R027): \cs{idefarrow} does it with a list of ends
 % (section~\ref{sec:forks}). The point where they meet is a \emph{junction}.
-% With the styles, it is a
-% named coordinate with the direction in which its trunk flows
-% (\texttt{east}, \texttt{west}, \texttt{north} or \texttt{south}):
-% \begin{description}
-%   \item[\texttt{idef0 fork=}\meta{direction}] a branch point (fork):
-%     one arrow (the trunk) arrives, two or more leave;
-%   \item[\texttt{idef0 join=}\meta{direction}] a join: two or more arrows
-%     arrive, one (the root) leaves.
-% \end{description}
-% The direction is where the trunk flows: towards the junction for a
+% With the styles, it is a named coordinate with the style
+% \texttt{idef0 fork=}\meta{direction}, a branch point where one arrow (the
+% trunk) arrives and two or more leave, or \texttt{idef0
+% join=}\meta{direction}, where two or more arrows arrive and one (the root)
+% leaves. The direction (\texttt{east}, \texttt{west}, \texttt{north} or
+% \texttt{south}) is where the trunk flows: towards the junction for a
 % fork, away from it for a join. The dot marks the junction (it is not
 % drawn):
 % \begin{center}
@@ -1138,19 +1252,12 @@
 %   \end{scope}
 % \end{tikzpicture}
 % \end{center}
-% Routes start or end at the junction like at a box:
-% \begin{verbatim}
-% \coordinate [idef0 fork=east] (bakers) at (-1,-3);
-% \draw [idef0 arrow] (-2.5,-3) to (bakers);
-% \draw [idef0 arrow] (bakers) to (mix.M1);
-% \draw [idef0 arrow] (bakers) to (bake.M1);
-% \end{verbatim}
-% A route that ends at a junction has no arrowhead: the arrow goes on
-% along the trunk. Where a branch turns, its bend is an arc tangent to the
-% trunk (rule R026): it leaves the trunk one corner radius before the
-% junction, or joins it one radius after. The trunk stops where the
-% branches start, so the drawing has no spike and the order in which the
-% arrows are drawn does not matter.
+% Routes start or end at the junction like at a box. A route that ends at a
+% junction has no arrowhead: the arrow goes on along the trunk. Where a
+% branch turns, its bend is an arc tangent to the trunk (rule R026): it
+% leaves the trunk one corner radius before the junction, or joins it one
+% radius after. The trunk stops where the branches start, so the drawing has
+% no spike and the order in which the arrows are drawn does not matter.
 %
 % The route to or from a junction follows the directions of its ends: an
 % output leaves to the east, an input is entered to the east, a control to
@@ -1166,7 +1273,7 @@
 % against the direction of the trunk at the junction. The directions and
 % the construction of the arcs are design choices, not normative.
 %
-% \begin{verbatim}
+% \begin{idefexample}
 % \begin{tikzpicture}
 %   \node [idef0 box={number=1}] (mix) {Mix Dough};
 %   \node [idef0 box={number=2}] (bake) at (4,-1.5) {Bake Loaves};
@@ -1179,42 +1286,77 @@
 %   \draw [idef0 arrow] (bake.O1) to (waste);
 %   \draw [idef0 arrow] (waste) to (6.5,-3.5);
 % \end{tikzpicture}
-% \end{verbatim}
-% \begin{center}
-% \begin{tikzpicture}
-%   \node [idef0 box={number=1}] (mix) {Mix Dough};
-%   \node [idef0 box={number=2}] (bake) at (4,-1.5) {Bake Loaves};
-%   \coordinate [idef0 fork=east] (bakers) at (-1,-3);
-%   \draw [idef0 arrow] (-2.5,-3) to (bakers);
-%   \draw [idef0 arrow] (bakers) to (mix.M1);
-%   \draw [idef0 arrow] (bakers) to (bake.M1);
-%   \coordinate [idef0 join=south] (waste) at (6.5,-2.5);
-%   \draw [idef0 arrow] (mix.O1) to (waste);
-%   \draw [idef0 arrow] (bake.O1) to (waste);
-%   \draw [idef0 arrow] (waste) to (6.5,-3.5);
-% \end{tikzpicture}
-% \end{center}
+% \end{idefexample}
 %
 % \subsection{Labels and ICOM codes}\label{sec:labels}
 %
 % A route can carry a label and, at its free end, an ICOM code.
 % \cs{idefarrow} gives both with its arguments; the keys \texttt{label} and
-% \texttt{icom} are for the styles and for the codes that are not an end:
-% \begin{description}
-%   \item[\texttt{label=\meta{text}}] The label of the arrow, in the font of
-%     the surrounding text; |\\| breaks lines.
-%   \item[\texttt{icom=\meta{code}}] The ICOM code of a boundary arrow,
-%     such as \texttt{I1} or \texttt{C2}: a letter I, C, O or M and a
-%     positive integer (rule R067); otherwise an error. With a tunnel at
-%     the free end, a full code such as \texttt{A42.3C3} is accepted.
-%   \item[\texttt{label pos=\meta{fraction}}] Where the label goes along its
-%     segment, from 0 (start) to 1 (end); 0.5 by default.
-%   \item[\texttt{label segment=\meta{n}}] The segment of the label,
-%     counted from the start of the route.
-%   \item[\texttt{label side=above\textbar below\textbar left\textbar right}] The side of the
-%     segment.
-%   \item[\texttt{squiggle}] Joins the label to its segment with a squiggle.
-% \end{description}
+% \texttt{icom} of table~\ref{tab:route} are for the styles and for the
+% codes that are not an end. Figure~\ref{fig:measures} shows where they go
+% and the global keys that measure them.
+%
+% \begin{center}
+% \begin{tikzpicture}
+%   \idefbox[number=1]{b}{Bake Loaves}
+%   \idefarrow{I1}{b.I1}{Dough}
+%   \idefarrow{C1}{b.C1}{Recipe}
+%   \idefarrow{b.O1}{O1}{Bread}
+%   \draw [idef guide] ([xshift=-5.5em]b.I1) -- +(0,-2.2em);
+%   \draw [idef guide] (b.I1) -- +(0,-2.2em);
+%   \draw [idef dim] ([xshift=-5.5em, yshift=-2em]b.I1) --
+%     node [idef dim text, below=1pt] {boundary length x}
+%     ([yshift=-2em]b.I1);
+%   \draw [idef guide] (b.C1 |- b.north) -- +(-2.5em,0);
+%   \draw [idef guide] ([yshift=3em]b.C1 |- b.north) -- +(-2.5em,0);
+%   \draw [idef dim] ([xshift=-2.3em]b.C1 |- b.north) --
+%     node [idef dim text, left=1pt] {boundary length y}
+%     ([xshift=-2.3em, yshift=3em]b.C1 |- b.north);
+%   \node [idef dim text, anchor=north] (ic) at
+%     ([xshift=-6.5em, yshift=-3.5em]b.I1) {ICOM code};
+%   \draw [idef lead] (ic.north) -- ([xshift=-6.4em, yshift=-0.6em]b.I1);
+%   \node [idef dim text, anchor=east] (lb) at
+%     ([xshift=-6.6em, yshift=1.6em]b.I1) {label};
+%   \draw [idef lead] (lb.east) -- ([xshift=-4.3em, yshift=1em]b.I1);
+% \end{tikzpicture}
+%
+% \bigskip
+% \begin{tikzpicture}[scale=2.5]
+%   \begin{scope}[transform shape]
+%     \idefbox[number=3, minimum width=3em, minimum height=2.4em,
+%       text width=2.4em]{p}{Pack}
+%     \idefarrow[length=2.2em]{M}{p.M1[tunnel]}{}
+%     \idefbox[number=4, at={(1.55,-0.75)}, minimum width=3em,
+%       minimum height=2.4em, text width=2.4em]{q}{Ship}
+%     \idefarrow{p.O1}{q.C1}{Box}
+%   \end{scope}
+%   \draw [idef guide] ([yshift=-0.25em]p.M1) -- +(1.1em,0);
+%   \draw [idef guide] ([yshift=-0.85em]p.M1) -- +(1.1em,0);
+%   \draw [idef dim] ([xshift=1em, yshift=-0.25em]p.M1) --
+%     node [idef dim text, right=1pt] {tunnel gap}
+%     ([xshift=1em, yshift=-0.85em]p.M1);
+%   \draw [idef guide] ([xshift=-0.4em, yshift=-0.85em]p.M1) -- +(0,-0.5em);
+%   \draw [idef guide] ([xshift=0.4em, yshift=-0.85em]p.M1) -- +(0,-0.5em);
+%   \draw [idef dim] ([xshift=-0.4em, yshift=-1.25em]p.M1) --
+%     node [idef dim text, below=1pt] {tunnel height}
+%     ([xshift=0.4em, yshift=-1.25em]p.M1);
+%   \node [idef dim text, anchor=east] (td) at
+%     ([xshift=-0.9em, yshift=-1.0em]p.M1) {tunnel depth};
+%   \draw [idef lead] (td.east) -- ([xshift=-0.05em, yshift=-0.95em]p.M1);
+%   \coordinate (k) at (p.O1 -| q.C1);
+%   \coordinate (h) at ($(p.O1)!0.5!(k)$);
+%   \draw [idef dim] (h) -- ([yshift=0.3em]h);
+%   \node [idef dim text, anchor=north] (lsep) at
+%     ([xshift=-0.5em, yshift=-0.3em]h) {label sep};
+%   \draw [idef lead] (lsep.north) -- ([yshift=0.12em]h);
+%   \node [idef dim text, anchor=south west] (cr) at
+%     ([xshift=0.3em, yshift=0.5em]k) {corner radius};
+%   \draw [idef lead] (cr.west) -- ([xshift=-0.15em, yshift=-0.15em]k);
+% \end{tikzpicture}
+% \captionof{figure}{The measures of arrows, labels and tunnels, with the
+%   global keys that set them (table~\ref{tab:global}); the lower drawing
+%   is enlarged two and a half times}\label{fig:measures}
+% \end{center}
 %
 % \emph{Boundary arrows.} An arrow with one free end is a boundary arrow.
 % Its ICOM code goes beyond the free end (rule R157) and its label at that
@@ -1239,7 +1381,7 @@
 % S-shaped line joins them. The default place, the default distances and
 % the shape of the squiggle are design choices, not normative.
 %
-% \begin{verbatim}
+% \begin{idefexample}
 % \begin{tikzpicture}
 %   \idefbox[number=1]{mix}{Mix Dough}
 %   \idefbox[number=2, at={(5,-2)}]{bake}{Bake Loaves}
@@ -1248,17 +1390,7 @@
 %   \idefarrow[squiggle]{mix.O1}{bake.I1}{Dough}
 %   \idefarrow{bake.O1}{O1}{Loaves}
 % \end{tikzpicture}
-% \end{verbatim}
-% \begin{center}
-% \begin{tikzpicture}
-%   \idefbox[number=1]{mix}{Mix Dough}
-%   \idefbox[number=2, at={(5,-2)}]{bake}{Bake Loaves}
-%   \idefarrow{I1}{mix.I1}{Flour}
-%   \idefarrow{C1}{mix.C1}{Recipe}
-%   \idefarrow[squiggle]{mix.O1}{bake.I1}{Dough}
-%   \idefarrow{bake.O1}{O1}{Loaves}
-% \end{tikzpicture}
-% \end{center}
+% \end{idefexample}
 %
 % At the end of the picture every label and ICOM code of a route is
 % compared with the boxes and with the other labels; an overlap gives a
@@ -1272,65 +1404,39 @@
 % like parentheses, around one of its ends. \cs{idefarrow} has the key
 % \texttt{tunnel} of an end (section~\ref{sec:cmdnotes}); the route key
 % \texttt{tunnel=head} puts them at the head, \texttt{tunnel=tail} at the
-% tail and \texttt{tunnel=both} at both. At an end attached to a box they stand just off the side of the
-% box, with the arrowhead between them at a head; at a free end they
-% surround the end, and the ICOM code goes beyond them. A tunnel at a fork
-% or a join is ignored with a warning. Which end is tunneled depends on
-% the model: an input, control or mechanism that is not shown in the
-% child diagram has the tunnel at its head (rule R081); an output that
-% is not shown in the parent diagram has it at the head of its boundary
-% arrow (rule R082). The size of the arcs is a design choice, not
+% tail and \texttt{tunnel=both} at both. At an end attached to a box they
+% stand just off the side of the box, with the arrowhead between them at a
+% head; at a free end they surround the end, and the ICOM code goes beyond
+% them. A tunnel at a fork or a join is ignored with a warning. Which end is
+% tunneled depends on the model: an input, control or mechanism that is not
+% shown in the child diagram has the tunnel at its head (rule R081); an
+% output that is not shown in the parent diagram has it at the head of its
+% boundary arrow (rule R082). The size of the arcs is a design choice, not
 % normative.
 %
-% \begin{verbatim}
+% \begin{idefexample}
 % \begin{tikzpicture}
 %   \idefbox[number=3]{pack}{Pack Bread}
 %   \idefarrow{M}{pack.M1[tunnel]}{Bags}
 %   \idefarrow{pack.O1}{O[icom=A0.3O2, tunnel]}{Receipts}
 % \end{tikzpicture}
-% \end{verbatim}
-% \begin{center}
-% \begin{tikzpicture}
-%   \idefbox[number=3]{pack}{Pack Bread}
-%   \idefarrow{M}{pack.M1[tunnel]}{Bags}
-%   \idefarrow{pack.O1}{O[icom=A0.3O2, tunnel]}{Receipts}
-% \end{tikzpicture}
-% \end{center}
+% \end{idefexample}
 %
 % \subsection{Notes}\label{sec:notes}
 %
 % A \emph{model note} tells a fact that boxes and arrows do not show, and
 % is part of the diagram. Its number is in a small square (rule R090). A
 % \emph{reader note} is a comment made while the diagram is reviewed, and
-% is not part of it; its number is in a circle (rule R093). The number goes to
-% the left of the first line of the text. The commands of
-% section~\ref{sec:cmdnotes} write them; as TikZ nodes, the text of the node is
-% the note:
-% \begin{description}
-%   \item[\texttt{idef0 model note}, \texttt{idef0 reader note}] The styles
-%     of the nodes. The notes of each kind are numbered from 1 in the order
-%     in which they are written. Options in braces: \texttt{number=}\meta{n}
-%     and \texttt{width=}\meta{length} of the text. The place of the node is
-%     the upper left corner of its text, so the numbers of notes with the same
-%     abscissa are in one column. The number of the note
-%     |why| is the node |why number|.
-%   \item[\texttt{idef0 model note mark=}\meta{note}, \texttt{idef0 reader
-%     note mark=}\meta{note}] A node that repeats the number of a note at
-%     another place where it applies (rule R092). The note is given by the
-%     name of its node or by its number, and can come later in the picture.
-%   \item[\texttt{note=}\meta{note}] A key of the route: the
-%     number of a model note by the arrow. It goes next to the label of the
-%     arrow, or next to its tunnel if that is at a box. \texttt{note
-%     side} (\texttt{above}, \texttt{below}, \texttt{left},
-%     \texttt{right}) and \texttt{note pos} (from 0 to 1 along the
-%     segment) put it by the longest segment instead, as in an arrow
-%     without a label.
-%   \item[\texttt{idef0 squiggle}] Draws a \texttt{to} as a squiggle, to
-%     join a number to the thing it is about.
-%   \item[\texttt{idef0 model mark}, \texttt{idef0 reader mark},
-%     \texttt{idef0 note text}] The look of the numbers and of the text, for
-%     \texttt{/.append style}.
-% \end{description}
+% is not part of it; its number is in a circle (rule R093). The number goes
+% to the left of the first line of the text. The commands of
+% section~\ref{sec:cmdnotes} write them. As TikZ nodes, with the styles
+% \texttt{idef0 model note} and \texttt{idef0 reader note}
+% (table~\ref{tab:styles}), the text of the node is the note; the notes of
+% each kind are numbered from 1 in the order in which they are written. The
+% place of the node is the upper left corner of its text, so the numbers of
+% notes with the same abscissa are in one column. The number of the note
+% |why| is the node |why number|. The route key \texttt{note} puts the
+% number of a note by an arrow (table~\ref{tab:route}).
 %
 % \emph{Notes and tunnels.} A diagram can do without ICOM codes, but then a
 % boundary arrow with a tunnel at its free end needs a model note with the
@@ -1342,28 +1448,17 @@
 % cannot know. Give these notes with the key \texttt{note} of the route:
 % the package looks for the code or the diagram in their text.
 %
-% \begin{verbatim}
+% \begin{idefexample}
 % \begin{tikzpicture}
 %   \idefbox[number=1]{bake}{Bake Loaves}
 %   \idefarrow[note=rules]{C[tunnel]}{bake.C1}{Health Rules}
 %   \idefarrow[note=crumbs]{bake.O1[tunnel]}{O}{Crumbs}
 %   \idefmodelnote[at={(5,1)}]{rules}{See A-0.0C2.}
 %   \idefmodelnote[at={(5,0.3)}]{crumbs}{From diagram A34.}
-%   \idefreadernote[at={(5,-0.8)}, squiggle to={(bake.south east)}]{ask}
-%     {Who sweeps the oven?}
+%   \idefreadernote[at={(5,-0.8)}, squiggle to={(bake.south east)}]
+%     {ask}{Who sweeps the oven?}
 % \end{tikzpicture}
-% \end{verbatim}
-% \begin{center}
-% \begin{tikzpicture}
-%   \idefbox[number=1]{bake}{Bake Loaves}
-%   \idefarrow[note=rules]{C[tunnel]}{bake.C1}{Health Rules}
-%   \idefarrow[note=crumbs]{bake.O1[tunnel]}{O}{Crumbs}
-%   \idefmodelnote[at={(5,1)}]{rules}{See A-0.0C2.}
-%   \idefmodelnote[at={(5,0.3)}]{crumbs}{From diagram A34.}
-%   \idefreadernote[at={(5,-0.8)}, squiggle to={(bake.south east)}]{ask}
-%     {Who sweeps the oven?}
-% \end{tikzpicture}
-% \end{center}
+% \end{idefexample}
 %
 % \begin{function}{\idefnoteref}
 %   \begin{syntax}
@@ -1399,42 +1494,72 @@
 % winding arrow; the position goes from 0 to 1 along the path, 0.5 by
 % default. With \cs{idefarrow} it goes in the key \texttt{tikz}.
 %
-% \begin{verbatim}
+% \begin{idefexample}
 % \begin{tikzpicture}[idef0={crossings=gap, crossing warnings=false}]
 %   \idefbox[number=1, outputs=2]{mix}{Mix Dough}
 %   \idefbox[number=2, at={(6,-2)}]{bake}{Bake Loaves}
 %   \idefarrow[tikz={idef0 mid tip=0.7}]{mix.O1}{bake.I1}{Dough}
 %   \idefarrow[length=5cm]{mix.O2}{O}{Scraps}
 % \end{tikzpicture}
-% \end{verbatim}
-% \begin{center}
-% \begin{tikzpicture}[idef0={crossings=gap, crossing warnings=false}]
-%   \idefbox[number=1, outputs=2]{mix}{Mix Dough}
-%   \idefbox[number=2, at={(6,-2)}]{bake}{Bake Loaves}
-%   \idefarrow[tikz={idef0 mid tip=0.7}]{mix.O1}{bake.I1}{Dough}
-%   \idefarrow[length=5cm]{mix.O2}{O}{Scraps}
-% \end{tikzpicture}
-% \end{center}
-%
-% \texttt{idef0 label} is the style of the labels and codes of routes.
+% \end{idefexample}
 %
 % An arrow drawn with plain TikZ, without \texttt{idef0 arrow}, is not
 % known to the package: rule checks only cover what is drawn with the
 % styles and commands of the package.
 %
+% \subsection{The styles of the package}\label{sec:styles}
+%
+% The commands are written with the TikZ styles of table~\ref{tab:styles},
+% which can also be used directly.
+%
+% \begin{idefkeyslong}[caption={TikZ styles}, label={tab:styles}]{}
+%   Style & Description and values & Default \\
+%   idef0 box=\marg{keys}
+%     & A node that is a box; the keys are those of table~\ref{tab:box}. & \\
+%   idef0 arrow=\marg{keys}
+%     & A path that is an arrow; the keys are those of a route
+%       (table~\ref{tab:route}). & \\
+%   idef0 fork=\meta{direction}
+%     & A coordinate where an arrow branches (section~\ref{sec:junctions}). & \\
+%   idef0 join=\meta{direction}
+%     & A coordinate where arrows join. & \\
+%   idef0 label
+%     & The style of the labels and codes of routes. & \\
+%   idef0 mid tip=\meta{position}
+%     & An arrowhead in the middle of an arrow (rule R156). & 0.5 \\
+%   idef0 model note=\marg{keys}
+%     & A node that is a model note, with the keys \texttt{number} and
+%       \texttt{width} of table~\ref{tab:notes}. & \\
+%   idef0 reader note=\marg{keys}
+%     & A node that is a reader note. & \\
+%   idef0 model note mark=\meta{note}
+%     & A node that repeats the number of a model note at another place where
+%       it applies (rule R092). The note is given by the name of its node or by
+%       its number, and can come later in the picture. & \\
+%   idef0 reader note mark=\meta{note}
+%     & The same, for a reader note. & \\
+%   idef0 squiggle
+%     & Draws a \texttt{to} as a squiggle, to join a number to the thing it is
+%       about. & \\
+%   {idef0 model mark\\ idef0 reader mark\\ idef0 note text}
+%     & The look of the numbers and of the text of notes, for
+%       \texttt{/.append style}. & \\
+% \end{idefkeyslong}
+%
 % \section{Diagrams}\label{sec:diagrams}
 %
 % The environment \texttt{idef0diagram} draws one diagram. It is a
 % \texttt{tikzpicture}: its first optional argument holds the keys of the
-% diagram, its second the options of the picture.
-% \begin{verbatim}
+% diagram (table~\ref{tab:diagram}), its second the options of the
+% picture.
+% \begin{idefcodebox}
 % \begin{idef0diagram}[number=A0][scale=0.9]
 %   \idefbox{mix}{Mix Dough}
 %   \idefbox{bake}{Bake Loaves}
 %   \idefarrow{mix.O1}{bake.I1}{Dough}
 %   ...
 % \end{idef0diagram}
-% \end{verbatim}
+% \end{idefcodebox}
 %
 % \emph{Staircase.} The boxes go down a staircase from the upper left to
 % the lower right (rule R061), in the order in which they are written, and
@@ -1484,11 +1609,12 @@
 %   \begin{syntax}
 %     \cs{idefnoderef} \oarg{diagram} \marg{box name}
 %   \end{syntax}
-%   Writes the node number of a named box:
+%   Writes the node number of a named box.
 % \end{function}
-% \begin{verbatim}
-% Box \idefnoderef{bake} bakes the bread; its parent is \idefnoderef[A0]{run}.
-% \end{verbatim}
+% \begin{idefcodebox}
+% Box \idefnoderef{bake} bakes the bread;
+% its parent is \idefnoderef[A0]{run}.
+% \end{idefcodebox}
 % Without the optional argument the box is looked for in the current
 % diagram, or, outside a diagram, by its name alone; the optional argument
 % gives a diagram number (|A0|) or a page reference (|BK/A0|), needed when
@@ -1504,9 +1630,9 @@
 % (\texttt{page type=feo}) adds its letter and sequence number, as in
 % |BK/A42F1|; a diagram page writes D and the number only from the second
 % page on, as in |BK/A42D2| (rule R105). The diagram sheet shows this
-% reference in its NODE field (section~\ref{sec:sheet}). To give the model to every diagram of the
-% document, write \verb|\tikzset{idef0={diagram/model=BK}}| in the
-% preamble.
+% reference in its NODE field (section~\ref{sec:sheet}). To give the model
+% to every diagram of the document, write
+% \verb|\tikzset{idef0={diagram/model=BK}}| in the preamble.
 %
 % \emph{The context diagram A-0.} The diagram |A-0| has a single box,
 % numbered 0 and placed at the origin (rule R110); a second box, or a
@@ -1521,7 +1647,7 @@
 % letters or digits. The free ends of its boundary arrows have no ICOM
 % codes and no tunnels (rule R085): the keys \texttt{icom} and
 % \texttt{tunnel} give a warning and are ignored there.
-% \begin{verbatim}
+% \begin{idefexample}
 % \begin{idef0diagram}[number=A-0, model=BK, model name=Bakery Model,
 %     title=Bakery Operation, viewpoint=Owner of the bakery,
 %     purpose=To show how bread is made and sold.]
@@ -1530,66 +1656,50 @@
 %   \idefarrow{C}{run.C1}{Recipes}
 %   \idefarrow{run.O1}{O}{Bread}
 % \end{idef0diagram}
-% \end{verbatim}
-% \begin{center}
-% \begin{idef0diagram}[number=A-0, model=BK, model name=Bakery Model,
-%     title=Bakery Operation, viewpoint=Owner of the bakery,
-%     purpose=To show how bread is made and sold.]
-%   \idefbox{run}{Operate Bakery}
-%   \idefarrow{I}{run.I1}{Flour}
-%   \idefarrow{C}{run.C1}{Recipes}
-%   \idefarrow{run.O1}{O}{Bread}
-% \end{idef0diagram}
-% \end{center}
+% \end{idefexample}
 %
-% Keys of the diagram:
-% \begin{description}
-%   \item[\texttt{number=}\meta{diagram number}] The diagram number, such
-%     as \texttt{A0} or \texttt{A42}.
-%   \item[\texttt{model=}\meta{abbreviation}] The abbreviation of the
-%     model, as in \texttt{BK}.
-%   \item[\texttt{model name}, \texttt{viewpoint}, \texttt{purpose}] The
-%     texts shown by the context diagram.
-%   \item[\texttt{title=}\meta{text}] The title of the diagram; in the
-%     context diagram, without the prefix.
-%   \item[\texttt{page type=diagram\textbar feo}] The type of page
-%     (\texttt{diagram}). Text and glossary pages are planned for a later
-%     version.
-%   \item[\texttt{page sequence=}\meta{number}] The sequence number of the
-%     page (1).
-%   \item[\texttt{box size=uniform\textbar natural\textbar}\marg{width}\marg{height}]
-%     The size of the boxes (\texttt{uniform}).
-%   \item[\texttt{step x}, \texttt{step y}] The steps of the staircase.
-%   \item[\texttt{gap x}, \texttt{gap y}] The space between two boxes of
-%     the staircase, when the steps are computed (3em and 2.5em).
-% \end{description}
+% \begin{idefkeyslong}[caption={Keys of a diagram}, label={tab:diagram}]{}
+%   Key & Description and values & Default \\
+%   number=\meta{diagram number}
+%     & The diagram number, such as \texttt{A0}, \texttt{A42} or
+%       \texttt{A-0}. & \\
+%   model=\meta{abbreviation}
+%     & The abbreviation of the model, as in \texttt{BK}. & \\
+%   model name=\meta{text} & The name of the model, shown by the A-0. & \\
+%   viewpoint=\meta{text} & The viewpoint, shown by the A-0. & \\
+%   purpose=\meta{text} & The purpose, shown by the A-0. & \\
+%   title=\meta{text}
+%     & The title of the diagram; in the context diagram, without the
+%       prefix. & {name of the\\parent box} \\
+%   page type=diagram\textbar feo
+%     & The type of page. Text and glossary pages are planned for a later
+%       version. & diagram \\
+%   page sequence=\meta{number} & The sequence number of the page. & 1 \\
+%   box size=\meta{size}
+%     & The size of the boxes: \texttt{uniform}, \texttt{natural} or
+%       \texttt{\{\meta{width}\}\{\meta{height}\}}. & uniform \\
+%   step x=\meta{length} & The horizontal step of the staircase. & computed \\
+%   step y=\meta{length} & The vertical step of the staircase. & computed \\
+%   gap x=\meta{length}
+%     & The horizontal space between two boxes of the staircase, when the
+%       steps are computed. & 3em \\
+%   gap y=\meta{length} & The vertical space between them. & 2.5em \\
+% \end{idefkeyslong}
 %
-% \begin{verbatim}
+% \begin{idefexample}
 % \begin{idef0diagram}[number=A1, model=RB, step y=0.75cm]
 %   \idefbox[outputs=2, O2 at=0.7]{mix}{Mix Dough Manually}
 %   \idefbox[I1 at=(mix.O2)]{shape}{Shape Loaves}
 %   \idefbox{proof}{Proof Loaves}
 %   \idefarrow[length=4em]{C}{mix.C1}{Recipe}
 %   \idefarrow{mix.O2}{shape.I1}{}
-%   \idefarrow[y={([yshift=1em]mix.north)}]{mix.O1}{proof.C1}{Dough Weight}
+%   \idefarrow[y={([yshift=1em]mix.north)}]{mix.O1}{proof.C1}
+%     {Dough Weight}
 %   \idefarrow[length=1.6em]{C}{shape.C1}{}
 %   \idefarrow{shape.O1}{proof.I1}{}
 %   \idefarrow{proof.O1}{O}{Proofed Loaves}
 % \end{idef0diagram}
-% \end{verbatim}
-% \begin{center}
-% \begin{idef0diagram}[number=A1, model=RB, step y=0.75cm]
-%   \idefbox[outputs=2, O2 at=0.7]{mix}{Mix Dough Manually}
-%   \idefbox[I1 at=(mix.O2)]{shape}{Shape Loaves}
-%   \idefbox{proof}{Proof Loaves}
-%   \idefarrow[length=4em]{C}{mix.C1}{Recipe}
-%   \idefarrow{mix.O2}{shape.I1}{}
-%   \idefarrow[y={([yshift=1em]mix.north)}]{mix.O1}{proof.C1}{Dough Weight}
-%   \idefarrow[length=1.6em]{C}{shape.C1}{}
-%   \idefarrow{shape.O1}{proof.I1}{}
-%   \idefarrow{proof.O1}{O}{Proofed Loaves}
-% \end{idef0diagram}
-% \end{center}
+% \end{idefexample}
 %
 % \section{The diagram sheet}
 % \label{sec:sheet}
@@ -1605,7 +1715,8 @@
 % IEEE standard leaves the form of the page to the user (its Annex C);
 % the package follows the description of the standard diagram form in
 % FIPS 183 (\S C.4), with proportions of its own. The sheet has three
-% zones (rule R140):
+% zones (rule R140), shown in figure~\ref{fig:sheet} with the keys that fill
+% their fields:
 % \begin{itemize}
 %   \item at the top, the working information (rule R141): USED AT; the
 %     author, the project and the reader notes 1 to 10, with the numbers
@@ -1618,6 +1729,41 @@
 %     the page reference such as |BK/A42| or |BK/A42F1|; TITLE; and
 %     NUMBER, the C-number, with a small field for the kit page number.
 % \end{itemize}
+%
+% \begin{center}
+% \sbox\IdefzSheetBox{\setlength\linewidth{1.25\linewidth}%
+% \begin{idef0sheet}[number=A2, model=SF, size={\linewidth}{10cm},
+%     new page=false, author=EJ, project=P1, date=12/22, rev=2,
+%     status=draft, reader=AB, reader date=12/23, notes used={1, 2},
+%     c number=EJ9, kit page=4, used at=SF/A0, title=Finish Loaves,
+%     gap y=1.5em, gap x=1.5em, boundary length x=3.5em]
+%   \idefbox{cool}{Cool Loaves}
+%   \idefbox{pack}{Pack Bread}
+%   \idefarrow{I}{cool.I1}{Loaves}
+%   \idefarrow{cool.O1}{pack.I1}{}
+%   \idefarrow{C}{cool.C1}{Cooling Time}
+%   \idefarrow{C}{pack.C1}{Orders}
+%   \idefarrow{pack.O1}{O}{Packed Bread}
+% \end{idef0sheet}}%
+% \begin{tikzpicture}
+%   \node [inner sep=0pt, anchor=south west, scale=0.79] (s) at (0,0)
+%     {\usebox\IdefzSheetBox};
+%   \IdefzCallout{0.06}{1}{used at}
+%   \IdefzCallout{0.2}{3}{author\\project\\notes used}
+%   \IdefzCallout{0.37}{1}{date\\rev}
+%   \IdefzCallout{0.53}{3}{status}
+%   \IdefzCallout{0.68}{1}{reader}
+%   \IdefzCallout{0.78}{3}{reader date}
+%   \IdefzCallout{0.92}{1}{context\\highlight}
+%   \IdefzCallout{0.07}{-1}{node}
+%   \IdefzCallout{0.46}{-1}{title}
+%   \IdefzCallout{0.8}{-1}{c number}
+%   \IdefzCallout{0.955}{-1}{kit\\page}
+% \end{tikzpicture}
+% \captionof{figure}{A diagram sheet, with the keys of its fields; the
+%   CONTEXT field stays empty because the parent diagram A0 is not in this
+%   manual}\label{fig:sheet}
+% \end{center}
 %
 % The CONTEXT field (rule R146) shows TOP for the context diagram A-0,
 % NONE for the highest context diagram A-$n$ drawn, and otherwise a sketch
@@ -1645,57 +1791,84 @@
 % after three reruns in a row the package keeps the smallest step found
 % and gives a warning; then choose \texttt{step x} and \texttt{step y}.
 %
-% Keys of the sheet (the other keys are those of the diagram,
-% section~\ref{sec:diagrams}, and the global keys):
-% \begin{description}
-%   \item[\texttt{size=}\meta{size}] The size of the sheet (rule R149):
-%     \texttt{text}, \texttt{letter-landscape} (11\,in by 8.5\,in),
-%     \texttt{a4-landscape} (297\,mm by 210\,mm) or
-%     \marg{width}\marg{height}. The default, \texttt{text}, is
-%     the text area, \cs{linewidth} by \cs{textheight}; with the class
-%     \texttt{standalone}, it is \texttt{letter-landscape}, the size of
-%     the original form. A sheet larger than the text area gives a
-%     warning, and so does a drawing larger than the message field.
-%   \item[\texttt{print margin=}\meta{length}] With the two paper sizes,
-%     the distance from the edge of the paper to the frame (10\,mm), so
-%     that a printer does not cut it, also on a page without margins.
-%     The other sizes are those of the frame.
-%   \item[\texttt{max gap x=}\meta{length}, \texttt{max gap y=}\meta{length}]
-%     The largest gaps between the boxes of the staircase (6em and 5em).
-%   \item[\texttt{context highlight=}\meta{colour}] The colour of the
-%     parent box in the CONTEXT field (\texttt{black!40}).
-%   \item[\texttt{new page=auto\textbar true\textbar false}] The page
-%     breaks (\texttt{auto}). \texttt{true} also warns when the page
-%     cannot be broken.
-%   \item[\texttt{publication}] A sheet for publication: without the
-%     working zone; the text of \texttt{used at} goes to the top of the
-%     message field (rule R147).
-%   \item[\meta{field}\texttt{=}\meta{text}] The texts of the fields:
-%     \texttt{used at}, \texttt{author}, \texttt{project},
-%     \texttt{date}, \texttt{rev}, \texttt{reader}, \texttt{reader date},
-%     \texttt{c number} and \texttt{kit page}. The C-number is two or
-%     three initials of the author and a number, as in |EJ12|, or in the
-%     published model a page number (rule R145).
-%   \item[\texttt{notes used=}\meta{list}] The reader notes used, struck
-%     out (rule R148).
-%   \item[\texttt{status=}\meta{status}] One of \texttt{working} (the
-%     default), \texttt{draft}, \texttt{recommended} and
-%     \texttt{publication}.
-%   \item[\texttt{node=}\meta{text}] Replaces the page reference in the
-%     NODE field.
-% \end{description}
-% {\raggedright The labels of the fields are global keys, with these defaults:
-% \texttt{labels/used at} (\texttt{Used at:}), \texttt{labels/author},
-% \texttt{labels/project}, \texttt{labels/notes}, \texttt{labels/date},
-% \texttt{labels/rev}, \texttt{labels/working} (\texttt{WORKING}),
-% \texttt{labels/draft}, \texttt{labels/recommended},
-% \texttt{labels/publication}, \texttt{labels/reader}
-% (\texttt{READER}), \texttt{labels/reader date} (\texttt{DATE}),
-% \texttt{labels/context}, \texttt{labels/top} (\texttt{TOP}),
-% \texttt{labels/none} (\texttt{NONE}), \texttt{labels/node},
-% \texttt{labels/title}, \texttt{labels/number} and
-% \texttt{labels/kit page} (\texttt{Page:}). They can also be given to
-% one sheet, as in \verb|labels/author=Autor:|.\par}
+% The keys of the sheet are those of table~\ref{tab:sheet}; the other keys
+% are those of the diagram (table~\ref{tab:diagram}) and the global keys.
+%
+% \begin{idefkeyslong}[caption={Keys of a sheet}, label={tab:sheet}]{}
+%   Key & Description and values & Default \\
+%   size=\meta{size}
+%     & The size of the sheet (rule R149): \texttt{text}, the text area,
+%       \cs{linewidth} by \cs{textheight}; \texttt{letter-landscape}
+%       (11\,in by 8.5\,in); \texttt{a4-landscape} (297\,mm by 210\,mm); or
+%       \texttt{\{\meta{width}\}\{\meta{height}\}}. With the class
+%       \texttt{standalone}, the default is \texttt{letter-landscape}, the
+%       size of the original form. A sheet larger than the text area gives a
+%       warning, and so does a drawing larger than the message field. & text \\
+%   print margin=\meta{length}
+%     & With the two paper sizes, the distance from the edge of the paper to
+%       the frame, so that a printer does not cut it, also on a page without
+%       margins. The other sizes are those of the frame. & 10mm \\
+%   max gap x=\meta{length}
+%     & The largest horizontal gap between the boxes of the staircase. & 6em \\
+%   max gap y=\meta{length}
+%     & The largest vertical gap between them. & 5em \\
+%   context highlight=\meta{colour}
+%     & The colour of the parent box in the CONTEXT field. & black!40 \\
+%   new page=auto\textbar true\textbar false
+%     & The page breaks. \texttt{true} also warns when the page cannot be
+%       broken. & auto \\
+%   publication
+%     & A sheet for publication: without the working zone; the text of
+%       \texttt{used at} goes to the top of the message field (rule R147). & \\
+%   used at=\meta{text} & The USED AT field. & \\
+%   author=\meta{text} & The author. & \\
+%   project=\meta{text} & The project. & \\
+%   date=\meta{text} & The date. & \\
+%   rev=\meta{text} & The revision. & \\
+%   notes used=\meta{list}
+%     & The reader notes used, struck out (rule R148). & \\
+%   status=\meta{status}
+%     & One of \texttt{working}, \texttt{draft}, \texttt{recommended} and
+%       \texttt{publication}. & working \\
+%   reader=\meta{text} & The reader. & \\
+%   reader date=\meta{text} & The date of the reading. & \\
+%   c number=\meta{text}
+%     & The C-number: two or three initials of the author and a number, as
+%       in \texttt{EJ12}, or in the published model a page number
+%       (rule R145). & \\
+%   kit page=\meta{text} & The page number in the kit. & \\
+%   node=\meta{text} & Replaces the page reference in the NODE field. & \\
+% \end{idefkeyslong}
+%
+% The labels of the fields are global keys (table~\ref{tab:labels}). They
+% can also be given to one sheet, as in \verb|labels/author=Autor:|.
+%
+% \begin{idefkeyslong}[caption={Labels of the sheet and of the context
+%     diagram}, label={tab:labels}]{}
+%   Key & Field & Default \\
+%   labels/used at=\meta{text} & USED AT & Used at: \\
+%   labels/author=\meta{text} & Author & Author: \\
+%   labels/project=\meta{text} & Project & Project: \\
+%   labels/notes=\meta{text} & Reader notes & Notes: \\
+%   labels/date=\meta{text} & Date & Date: \\
+%   labels/rev=\meta{text} & Revision & Rev: \\
+%   labels/working=\meta{text} & Status & WORKING \\
+%   labels/draft=\meta{text} & Status & DRAFT \\
+%   labels/recommended=\meta{text} & Status & RECOMMENDED \\
+%   labels/publication=\meta{text} & Status & PUBLICATION \\
+%   labels/reader=\meta{text} & Reader & READER \\
+%   labels/reader date=\meta{text} & Date of the reading & DATE \\
+%   labels/context=\meta{text} & Context & Context: \\
+%   labels/top=\meta{text} & Context of the A-0 & TOP \\
+%   labels/none=\meta{text} & Context of the highest A-$n$ & NONE \\
+%   labels/node=\meta{text} & Node & Node: \\
+%   labels/title=\meta{text} & Title & Title: \\
+%   labels/number=\meta{text} & C-number & Number: \\
+%   labels/kit page=\meta{text} & Kit page & Page: \\
+%   labels/model=\meta{text} & Model, under the A-0 & Model: \\
+%   labels/viewpoint=\meta{text} & Viewpoint, under the A-0 & Viewpoint: \\
+%   labels/purpose=\meta{text} & Purpose, under the A-0 & Purpose: \\
+% \end{idefkeyslong}
 %
 % A page of a FEO (\texttt{page type=feo}) is drawn the same way; it is
 % marked so that the checks of the syntax leave it
@@ -1709,7 +1882,7 @@
 % A landscape sheet in a portrait document goes in the
 % \texttt{landscape} environment of \pkg{pdflscape}, which turns the
 % page; the package itself does not turn pages:
-% \begin{verbatim}
+% \begin{idefcodebox}
 % \usepackage[T1]{fontenc}
 % \usepackage{pdflscape}
 % ...
@@ -1719,7 +1892,7 @@
 %   ...
 % \end{idef0sheet}
 % \end{landscape}
-% \end{verbatim}
+% \end{idefcodebox}
 %
 % \emph{Narrow sheets.} The sheet is made for a landscape page, and that
 % is how it should be used. On a portrait page its working zone has
@@ -1730,7 +1903,7 @@
 % \texttt{publication}, which has no working zone.
 %
 % A small sheet, here 9\,cm high and without page breaks:
-% \begin{verbatim}
+% \begin{idefexample}
 % \begin{idef0sheet}[number=A3, model=MN, size={\linewidth}{9cm},
 %     new page=false, author=EJ, project=M1, status=working,
 %     notes used={1}, c number=EJ9, title=Finish Loaves]
@@ -1741,108 +1914,82 @@
 %   \idefarrow{C}{pack.C1}{Orders}
 %   \idefarrow{pack.O1}{O}{Packed Bread}
 % \end{idef0sheet}
-% \end{verbatim}
-% \begin{idef0sheet}[number=A3, model=MN, size={\linewidth}{9cm},
-%     new page=false, author=EJ, project=M1, status=working,
-%     notes used={1}, c number=EJ9, title=Finish Loaves]
-%   \idefbox{cool}{Cool Loaves}
-%   \idefbox{pack}{Pack Bread}
-%   \idefarrow{cool.O1}{pack.I1}{}
-%   \idefarrow{C}{cool.C1}{Cooling Time}
-%   \idefarrow{C}{pack.C1}{Orders}
-%   \idefarrow{pack.O1}{O}{Packed Bread}
-% \end{idef0sheet}
+% \end{idefexample}
 %
 % \section{Checking the rules}\label{sec:rules}
 %
 % The package checks the rules of the standard that can be read from the
 % drawing. Each message gives the diagram, the rule (its identifier in
-% this manual) and the section of the standard. Most checks run at the end
-% of the diagram (those of parent boxes, at the end of the document), so the line number of those messages is that of
+% this manual) and the section of the standard; section~\ref{sec:ruletable}
+% lists all the rules, with what the package does for each one. Most checks
+% run at the end of the diagram (those of parent boxes, at the end of the
+% document), so the line number of those messages is that of
 % |\end{idef0diagram}| or |\end{idef0sheet}|.
 %
 % The number and the names of the boxes, the texts of the model and the
 % connections of the arrows are only checked in \texttt{idef0diagram} and
 % \texttt{idef0sheet}: an ordinary \texttt{tikzpicture} may show a single
-% box. A FEO page
-% (\texttt{page type=feo}) is not checked at all, because it does not have
-% to follow the syntax (rule R006).
+% box. A FEO page (\texttt{page type=feo}) is not checked at all, because it
+% does not have to follow the syntax (rule R006).
 %
 % \emph{Warnings and errors.} By default a broken rule gives a warning.
 % With \texttt{strict}, a broken mandatory rule gives an error; the
 % drawing is still made. Recommendations, such as few crossings (rule
 % R152), are always warnings. \texttt{strict} is an option of the package,
 % a global key, and a key of one diagram:
-% \begin{verbatim}
-%   \usepackage[strict]{tikz-idef0}
-%   \tikzset{idef0={strict}}
-%   \begin{idef0diagram}[number=A3, strict=false]
-% \end{verbatim}
+% \begin{idefcodebox}
+% \usepackage[strict]{tikz-idef0}
+% \tikzset{idef0={strict}}
+% \begin{idef0diagram}[number=A3, strict=false]
+% \end{idefcodebox}
 % The option and the global key act on \texttt{idef0diagram} and
 % \texttt{idef0sheet}. An ordinary \texttt{tikzpicture} is strict only if the
-% key is given in the picture itself, in its options or inside it:
-% \begin{verbatim}
-%   \begin{tikzpicture}[idef0={strict}]
-% \end{verbatim}
+% key is given in the picture itself, in its options or inside it, as in
+% \verb|\begin{tikzpicture}[idef0={strict}]|. When the package ignores a key
+% because of a rule, such as an ICOM code in the context diagram, the message
+% cannot be turned off. The keys of the checks, global or for one diagram,
+% are those of table~\ref{tab:checks}.
 %
-% The keys of the checks, global or for one diagram:
-% \begin{description}
-%   \item[\texttt{strict}] Errors instead of warnings for the mandatory
-%     rules (\texttt{false}).
-%   \item[\texttt{validate}] \texttt{validate=false} turns off all the
-%     checks of rules, for an unfinished diagram (\texttt{true}).
-%   \item[\texttt{ignore rules=}\marg{list}] Rules that give no message, as
-%     in \texttt{ignore rules=\{R060, R111\}}.
-%   \item[\texttt{box count=ieee\textbar fips}] From 2 to 9 boxes, as in
-%     IEEE~1320.1 (\texttt{ieee}, the default), or from 3 to 6, as in
-%     FIPS~183.
-%   \item[\texttt{lexical checks}] Checks the words of names and labels
-%     (\texttt{false}).
-%   \item[\texttt{forbidden words=}\marg{list}] Words that no name or label
-%     uses. The default is a list of common articles, prepositions and
-%     conjunctions of English: \texttt{a}, \texttt{an}, \texttt{the},
-%     \texttt{and}, \texttt{or}, \texttt{nor}, \texttt{but}, \texttt{at},
-%     \texttt{by}, \texttt{for}, \texttt{from}, \texttt{in}, \texttt{of},
-%     \texttt{on}, \texttt{to}, \texttt{with}.
-%   \item[\texttt{forbidden box words=}\marg{list}] Words that the name of
-%     a box does not use (\texttt{function, activity, process}).
-%   \item[\texttt{forbidden labels=}\marg{list}] Words that are not a label
-%     by themselves: \texttt{input}, \texttt{control}, \texttt{output},
-%     \texttt{mechanism}, \texttt{call}, \texttt{object}, \texttt{data}.
-% \end{description}
-% When the package ignores a key because of a rule, such as an ICOM code in
-% the context diagram, the message cannot be turned off.
-%
-% \emph{Boxes and diagrams.} These rules are checked:
-% \begin{description}
-%   \item[R014, R015] Every box has a number, from 1 to 9; 0 and the
-%     negative numbers are only for context diagrams.
-%   \item[R018] A box with a call arrow has no detail reference.
-%   \item[R036] A call reference does not point to a context diagram.
-%   \item[R046] Two boxes of a model have different names. A box with a
-%     call arrow may repeat the name of another: the same function can
-%     appear in several places. Line breaks and font commands do not
-%     count.
-%   \item[R060] The number of boxes, in every diagram except A-0.
-%   \item[R062] The boxes are numbered 1, 2, 3\ldots{} without gaps or
-%     repetitions, in the order of the staircase.
-%   \item[R090] The model notes are numbered 1, 2, 3\ldots{} without gaps
-%     or repetitions. Those of the reader notes are not checked.
-%   \item[R094] The note of every mark is in the same diagram.
-%   \item[R085, R110 to R112] The context diagram A-0 has one box,
-%     numbered 0, no ICOM codes and no tunnels; it shows the name of the
-%     model, its abbreviation, the viewpoint and the purpose, and has a
-%     title.
-%   \item[R100] The diagrams of a model have the same node letter. Models
-%     are told apart by the key \texttt{model}: a document with several
-%     models gives each its own.
-% \end{description}
+% \begin{idefkeyslong}[caption={Keys of the checks}, label={tab:checks}]{}
+%   Key & Description and values & Default \\
+%   strict=true\textbar false
+%     & Errors instead of warnings for the mandatory rules. & false \\
+%   validate=true\textbar false
+%     & \texttt{validate=false} turns off all the checks of rules, for an
+%       unfinished diagram. & true \\
+%   ignore rules=\marg{list}
+%     & Rules that give no message, as in
+%       \texttt{ignore rules=\{R060, R111\}}. & \\
+%   box count=ieee\textbar fips
+%     & From 2 to 9 boxes, as in IEEE~1320.1, or from 3 to 6, as in
+%       FIPS~183. & ieee \\
+%   box clearance=\meta{length}
+%     & The distance to a box under which an arrow that is not attached to
+%       it gives a warning (advice of the package, not a rule). & 0.5em \\
+%   clearance warnings=true\textbar false
+%     & Turns that warning on or off. & true \\
+%   overlap warnings=true\textbar false
+%     & Turns on or off the warning about a label over another arrow
+%       (rule R041). & true \\
+%   lexical checks=true\textbar false
+%     & Checks the words of names and labels. & false \\
+%   forbidden words=\marg{list}
+%     & Words that no name or label uses (rule R045). The default is a list of
+%       common articles, prepositions and conjunctions of English: a, an, the,
+%       and, or, nor, but, at, by, for, from, in, of, on, to, with. & \\
+%   forbidden box words=\marg{list}
+%     & Words that the name of a box does not use (rule R047).
+%       & {function,\\activity,\\process} \\
+%   forbidden labels=\marg{list}
+%     & Words that are not a label by themselves (rule R048): input,
+%       control, output, mechanism, call, object, data. & \\
+% \end{idefkeyslong}
 %
 % \emph{Arrows.} One \cs{idefarrow} is one arrow, and so is one |\draw| with
-% the style \texttt{idef0 arrow}, with a route or drawn by hand. The arrows that share a fork or a
-% join count as one: a branch can repeat the label of its trunk or of
-% another branch. An arrow drawn with |\draw| but without the style is not
-% known to the package.
+% the style \texttt{idef0 arrow}, with a route or drawn by hand. The arrows
+% that share a fork or a join count as one: a branch can repeat the label of
+% its trunk or of another branch. An arrow drawn with |\draw| but without the
+% style is not known to the package.
 %
 % A message names an arrow by its label; without a label, by its ICOM
 % code; without a code, by the boxes and anchors at its ends, as in
@@ -1853,56 +2000,13 @@
 % whole diagram is the argument of a command, such as |\resizebox|,
 % \TeX{} only knows the line where that argument ends.
 %
-% These rules are checked:
-% \begin{description}
-%   \item[R025] An arrow does not run over a box.
-%   \item[R030] An arrow leaves a box by its right side and enters it by
-%     the left, the top or the bottom, also if it is drawn by hand.
-%   \item[R031] Every box has at least one control and one output. Only
-%     the arrows that are drawn count, not the anchors of the box.
-%   \item[R046] Two arrows of a diagram have different labels.
-%   \item[R063] Every box is connected, by arrows and other boxes, to a
-%     boundary control and to a boundary output. The direction of the
-%     arrows does not matter.
-%   \item[R065] An arrow does not have two free ends.
-%   \item[R066] Two boundary arrows with the same label or the same ICOM
-%     code are one arrow, which branches or joins
-%     (section~\ref{sec:forks}).
-%   \item[R067] If one boundary arrow has an ICOM code, all have one,
-%     except at a tunnel.
-%   \item[R081, R082] An arrow with a tunnel at its free end, in a diagram
-%     without ICOM codes, has a model note with the complete code, which is
-%     then checked like a code; an output with a tunnel at its box has a
-%     note with the number of a diagram (section~\ref{sec:notes}).
-%   \item[R086] The optional context diagrams have no tunnels, except at
-%     box 0, where they can come from A-0.
-% \end{description}
 % \emph{Parent boxes and child diagrams.}\label{sec:family} The diagram that
 % details a box is usually on another page, so both are compared at the end
 % of the document, if they are in the same document and have the same
-% \texttt{model}. Nothing is said about a parent or a child that is not
-% there. These messages name the diagram, the box and the arrows, with the
-% lines where they were drawn. These rules are
-% checked:
-% \begin{description}
-%   \item[R016] A box with a child diagram has the key \texttt{detailed}.
-%   \item[R069] The arrows of the box are the boundary arrows of its child
-%     diagram, one to one, with the same labels. An arrow with a tunnel at
-%     the box is left out.
-%   \item[R070] An output of the box goes out of the child diagram. An
-%     input, a control or a mechanism comes in, but may change its role:
-%     the arrow |C1| may be an input in the child.
-%   \item[R071, R144] The title of a diagram is the name of its parent
-%     box, as it is without the key \texttt{title}.
-%   \item[R083] An arrow with a tunnel at the box does not appear in its
-%     child diagram, only further down; an arrow that comes out of a tunnel
-%     in a diagram is not seen at its parent box. If the code at the tunnel
-%     names a box in the document, that box has the arrow, with a tunnel.
-%   \item[R084] At a tunnel, the code is complete: |A42.3C3| is the third
-%     control of box 3 of diagram A42. For box 0, |A-0.0C2| or |0C2|, or
-%     |0C| if diagram A-0 does not show the arrow. The box contains the
-%     diagram.
-% \end{description}
+% \texttt{model} (rules R016, R069, R071, R083, R144). Nothing is said about a
+% parent or a child that is not there. These messages name the diagram, the
+% box and the arrows, with the lines where they were drawn.
+%
 % A boundary arrow is matched by its ICOM code, which counts the arrows
 % drawn at that side of the box, those with a tunnel too: from top to bottom,
 % or from left to right. Without a code it is matched by its label; a branch
@@ -1914,7 +2018,7 @@
 % last typeset.
 %
 % For example, these two diagrams
-% \begin{verbatim}
+% \begin{idefcodebox}
 % \begin{idef0diagram}[number=A0, model=BK]
 %   \idefbox[detailed]{mix}{Mix Dough}
 %   ...
@@ -1922,24 +2026,16 @@
 % \begin{idef0diagram}[number=A1, model=BK, title=Mixing]
 %   ...
 % \end{idef0diagram}
-% \end{verbatim}
+% \end{idefcodebox}
 % give the warning
-% \begin{verbatim}
+% \begin{ideflogbox}
 % Package tikz-idef0 Warning: Diagram 'BK/A1': its title 'Mixing' is
 % not the name of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'.
-% \end{verbatim}
+% \end{ideflogbox}
 %
 % \emph{Distance to the boxes.} The package also warns about an arrow that
-% passes closer than
-% \texttt{box clearance} to a box that it is not attached to. That is
-% advice of the package, not a rule, so it is never an error. Its keys,
-% also global or for one diagram:
-% \begin{description}
-%   \item[\texttt{box clearance=}\meta{length}] That distance
-%     (\texttt{0.5em}).
-%   \item[\texttt{clearance warnings}] \texttt{clearance warnings=false}
-%     turns the warning off (\texttt{true}).
-% \end{description}
+% passes closer than \texttt{box clearance} to a box that it is not attached
+% to. That is advice of the package, not a rule, so it is never an error.
 %
 % \emph{Labels over other arrows.} The package also warns about a label,
 % an ICOM code, a note or the mark of a note that lies over a segment of
@@ -1948,24 +2044,20 @@
 % have its label beside the trunk. The straight pieces of the arrows are
 % compared, not their rounded bends. This is also advice of the package,
 % never an error; section~\ref{sec:overlaps} shows how to remove such an
-% overlap. Its key, also global or for one diagram:
-% \begin{description}
-%   \item[\texttt{overlap warnings}] \texttt{overlap warnings=false} turns
-%     the warning off (\texttt{true}).
-% \end{description}
+% overlap.
 %
 % For example, this diagram
-% \begin{verbatim}
+% \begin{idefcodebox}
 % \begin{idef0diagram}[number=A5, model=MN, ignore rules={R031, R063}]
 %   \idefbox{weigh}{Weigh Flour}
 % \end{idef0diagram}
-% \end{verbatim}
+% \end{idefcodebox}
 % gives the warning
-% \begin{verbatim}
+% \begin{ideflogbox}
 % Package tikz-idef0 Warning: Diagram 'MN/A5': 1 box. A diagram
 % other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1
 % section 9.1).
-% \end{verbatim}
+% \end{ideflogbox}
 %
 % \emph{Names and labels.} \texttt{lexical checks} looks at the name of the
 % model, the names of the boxes and the labels of the routes: their
@@ -1976,14 +2068,14 @@
 % depend on the language and do not know proper names, so they are off by
 % default and only give warnings, also with \texttt{strict}. For a model in
 % Spanish:
-% \begin{verbatim}
+% \begin{idefcodebox}
 % \tikzset{idef0={lexical checks,
-%   forbidden words={el, la, los, las, un, una, y, o, a, al, con, de, del,
-%     en, para, por, sin},
+%   forbidden words={el, la, los, las, un, una, y, o, a, al, con, de,
+%     del, en, para, por, sin},
 %   forbidden box words={función, actividad, proceso},
 %   forbidden labels={entrada, control, salida, mecanismo, llamada,
 %     objeto, datos}}}
-% \end{verbatim}
+% \end{idefcodebox}
 %
 % \section{Resolving overlaps within the standard}\label{sec:overlaps}
 %
@@ -1992,62 +2084,46 @@
 % removed without breaking a rule. First ask what kind of problem it is:
 % \emph{if the problem is the text, change the text} (break the label into
 % lines); \emph{if it is the space, move things} (a label, an anchor, a
-% segment or a box). These are the remedies, from the smallest change to
-% the largest, with the rule that allows each one:
-% \begin{enumerate}
-%   \item \emph{Break the label into lines} with |\\|. The label stays the
-%     same noun phrase (rule R040) at its usual place, beside its own
-%     segment, so the relation is still obvious and needs no squiggle
-%     (rule R041). Nothing else moves.
-%   \item \emph{Move the label along its arrow} with \texttt{label pos},
-%     \texttt{label segment} or \texttt{label side}. The label stays beside
-%     a segment of its own arrow (rule R041). Look at the new place: it may
-%     come close to a box (rule R150) or to another arrow.
-%   \item \emph{Move the label away} with \texttt{squiggle}: the squiggle
-%     shows which segment the label names (rule R041). It moves the label
-%     1em away, which only helps if there is room there.
-%   \item \emph{Move an anchor} with the key \texttt{at} of the box, such
-%     as |C1 at=0.8|. The order of the anchors on a side must not change
-%     (rule R038). For the branches of a fork, FIPS 183 recommends the same
-%     relative ICOM position on each box (rule R153).
-%   \item \emph{Move a segment of another arrow} with \texttt{x=} or
-%     \texttt{y=}; the route still goes around the boxes (rule R025). The
-%     segment that ends at an anchor cannot move.
-%   \item \emph{Move a box} with the key
-%     \texttt{nudge=\{\meta{x}\}\{\meta{y}\}}.
-%     The box stays on the staircase (rule R061) and keeps its number (rule
-%     R062). An \texttt{xshift} or a \texttt{yshift} given with
-%     \texttt{tikz=} also moves the box, but the package then counts it as
-%     placed by hand, off the staircase, and gives the warning
-%     \texttt{stair-moved}; \texttt{nudge} is the key for this.
-% \end{enumerate}
+% segment or a box). Table~\ref{tab:remedies} gives the remedies, from the
+% smallest change to the largest, with the rule that allows each one.
 %
-% In this diagram the label \emph{Kneaded Dough} lies over the branch of
-% \emph{Recipe} that goes to box 2:
-% \begin{verbatim}
-% \begin{idef0diagram}[number=A0, model=KN, step x=5cm, step y=3cm]
-%   \idefbox[detailed]{knead}{Knead Dough}
-%   \idefbox[detailed]{bake}{Bake Bread}
-%   \idefarrow{I1}{knead.I1}{Flour}
-%   \idefarrow{C1}{knead.C1, bake.C1}{Recipe}
-%   \idefarrow{M1}{knead.M1, bake.M1}{Baker}
-%   \idefarrow{knead.O1}{bake.I1}{Kneaded Dough}
-%   \idefarrow{bake.O1}{O1}{Bread}
-% \end{idef0diagram}
-% \end{verbatim}
-% The package says:
-% \begin{verbatim}
-% Package tikz-idef0 Warning: Diagram 'KN/A0': Label 'Kneaded Dough'
-% (drawn on line 7) lies over the arrow from its fork, to box 2 'Bake
-% Bread', anchor C1 (drawn on line 5): it is not obvious which segment
-% it names (rule R041, IEEE 1320.1 section 5.2). [...]
-% \end{verbatim}
-% The problem is the text: the label is wider than the room between the
-% two arrows. The smallest remedy is enough, |{Kneaded\\Dough}|. Before
-% (the warning is turned off in this manual):
-% \begin{center}
+% \begin{ideftable}[caption={Remedies for an overlap, from the smallest
+%     change to the largest}, label={tab:remedies}]
+%   {colspec={Q[l] X[1.3,l] Q[l,font=\small\ttfamily] X[l]},
+%    cell{1}{1-Z}={font=\small\sffamily\bfseries}}
+%   & Remedy & Keys & Why it is allowed \\
+%   1 & Break the label into lines. Nothing else moves. & \textbackslash\textbackslash
+%     & The label stays the same noun phrase (rule R040) beside its own
+%       segment, so it needs no squiggle (rule R041). \\
+%   2 & Move the label along its arrow. Look at the new place: it may come
+%       close to a box (rule R150) or to another arrow.
+%     & {label pos\\label segment\\label side}
+%     & The label stays beside a segment of its own arrow (rule R041). \\
+%   3 & Move the label away, 1em, which only helps if there is room there.
+%     & squiggle & The squiggle shows which segment the label names
+%       (rule R041). \\
+%   4 & Move an anchor of a box. & \meta{anchor} at
+%     & The order of the anchors on a side does not change (rule R038). For
+%       the branches of a fork, FIPS 183 recommends the same relative ICOM
+%       position on each box (rule R153). \\
+%   5 & Move a segment of another arrow. The segment that ends at an anchor
+%       cannot move. & {x\\y} & The route still goes around the boxes
+%       (rule R025). \\
+%   6 & Move a box. An \texttt{xshift} or \texttt{yshift} given with
+%       \texttt{tikz=} also moves it, but the package then counts it as placed
+%       by hand, off the staircase, and gives a warning.
+%     & nudge & The box stays on the staircase (rule R061) and keeps its
+%       number (rule R062). \\
+% \end{ideftable}
+%
+% The tutorial (section~\ref{sec:tutorial}) shows the warning of a label
+% over another arrow and how to read it. In this diagram the label
+% \emph{Kneaded Dough} lies over the branch of \emph{Recipe} that goes to
+% box 2 (here the warning is turned off with \texttt{overlap
+% warnings=false}, which only hides it):
+% \begin{idefexample}
 % \begin{idef0diagram}[number=A0, model=KN, step x=5cm, step y=3cm,
-%   overlap warnings=false]
+%     overlap warnings=false]
 %   \idefbox[detailed]{knead}{Knead Dough}
 %   \idefbox[detailed]{bake}{Bake Bread}
 %   \idefarrow{I1}{knead.I1}{Flour}
@@ -2056,9 +2132,10 @@
 %   \idefarrow{knead.O1}{bake.I1}{Kneaded Dough}
 %   \idefarrow{bake.O1}{O1}{Bread}
 % \end{idef0diagram}
-% \end{center}
-% After:
-% \begin{center}
+% \end{idefexample}
+% The problem is the text: the label is wider than the room between the
+% two arrows. The smallest remedy, the first one, is enough:
+% \begin{idefexample}
 % \begin{idef0diagram}[number=A0, model=KD, step x=5cm, step y=3cm]
 %   \idefbox[detailed]{knead}{Knead Dough}
 %   \idefbox[detailed]{bake}{Bake Bread}
@@ -2068,17 +2145,17 @@
 %   \idefarrow{knead.O1}{bake.I1}{Kneaded\\Dough}
 %   \idefarrow{bake.O1}{O1}{Bread}
 % \end{idef0diagram}
-% \end{center}
+% \end{idefexample}
 %
 % \section{Faster compilations: \pkg{memoize} and \texttt{external}}\label{sec:cache}
 %
 % A document with many diagrams compiles faster if the diagrams that did not
 % change are not drawn again. The package \pkg{memoize} does this, and it is
 % the recommended way:
-% \begin{verbatim}
+% \begin{idefcodebox}
 % \usepackage{memoize}
 % \usepackage{tikz-idef0}
-% \end{verbatim}
+% \end{idefcodebox}
 % Nothing else is needed. Each \texttt{idef0diagram} and \texttt{idef0sheet}
 % is kept in the directory \meta{document}\texttt{.memo.dir}, together with
 % what the rest of the document needs from it: node numbers, notes, box
@@ -2132,16 +2209,15 @@
 % the user, nor at other styles and colours: after a change in one of them,
 % delete the directory of the cache.
 %
-% \begin{description}
-%   \item[\texttt{externalize}] |externalize=false| draws the diagrams in
-%     every compilation, although \pkg{memoize} is loaded (\texttt{true}).
-%     It is an option of the package, a global key and a key of a diagram:
-% \begin{verbatim}
+% \emph{Turning it off.} The key \texttt{externalize=false}
+% (table~\ref{tab:options}) draws the diagrams in every compilation,
+% although \pkg{memoize} is loaded. It is an option of the package, a global
+% key and a key of a diagram:
+% \begin{idefcodebox}
 % \usepackage[externalize=false]{tikz-idef0}
 % \tikzset{idef0={externalize=false}}
 % \begin{idef0diagram}[number=A3, externalize=false]
-% \end{verbatim}
-% \end{description}
+% \end{idefcodebox}
 %
 % \emph{The TikZ library \texttt{external}.} It makes each picture in a
 % separate run, which cannot give the data of a diagram back. The diagrams of
@@ -2151,8 +2227,466 @@
 % can be externalized although it cites a box with \cs{idefnoderef}, but the
 % library does not see when the number changes.
 %
-% ^^A Phase 7 (7c): sections "Key reference", "Rules of the standard"
-% ^^A and "Other messages".
+% \section{Key reference}\label{sec:keyref}
+%
+% Table~\ref{tab:keyref} lists every key and style of the package in
+% alphabetical order, with the table that describes it.
+%
+% \begin{ideftablelong}[caption={Key reference}, label={tab:keyref}]
+%   {colspec={Q[l,font=\small\ttfamily] X[l] Q[l]},
+%    cell{1}{1-Z}={font=\small\sffamily\bfseries}}
+%   Key & Kind & Table \\
+%   \meta{side}\meta{k} at & box & \ref{tab:box} \\
+%   arrow line width & global & \ref{tab:global} \\
+%   arrow sep & box & \ref{tab:boxlook} \\
+%   at & \cs{idefarrow}, box, note, mark & \ref{tab:arrow}, \ref{tab:box}, \ref{tab:notes} \\
+%   author & sheet & \ref{tab:sheet} \\
+%   boundary length x & global & \ref{tab:global} \\
+%   boundary length y & global & \ref{tab:global} \\
+%   box clearance & global, diagram & \ref{tab:checks} \\
+%   box count & global, diagram & \ref{tab:checks} \\
+%   box line width & global & \ref{tab:global} \\
+%   box size & diagram & \ref{tab:diagram} \\
+%   c number & sheet & \ref{tab:sheet} \\
+%   call & box & \ref{tab:box} \\
+%   call length & box & \ref{tab:boxlook} \\
+%   call reference sep & box & \ref{tab:boxlook} \\
+%   clearance warnings & global, diagram & \ref{tab:checks} \\
+%   context highlight & sheet & \ref{tab:sheet} \\
+%   context prefix & global & \ref{tab:global} \\
+%   controls & box & \ref{tab:box} \\
+%   corner radius & global & \ref{tab:global} \\
+%   crossing gap & global & \ref{tab:global} \\
+%   crossing gap color & global & \ref{tab:global} \\
+%   crossing warnings & global & \ref{tab:global} \\
+%   crossings & global & \ref{tab:global} \\
+%   date & sheet & \ref{tab:sheet} \\
+%   detail marker & box, global & \ref{tab:box}, \ref{tab:global} \\
+%   detail ref & box & \ref{tab:box} \\
+%   detail ref sep & box & \ref{tab:boxlook} \\
+%   detailed & box & \ref{tab:box} \\
+%   direction & \cs{idefarrow} & \ref{tab:arrow} \\
+%   externalize & package option & \ref{tab:options} \\
+%   forbidden box words & global, diagram & \ref{tab:checks} \\
+%   forbidden labels & global, diagram & \ref{tab:checks} \\
+%   forbidden words & global, diagram & \ref{tab:checks} \\
+%   gap x & diagram & \ref{tab:diagram} \\
+%   gap y & diagram & \ref{tab:diagram} \\
+%   icom & \cs{idefarrow}, route & \ref{tab:arrow}, \ref{tab:route} \\
+%   idef0 arrow & style & \ref{tab:styles} \\
+%   idef0 box & style & \ref{tab:styles} \\
+%   idef0 fork & style & \ref{tab:styles} \\
+%   idef0 join & style & \ref{tab:styles} \\
+%   idef0 label & style & \ref{tab:styles} \\
+%   idef0 mid tip & style & \ref{tab:styles} \\
+%   idef0 model mark & style & \ref{tab:styles} \\
+%   idef0 model note & style & \ref{tab:styles} \\
+%   idef0 model note mark & style & \ref{tab:styles} \\
+%   idef0 note text & style & \ref{tab:styles} \\
+%   idef0 reader mark & style & \ref{tab:styles} \\
+%   idef0 reader note & style & \ref{tab:styles} \\
+%   idef0 reader note mark & style & \ref{tab:styles} \\
+%   idef0 squiggle & style & \ref{tab:styles} \\
+%   ignore rules & global, diagram & \ref{tab:checks} \\
+%   inner sep & box & \ref{tab:boxlook} \\
+%   inputs & box & \ref{tab:box} \\
+%   kit page & sheet & \ref{tab:sheet} \\
+%   label & route & \ref{tab:route} \\
+%   label distance & global & \ref{tab:global} \\
+%   label pos & route & \ref{tab:route} \\
+%   label segment & route & \ref{tab:route} \\
+%   label sep & global & \ref{tab:global} \\
+%   label side & route & \ref{tab:route} \\
+%   labels/author & global & \ref{tab:labels} \\
+%   labels/context & global & \ref{tab:labels} \\
+%   labels/date & global & \ref{tab:labels} \\
+%   labels/draft & global & \ref{tab:labels} \\
+%   labels/kit page & global & \ref{tab:labels} \\
+%   labels/model & global & \ref{tab:labels} \\
+%   labels/node & global & \ref{tab:labels} \\
+%   labels/none & global & \ref{tab:labels} \\
+%   labels/notes & global & \ref{tab:labels} \\
+%   labels/number & global & \ref{tab:labels} \\
+%   labels/project & global & \ref{tab:labels} \\
+%   labels/publication & global & \ref{tab:labels} \\
+%   labels/purpose & global & \ref{tab:labels} \\
+%   labels/reader & global & \ref{tab:labels} \\
+%   labels/reader date & global & \ref{tab:labels} \\
+%   labels/recommended & global & \ref{tab:labels} \\
+%   labels/rev & global & \ref{tab:labels} \\
+%   labels/title & global & \ref{tab:labels} \\
+%   labels/top & global & \ref{tab:labels} \\
+%   labels/used at & global & \ref{tab:labels} \\
+%   labels/viewpoint & global & \ref{tab:labels} \\
+%   labels/working & global & \ref{tab:labels} \\
+%   length & \cs{idefarrow} & \ref{tab:arrow} \\
+%   lexical checks & global, diagram & \ref{tab:checks} \\
+%   loop clearance & global, route & \ref{tab:global}, \ref{tab:route} \\
+%   max gap x & sheet & \ref{tab:sheet} \\
+%   max gap y & sheet & \ref{tab:sheet} \\
+%   mechanisms & box & \ref{tab:box} \\
+%   minimum height & box & \ref{tab:boxlook} \\
+%   minimum width & box & \ref{tab:boxlook} \\
+%   model & diagram & \ref{tab:diagram} \\
+%   model name & diagram & \ref{tab:diagram} \\
+%   name & \cs{idefarrow} & \ref{tab:arrow} \\
+%   new page & sheet & \ref{tab:sheet} \\
+%   node & sheet & \ref{tab:sheet} \\
+%   note & route & \ref{tab:route} \\
+%   note pos & route & \ref{tab:route} \\
+%   note side & route & \ref{tab:route} \\
+%   notes used & sheet & \ref{tab:sheet} \\
+%   nudge & box & \ref{tab:box} \\
+%   number & box, diagram, note, mark & \ref{tab:box}, \ref{tab:diagram}, \ref{tab:notes} \\
+%   number font & box & \ref{tab:boxlook} \\
+%   number sep & box & \ref{tab:boxlook} \\
+%   outputs & box & \ref{tab:box} \\
+%   overlap warnings & global, diagram & \ref{tab:checks} \\
+%   page sequence & diagram & \ref{tab:diagram} \\
+%   page type & diagram & \ref{tab:diagram} \\
+%   place & box & \ref{tab:box} \\
+%   print margin & sheet & \ref{tab:sheet} \\
+%   project & sheet & \ref{tab:sheet} \\
+%   publication & sheet & \ref{tab:sheet} \\
+%   purpose & diagram & \ref{tab:diagram} \\
+%   reader & sheet & \ref{tab:sheet} \\
+%   reader date & sheet & \ref{tab:sheet} \\
+%   rev & sheet & \ref{tab:sheet} \\
+%   size & box, sheet & \ref{tab:box}, \ref{tab:sheet} \\
+%   squiggle & route & \ref{tab:route} \\
+%   squiggle to & note, mark & \ref{tab:notes} \\
+%   status & sheet & \ref{tab:sheet} \\
+%   step x & diagram & \ref{tab:diagram} \\
+%   step y & diagram & \ref{tab:diagram} \\
+%   strict & global, diagram, package option & \ref{tab:checks}, \ref{tab:options} \\
+%   text width & box & \ref{tab:boxlook} \\
+%   tikz & \cs{idefarrow}, box, note, mark & \ref{tab:arrow}, \ref{tab:box}, \ref{tab:notes} \\
+%   title & diagram & \ref{tab:diagram} \\
+%   trace & global & \ref{tab:global} \\
+%   tunnel & \cs{idefarrow}, route & \ref{tab:arrow}, \ref{tab:route} \\
+%   tunnel depth & global & \ref{tab:global} \\
+%   tunnel gap & global & \ref{tab:global} \\
+%   tunnel height & global & \ref{tab:global} \\
+%   used at & sheet & \ref{tab:sheet} \\
+%   validate & global, diagram & \ref{tab:checks} \\
+%   viewpoint & diagram & \ref{tab:diagram} \\
+%   width & note, mark & \ref{tab:notes} \\
+%   x & route & \ref{tab:route} \\
+%   y & route & \ref{tab:route} \\
+% \end{ideftablelong}
+%
+% \section{Rules of the standard}\label{sec:ruletable}
+%
+% Table~\ref{tab:rules} lists the rules that the package follows, with the
+% section of the standard they come from. The rules are written in the words
+% of this manual: for their exact text, read the standard. The identifiers
+% are stable; the gaps between them are kept for later rules.
+%
+% \begin{description}
+%   \item[Class] \textbf{O}, mandatory: the standard requires it.
+%     \textbf{R}, recommended: the standard presents it as the usual or the
+%     advised way. \textbf{E}, style: it comes from an informative annex or
+%     from common practice.
+%   \item[Package] \textbf{D}, drawn so: the package draws it that way.
+%     \textbf{W}, checked: a warning; with \texttt{strict}, an error for the
+%     rules of class O. \textbf{X}, checked between a parent box and its
+%     child diagram, at the end of the document. \textbf{L}, checked by
+%     \texttt{lexical checks}, always with a warning. \textbf{M}, only
+%     explained here: the package cannot check it. \textbf{F}, planned for a
+%     later version.
+% \end{description}
+% After the letters comes what the package does, or what its message is
+% about.
+%
+% \begin{ideftablelong}[caption={The rules of the standard and what the
+%     package does}, label={tab:rules}]
+%   {colspec={Q[l,font=\footnotesize] Q[l,wd=5.2em,font=\footnotesize]
+%     Q[c,font=\footnotesize] X[1.6,l,font=\footnotesize]
+%     X[l,font=\footnotesize]},
+%    cell{1}{1-Z}={font=\footnotesize\sffamily\bfseries}}
+%   Rule & Section & Class & The rule, in short & Package \\
+%   R001 & IEEE 4, 2.1.60 & O & A model has at least the context diagram A-0, the diagram A0, a text page for each diagram and a glossary. & M. Text pages and glossaries are written with \LaTeX. \\
+%   R002 & IEEE 8.1 & O & Each diagram is on a page of its own. & D. \texttt{new page} of the sheet. \\
+%   R003 & IEEE 8 & O & The general information of the model goes with the A-0. & M. The A-0 shows the texts of R111. \\
+%   R004 & IEEE 8.2 & O & A text page (T) sums up its diagram without repeating it box by box. & F \\
+%   R005 & IEEE 8.3 & O & A glossary (G) defines every label and the name of every leaf box, written as in the diagrams. & F \\
+%   R006 & IEEE 8.4, 2.1.51 & O & A FEO page (F) shows supporting pictures that need not follow the syntax. & D. \texttt{page type=feo}: not checked. \\
+%   R007 & IEEE 8.5 & R & Other kinds of page, each with its own letter, may be defined. & F \\
+%   R010 & IEEE 5.1; FIPS 3.2.1.3 & O & A box is a rectangle with square corners. & D. \texttt{rounded corners} has no effect. \\
+%   R011 & FIPS 3.2.1.3 & O & The border of a box is a solid line. & D. \texttt{dashed} has no effect. \\
+%   R012 & IEEE 5.1; FIPS 3.2.1.3 & O & The name fits inside the box. & D. The box grows. \\
+%   R013 & IEEE 5.1, 5.3a, 6.1a & O & The name of a box starts with a verb in the active voice and says what the function achieves. & M \\
+%   R014 & IEEE 5.1, 2.1.20 & O & The box number is inside the box, at its lower right corner. & D, W. A box without a number. \\
+%   R015 & IEEE 2.1.20, 10.1 & O & The box number is one digit; 0 is for the box of A0 in the context diagrams. & W. Error for an invalid number. \\
+%   R016 & IEEE 5.1, 2.1.17 & O & The number of a decomposed box is framed by a closed corner. & D, X. Key \texttt{detailed}; a box with a child diagram that is not marked. \\
+%   R017 & IEEE 7.8, 2.1.69 & O & A leaf box has no such corner. & D \\
+%   R018 & IEEE 5.5 & O & A box with a call arrow has no detail reference. & W \\
+%   R019 & IEEE 5.1 (note 1); FIPS 3.3.3 rule 6 & R & A detail reference expression is an optional aid while the model is developed; a finished, correct model can do without it. & D. Keys \texttt{detail ref} and \texttt{detail marker}. \\
+%   R020 & IEEE 5.2; FIPS 3.2.1.3, 3.3.3 rule 7 & O & Arrows are made of horizontal and vertical segments. & D, W. A diagonal segment. \\
+%   R021 & IEEE 5.2; FIPS 3.2.1.3 & O & Every change of direction is a 90\textdegree{} arc. & D, W. A curve that is not such a bend. \\
+%   R022 & FIPS 3.2.1.3 & O & Arrows are solid lines. & D. \texttt{dashed} has no effect. \\
+%   R023 & FIPS 3.2.1.3 & O & An arrowhead touches the border of the box without entering it. & D \\
+%   R024 & FIPS 3.2.1.3 & O & Arrows are attached to the sides of a box, never to its corners. & D \\
+%   R025 & IEEE 9.1 & O & Arrows and boxes never share space: an arrow that passes by a box it is not attached to goes around it. & W. Also advice: closer than \texttt{box clearance}. \\
+%   R026 & FIPS B.2.4.3 & E & Forks, joins and bends are rounded too. & D \\
+%   R027 & IEEE 5.2, 6.2 & O & An arrow may fork or join; three or more segments meet at a junction. & D, W. A junction with fewer segments. \\
+%   R028 & IEEE 5.2, 2.1.8 & O & Every arrow ends in an arrowhead at its target. & D \\
+%   R030 & IEEE 5.4, 6.1d & O & An arrow enters a box at the left (input), the top (control) or the bottom (mechanism), and leaves it at the right (output) or at the bottom (call). & D, W. An arrow at the wrong side. \\
+%   R031 & IEEE 5.4, 6.1b; FIPS 3.3.3 rule 8 & O & Every box has at least one control and one output. & W. Only drawn arrows count. \\
+%   R032 & IEEE 5.4 & O & A box may have no inputs and no mechanisms. & D \\
+%   R033 & IEEE 5.4, 5.5 & O & A box has at most one call arrow. & D. One key \texttt{call}. \\
+%   R034 & IEEE 5.5 & O & The call arrow is straight, leaves the bottom, and is at the right of the mechanisms. & D \\
+%   R035 & IEEE 5.2, 5.5 & O & Just above the head of a call arrow, on its right, stand its references, with no squiggle. & D \\
+%   R036 & IEEE 5.5 & O & A call reference points to a decomposition diagram, not to a context diagram. & W \\
+%   R037 & IEEE 5.5 & O & A model note explains a call to several diagrams, or arrows that differ from those of the called diagram. & M \\
+%   R038 & IEEE 9.3.2, 9.4.2 & O & Positions are counted from left to right for controls and mechanisms, and from top to bottom for inputs and outputs. & D, W. Anchors moved with \texttt{at} out of order. \\
+%   R039 & IEEE 6.6; FIPS B.2.4.1 & R & When one object is both a control and an input of a box, and both roles come from the same root, drawing it as a control is enough; some descendant diagram must later show the two roles apart. & M \\
+%   R040 & IEEE 5.2, 5.3b & O & As a rule, each segment has its own label, a noun or noun phrase; one label is enough for the whole arrow when it plainly covers all of it. A call arrow carries call references instead of a label. & M \\
+%   R041 & IEEE 5.2, 2.1.101 & O & When it is not plain which segment a label belongs to, a squiggle (a short stroke shaped like an s) links the two. & D, W. Key \texttt{squiggle}; a label over another arrow (advice). \\
+%   R042 & IEEE 5.2, 2.1.59 & O & The label of a boundary arrow is at its free end and has no squiggle. & D, W. \texttt{squiggle} ignored. \\
+%   R043 & IEEE 5.3 & O & Names and labels use letters, digits, spaces and hyphens, except in proper names. & L \\
+%   R044 & IEEE 5.3 & O & Names and labels are in title case, with single spaces. & L \\
+%   R045 & IEEE 5.3 & O & Names and labels never have abbreviations. They have no prepositions, conjunctions or articles either, unless these are part of a term of art defined in the glossary. & L. Key \texttt{forbidden words}; abbreviations are not checked. \\
+%   R046 & IEEE 5.3 & O & Two boxes, or two arrows, do not have the same name. & W. A box with a call may repeat a name. \\
+%   R047 & IEEE 5.3a & O & The name of a box does not use the words function, activity or process. & L \\
+%   R048 & IEEE 5.3b & O & A label is not just input, control, output, mechanism, call, object or data. & L \\
+%   R049 & FIPS B.2.4.2 & E & A long arrow may repeat its label. & M \\
+%   R050 & IEEE 6.2 & O & Meaning is kept at a fork or a join: together, the connected segments cover exactly what the root segment stands for, with nothing added or left out. & M \\
+%   R051 & IEEE 6.3 & O & The label of a boundary or root segment also names the segments without a label that follow it. & M \\
+%   R052 & IEEE 6.4, 6.5 & O & When the propagation of a label is ambiguous, along a segment or where several segments meet the same box, that segment needs its own label. & M \\
+%   R053 & IEEE 6.1d & O & Every input becomes some output; controls and mechanisms are not transformed. & M \\
+%   R060 & IEEE 9.1, Table 1 note f; FIPS 3.3.2.6, 3.3.3 rule 4 & O & Every diagram but the A-0 has from 2 to 9 boxes (FIPS 183: from 3 to 6). & W. Key \texttt{box count}. \\
+%   R061 & IEEE 9.1, 10.1b; FIPS B.2.4 & R & The boxes go down a staircase from the upper left to the lower right. & D. \texttt{idef0diagram}. \\
+%   R062 & IEEE 10.1b & O & Boxes are numbered 1, 2, 3\ldots{} from the upper left; boxes off the diagonal follow, from the lower right, counterclockwise. & D, W \\
+%   R063 & IEEE 9.2 & O & No box is isolated: from each one, following arrows and boxes, one reaches some boundary control and some boundary output. & W \\
+%   R064 & IEEE 9.2; FIPS 3.3.3 rule 12 & O & A loopback to a control goes up and over; one to an input or a mechanism goes down and under. & D, W. Two loopbacks on one line. \\
+%   R065 & IEEE 9.3, Table 5 & O & The free end of a boundary arrow carries an ICOM code; its other end reaches a box or a junction, not a second code. & W \\
+%   R066 & IEEE 9.3; FIPS 3.3.3 rule 14 & O & Equal boundary inputs, controls or mechanisms come from one arrow that forks; equal outputs join into one. & W \\
+%   R067 & IEEE 9.3.2 & O & A boundary ICOM code is a letter I, C, O or M and a positive integer, at the free end. & D, W. Error for a wrong code; warning if only some arrows have one. \\
+%   R068 & IEEE 9.3.1 & R & ICOM codes are optional, but recommended. & D \\
+%   R069 & IEEE 9.2, 9.3 & O & Every arrow of a parent box is a boundary arrow of the child diagram, one to one and with the same label, except the tunneled ones. & X \\
+%   R070 & IEEE 9.3.2 & O & An output of the parent box is a boundary output of the child; an input, control or mechanism may change its role. & X. Checked when the diagram ends. \\
+%   R071 & IEEE 7.1; FIPS C.4.4 & O & The title of a diagram is the name of its parent box, and its number is the node number of that box. & D, X \\
+%   R080 & IEEE 9.4.1, 2.1.107 & O & Two small arcs, like parentheses, at one end of a segment mark a tunnel. & D, W. Ignored at a junction. \\
+%   R081 & IEEE 9.4.1a & O & An input, control or mechanism that goes into a tunnel has the arcs at its head, at the box; where it appears again, at the tail of the boundary arrow, with a complete code or a model note. & D, W \\
+%   R082 & IEEE 9.4.1b & O & An output that comes out of a tunnel has the arcs at the head of its boundary arrow, with a complete code or a model note; where it appears again, at the tail, at the box. & D, W \\
+%   R083 & IEEE 9.4 & O & A tunneled arrow skips one diagram or more before it is seen again: it is missing from the diagram next to the point where it vanishes, which is the diagram that details the box when the arrow goes into a box, and the parent diagram when it leaves through the border. & X \\
+%   R084 & IEEE 9.4.2 & O & A complete ICOM code has the diagram number, a dot, the box number, the letter and the number, as in \texttt{A42.3C3}; for box 0, \texttt{A-0.0C2}, \texttt{0C2} or \texttt{0C}. & W \\
+%   R085 & IEEE 7.2 & O & In the A-0, the free ends of the boundary arrows have no ICOM codes and no tunnels. & W. The keys are ignored. \\
+%   R086 & IEEE 7.6e, 9.4 & O & The optional context diagrams have no tunnels, except those that come from the A-0. & W \\
+%   R090 & IEEE 9.5 & O & A model note has an integer in a small square; in each diagram the numbers go from 1 without gaps. & D, W \\
+%   R091 & IEEE 9.5, Table 6a & O & The form \textbar$n$\textbar{} cites a note in a text, never in the diagram. & D. \cs{idefnoteref}. \\
+%   R092 & IEEE 9.5 & O & The number of a note may be repeated by each element it is about. & D. Marks. \\
+%   R093 & IEEE 9.5, Table 6b (inf.); FIPS B.2.5.2 & E & Reader notes are numbered in circles; they are comments of a review, apart from the content, and not a part of the diagram. & D \\
+%   R094 & IEEE 9.5 & O & The number of a model note is in the same diagram as the note. & W \\
+%   R100 & IEEE 10.2a & O & The node letter is a capital, usually A, and the same in the whole model. & W \\
+%   R101 & IEEE 10.2c & O & The node number of a box is the diagram number followed by the box number; the boxes of A0 are A1 to A9. & D. \cs{idefnoderef}. \\
+%   R102 & IEEE 10.3, Table 1 & O & The number of a diagram is the node number of its parent box; the context diagrams are A-0 and A-1 to A-9. & D, W. Error for an invalid number. \\
+%   R103 & IEEE 10.2b, 10.3a & O & A-0 names a diagram, not a function; the function of box 0 is A0. & D \\
+%   R104 & IEEE 10.6 & O & A diagram reference is the abbreviation of the model, a slash and the diagram number, as in \texttt{BK/A42}. & D \\
+%   R105 & IEEE 10.7 & O & A page reference adds the letter of the kind of page and its sequence number; without them, the page is a diagram page, number 1. & D \\
+%   R106 & IEEE 11, Tables 3--6 & O & Elements are named with dots: a box (\texttt{A42.3}), an ICOM code (\texttt{3I2}), an arrow, a note. & D \\
+%   R107 & IEEE 10.4, 10.5 & R & A node tree and a node index are optional; if both exist, they agree. & F \\
+%   R110 & IEEE 7.2, 10.1a; FIPS 3.3.3 rules 2--3 & O & The A-0 has one box, numbered 0, which is the function A0. & W \\
+%   R111 & IEEE 7.2--7.5 & O & The A-0 shows the name of the model with its abbreviation (2 or 3 capitals or digits), the viewpoint and the purpose. & D, W \\
+%   R112 & IEEE 7.1 & O & A diagram without a parent box is titled ``Context of'' and the noun form of the name of its box. & D, W \\
+%   R113 & IEEE 7.2, 7.6; FIPS C.4.1.5 & O & The CONTEXT field says TOP on the A-0, and NONE on the topmost of the optional context diagrams. & D \\
+%   R114 & IEEE 7.6 & O & Box 0 of the A-1 has exactly the arrows of box 0 of the A-0. & F \\
+%   R115 & IEEE 7.6, 10.1c, Table 1 & O & In the optional context diagrams, the ancestor box of A0 has its predefined negative number, is decomposed and has a detail reference. & F \\
+%   R116 & IEEE 7.6 & O & If a context diagram A-$n$ exists, so do all those down to A-1. & F \\
+%   R140 & FIPS C.4, Fig.~C4 & E & A sheet has three zones: working information, message and identification. & D. \texttt{idef0sheet}. \\
+%   R141 & FIPS C.4.1, Fig.~C4 & E & The working fields: used at; author, project and notes; date and revision; status; reader and date; context. & D, W. Error for an unknown status. \\
+%   R142 & FIPS C.4.3--C.4.5 & E & The identification fields: node, title and number, with a small field for the kit page. & D \\
+%   R143 & FIPS C.4.3 & E & The node field has the complete page reference. & D \\
+%   R144 & FIPS C.4.4 & E & The title of a diagram is the name of its parent box. & D, X \\
+%   R145 & FIPS C.4.5.1 & E & The C-number is two or three initials of the author and a number, or a page number in the published model. & D \\
+%   R146 & FIPS C.4.1.5 & E & The context field sketches the parent diagram with the parent box highlighted; TOP for the A-0, NONE for the highest context. & D \\
+%   R147 & FIPS C.4, C.4.1.6 & E & A sheet for publication may drop the working zone; what was in used at goes to the message field. & D. Key \texttt{publication}. \\
+%   R148 & FIPS C.4.1.2 & E & The numbers of the reader notes already used are struck out in the notes field. & D, W. A number outside 1 to 10. \\
+%   R149 & FIPS Fig.~C4; IEEE Annex C.1 & E & The original sheet is a landscape letter page; the package also offers the text area and A4. & D, W. A sheet larger than the text area. \\
+%   R150 & FIPS B.2.4.2 & E & Bends, crossings and labels keep a reasonable distance from the boxes. & W. A label over a box or another label. \\
+%   R151 & FIPS B.2.4.2 & E & Parallel arrows are well apart. & W. Anchors less than 1em apart; loopbacks on one line. \\
+%   R152 & FIPS B.2.4.3 & E & Crossings and bends are few. & W. Every crossing. \\
+%   R153 & FIPS B.2.4.3 & E & An arrow that forks to several boxes reaches them at the same relative ICOM position. & M \\
+%   R154 & FIPS B.2.4.3 & E & A side has few arrows; many arrows are grouped under a broader label and branch later. & M. At most 9 per side. \\
+%   R155 & FIPS B.2.4.3 & E & The ``to all'' convention, for an arrow that reaches or leaves all the boxes. & F \\
+%   R156 & FIPS B.2.4.2 & E & Arrowheads may be added in the middle of an arrow where they help. & D. \texttt{idef0 mid tip}. \\
+%   R157 & FIPS B.2.4.2 & E & ICOM codes are written at the free ends of the boundary arrows. & D, W. A code without a free end is ignored. \\
+% \end{ideftablelong}
+%
+% \section{Other messages}\label{sec:messages}
+%
+% The messages about a rule are listed with their rule in
+% table~\ref{tab:rules}. Table~\ref{tab:messages} lists the others: errors in
+% the keys and in the ends of an arrow, and warnings that ask for another
+% run or for a change in the drawing. A message is found by the first words
+% of its text.
+%
+% \begin{ideftablelong}[caption={Other messages}, label={tab:messages}]
+%   {colspec={X[l,font=\footnotesize] X[1.5,l,font=\footnotesize]},
+%    cell{1}{1-Z}={font=\footnotesize\sffamily\bfseries}}
+%   Message & What it means, and what to do \\
+%   A box can have at most 9 \ldots{} arrows.
+%     The number of \ldots{} arrows must be an integer from 0 to 9.
+%     & The key \texttt{inputs}, \texttt{controls}, \texttt{outputs} or
+%       \texttt{mechanisms} of a box. With more than nine arrows on a side,
+%       group some of them under a broader label (rule R154). \\
+%     ^^A msg: too-many-arrows, invalid-count
+%   Box number \ldots{} is not valid.
+%     & The key \texttt{number} of a box: a digit from 0 to 9, or $-1$ to
+%       $-8$. \\
+%     ^^A msg: invalid-box-number
+%   This box has \ldots{} anchor \ldots{} does not exist.
+%     The box has no anchor \ldots
+%     This box has no call arrow.
+%     & An arrow, or the key \meta{anchor}\texttt{ at}, uses an anchor that
+%       the box does not have. Give the box more arrows on that side, or the
+%       key \texttt{call}. \\
+%     ^^A msg: anchor-not-available, at-no-arrow, no-call-arrow
+%   Invalid position \ldots{} for anchor \ldots
+%     & The value of \meta{anchor}\texttt{ at}: a fraction strictly between 0
+%       and 1, or a point in parentheses. \\
+%     ^^A msg: at-value
+%   Anchor \ldots{} was aligned with a point beyond its side.
+%     & The point given to \meta{anchor}\texttt{ at} is beyond the side of
+%       the box: the anchor stays 1em from the corner. Move the box or the
+%       point. \\
+%     ^^A msg: at-clamped
+%   Unknown value \ldots{} for the key `place'. Invalid box size. Invalid
+%     nudge.
+%     & The keys \texttt{place}, \texttt{size} and \texttt{nudge} of a box
+%       (table~\ref{tab:box}). \\
+%     ^^A msg: place-value, size-value, nudge-value
+%   Box \ldots{} is on the staircase but was placed with `at'.
+%     & Its place is no longer that of the staircase. Use \texttt{nudge} to
+%       move it a little, or \texttt{place=free} for a box off the
+%       diagonal. \\
+%     ^^A msg: stair-moved
+%   \ldots{} is reserved for boundary arrows; rename the \ldots
+%     & A box, fork, join or note named I, C, O or M, alone or with a number
+%       (table~\ref{tab:endrules}). \\
+%     ^^A msg: name-reserved
+%   \ldots{} only works inside a diagram.
+%     & A command of the package was used outside a \texttt{tikzpicture}. \\
+%     ^^A msg: outside-picture
+%   \cs{idefarrow} has no origin (target). Missing `]' in the ends.
+%     Cannot tell the label. This arrow has two labels.
+%     & The arguments of \cs{idefarrow}: an end is missing, a bracket is
+%       not closed, or a label has a comma, an equals sign or a bracket and
+%       is not in braces (section~\ref{sec:forks}). \\
+%     ^^A msg: end-empty, end-bracket, end-label, ends-labels
+%   Nothing in this drawing has the name \ldots{} There is no box \ldots
+%     \ldots{} is a box: the end of an arrow needs its anchor.
+%     & The name of an end is not known in this drawing, or a box is given
+%       without its anchor, as in \texttt{mix} for \texttt{mix.O1}. \\
+%     ^^A msg: end-unknown, end-no-box, end-box-alone
+%   No arrow can be attached to the anchor \ldots{} There is no anchor
+%     \ldots
+%     & An end at an anchor that is not an ICOM anchor (such as
+%       \texttt{north}), or that the box does not have. \\
+%     ^^A msg: end-anchor, end-no-anchor
+%   \ldots{} is not an end: write \ldots
+%     \ldots{} is a complete ICOM code, not an end.
+%     The end \ldots{} already has a code.
+%     \ldots{} cannot be the origin (target) of an arrow.
+%     & The way an end is written (tables~\ref{tab:ends}
+%       and~\ref{tab:endrules}): upper case letters; a complete code in the
+%       key \texttt{icom}; O only as a target, I, C and M only as origins. \\
+%     ^^A msg: end-lower-case, end-number, end-full-code, end-two-codes, end-role
+%   All the ends of this arrow are at the boundary.
+%     This arrow has several origins and several targets.
+%     & An arrow has at least one end at a box or a junction (rule R065), and
+%       a fork or a join, not both. Draw two arrows. \\
+%     ^^A msg: ends-boundary, ends-many
+%   The key \ldots{} is for the fork or join of an arrow with several ends.
+%     & \texttt{at}, \texttt{direction} and \texttt{name} have no effect on an
+%       arrow with two ends. \\
+%     ^^A msg: arrow-key-unused
+%   The arrow \ldots{} cannot start (end) at \ldots
+%     & A route starts at an input, a control or a mechanism, or ends at an
+%       output (rule R030). The end is taken as a free point. \\
+%     ^^A msg: route-bad-start, route-bad-end
+%   Route key \ldots{} has no effect on the arrow \ldots
+%     & \texttt{x} or \texttt{y} on a route that has no such segment, as a
+%       straight one (figure~\ref{fig:routes}). \\
+%     ^^A msg: route-key-unused
+%   The last segment of the arrow \ldots{} is only \ldots{} long.
+%     & The arrowhead hides the bend before it. Move that segment with
+%       \texttt{x} or \texttt{y}, or move the box. \\
+%     ^^A msg: route-short-end
+%   Unknown direction \ldots{} for an idef0 fork or join.
+%     & The direction is \texttt{east}, \texttt{west}, \texttt{north} or
+%       \texttt{south}. \\
+%     ^^A msg: junction-direction
+%   The arrow \ldots{} runs against the direction of the trunk \ldots
+%     & Move the junction, or give it another direction. \\
+%     ^^A msg: junction-against
+%   \ldots{} is not an ICOM code. Unknown tunnel \ldots{} Unknown value
+%     \ldots{} for `crossings'.
+%     & The values of the keys \texttt{icom}, \texttt{tunnel} and
+%       \texttt{crossings} (tables~\ref{tab:route} and~\ref{tab:global}). \\
+%     ^^A msg: icom-code, tunnel-value, crossings-value
+%   The number of a note is a positive integer. The side of a note mark
+%     cannot be \ldots{} The mark of the \ldots{} note needs the key `at'.
+%     & The keys of notes and marks (table~\ref{tab:notes}) and the key
+%       \texttt{note side} of a route. \\
+%     ^^A msg: note-number, note-side-value, mark-no-place
+%   The note \ldots{} is not known. Several diagrams have a note \ldots
+%     & For \cs{idefnoteref}: run \LaTeX{} again if the note comes later, or
+%       give the diagram in the optional argument. \\
+%     ^^A msg: note-unknown, note-ambiguous
+%   Invalid diagram number \ldots{} Unknown page type \ldots{} Invalid page
+%     sequence number \ldots
+%     & The keys \texttt{number}, \texttt{page type} and \texttt{page
+%       sequence} of a diagram (table~\ref{tab:diagram}). \\
+%     ^^A msg: diagram-number, page-type-value, page-sequence-value
+%   Two diagrams have the reference \ldots
+%     & Two diagrams have the same number, model and kind of page: the values
+%       saved for one of them are used by the other. Give each its own
+%       \texttt{number} or \texttt{model}. \\
+%     ^^A msg: diagram-duplicate
+%   The box sizes or the staircase of diagram \ldots{} have changed.
+%     The node number of box \ldots{} has changed. The number of note \ldots{}
+%     has changed. Rerun to get them right.
+%     & Run \LaTeX{} again, as for the cross-references of \LaTeX. \\
+%     ^^A msg: diagram-rerun, node-rerun, note-rerun
+%   Unknown box \ldots{} for \cs{idefnoderef}. Boxes named \ldots{} in
+%     different diagrams have different node numbers.
+%     & Run \LaTeX{} again if the box comes later, or give the diagram in the
+%       optional argument. \\
+%     ^^A msg: node-unknown, node-ambiguous
+%   Unknown sheet size \ldots{} Unknown value \ldots{} of `new page'.
+%     Invalid print margin \ldots
+%     & The keys \texttt{size}, \texttt{new page} and \texttt{print margin} of
+%       a sheet (table~\ref{tab:sheet}). \\
+%     ^^A msg: sheet-size-value, sheet-new-page-value, sheet-print-margin
+%   The staircase of diagram \ldots{} has not settled.
+%     & The room around the staircase changes with its step. Give
+%       \texttt{step x} and \texttt{step y}. \\
+%     ^^A msg: sheet-unsettled
+%   The drawing \ldots{} does not fit in the message field of its sheet.
+%     & Give smaller steps or gaps, shorter boundary arrows, or a larger
+%       \texttt{size}. \\
+%     ^^A msg: sheet-drawing-large
+%   `new page=true' cannot break the page inside a float, a minipage or a
+%     box.
+%     & Use \texttt{new page=auto} there. \\
+%     ^^A msg: sheet-no-break
+%   Unknown value \ldots{} for `box count'. Key \ldots{} only accepts `true'
+%     or `false'.
+%     & The values of the keys of the checks (table~\ref{tab:checks}). \\
+%     ^^A msg: box-count-value, invalid-boolean
+%   Only in the log: the bends of the arrow \ldots{} were drawn with radius
+%     \ldots
+%     & A segment is too short for the bends (section~\ref{sec:routes}); not
+%       a mistake. Aligning the ends gives a straight arrow. \\
+%     ^^A msg: radius-reduced
+%   Only in the log: the paths of pgf do not have the expected form.
+%     & A new version of pgf; the arrows are read in a slower way. Please
+%       report it. \\
+%     ^^A msg: path-decoration
+% \end{ideftablelong}
+%
 % ^^A Phase 7 (7d): sections "Known limitations", "Gallery" and "Change
 % ^^A history".
 %
