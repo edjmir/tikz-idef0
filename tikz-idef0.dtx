@@ -17,24 +17,39 @@
 %
 % The Current Maintainer of this work is Eduardo Jiménez M.
 %
-% This work consists of the files tikz-idef0.dtx and tikz-idef0.ins
-% and the derived file tikz-idef0.sty.
+% This work consists of the files tikz-idef0.dtx, tikz-idef0.ins and
+% tikz-idef0-code.tex and the derived file tikz-idef0.sty.
 %
 % \fi
 %
 % \iffalse
 %<*driver>
-\documentclass[full]{l3doc}
+% Two manuals come from this file: tikz-idef0.pdf, for users, without the
+% implementation; and tikz-idef0-code.pdf, with it, from
+% tikz-idef0-code.tex, which defines \IdefzDocMode as full.
+\providecommand*\IdefzDocMode{onlydoc}
+\expandafter\documentclass\expandafter[\IdefzDocMode]{l3doc}
 % The code needs a wide left margin for the names of the commands, and 79
 % characters in a line; the manual has ordinary margins.
 \usepackage[a4paper, textwidth=400pt, hcentering, top=30mm, bottom=32mm,
   footskip=12mm]{geometry}
-\newcommand\CodeMargins
-  {\newgeometry{textwidth=388pt, right=14mm, top=30mm, bottom=32mm,
-    footskip=12mm, marginparwidth=143pt, marginparsep=7pt}}
+\newcommand\CodeMargins{}
+\newcommand\CodeEnd{}
+\newcommand\CodeTitle{}
+\def\IdefzFull{full}
+\ifx\IdefzDocMode\IdefzFull
+  \renewcommand\CodeMargins
+    {\newgeometry{textwidth=388pt, right=14mm, top=30mm, bottom=32mm,
+      footskip=12mm, marginparwidth=143pt, marginparsep=7pt}}
+  \renewcommand\CodeEnd{\restoregeometry\PrintIndex}
+  \renewcommand\CodeTitle{\\[1ex]\large Documented implementation}
+\else
+  % \cs writes to the index, which is not printed here
+  \makeindex
+\fi
 \usepackage{tikz-idef0}
 \begin{document}
-  \DocInput{\jobname.dtx}
+  \DocInput{tikz-idef0.dtx}
 \end{document}
 %</driver>
 % \fi
@@ -42,6 +57,7 @@
 % \title{^^A
 %   The \pkg{tikz-idef0} package\\
 %   IDEF0 function diagrams with TikZ^^A
+%   \CodeTitle^^A
 % }
 %
 % \author{^^A
@@ -56,6 +72,8 @@
 % \date{Released 2026-12-16\quad Version 0.1}
 %
 % \maketitle
+%
+% \tableofcontents
 %
 % \begin{documentation}
 %
@@ -73,12 +91,20 @@
 %
 % This package is not affiliated with, nor endorsed by, the IEEE or NIST.
 %
-% \section{Requirements}
+% Developed with AI assistance (Claude Code); design decisions, review
+% against IEEE 1320.1 and FIPS 183, and testing by the maintainer.
 %
+% This manual is for users. The documented implementation is in
+% \texttt{tikz-idef0-code.pdf}.
+%
+% ^^A Phase 7 (7b): section "IDEF0 in brief", after the maintainer's test
+% ^^A with a real diagram (issue #14).
+%
+% \section{Installation and loading}\label{sec:install}
+%
+% ^^A Phase 7 (7b): TeX Live, MiKTeX, Overleaf (with latexmkrc), by hand.
 % The package needs a \LaTeX{} kernel dated 2022-06-01 or later and
 % PGF/TikZ. It works with pdf\LaTeX{}, Lua\LaTeX{} and Xe\LaTeX{}.
-%
-% \section{Loading the package}
 %
 % Load the package in the preamble:
 % \begin{verbatim}
@@ -87,6 +113,8 @@
 % The package loads TikZ and the TikZ libraries it needs. Its only option,
 % \texttt{strict}, turns the warnings about mandatory rules of the standard
 % into errors (section~\ref{sec:rules}).
+%
+% ^^A Phase 7 (7b): section "Tutorial", the bakery model step by step.
 %
 % \section{Drawing with commands}\label{sec:commands}
 %
@@ -1697,6 +1725,11 @@
 % \texttt{externalize} does not matter here. A picture that is not a diagram
 % can be externalized although it cites a box with \cs{idefnoderef}, but the
 % library does not see when the number changes.
+%
+% ^^A Phase 7 (7c): sections "Key reference", "Rules of the standard"
+% ^^A and "Other messages".
+% ^^A Phase 7 (7d): sections "Known limitations", "Gallery" and "Change
+% ^^A history".
 %
 % \section{License}
 %
@@ -15922,5 +15955,4 @@
 %
 % \end{implementation}
 %
-% \restoregeometry
-% \PrintIndex
+% \CodeEnd

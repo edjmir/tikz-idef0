@@ -11,9 +11,13 @@
 module = "tikz-idef0"
 
 -- Files
-sourcefiles  = {"*.dtx", "*.ins"}
+sourcefiles  = {"*.dtx", "*.ins", "tikz-idef0-code.tex"}
 installfiles = {"*.sty"}
-typesetfiles = {"*.dtx"}
+-- Two manuals: tikz-idef0.pdf for users and tikz-idef0-code.pdf with the
+-- implementation (see the driver in the .dtx).
+typesetfiles = {"tikz-idef0.dtx", "tikz-idef0-code.tex"}
+-- The table of contents, the index and the references settle in four runs.
+typesetruns  = 4
 -- Only these text files go to CTAN (the default "*.md" would add CLAUDE.md).
 textfiles    = {"README.md", "LICENSE"}
 

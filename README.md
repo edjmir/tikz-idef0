@@ -10,6 +10,9 @@ when a diagram breaks them.
 
 This package is not affiliated with, nor endorsed by, the IEEE or NIST.
 
+Developed with AI assistance (Claude Code); design decisions, review against
+IEEE 1320.1 and FIPS 183, and testing by the maintainer.
+
 ## Requirements
 
 - LaTeX kernel 2022-06-01 or later.
@@ -24,7 +27,9 @@ distributions. To install it from the sources, run
     l3build install
 
 or run `tex tikz-idef0.ins` and copy `tikz-idef0.sty` to a folder where
-TeX can find it. The manual is built with `l3build doc`.
+TeX can find it. The manuals are built with `l3build doc`:
+`tikz-idef0.pdf` for users and `tikz-idef0-code.pdf` with the documented
+implementation.
 
 ## Usage
 
