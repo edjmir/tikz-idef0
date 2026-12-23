@@ -1,0 +1,29 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% With hyperref and cleveref, loaded after the package as usual: the log of
+% the model must be that of compat-plain.lvt. A figure with a diagram and a
+% node number in its caption has a label of cleveref.
+\documentclass{article}
+\input{regression-test}
+\usepackage[T1]{fontenc}
+\usepackage{tikz-idef0}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\input{idefz-test}
+\tikzset{idef0={trace}}
+\IGNORE{}
+\begin{document}
+\START
+\input{compat-model}
+\TYPE{--- a figure with a label of cleveref}
+\begin{figure}
+  \centering
+  \begin{tikzpicture}
+    \idefbox[number=1]{mix}{Mix Dough}
+    \idefarrow{mix.O1}{O}{Dough}
+  \end{tikzpicture}
+  \caption{Box \idefnoderef[BW/A0]{fix} and a box}\label{fig:box}
+\end{figure}
+\TYPE{figure placed}
+\END

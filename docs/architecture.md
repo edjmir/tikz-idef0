@@ -146,3 +146,43 @@ regresión (CLAUDE.md, regla 5).
   que `docs/norma.md`; todo mensaje que no es de regla en "Other messages". Con `-k` imprime las filas
   de la referencia de llaves.
 - **`texlua bench/tutorial.lua`**: la comprobación del tutorial, sola.
+
+## 8. Integración continua (Forgejo Actions)
+
+`.forgejo/workflows/check.yml` corre en un contenedor `texlive/texlive:latest`:
+
+- en cada push y pull request: `l3build check`, `l3build check -c config-memoize` e
+  `inventory.lua -c`;
+- los lunes, o a mano (botón "Run workflow"): además `l3build doc` (el manual de usuarios sin overfull
+  ni avisos) e `identity.lua`.
+
+No usa secretos: el checkout usa el token que Forgejo da a cada trabajo.
+
+**¿Sirve un runner que ya existe?** En el servidor:
+
+1. Versión y configuración: `forgejo-runner --version`; las etiquetas están en el archivo `.runner`
+   del directorio donde se registró (campo `labels`) y en la interfaz web: Configuración del sitio, de
+   la organización o del repositorio → Actions → Runners.
+2. El workflow pide `runs-on: docker`. Sirve si alguna etiqueta se llama `docker` y es de tipo
+   contenedor, p. ej. `docker:docker://node:20-bookworm` (la imagen que sigue a `docker://` da igual,
+   porque el trabajo declara la suya). Si las etiquetas tienen otro nombre, basta con cambiar
+   `runs-on` en el workflow. Una etiqueta `:host` no sirve.
+3. Motor de contenedores: `docker info` o `podman info` (con Podman, el socket
+   `systemctl --user status podman.socket` o el del sistema, y `docker_host` en el `config.yml` del
+   runner).
+4. Espacio: la imagen de TeX Live completa ocupa unos 5 GB descomprimida, más ~1 GB por trabajo;
+   `df -h /var/lib/docker` (o `~/.local/share/containers` con Podman sin root).
+5. Alcance: si el runner es de otra organización o de otro repositorio, no ve este; tiene que ser
+   del sitio, de la organización dueña del repositorio o del propio repositorio.
+6. En el repositorio: Configuración → Unidades → Actions activado.
+
+**Registrar uno nuevo** (si no hay o no sirve):
+
+1. Instalar `forgejo-runner` (binario de code.forgejo.org) y Docker o Podman.
+2. En la web: Configuración del repositorio (o de la organización) → Actions → Runners → "Crear
+   nuevo runner": da un token de registro de un solo uso (no es un secreto del repositorio).
+3. `forgejo-runner register --instance https://<forgejo> --token <token> --name tex
+   --labels docker:docker://node:20-bookworm --no-interactive`
+4. `forgejo-runner generate-config > config.yml`, ajustar `docker_host` si es Podman, y arrancarlo
+   como servicio: `forgejo-runner daemon --config config.yml`.
+5. La primera ejecución descarga la imagen de TeX Live (varios minutos); las siguientes, no.

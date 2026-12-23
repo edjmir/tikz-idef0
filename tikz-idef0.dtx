@@ -395,6 +395,15 @@
 % \verb|\usepackage[T1]{fontenc}|, so that the accented words can be
 % copied and searched in the PDF.
 %
+% \emph{Languages.} The commands and the environments of the package work
+% with the shorthands of \pkg{babel}, also where they make the sign |=| or
+% the comma active characters. With Turkish, |=| is active in the whole
+% document, whatever the current language; the options of TikZ itself
+% then need its library \texttt{babel}: load it with
+% \verb|\usetikzlibrary{babel}|. Even with it, \cs{tikzset} outside of a
+% picture does not accept an active |=|: give such settings in the
+% preamble, where |=| is not active yet, or in the options of the picture.
+%
 % \emph{Several runs.} Like the cross-references of \LaTeX, the package
 % keeps in the \texttt{.aux} file what it learns at the end of a diagram:
 % the size of the boxes, the staircase, the node numbers, the boxes of the
@@ -2721,6 +2730,10 @@
 %   \item \emph{Overlaps.} Labels, codes and notes are compared with the
 %     boxes, with each other and with the straight segments of the arrows;
 %     the rounded corners of the arrows are not compared.
+%   \item \emph{Turkish.} With \pkg{babel} in Turkish, the options of TikZ
+%     need the library \texttt{babel} of TikZ, and \cs{tikzset} outside of
+%     a picture does not work in the body of the document: these are limits
+%     of TikZ (section~\ref{sec:install}).
 %   \item \emph{One abbreviation, one model.} Two models with the same
 %     abbreviation (\texttt{model}), or both without one, in one document
 %     are taken as one: their
@@ -16957,7 +16970,8 @@
     \bool_if:NTF \l_@@_memo_skip_bool
       { \@@_env_skip:n { idef0sheet } }
       {
-        \@@_sheet_begin:n {#1}
+        \@@_kv_normalize:Nn \l_@@_env_dg_keys_tl {#1}
+        \exp_args:NV \@@_sheet_begin:n \l_@@_env_dg_keys_tl
         \@@_env_options:n {#2}
         \exp_args:NV \@@_diagram_begin:n \l_@@_sh_dg_keys_tl
         \@@_env_begin:nnNN { idef0sheet } { [#1] [#2] }
@@ -16974,18 +16988,42 @@
 %    \end{macrocode}
 % The keys of the diagram are read before the picture begins, and the
 % \texttt{idef0} keys among the options of the picture come before them:
-% they are taken out of the options and set here.
+% they are taken out of the options and set here. Both lists are
+% rebuilt by \cs{keyval_parse:nnn}, which also splits them where |=| and
+% the comma are active characters (as |=| is in the whole document with
+% the Turkish of \pkg{babel}); pgfkeys alone would take
+% |number=A0| for the name of a key.
+% \begin{macro}{\@@_kv_normalize:Nn, \@@_kv_normalize_key:Nn,
+%   \@@_kv_normalize_key:Nnn}
+%   |#2| as a list of keys with ordinary signs, in the token list |#1|:
+%   each key as \meta{key}|={|\meta{value}|},| or \meta{key}|,|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_kv_normalize:Nn #1#2
+  {
+    \tl_clear:N #1
+    \keyval_parse:nnn
+      { \@@_kv_normalize_key:Nn #1 }
+      { \@@_kv_normalize_key:Nnn #1 }
+      {#2}
+  }
+\cs_new_protected:Npn \@@_kv_normalize_key:Nn #1#2
+  { \tl_put_right:Nn #1 { #2 , } }
+\cs_new_protected:Npn \@@_kv_normalize_key:Nnn #1#2#3
+  { \tl_put_right:Nn #1 { #2 = {#3} , } }
+%    \end{macrocode}
+% \end{macro}
+%    \begin{macrocode}
 %    \begin{macrocode}
 \tl_new:N \l_@@_env_options_tl
 \tl_new:N \l_@@_env_keys_tl
+\tl_new:N \l_@@_env_dg_keys_tl
 \cs_new_protected:Npn \@@_env_options:n #1
   {
     \tl_clear:N \l_@@_env_options_tl
     \tl_clear:N \l_@@_env_keys_tl
     \keyval_parse:nnn
       { \@@_env_option:n } { \@@_env_option:nn } {#1}
-    \tl_if_empty:NTF \l_@@_env_keys_tl
-      { \tl_set:Nn \l_@@_env_options_tl {#1} }
+    \tl_if_empty:NF \l_@@_env_keys_tl
       { \exp_args:NV \tikzset \l_@@_env_keys_tl }
   }
 \cs_new_protected:Npn \@@_env_option:n #1
@@ -17030,7 +17068,8 @@
       { \@@_env_skip:n { idef0diagram } }
       {
         \@@_env_options:n {#2}
-        \@@_diagram_begin:n {#1}
+        \@@_kv_normalize:Nn \l_@@_env_dg_keys_tl {#1}
+        \exp_args:NV \@@_diagram_begin:n \l_@@_env_dg_keys_tl
         \@@_env_begin:nnNN { idef0diagram } { [#1] [#2] }
           \@@_picture_open: \@@_picture_close:
       }

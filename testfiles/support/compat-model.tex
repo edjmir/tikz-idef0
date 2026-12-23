@@ -1,0 +1,75 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The model read by every test compat-*.lvt: three diagrams of the bicycle
+% workshop of the gallery of the manual, complete and without warnings, one
+% of them on a sheet, with forks, a tunnel, a call, a note and the
+% commands that cite them. The trace gives the boxes, the routes and the
+% labels (each test turns it on in its preamble, where babel has not made
+% the sign = active yet); the log must be the same with any other package
+% loaded.
+\FORGET
+\input{compat-aux}
+\TYPE{--- A-0}
+\setbox0\hbox{%
+\begin{idef0diagram}[number=A-0, model=BW, model name=Bicycle Workshop,
+    title=Bicycle Repair, viewpoint=Workshop manager,
+    purpose=To show how a repair is done and billed.]
+  \idefbox[inputs=2, controls=2, outputs=2, mechanisms=2,
+    detailed]{run}{Repair Bicycles}
+  \idefarrow{I}{run.I1}{Damaged Bicycles}
+  \idefarrow{I}{run.I2}{Spare Parts}
+  \idefarrow[length=5.5em]{C}{run.C1}{Repair\\Standards}
+  \idefarrow{C}{run.C2}{Customer\\Requests}
+  \idefarrow{run.O1}{O}{Repaired Bicycles}
+  \idefarrow{run.O2}{O}{Invoices}
+  \idefarrow{M}{run.M1}{Mechanics}
+  \idefarrow[length=5em]{M}{run.M2}{Tools}
+\end{idef0diagram}}
+\TYPE{--- A0}
+\setbox0\hbox{%
+\begin{idef0diagram}[number=A0, model=BW, gap x=4em, gap y=3em]
+  \idefbox[outputs=2]{insp}{Inspect Bicycles}
+  \idefbox[inputs=2, controls=2, outputs=2, mechanisms=2,
+    detailed]{fix}{Fix Bicycles}
+  \idefbox[call=AC/A0]{bill}{Bill Customers}
+  \idefarrow{I1}{insp.I1}{Damaged\\Bicycles}
+  \idefarrow{C2}{insp.C1}{Customer Requests}
+  \idefarrow{insp.O1}{fix.C1}{Work Orders}
+  \idefarrow{insp.O2[label side=left]}{fix.I1}{Inspected\\Bicycles}
+  \idefarrow{I2}{fix.I2}{Spare Parts}
+  \idefarrow{C1}{fix.C2}{Repair\\Standards}
+  \idefarrow{fix.O1}{O1}{Repaired Bicycles}
+  \idefarrow{fix.O2}{bill.C1}{Labour Record}
+  \idefarrow{bill.O1}{O2}{Invoices}
+  \idefarrow{M1}{fix.M1, bill.M1}{Mechanics}
+  \idefarrow{M2}{fix.M2[tunnel]}{Tools}
+\end{idef0diagram}}
+\TYPE{--- A2 on its sheet}
+\setbox0\hbox{\setlength\textwidth{24cm}\setlength\linewidth{24cm}%
+  \setlength\textheight{20cm}
+\begin{idef0sheet}[number=A2, model=BW, size={18cm}{15cm}, new page=false,
+    author=E. J., status=draft, c number=EJ3, gap x=5em, gap y=3em]
+  \idefbox{strip}{Remove Worn Parts}
+  \idefbox[inputs=2, controls=2]{fit}{Fit New Parts}
+  \idefbox[controls=2, outputs=2]{test}{Test Bicycles}
+  \idefarrow{I1}{strip.I1}{Inspected\\Bicycles}
+  \idefarrow{C1}{strip.C1, test.C2}{Work Orders}
+  \idefarrow{strip.O1}{fit.I1}{Stripped\\Bicycles}
+  \idefarrow{I2}{fit.I2}{Spare Parts}
+  \idefarrow{C2}{fit.C2, test.C1}{Repair\\Standards}
+  \idefarrow{fit.O1[label side=left]}{test.I1}{Assembled\\Bicycles}
+  \idefarrow{test.O1}{O1}{Repaired Bicycles}
+  \idefarrow[note=w]{test.O2}{O2}{Labour Record}
+  \idefarrow{M1}{strip.M1, fit.M1, test.M1}{Mechanics}
+  \idefmodelnote{w}{Hours of each step.}
+\end{idef0sheet}}
+\TYPE{--- citations}
+\setbox0\hbox{\idefnoderef[BW/A0]{fix}}
+\TYPE{node of fix is \csname g__idefz_last_node_tl\endcsname}
+\setbox0\hbox{\idefnoderef[BW/A2]{test}}
+\TYPE{node of test is \csname g__idefz_last_node_tl\endcsname}
+\setbox0\hbox{\idefnoteref[BW/A2]{w}}
+\TYPE{note w is \csname g__idefz_last_note_tl\endcsname}
+\TYPE{--- end of the document}
+\csname __idefz_family_check:\endcsname

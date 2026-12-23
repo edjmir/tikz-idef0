@@ -1,0 +1,22 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% With xcolor loaded before the package with options of its own, and with
+% colours of those options in the keys of a box and an arrow. The log of the
+% model must be that of compat-plain.lvt.
+\documentclass{article}
+\input{regression-test}
+\usepackage[T1]{fontenc}
+\usepackage[dvipsnames,svgnames,table]{xcolor}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\tikzset{idef0={trace}}
+\IGNORE{}
+\begin{document}
+\START
+\input{compat-model}
+\TYPE{--- colours of xcolor}
+\PICTURE{\tikzset{idef0={trace}}%
+  \idefbox[number=1, tikz={draw=ForestGreen, text=NavyBlue}]{mix}{Mix Dough}
+  \idefarrow[tikz={draw=Maroon}]{mix.O1}{O}{Dough}}
+\END

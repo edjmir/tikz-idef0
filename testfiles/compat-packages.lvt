@@ -1,0 +1,44 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% With other common packages, and a diagram inside a tcolorbox and in a
+% landscape page. The log of the model must be that of compat-plain.lvt.
+% Accented letters in names and labels: the last test.
+\documentclass{article}
+\input{regression-test}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, microtype, siunitx, pdflscape}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{tcolorbox}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\tikzset{idef0={trace}}
+\IGNORE{}
+\begin{document}
+\START
+\input{compat-model}
+\TYPE{--- inside a tcolorbox}
+\setbox0\vbox{\begin{tcolorbox}
+  \begin{tikzpicture}\tikzset{idef0={trace}}
+    \idefbox[number=1]{mix}{Mix Dough}
+    \idefarrow{mix.O1}{O}{Dough, \SI{2}{\kilogram}}
+  \end{tikzpicture}
+\end{tcolorbox}}
+\TYPE{--- accented letters}
+\FORGET
+\makeatletter % the .aux file once settled
+\idefz@diagram{PN/A0}{69.98pt}{42.46pt}{69.98pt}{42.46pt}{2}{}
+\makeatother
+\setbox0\hbox{%
+\begin{idef0diagram}[number=A0, model=PN]
+  \idefbox{amasar}{Amasar Masa}
+  \idefbox{hornear}{Hornear Pan de Maíz}
+  \idefarrow{I1}{amasar.I1}{Harina}
+  \idefarrow{C1}{amasar.C1, hornear.C1}{Receta del Niño}
+  \idefarrow{amasar.O1}{hornear.I1}{Masa}
+  \idefarrow{hornear.O1}{O1}{Pan Dorado}
+  \idefarrow{M1}{amasar.M1, hornear.M1}{Panaderos}
+\end{idef0diagram}}
+\setbox0\hbox{\idefnoderef[PN/A0]{hornear}}
+\TYPE{node is \csname g__idefz_last_node_tl\endcsname}
+\END

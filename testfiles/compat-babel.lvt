@@ -1,0 +1,25 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% With babel in Spanish, French, German and Turkish, whose shorthands make
+% characters active (. < > ~ " : ; ! ? =): for each language, the log of
+% the model must be that of compat-plain.lvt.
+\documentclass{article}
+\input{regression-test}
+\usepackage[T1]{fontenc}
+\usepackage[turkish,ngerman,french,spanish,english]{babel}
+\usepackage{tikz-idef0}
+\usetikzlibrary{babel}
+\input{idefz-test}
+\tikzset{idef0={trace}}
+\IGNORE{}
+\newcommand\ACTIVE{\TYPE{active:\ifnum\catcode`\.=13\space.\fi
+  \ifnum\catcode`\"=13\space"\fi\ifnum\catcode`\:=13\space:\fi
+  \ifnum\catcode`\==13\space=\fi\ifnum\catcode`\<=13\space<\fi}}
+\begin{document}
+\START
+\TEST{Spanish}{\selectlanguage{spanish}\ACTIVE\input{compat-model}}
+\TEST{French}{\selectlanguage{french}\ACTIVE\input{compat-model}}
+\TEST{German}{\selectlanguage{ngerman}\ACTIVE\input{compat-model}}
+\TEST{Turkish}{\selectlanguage{turkish}\ACTIVE\input{compat-model}}
+\END

@@ -1,0 +1,26 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% With pgfplots and the TikZ libraries most used with it, an axis drawn
+% before the model and a default arrow tip of arrows.meta. The log of the
+% model must be that of compat-plain.lvt.
+\documentclass{article}
+\input{regression-test}
+\usepackage[T1]{fontenc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds, shapes,
+  decorations.pathreplacing, decorations.markings, matrix, quotes, babel}
+\tikzset{>=Stealth}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\tikzset{idef0={trace}}
+\IGNORE{}
+\begin{document}
+\START
+\setbox0=\hbox{\begin{tikzpicture}
+  \begin{axis}[width=5cm] \addplot coordinates {(0,0) (1,1)}; \end{axis}
+\end{tikzpicture}}
+\TYPE{axis drawn}
+\input{compat-model}
+\END

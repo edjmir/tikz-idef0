@@ -1,0 +1,27 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% With fontspec and polyglossia (Spanish), only with LuaTeX and XeTeX. The
+% fonts are OpenType, so the sizes differ from compat-plain.lvt: what
+% matters is that there is no error and no warning.
+\documentclass{article}
+\input{regression-test}
+\ifdefined\directlua\def\OPENTYPE{}\fi
+\ifdefined\XeTeXversion\def\OPENTYPE{}\fi
+\ifdefined\OPENTYPE
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{spanish}
+\fi
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\tikzset{idef0={trace}}
+\IGNORE{}
+\begin{document}
+\START
+\ifdefined\OPENTYPE
+  \input{compat-model}
+\else
+  \TYPE{fontspec needs LuaTeX or XeTeX}
+\fi
+\END

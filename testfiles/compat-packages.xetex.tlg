@@ -1,0 +1,183 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+(compat-model.tex (compat-aux.tex)
+--- A-0
+idef0 trace: diagram A-0: reference BW/A-0, context TOP, title 'Context of Bicycle Repair'
+idef0 trace: diagram A-0, box 0: staircase 1 at (0, 0), steps 99.98, 69.99
+idef0 trace: box 0: I=2, C=2, O=2, M=2, call=no, corner=drawn
+idef0 trace: diagram BW/A-0, box run: node A0
+idef0 trace: text colour: default
+idef0 trace: label 'Damaged Bicycles': (-126.9, 10.63) anchor south west
+idef0 trace: route straight: (-129.9, 7.63) (-35.4, 7.63) 
+idef0 trace: label 'Spare Parts': (-98.48, -4.63) anchor south west
+idef0 trace: route straight: (-101.48, -7.63) (-35.4, -7.63) 
+idef0 trace: label 'Repair\\Standards': (-11.8, 80.9) anchor south
+idef0 trace: route straight: (-11.8, 77.9) (-11.8, 22.9) 
+idef0 trace: label 'Customer\\Requests': (11.8, 55.9) anchor south
+idef0 trace: route straight: (11.8, 52.9) (11.8, 22.9) 
+idef0 trace: label 'Repaired Bicycles': (124.98, 10.63) anchor south east
+idef0 trace: route straight: (35.4, 7.63) (127.98, 7.63) 
+idef0 trace: label 'Invoices': (87.4, -4.63) anchor south east
+idef0 trace: route straight: (35.4, -7.63) (90.4, -7.63) 
+idef0 trace: label 'Mechanics': (-11.8, -55.9) anchor north
+idef0 trace: route straight: (-11.8, -52.9) (-11.8, -22.9) 
+idef0 trace: label 'Tools': (11.8, -75.9) anchor north
+idef0 trace: route straight: (11.8, -72.9) (11.8, -22.9) 
+idef0 trace: model text: Model: Bicycle Workshop (BW)
+idef0 trace: model text: Viewpoint: Workshop manager
+idef0 trace: model text: Purpose: To show how a repair is done and billed.
+idef0 trace: diagram A-0: uniform size 70pt x 45pt, staircase box 70pt x 45pt, 1 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BW/A-0' have changed. Rerun to get them right.
+--- A0
+idef0 trace: diagram A0: reference BW/A0, context A-0, title 'Repair Bicycles'
+idef0 trace: diagram A0, box 1: staircase 1 at (0, 0), steps 109.98, 74.99
+idef0 trace: box 1: I=1, C=1, O=2, M=1, call=no, corner=none
+idef0 trace: diagram BW/A0, box insp: node A1
+idef0 trace: text colour: default
+idef0 trace: diagram A0, box 2: staircase 2 at (109.98, -74.99), steps 109.98, 74.99
+idef0 trace: box 2: I=2, C=2, O=2, M=2, call=no, corner=drawn
+idef0 trace: diagram BW/A0, box fix: node A2
+idef0 trace: text colour: default
+idef0 trace: diagram A0, box 3: staircase 3 at (219.96, -149.98), steps 109.98, 74.99
+idef0 trace: box 3: I=1, C=1, O=1, M=1, call=yes, corner=none
+idef0 trace: call references: AC/A0
+idef0 trace: diagram BW/A0, box bill: node A3
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-94.37, 0) anchor east
+idef0 trace: label 'Damaged\\Bicycles': (-88.37, 3) anchor south west
+idef0 trace: route straight: (-91.37, 0) (-35.4, 0) 
+idef0 trace: label 'C2': (0, 55.9) anchor south
+idef0 trace: label 'Customer Requests': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 52.9) (0, 22.9) 
+idef0 trace: label 'Work Orders': (66.79, 10.63) anchor south
+idef0 trace: route bend: (35.4, 7.63) (98.18, 7.63) (98.18, -52.09) 
+idef0 trace: label 'Inspected\\Bicycles': (51.99, -37.49) anchor east
+idef0 trace: route z: (35.4, -7.63) (54.99, -7.63) (54.99, -67.36) (74.58, -67.36) 
+idef0 trace: label 'I2': (5.5, -82.62) anchor east
+idef0 trace: label 'Spare Parts': (11.5, -79.62) anchor south west
+idef0 trace: route straight: (8.5, -82.62) (74.58, -82.62) 
+idef0 trace: label 'C1': (121.78, -19.09) anchor south
+idef0 trace: label 'Repair\\Standards': after the ICOM code anchor base west
+idef0 trace: route straight: (121.78, -22.09) (121.78, -52.09) 
+idef0 trace: label 'O1': (240.96, -67.36) anchor west
+idef0 trace: label 'Repaired Bicycles': (234.96, -64.36) anchor south east
+idef0 trace: route straight: (145.38, -67.36) (237.96, -67.36) 
+idef0 trace: label 'Labour Record': (182.67, -79.62) anchor south
+idef0 trace: route bend: (145.38, -82.62) (219.96, -82.62) (219.96, -127.09) 
+idef0 trace: label 'O2': (313.36, -149.98) anchor west
+idef0 trace: label 'Invoices': (307.36, -146.98) anchor south east
+idef0 trace: route straight: (255.36, -149.98) (310.36, -149.98) 
+idef0 trace: label 'M1': (208.16, -220.88) anchor north
+idef0 trace: label 'Mechanics': after the ICOM code anchor base west
+idef0 trace: route straight: (208.16, -217.88) (208.16, -192.88) 
+idef0 trace: route vertical-z: (208.16, -192.88) (208.16, -187.88) (98.18, -187.88) (98.18, -97.89) 
+idef0 trace: route straight: (208.16, -192.88) (208.16, -172.88) 
+idef0 trace: tunnel at the end: centre (121.78, -103.39), pointing north
+idef0 trace: label 'M2': (121.78, -130.89) anchor north
+idef0 trace: label 'Tools': after the ICOM code anchor base west
+idef0 trace: route straight: (121.78, -127.89) (121.78, -97.89) 
+idef0 trace: diagram A0: uniform size 70pt x 45pt, staircase box 70pt x 45pt, 3 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BW/A0' have changed. Rerun to get them right.
+--- A2 on its sheet
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 512.15pt x 426.79pt, working zone 47.5pt, identification 32.3pt, message field 512.15pt x 346.99pt
+idef0 trace: diagram A2: reference BW/A2, context A0, title 'Fix Bicycles'
+idef0 trace: diagram A2, box 1: staircase 1 at (0, 0), steps 119.98, 74.99
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram BW/A2, box strip: node A21
+idef0 trace: text colour: default
+idef0 trace: diagram A2, box 2: staircase 2 at (119.98, -74.99), steps 119.98, 74.99
+idef0 trace: box 2: I=2, C=2, O=1, M=1, call=no, corner=none
+idef0 trace: diagram BW/A2, box fit: node A22
+idef0 trace: text colour: default
+idef0 trace: diagram A2, box 3: staircase 3 at (239.96, -149.98), steps 119.98, 74.99
+idef0 trace: box 3: I=1, C=2, O=2, M=1, call=no, corner=none
+idef0 trace: diagram BW/A2, box test: node A23
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-95.12, 0) anchor east
+idef0 trace: label 'Inspected\\Bicycles': (-89.12, 3) anchor south west
+idef0 trace: route straight: (-92.12, 0) (-35.4, 0) 
+idef0 trace: label 'C1': (0, 70.9) anchor south
+idef0 trace: label 'Work Orders': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 67.89) (0, 42.89) 
+idef0 trace: route straight: (0, 42.89) (0, 22.89) 
+idef0 trace: route vertical-z: (0, 42.89) (0, 37.89) (251.76, 37.89) (251.76, -127.08) 
+idef0 trace: label 'Stripped\\Bicycles': (62.99, -33.68) anchor west
+idef0 trace: route z: (35.4, 0) (59.99, 0) (59.99, -67.36) (84.58, -67.36) 
+idef0 trace: label 'I2': (15.5, -82.62) anchor east
+idef0 trace: label 'Spare Parts': (21.5, -79.62) anchor south west
+idef0 trace: route straight: (18.5, -82.62) (84.58, -82.62) 
+idef0 trace: label 'C2': (131.78, -4.09) anchor south
+idef0 trace: label 'Repair\\Standards': after the ICOM code anchor base west
+idef0 trace: route straight: (131.78, -7.09) (131.78, -32.09) 
+idef0 trace: route straight: (131.78, -32.09) (131.78, -52.09) 
+idef0 trace: route vertical-z: (131.78, -32.09) (131.78, -37.09) (228.16, -37.09) (228.16, -127.08) 
+idef0 trace: label 'Assembled\\Bicycles': (176.97, -112.49) anchor east
+idef0 trace: route z: (155.38, -74.99) (179.97, -74.99) (179.97, -149.98) (204.56, -149.98) 
+idef0 trace: label 'O1': (370.94, -142.35) anchor west
+idef0 trace: label 'Repaired Bicycles': (364.94, -139.35) anchor south east
+idef0 trace: route straight: (275.36, -142.35) (367.94, -142.35) 
+idef0 trace: label 'O2': (373.97, -157.61) anchor west
+idef0 trace: label 'Labour Record': (367.97, -154.61) anchor south east
+idef0 trace: note mark: at the west of the label
+idef0 trace: route straight: (275.36, -157.61) (370.97, -157.61) 
+idef0 trace: label 'M1': (239.96, -220.88) anchor north
+idef0 trace: label 'Mechanics': after the ICOM code anchor base west
+idef0 trace: route straight: (239.96, -217.88) (239.96, -192.88) 
+idef0 trace: route vertical-z: (239.96, -192.88) (239.96, -187.88) (0, -187.88) (0, -22.89) 
+idef0 trace: route vertical-z: (239.96, -192.88) (239.96, -187.88) (119.98, -187.88) (119.98, -97.89) 
+idef0 trace: route straight: (239.96, -192.88) (239.96, -172.88) 
+idef0 trace: model note 1: 'Hours of each step.'
+idef0 trace: mark of model note 1
+idef0 trace: diagram BW/A2: room around the staircase 181pt x 131pt
+idef0 trace: diagram BW/A2: next steps 120, 75, reruns 0
+idef0 trace: diagram A2: uniform size 70pt x 45pt, staircase box 70pt x 45pt, 3 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BW/A2' have changed. Rerun to get them right.
+idef0 trace: sheet: node 'BW/A2', title 'Fix Bicycles', c-number 'EJ3', status draft, notes used none
+idef0 trace: sheet: context A0, 3 boxes, box 2 highlighted in black!40
+idef0 trace: sheet: drawing 490.68pt x 325.25pt
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+--- citations
+node of fix is A2
+node of test is A23
+note w is BW/A2.{model}{1}
+--- end of the document
+)
+--- inside a tcolorbox
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: text colour: default
+idef0 trace: label 'Dough, \SI {2}{\kilogram }': (99.34, 3) anchor south east
+idef0 trace: route straight: (35.4, 0) (102.34, 0) 
+--- accented letters
+idef0 trace: diagram A0: reference PN/A0, context unknown, title ''
+idef0 trace: diagram A0, box 1: staircase 1 at (0, 0), steps 99.98, 67.46
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram PN/A0, box amasar: node A1
+idef0 trace: text colour: default
+idef0 trace: diagram A0, box 2: staircase 2 at (99.98, -67.46), steps 99.98, 67.46
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram PN/A0, box hornear: node A2
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-93.4, 0) anchor east
+idef0 trace: label 'Harina': (-87.4, 3) anchor south west
+idef0 trace: route straight: (-90.4, 0) (-35.4, 0) 
+idef0 trace: label 'C1': (0, 69.63) anchor south
+idef0 trace: label 'Receta del Ni^^f1o': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 66.63) (0, 41.63) 
+idef0 trace: route straight: (0, 41.63) (0, 21.63) 
+idef0 trace: route vertical-z: (0, 41.63) (0, 36.63) (99.98, 36.63) (99.98, -45.83) 
+Package tikz-idef0 Info: The bends of the arrow 'Masa' (drawn on line ...) were drawn with radius 4.89pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+idef0 trace: label 'Masa': (52.99, -33.73) anchor west
+idef0 trace: route z: (35.4, 0) (49.99, 0) (49.99, -67.46) (64.58, -67.46) 
+idef0 trace: label 'O1': (205.91, -67.46) anchor west
+idef0 trace: label 'Pan Dorado': (199.91, -64.46) anchor south east
+idef0 trace: route straight: (135.38, -67.46) (202.91, -67.46) 
+idef0 trace: label 'M1': (99.98, -137.09) anchor north
+idef0 trace: label 'Panaderos': after the ICOM code anchor base west
+idef0 trace: route straight: (99.98, -134.09) (99.98, -109.09) 
+idef0 trace: route vertical-z: (99.98, -109.09) (99.98, -104.09) (0, -104.09) (0, -21.63) 
+idef0 trace: route straight: (99.98, -109.09) (99.98, -89.09) 
+idef0 trace: diagram A0: uniform size 70pt x 42.28pt, staircase box 70pt x 42.46pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'PN/A0' have changed. Rerun to get them right.
+node is A2

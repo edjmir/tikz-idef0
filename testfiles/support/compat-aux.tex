@@ -1,0 +1,27 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% What the .aux file holds for compat-model.tex once it has settled (five
+% runs of pdfLaTeX): the tests run once and start from here. LuaTeX and
+% XeTeX measure the boxes a little differently, so with them the log also
+% asks for a rerun; each engine has its own results (.luatex.tlg,
+% .xetex.tlg), and every test compat-* must give for the model the same
+% log as compat-plain.lvt with the same engine.
+\makeatletter
+\idefz@node{BW/A-0}{A-0}{run}{A0}
+\idefz@boxes{BW/A-0}{{{0}{-35.39}{-22.89}{35.39}{22.89}{Repair Bicycles}}}
+\idefz@diagram{BW/A-0}{69.98pt}{44.99pt}{69.98pt}{44.99pt}{1}{}
+\idefz@node{BW/A0}{A0}{insp}{A1}
+\idefz@node{BW/A0}{A0}{fix}{A2}
+\idefz@node{BW/A0}{A0}{bill}{A3}
+\idefz@boxes{BW/A0}{{{1}{-35.39}{-22.89}{35.39}{22.89}{Inspect Bicycles}}{{2}{74.58}{-97.88}{145.36}{-52.09}{Fix Bicycles}}{{3}{184.55}{-172.86}{255.33}{-127.07}{Bill Customers}}}
+\idefz@diagram{BW/A0}{69.98pt}{44.99pt}{69.98pt}{44.99pt}{3}{}
+\idefz@node{BW/A2}{A2}{strip}{A21}
+\idefz@node{BW/A2}{A2}{fit}{A22}
+\idefz@node{BW/A2}{A2}{test}{A23}
+\idefz@boxes{BW/A2}{{{1}{-35.39}{-22.89}{35.39}{22.89}{Remove Worn Parts}}{{2}{84.58}{-97.88}{155.36}{-52.09}{Fit New Parts}}{{3}{204.54}{-172.86}{275.33}{-127.07}{Test Bicycles}}}
+\idefz@note{BW/A2}{A2}{w}{{model}{1}}
+\idefz@extent{BW/A2}{181pt}{131pt}
+\idefz@settle{BW/A2}{{0}{119.97pt}{74.98pt}{3;69.98;44.99;512.15;346.99}}
+\idefz@diagram{BW/A2}{69.98pt}{44.99pt}{69.98pt}{44.99pt}{3}{}
+\makeatother

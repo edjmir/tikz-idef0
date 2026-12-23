@@ -1,0 +1,63 @@
+# Tests of tikz-idef0 on Forgejo Actions. No secrets: the checkout uses the
+# token that Forgejo gives to every job automatically.
+#
+# On every push and pull request: the tests (with the check of the
+# tutorial), the tests with memoize and the inventory of public names.
+# Every Monday, or by hand: also both manuals and the comparison with and
+# without memoize, which take longer.
+#
+# The runner needs a label "docker" that runs jobs in containers (Docker
+# or Podman); see docs/architecture.md, section 8.
+name: check
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: docker
+    container:
+      image: texlive/texlive:latest
+    steps:
+      - name: Tools for the checkout
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git nodejs
+      - uses: https://code.forgejo.org/actions/checkout@v4
+      - name: TeX Live
+        run: tex --version | head -1 && l3build --version
+      - name: Tests
+        run: l3build check -q
+      - name: Tests with memoize
+        run: l3build check -q -c config-memoize
+      - name: Inventory of public names
+        run: texlua bench/inventory.lua -c
+      - name: Logs of the failed tests
+        if: failure()
+        run: |
+          for f in build/test*/*.diff; do
+            [ -f "$f" ] && { echo "== $f"; cat "$f"; }
+          done
+
+  slow:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: docker
+    container:
+      image: texlive/texlive:latest
+    steps:
+      - name: Tools for the checkout and the comparison of pages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git nodejs poppler-utils
+      - uses: https://code.forgejo.org/actions/checkout@v4
+      - name: Manuals
+        run: |
+          l3build doc -q
+          ! grep -l 'Overfull\|LaTeX Warning\|Package tikz-idef0 Warning' \
+            build/doc/tikz-idef0.log
+      - name: The same with and without memoize
+        run: texlua bench/identity.lua
