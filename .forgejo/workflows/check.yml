@@ -1,4 +1,4 @@
-# Tests of tikz-idef0 on Forgejo Actions. No secrets: the checkout uses the
+# Tests of tikz-idef0 on Forgejo Actions. No secrets: the clone uses the
 # token that Forgejo gives to every job automatically.
 #
 # On every push and pull request: the tests (with the check of the
@@ -6,8 +6,10 @@
 # Every Monday, or by hand: also both manuals and the comparison with and
 # without memoize, which take longer.
 #
-# The runner needs a label "docker" that runs jobs in containers (Docker
-# or Podman); see docs/architecture.md, section 8.
+# The runner needs the label "docker", for jobs in containers; see
+# docs/architecture.md, section 8. The image texlive/texlive (Debian with
+# the whole of TeX Live) has git but no Node.js, so the repository is
+# cloned with git instead of the action "checkout", which needs Node.js.
 name: check
 
 on:
@@ -17,47 +19,70 @@ on:
     - cron: "0 5 * * 1"
   workflow_dispatch:
 
+env:
+  # the commit of the event, from the server of the job
+  REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+  REPO_SHA: ${{ github.sha }}
+  REPO_TOKEN: ${{ github.token }}
+
 jobs:
   check:
     runs-on: docker
+    timeout-minutes: 60
     container:
       image: texlive/texlive:latest
     steps:
-      - name: Tools for the checkout
+      - name: Clone
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends git nodejs
-      - uses: https://code.forgejo.org/actions/checkout@v4
+          auth=$(printf 'x:%s' "$REPO_TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: Basic $auth" \
+            clone --quiet "$REPO_URL" repo
+          git -C repo checkout --quiet "$REPO_SHA"
+          git -C repo log --oneline -1
       - name: TeX Live
         run: tex --version | head -1 && l3build --version
       - name: Tests
+        working-directory: repo
         run: l3build check -q
       - name: Tests with memoize
+        working-directory: repo
         run: l3build check -q -c config-memoize
       - name: Inventory of public names
+        working-directory: repo
         run: texlua bench/inventory.lua -c
-      - name: Logs of the failed tests
+      - name: Differences of the failed tests
         if: failure()
+        working-directory: repo
         run: |
           for f in build/test*/*.diff; do
             [ -f "$f" ] && { echo "== $f"; cat "$f"; }
           done
+          true
 
   slow:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: docker
+    timeout-minutes: 120
     container:
       image: texlive/texlive:latest
     steps:
-      - name: Tools for the checkout and the comparison of pages
+      - name: pdftoppm, for the comparison of pages
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends git nodejs poppler-utils
-      - uses: https://code.forgejo.org/actions/checkout@v4
+          apt-get update -q
+          apt-get install -qy --no-install-recommends poppler-utils
+      - name: Clone
+        run: |
+          auth=$(printf 'x:%s' "$REPO_TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: Basic $auth" \
+            clone --quiet "$REPO_URL" repo
+          git -C repo checkout --quiet "$REPO_SHA"
+          git -C repo log --oneline -1
       - name: Manuals
+        working-directory: repo
         run: |
           l3build doc -q
           ! grep -l 'Overfull\|LaTeX Warning\|Package tikz-idef0 Warning' \
             build/doc/tikz-idef0.log
       - name: The same with and without memoize
+        working-directory: repo
         run: texlua bench/identity.lua

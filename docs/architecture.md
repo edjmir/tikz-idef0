@@ -156,7 +156,10 @@ regresión (CLAUDE.md, regla 5).
 - los lunes, o a mano (botón "Run workflow"): además `l3build doc` (el manual de usuarios sin overfull
   ni avisos) e `identity.lua`.
 
-No usa secretos: el checkout usa el token que Forgejo da a cada trabajo.
+No usa secretos. La imagen trae `git` pero no Node.js, así que no se usa la acción `checkout` (que
+necesita Node.js): cada trabajo clona el repositorio con `git` y el token automático del trabajo
+(`github.token`) y pasa al commit del evento. Tiempos máximos: 60 min (`check`; aquí tarda unos 6) y
+120 min (`slow`; aquí unos 8), para equipos más lentos que este.
 
 **¿Sirve un runner que ya existe?** En el servidor:
 
