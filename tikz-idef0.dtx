@@ -48,6 +48,71 @@
   \makeindex
 \fi
 \usepackage{tikz-idef0}
+% The look of the manual: examples, tables of keys, messages and figures.
+\usepackage{fancyvrb}
+\usepackage[skins, breakable]{tcolorbox}
+\usepackage{tabularray}
+\usepackage{capt-of}
+\usetikzlibrary{positioning, fit}
+\definecolor{idefhead}{RGB}{31,73,125}
+\definecolor{idefrow}{RGB}{234,241,249}
+\definecolor{idefcode}{RGB}{243,246,250}
+\definecolor{idefmark}{RGB}{0,90,200}
+\definecolor{idefwarn}{RGB}{252,246,229}
+\definecolor{idefwarnframe}{RGB}{200,150,40}
+% Code in the .dtx (fancyvrb removes the percent sign at the start of
+% each line, also when it reads a file, so the examples are shown with
+% \verbatiminput of the package verbatim).
+\DefineVerbatimEnvironment{idefcode}{Verbatim}{fontsize=\small}
+\DefineVerbatimEnvironment{ideflog}{Verbatim}{fontsize=\footnotesize}
+\tcbset{
+  idef code/.style={enhanced, colback=idefcode, colframe=idefhead!50,
+    boxrule=0.4pt, arc=1mm, left=4pt, right=4pt, top=2pt, bottom=2pt},
+  idef log/.style={enhanced, colback=idefwarn, colframe=idefwarnframe,
+    boxrule=0.4pt, arc=1mm, left=4pt, right=4pt, top=2pt, bottom=2pt},
+}
+% An example: its code is written once, shown and then run; the result
+% goes under the code, or at its right with idefexampleside. (No optional
+% argument: looking for it would read the next line too early.)
+\newcommand\IdefzExFile{\jobname-example.tex}
+\newtcolorbox{IdefzExBox}[1]{idef code, colbacklower=white, breakable,
+  segmentation style={solid, idefhead!30}, #1}
+\newcommand\IdefzExBegin
+  {\VerbatimEnvironment
+   \begin{VerbatimOut}{\IdefzExFile}}
+\newcommand\IdefzExEnd[1]
+  {\end{VerbatimOut}%
+   \begin{IdefzExBox}{#1}
+     {\small\verbatiminput{\IdefzExFile}}%
+     \tcblower
+     \centering\input{\IdefzExFile}\par
+   \end{IdefzExBox}}
+\newenvironment{idefexample}{\IdefzExBegin}{\IdefzExEnd{}}
+\newenvironment{idefexampleside}{\IdefzExBegin}
+  {\IdefzExEnd{sidebyside, lefthand width=0.5\linewidth}}
+% Tables of keys: \begin{idefkeys}[caption=..., label=...]{}; they do
+% not break across pages (idefkeyslong does).
+\NewTblrEnviron{idefkeys}
+\NewTblrEnviron{idefkeyslong}
+\SetTblrOuter[idefkeys]{tall}
+\AddToHook{env/idefkeys/before}{\par\medskip\noindent}
+\AddToHook{env/idefkeys/after}{\par\medskip}
+\AddToHook{env/idefkeyslong/before}{\par\medskip\noindent}
+\SetTblrOuter[idefkeyslong]{long}
+\SetTblrInner[idefkeys, idefkeyslong]{
+  colspec={Q[l,font=\small\ttfamily] X[l,font=\small]
+    Q[l,font=\small\ttfamily]},
+  cell{1}{1-Z}={bg=idefhead, fg=white, font=\small\sffamily\bfseries},
+  row{even}={bg=idefrow}, rowhead=1, rowsep=2pt,
+}
+% A mark on an anchor, for the figures.
+\tikzset{
+  idef mark/.style={idefmark, line width=0.5pt},
+  idef mark name/.style={idefmark, font=\scriptsize\ttfamily, inner sep=1pt},
+}
+\newcommand\IdefzMark[3]{% point, position of the name, name
+  \draw [idef mark] (#1) +(-2pt,-2pt) -- +(2pt,2pt) +(-2pt,2pt) -- +(2pt,-2pt);
+  \node [idef mark name, #2=2pt] at (#1) {#3};}
 \begin{document}
   \DocInput{tikz-idef0.dtx}
 \end{document}
@@ -89,6 +154,12 @@
 % styles, described in the sections after that one, which are for the special
 % cases and can be mixed with the commands.
 %
+% If IDEF0 is new to you, start with section~\ref{sec:idef0}, a short
+% summary of the language. The tutorial in section~\ref{sec:tutorial}
+% draws a small model step by step, with the mistakes that a first model
+% usually has and the warnings that point them out. The sections after it
+% describe every command and key.
+%
 % This package is not affiliated with, nor endorsed by, the IEEE or NIST.
 %
 % Developed with AI assistance (Claude Code); design decisions, review
@@ -97,24 +168,358 @@
 % This manual is for users. The documented implementation is in
 % \texttt{tikz-idef0-code.pdf}.
 %
-% ^^A Phase 7 (7b): section "IDEF0 in brief", after the maintainer's test
-% ^^A with a real diagram (issue #14).
+% \section{IDEF0 in brief}\label{sec:idef0}
+%
+% IDEF0 describes what a system does: its \emph{functions}, and the
+% \emph{things} that the functions use, produce and depend on. It is a
+% graphical language: a model is a set of diagrams, and each diagram is a
+% few boxes joined by arrows. This section sums up what is needed to read
+% the rest of the manual, in the words of this manual; it does not replace
+% the standard. The reference is IEEE Std~1320.1-1998, which can be
+% obtained from the IEEE; FIPS PUB~183 (1993), the earlier U.S. federal
+% standard, describes the same language. The section numbers below are
+% those of IEEE 1320.1. The rule numbers, such as R031, are those of this
+% package: section~\ref{sec:rules} tells which rules it checks.
+%
+% \subsection{Boxes and arrows}
+%
+% A \emph{box} is a function. Its name starts with a verb in the active
+% voice, as in \emph{Bake Loaves} (rule R013, \S5.1), and its number goes in
+% its lower right corner (rule R014). An \emph{arrow} is a thing, data or
+% objects, and its label is a noun, such as \emph{Dough} (rule R040,
+% \S5.2). The side of the box where an arrow arrives or leaves gives its
+% role (rule R030, \S5.4):
+%
+% \begin{idefkeys}[caption={The roles of the arrows of a box},
+%     label={tab:roles}]
+%   {colspec={Q[l,font=\small] Q[l,font=\small] X[l,font=\small]
+%     Q[l,font=\small\ttfamily]}}
+%   Side & Role & What the arrow is & Anchors \\
+%   left, in & Input & what the function transforms or uses up & I1, I2, \ldots \\
+%   top, in & Control & what governs it: rules, plans, recipes & C1, C2, \ldots \\
+%   right, out & Output & what it produces & O1, O2, \ldots \\
+%   bottom, in & Mechanism & the means that perform it: people, machines & M1, M2, \ldots \\
+%   bottom, out & Call & a reference to another model that performs it & call \\
+% \end{idefkeys}
+%
+% Every box has at least one control and one output (rule R031, \S5.4);
+% inputs and mechanisms are optional (rule R032). A call has no label: it
+% names the page of the other model (rules R034, R035, \S5.5).
+%
+% \begin{center}
+% \begin{tikzpicture}
+%   \idefbox[number=2, M1 at=0.35, call=OV/A0]{bake}{Bake Loaves}
+%   \idefarrow{I}{bake.I1}{Input}
+%   \idefarrow{C}{bake.C1}{Control}
+%   \idefarrow{bake.O1}{O}{Output}
+%   \idefarrow{M}{bake.M1}{Mechanism}
+%   \node [right, idefmark, font=\small\itshape] at (bake.call end) {call};
+% \end{tikzpicture}
+% \captionof{figure}{A box with one arrow of each role; the call names
+%   the page OV/A0 of another model}\label{fig:roles}
+% \end{center}
+%
+% \subsection{Decomposition}
+%
+% A box can be \emph{decomposed}: a child diagram shows the same function
+% in more detail, with 2 to 9 boxes (rule R060, \S9.1; FIPS asks for 3 to
+% 6, which the key \texttt{box count=fips} checks). The arrows of the
+% parent box come back in the child as \emph{boundary arrows}, which have
+% one end free at the edge of the diagram (rule R069, \S9.2). The
+% \emph{ICOM code} at the free end, such as I1 or C2, tells which arrow of
+% the parent box it is: the letter gives the side and the number the
+% position on that side, counted from left to right on the top and the
+% bottom, and from top to bottom on the left and the right (rules R067,
+% R038, \S9.3.2). The boxes of a diagram go down a staircase from the
+% upper left to the lower right and are numbered 1, 2, 3\ldots{} (rules
+% R061, R062, \S10.1). The parent box is marked as decomposed with a
+% closed corner around its number (rule R016).
+%
+% Each diagram has a number, and so has each box: its \emph{node number}.
+% The top of a model is the \emph{context diagram} A-0. It has a single box,
+% numbered 0, that stands for the whole subject (rule R110, \S7.2), and it
+% states the name of the model with its abbreviation, the viewpoint and
+% the purpose (rule R111). Its child is the diagram A0. Box 3 of A0 is the
+% node A3, and its child is the diagram A3; box 2 of A3 is the node A32,
+% and so on (rule R101, \S10.2). With the abbreviation of the model, as in
+% BK, the page of a diagram is BK/A32 (rule R104, \S10.6).
+%
+% \begin{center}
+% \begin{tikzpicture}[x=1cm, y=1cm, font=\small,
+%     b/.style={draw, minimum width=0.9cm, minimum height=0.55cm},
+%     n/.style={font=\scriptsize\ttfamily, idefmark},
+%     frame/.style={draw, dashed, rounded corners=2pt, inner sep=6pt}]
+%   \node [b] (a0) at (0,0) {0};
+%   \node [n, right=2pt of a0] {A0};
+%   \node [frame, fit=(a0)] (f0) {};
+%   \node [anchor=north east] at (f0.north west) {A-0};
+%   \foreach \k in {1,2,3}
+%     \node [b] (b\k) at ({1.4*(\k-2)}, {-1.6-0.75*(\k-1)}) {\k};
+%   \foreach \k in {1,2,3}
+%     \node [n, right=2pt of b\k] {A\k};
+%   \node [frame, fit=(b1)(b3)] (f1) {};
+%   \node [anchor=north east] at (f1.north west) {A0};
+%   \foreach \k in {1,2,3}
+%     \node [b] (c\k) at ({4.6+1.4*(\k-2)}, {-4.6-0.75*(\k-1)}) {\k};
+%   \foreach \k in {1,2,3}
+%     \node [n, right=2pt of c\k] {A3\k};
+%   \node [frame, fit=(c1)(c3)] (f2) {};
+%   \node [anchor=north east] at (f2.north west) {A3};
+%   \draw [densely dotted] (a0.south west) -- (f1.north west);
+%   \draw [densely dotted] (a0.south east) -- (f1.north east);
+%   \draw [densely dotted] (b3.south west) -- (f2.north west);
+%   \draw [densely dotted] (b3.south east) -- (f2.north east);
+% \end{tikzpicture}
+% \captionof{figure}{A model with three levels: the diagram numbers above
+%   the frames and the node numbers of the boxes}\label{fig:levels}
+% \end{center}
+%
+% \subsection{Other elements}
+%
+% \begin{description}
+%   \item[Forks and joins.] An arrow can branch into several, or several
+%     can join into one (rule R027, \S5.2); the bends are rounded (rule
+%     R026). Section~\ref{sec:forks}.
+%   \item[Tunnels.] Parentheses around one end of an arrow show that the
+%     arrow is not drawn on the next diagram up or down (rules R080 to
+%     R082, \S9.4). Section~\ref{sec:cmdnotes}.
+%   \item[Notes.] A model note is a numbered text that belongs to the
+%     model; its number goes in a small square. A reader note, with its
+%     number in a circle, is a comment made while reviewing the model
+%     (rules R090 to R093, \S9.5). Section~\ref{sec:notes}.
+%   \item[The diagram form.] Each diagram is drawn on a sheet with fields
+%     for the author, the status, the node and the title. The IEEE
+%     standard leaves its form to the user; the package follows FIPS 183
+%     (rules R140 to R149). Section~\ref{sec:sheet}.
+%   \item[FEO.] A page \emph{for exposition only} shows something about
+%     a diagram and does not have to follow the rules (rule R006, \S8.4).
+% \end{description}
 %
 % \section{Installation and loading}\label{sec:install}
 %
-% ^^A Phase 7 (7b): TeX Live, MiKTeX, Overleaf (with latexmkrc), by hand.
 % The package needs a \LaTeX{} kernel dated 2022-06-01 or later and
-% PGF/TikZ. It works with pdf\LaTeX{}, Lua\LaTeX{} and Xe\LaTeX{}.
+% PGF/TikZ, both in every current \TeX{} distribution. It works with
+% pdf\LaTeX{}, Lua\LaTeX{} and Xe\LaTeX{}.
+%
+% \begin{description}
+%   \item[\TeX~Live.] Install it with the \TeX~Live Manager, or with
+%     \verb|tlmgr install tikz-idef0| in a terminal.
+%   \item[MiK\TeX.] Install it with the MiK\TeX{} Console, or let MiK\TeX{}
+%     install it the first time a document loads it.
+%   \item[Overleaf.] Overleaf has the packages of its \TeX~Live, which it
+%     updates once a year. If the version there is older than the one you
+%     need, upload \texttt{tikz-idef0.sty} to the project: it is then used
+%     instead. To compile faster with \pkg{memoize}, also upload the file
+%     \texttt{latexmkrc} described in section~\ref{sec:cache}; without it,
+%     the PDF can have an additional page.
+%   \item[By hand.] Run \verb|tex tikz-idef0.ins| (or \verb|l3build unpack|)
+%     to get \texttt{tikz-idef0.sty}, and put that file in the folder of
+%     the document or in \texttt{tex/latex/tikz-idef0} of your personal
+%     \texttt{texmf} tree.
+% \end{description}
 %
 % Load the package in the preamble:
-% \begin{verbatim}
-%   \usepackage{tikz-idef0}
-% \end{verbatim}
-% The package loads TikZ and the TikZ libraries it needs. Its only option,
-% \texttt{strict}, turns the warnings about mandatory rules of the standard
-% into errors (section~\ref{sec:rules}).
+% \begin{idefcode}
+% \usepackage{tikz-idef0}
+% \end{idefcode}
+% It loads TikZ and the TikZ libraries it needs. Its options are also
+% global keys (section~\ref{sec:rules} and section~\ref{sec:cache}):
 %
-% ^^A Phase 7 (7b): section "Tutorial", the bakery model step by step.
+% \begin{idefkeys}[caption={Options of the package}, label={tab:options}]{}
+%   Option & Description and values & Default \\
+%   strict & the warnings about mandatory rules of the standard become
+%     errors: \texttt{true} or \texttt{false} & false \\
+%   externalize & let \pkg{memoize} keep the diagrams in its cache:
+%     \texttt{true} or \texttt{false} & true \\
+% \end{idefkeys}
+%
+% With pdf\LaTeX{} and accented letters in the texts, also load
+% \verb|\usepackage[T1]{fontenc}|, so that the accented words can be
+% copied and searched in the PDF.
+%
+% \emph{Several runs.} Like the cross-references of \LaTeX, the package
+% keeps in the \texttt{.aux} file what it learns at the end of a diagram:
+% the size of the boxes, the staircase, the node numbers, the boxes of the
+% parent diagram. A new or changed diagram therefore needs a second run,
+% and a sheet sometimes a third: run \LaTeX{} until the log has no
+% warning that asks for it. \texttt{latexmk} does this by itself, as in
+% \verb|latexmk -pdf model.tex|.
+%
+% \section{Tutorial: a model of a bakery}\label{sec:tutorial}
+%
+% This tutorial draws the first two diagrams of a model of a bakery: the
+% context diagram A-0 and its decomposition A0. Along the way it makes the
+% mistakes of a first model, so that you can see the warnings that point
+% them out and how to correct them.
+%
+% \subsection{The document}
+%
+% The whole model goes in one file, \texttt{bakery.tex}. This is its first
+% version; the line numbers matter, because the warnings give them:
+% \begin{tcolorbox}[idef code]
+% \begin{idefcode}[numbers=left, numbersep=8pt]
+% \documentclass{article}
+% \usepackage[T1]{fontenc}
+% \usepackage{tikz-idef0}
+% \begin{document}
+%
+% \begin{idef0diagram}[number=A-0, model=BT, model name=Bakery Model,
+%     title=Bakery Operation, viewpoint=Owner of the bakery,
+%     purpose=To show how bread is made.]
+%   \idefbox[controls=2, detailed]{run}{Operate Bakery}
+%   \idefarrow{I}{run.I1}{Flour}
+%   \idefarrow{C}{run.C1}{Recipes}
+%   \idefarrow{C}{run.C2}{Orders}
+%   \idefarrow{run.O1}{O}{Bread}
+%   \idefarrow{M}{run.M1}{Bakers}
+% \end{idef0diagram}
+%
+% \begin{idef0diagram}[number=A0, model=BT]
+%   \idefbox{mix}{Mix Dough}
+%   \idefbox{bake}{Bake Loaves}
+%   \idefbox{pack}{Pack Bread}
+%   \idefarrow{I1}{mix.I1}{Flour}
+%   \idefarrow{C1}{mix.C1, bake.C1}{Recipes}
+%   \idefarrow{mix.O1}{bake.I1}{Kneaded Dough}
+%   \idefarrow{bake.O1}{pack.I1}{Loaves}
+%   \idefarrow{pack.O1}{O1}{Bread}
+%   \idefarrow{M1}{mix.M1, bake.M1, pack.M1}{Bakers}
+% \end{idef0diagram}
+%
+% \end{document}
+% \end{idefcode}
+% \end{tcolorbox}
+%
+% \subsection{The context diagram}
+%
+% Lines 6 to 15 draw the A-0. Its keys give the number of the diagram, the
+% abbreviation of the model (BT), and the texts that the A-0 shows under
+% the box. The title is the noun form of the name of the box; the package
+% adds ``Context of'' to it. The box has two controls, so it says
+% \texttt{controls=2}, and it is \texttt{detailed}, because the A0 will
+% decompose it. Each \cs{idefarrow} goes from an origin to a target and
+% ends with the label. \texttt{run.I1} is the first input of the box
+% \texttt{run}; a letter alone, such as \texttt{I}, is the free end at the
+% edge of the diagram. The A-0 has no ICOM codes.
+%
+% Compile twice: the first run only measures (section~\ref{sec:install}).
+% The log then has four warnings. The first one is about the A-0:
+% \begin{tcolorbox}[idef log]
+% \begin{ideflog}
+% Package tikz-idef0 Warning: Diagram 'BT/A-0': Label 'Orders' (drawn on line
+% (tikz-idef0)                12) overlaps label 'Recipes' (drawn on line 11)
+% (tikz-idef0)                (rule R150).
+% \end{ideflog}
+% \end{tcolorbox}
+% Both labels of the controls are at the same height, next to each other.
+% Giving one arrow more length moves its label up. Line 11 becomes:
+% \begin{idefexample}
+% \begin{idef0diagram}[number=A-0, model=BT, model name=Bakery Model,
+%     title=Bakery Operation, viewpoint=Owner of the bakery,
+%     purpose=To show how bread is made.]
+%   \idefbox[controls=2, detailed]{run}{Operate Bakery}
+%   \idefarrow{I}{run.I1}{Flour}
+%   \idefarrow[length=5em]{C}{run.C1}{Recipes}
+%   \idefarrow{C}{run.C2}{Orders}
+%   \idefarrow{run.O1}{O}{Bread}
+%   \idefarrow{M}{run.M1}{Bakers}
+% \end{idef0diagram}
+% \end{idefexample}
+%
+% \subsection{Reading a warning}
+%
+% The other three warnings are about the A0:
+% \begin{tcolorbox}[idef log]
+% \begin{ideflog}
+% Package tikz-idef0 Warning: Diagram 'BT/A0': box 3 'Pack Bread' has no
+% (tikz-idef0)                control. Every box has at least one control and
+% (tikz-idef0)                one output (rule R031, IEEE 1320.1 section 5.4).
+% (tikz-idef0)                An arrow drawn with \draw but without the style
+% (tikz-idef0)                'idef0 arrow' is not known to the package.
+%
+% Package tikz-idef0 Warning: Diagram 'BT/A0': Label 'Kneaded Dough' (drawn on
+% (tikz-idef0)                line 23) lies over the arrow from its fork, to box
+% (tikz-idef0)                2 'Bake Loaves', anchor C1 (drawn on line 22): it
+% (tikz-idef0)                is not obvious which segment it names (rule R041,
+% (tikz-idef0)                IEEE 1320.1 section 5.2). This warning can be
+% (tikz-idef0)                turned off with 'overlap warnings=false'.
+%
+% Package tikz-idef0 Warning: Diagram 'BT/A0': no boundary arrow for the arrow
+% (tikz-idef0)                'Orders' (drawn on line 12), which is control 2 of
+% (tikz-idef0)                its parent box, box 0 'Operate Bakery' of diagram
+% (tikz-idef0)                'BT/A-0'. Every arrow of a box appears in its
+% (tikz-idef0)                child diagram, unless it has a tunnel at the box
+% (tikz-idef0)                (rule R069, IEEE 1320.1 section 9.2).
+% \end{ideflog}
+% \end{tcolorbox}
+% Every warning of the package has the same parts. Take the second one:
+% \begin{enumerate}
+%   \item \emph{Where}: the diagram, by its page reference (|BT/A0|), and
+%     the line of the file where the label was written (23).
+%   \item \emph{What}: the label \emph{Kneaded Dough} lies over another
+%     arrow. That arrow is named by what it joins, here the branch of the
+%     fork of \emph{Recipes} that goes to control C1 of box 2, written on
+%     line 22.
+%   \item \emph{Why}: the rule of the standard, R041, with its section, so
+%     that you can read it there; the rules of the package are listed in
+%     section~\ref{sec:rules}.
+%   \item \emph{What else}: some warnings tell how to turn them off, or
+%     what is often the cause.
+% \end{enumerate}
+%
+% The three warnings ask for three corrections:
+% \begin{itemize}
+%   \item The control \emph{Orders} of the A-0 does not appear in the A0
+%     (rule R069), and box~3 has no control (rule R031): both are the same
+%     mistake. Orders is what governs the packing, so it is the second
+%     boundary control of the A0, with the code C2 because it is control 2
+%     of the parent box: \verb|\idefarrow{C2}{pack.C1}{Orders}|.
+%   \item The label \emph{Kneaded Dough} is long for the space between the
+%     two boxes. The problem is in the text, so the remedy is in the text: a
+%     line break, \verb|Kneaded\\Dough|. Section~\ref{sec:overlaps} lists
+%     the other remedies, from the smallest change to the largest.
+% \end{itemize}
+%
+% \subsection{The diagram on its sheet}
+%
+% With the corrections the log is clean. The A0 now goes on a diagram
+% sheet (section~\ref{sec:sheet}), the form of the standard, with the
+% author, the status and the number of the page. In a portrait page the
+% sheet is narrow, so this one is 13\,cm high and the staircase is a little
+% tighter; a landscape page gives more room.
+% \begin{idefexample}
+% \begin{idef0sheet}[number=A0, model=BT, size={\linewidth}{13cm},
+%     new page=false, gap x=2em, gap y=2.5em, boundary length x=4em,
+%     author=A. Baker, status=draft, c number=AB2]
+%   \idefbox{mix}{Mix Dough}
+%   \idefbox{bake}{Bake Loaves}
+%   \idefbox{pack}{Pack Bread}
+%   \idefarrow{I1}{mix.I1}{Flour}
+%   \idefarrow{C1}{mix.C1, bake.C1}{Recipes}
+%   \idefarrow{C2}{pack.C1}{Orders}
+%   \idefarrow{mix.O1}{bake.I1}{Kneaded\\Dough}
+%   \idefarrow{bake.O1}{pack.I1}{Loaves}
+%   \idefarrow{pack.O1}{O1}{Bread}
+%   \idefarrow{M1}{mix.M1, bake.M1, pack.M1}{Bakers}
+% \end{idef0sheet}
+% \end{idefexample}
+% The package found the parent box of the A0 in the A-0, so the CONTEXT
+% field shows it in grey, and the title of the sheet is the name of that
+% box. The text can cite a box by its node number:
+% \verb|\idefnoderef{bake}| gives \idefnoderef[BT/A0]{bake}.
+%
+% \subsection{Where to go next}
+%
+% \begin{itemize}
+%   \item The commands and the ends of an arrow: section~\ref{sec:commands}.
+%   \item Boxes, arrows, tunnels and notes: sections~\ref{sec:boxes}
+%     and~\ref{sec:routes}.
+%   \item Diagrams, sheets and their keys: sections~\ref{sec:diagrams}
+%     and~\ref{sec:sheet}.
+%   \item What the package checks, and how to quiet a warning:
+%     section~\ref{sec:rules}.
+%   \item Faster compilations of large models: section~\ref{sec:cache}.
+% \end{itemize}
 %
 % \section{Drawing with commands}\label{sec:commands}
 %
@@ -167,8 +572,28 @@
 %   \texttt{tikz=}\marg{options}, for options of the TikZ node, such as
 %   \texttt{tikz=\{fill=yellow\}}. The anchors \texttt{I1}, \texttt{C1},
 %   \texttt{O1} and \texttt{M1}, and so on, are the places for the inputs,
-%   controls, outputs and mechanisms.
+%   controls, outputs and mechanisms (figure~\ref{fig:anchors}).
 % \end{function}
+%
+% \begin{center}
+% \begin{tikzpicture}
+%   \idefbox[number=1, inputs=2, controls=2, outputs=2, mechanisms=2,
+%     minimum width=16em, minimum height=8em, call=CB/A3]{b}{Bake Loaves}
+%   \foreach \a/\p in {I1/left, I2/left, C1/above, C2/above,
+%       O1/right, O2/right, M1/below, M2/below}
+%     {\IdefzMark{b.\a}{\p}{\a}}
+%   \IdefzMark{b.call}{left}{call}
+%   \IdefzMark{b.call end}{left}{call end}
+% \end{tikzpicture}
+% \captionof{figure}{The anchors of a box with two arrows on each side
+%   and a call. The positions are counted from left to right and from top
+%   to bottom (rule R038)}\label{fig:anchors}
+% \end{center}
+%
+% A box has as many anchors on a side as its keys \texttt{inputs},
+% \texttt{controls}, \texttt{outputs} and \texttt{mechanisms} say (one
+% by default), spread evenly; the key \meta{anchor}\texttt{ at} moves one
+% (section~\ref{sec:boxes}).
 %
 % \begin{function}{\idefarrow}
 %   \begin{syntax}
