@@ -26,6 +26,14 @@ textfiles    = {"README.md", "LICENSE"}
 checkengines = {"pdftex", "luatex", "xetex"}
 
 -- The tests with memoize run several times: see config-memoize.lua.
+
+-- Before the tests: the warnings that the tutorial of the manual quotes
+-- must be those of its example, compiled now (bench/tutorial.lua). Only
+-- for the main tests, not again for those with memoize.
+function checkinit_hook()
+  if testfiledir:find("memoize", 1, true) then return 0 end
+  return dofile("bench/tutorial.lua")(testdir .. "/tutorial", unpackdir)
+end
 checkconfigs = {"build", "config-memoize"}
 
 -- CTAN archive: flat folder only, no TDS zip inside (it would carry the
