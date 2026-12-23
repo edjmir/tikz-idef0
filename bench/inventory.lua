@@ -26,7 +26,8 @@
     reference" has each of them once, in alphabetical order, with the
     tables where it is;
   - the table of the rules has the identifiers of docs/norma.md, in the
-    same order, and a rule with a message is marked W, X or L there;
+    same order, with the same class and the same letters of the package
+    (D, W, X, L, M, F), and a rule with a message is marked W, X or L;
   - every message that is not about a rule is named in a comment
     "^^A msg: ..." of the table "Other messages".
 
@@ -499,9 +500,20 @@ else
 end
 
 -- the table of the rules against docs/norma.md
-local norma = {}
-for id in read("docs/norma.md"):gmatch("\n| (R%d%d%d) |") do
-  norma[#norma + 1] = id
+-- (identifier, class and package letters: "| R014 | ... | O | D, W |")
+local norma, norma_class, norma_pkg = {}, {}, {}
+for line in read("docs/norma.md"):gmatch("[^\n]+") do
+  local id = line:match("^| (R%d%d%d) |")
+  if id then
+    local class, pkg = line:match("| (%u) | ([^|]-) |%s*$")
+    norma[#norma + 1] = id
+    norma_class[id], norma_pkg[id] = class or "?", pkg or "?"
+  end
+end
+-- the letters at the start of a cell of the package: "D, W. Text" -> "D,W"
+local function letters(cell)
+  local l = (cell or ""):match("^%u[%u, ]*") or ""
+  return (l:gsub("[ ,]+$", ""):gsub(" ", ""))
 end
 local rt = tables["tab:rules"]
 local rule_pkg = {}
@@ -516,6 +528,19 @@ else
   if table.concat(ids, " ") ~= table.concat(norma, " ") then
     problem(("table of the rules: %d identifiers, docs/norma.md: %d, or "
       .. "not in the same order"):format(#ids, #norma))
+  end
+  -- the class and the letters of the package, as in docs/norma.md
+  for i = 2, #rt.rows do
+    local id, class = rt.rows[i][1], rt.rows[i][3]
+    if norma_class[id] and norma_class[id] ~= class then
+      problem(("rule %s: class %s in the manual, %s in docs/norma.md")
+        :format(id, class or "?", norma_class[id]))
+    end
+    local a, b = letters(rule_pkg[id]), letters(norma_pkg[id])
+    if norma_pkg[id] and a ~= b then
+      problem(("rule %s: package %s in the manual, %s in docs/norma.md")
+        :format(id, a, b))
+    end
   end
   for _, name in ipairs(order) do
     for r in pairs(msgs[name].rules) do
