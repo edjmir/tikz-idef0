@@ -65,7 +65,7 @@ idef0 trace: diagram B-2, box minus: node B-1
 idef0 trace: text colour: default
 \idefz@boxes{B-2}{{{-1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 Package tikz-idef0 Warning: Diagram 'B-2': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
-Package tikz-idef0 Warning: Diagram 'B-2': the node letter 'B' differs from the 'A' of diagram 'A0'. A model uses one node letter (rule R100, IEEE 1320.1 section 10.2). If they are different models, give each its 'model'.
+Package tikz-idef0 Warning: Diagram 'B-2': the node letter 'B' differs from the 'A' of diagram 'A0'. A model uses one node letter (rule R100, IEEE 1320.1 section 10.2). If they are different models, give each its own abbreviation with 'model': models with the same abbreviation count as one.
 idef0 trace: diagram B-2: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 1 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'B-2' have changed. Rerun to get them right.
 \idefz@diagram{B-2}{70pt}{40pt}{70pt}{40pt}{1}{}

@@ -1,0 +1,148 @@
+# Arquitectura de tikz-idef0
+
+Guía para el mantenedor: cómo está organizado el código, por dónde pasa una caja y una flecha,
+qué se guarda y dónde buscar cuando llega un reporte de error. **No va a CTAN** (está en `docs/`).
+Los nombres de secciones son los del manual de código (`tikz-idef0-code.pdf`); los números de
+línea cambian, así que se buscan por nombre de sección o de macro.
+
+## 1. Archivos
+
+| Archivo | Qué es |
+|---|---|
+| `tikz-idef0.dtx` | Todo: manual de usuarios (parte `^^A`/`%` antes de `\section{tikz-idef0 implementation}`), implementación (`macrocode`) y driver del manual. |
+| `tikz-idef0.ins` | Genera `tikz-idef0.sty`. |
+| `tikz-idef0-code.tex` | Lee el `.dtx` en modo `full`: manual con la implementación e índice. El driver del `.dtx` usa `onlydoc`. |
+| `build.lua` | l3build: motores, zip de CTAN, `tag` (versión y fecha en el `.dtx` y el README), `checkinit_hook` (comprobación del tutorial). |
+| `config-memoize.lua` | Segunda configuración de pruebas: `testfiles-memoize/`, 8 compilaciones, sin XeTeX. |
+| `testfiles/` | Pruebas `.lvt`/`.tlg`; `testfiles/support/idefz-test.tex` tiene las órdenes comunes (`\IGNORE`, `\FAMILY`…). |
+| `examples/` | Galerías de desarrollo (no van a CTAN). |
+| `bench/` | Herramientas: `bench.lua`, `identity.lua`, `inventory.lua`, `tutorial.lua`, `overleaf/`. |
+| `docs/norma.md` | Las reglas R001–R157 con palabras propias; su columna "Paquete" debe coincidir con la tabla del manual (`inventory.lua -c`). |
+
+## 2. Organización de la implementación
+
+En el orden del `.dtx`:
+
+1. **Identification, Dependencies, Package options**: `\ProvidesExplPackage`, TikZ y librerías, opciones
+   `strict` y `externalize`.
+2. **Messages**: todos los `\msg_new:nnn {tikz-idef0}`. `inventory.lua` los lee de aquí.
+3. **Reporting a broken rule**: `\__idefz_report:nnnnnnn {clase}{reglas}{mensaje}…`. Toda regla pasa
+   por aquí: decide aviso o error (`strict` solo convierte la clase `O`), aplica `ignore rules` y
+   `validate=false`, guarda el aviso para memoize. Clases: `O` (obligatoria), `E` (recomendada o de
+   estilo: siempre aviso), `K` (el paquete ignora una llave por una regla; no se puede apagar).
+4. **Variables, Reading the keys of a box, Geometry of the box, The shape**: la forma PGF `idef0 box`
+   (anchors `I1`…`M9`, `call`, anclas `… free`), fracciones de cada lado, número de caja.
+5. **Diagrams**: llave `at` de los anchors (R038), cajas en un diagrama (tamaño uniforme, escalera),
+   números de diagrama y de nodo, A-0, y todas las **comprobaciones** de cajas, flechas, padre ↔
+   hijo y léxicas.
+6. **The diagram sheet**: marco, campos, CONTEXT, tamaños, `new page`, colocación de la escalera en el
+   campo de mensaje.
+7. **Arrows**: registro de cajas del dibujo, ramificaciones y uniones, rutas, lectura del trazo
+   (flechas a mano), etiquetas, códigos, túneles, notas, cruces y choques.
+8. **Commands**: `\idefbox`, `\idefarrow`, notas y marcas. Son una capa: escriben el `\node`,
+   `\coordinate` o `\draw` que escribiría el usuario con los estilos, así que las reglas se
+   comprueban en un solo lugar.
+9. **Keys and styles**: llaves `/idef0/…` y estilos `idef0 …`. Una llave global nueva va también en
+   `\c__idefz_options_clist` y en una línea `\KEY` de `testfiles/memoize-options.lvt`.
+10. **Externalization**: memoize (`\idefzreplay`) y la librería `external`.
+11. **Environments**: `idef0sheet` e `idef0diagram`.
+
+## 3. Flujo de una caja
+
+1. `\idefbox[llaves]{nombre}{texto}` (Commands) comprueba que el nombre no esté reservado
+   (`\__idefz_reserved:nn`: I, C, O, M solas o con número) y escribe
+   `\node [idef0 box={…}] (nombre) {texto};`.
+2. `idef0 box` lee las llaves de la caja (Reading the keys of a box): número, cuántas flechas por lado,
+   `at`, llamada, detalle.
+3. Dentro de un diagrama (Boxes in a diagram), la caja toma el tamaño uniforme y, si va en la
+   escalera, su lugar; ambos valores salen del `.aux` de la compilación anterior.
+4. La forma (`The shape`) dibuja el borde, el número y la flecha de llamada, y declara los anchors.
+5. Al dibujarse, la caja se registra (`\__idefz_register_box:`, Boxes known in a picture) en
+   `\g__idefz_boxes_prop`: así una ruta sabe, por las coordenadas, a qué caja y lado llega.
+6. Al cerrar el diagrama, `\__idefz_diagram_end:` ordena las cajas libres, escribe las cajas en el
+   `.aux` (CONTEXT de los hijos), cierra las notas y llama a las comprobaciones.
+
+## 4. Flujo de una flecha
+
+1. `\idefarrow[llaves]{orígenes}{destinos}{etiqueta}` (`\__idefz_cmd_arrow:nnnn`) lee cada extremo
+   (`\__idefz_ends_read:nnN`): ancla de caja (`mix.I1`), frontera (`I`, `I1`), o nombre de
+   ramificación, unión o coordenada. Varios destinos hacen una ramificación; varios orígenes, una unión.
+   Los errores de extremos se dan aquí y la flecha no se dibuja.
+2. Escribe `\draw [idef0 arrow={…}] … to … ;` (y el `\coordinate [idef0 fork/join]` si hace falta).
+3. Cada `to` construye la ruta (Routes, `\__idefz_route_build:`): reconoce caja y lado de sus extremos,
+   elige el tipo (recta, `z`, `bend`, `over`, `under`, lazos, `detour`…) y aplica `x`, `y`,
+   `loop clearance`. Las esquinas se redondean con `rounded corners`; el radio se reduce si un tramo
+   es corto.
+4. Terminado el trazo, se lee la lista de trazos de pgf (`\__idefz_path_read:TF`; si no tiene la forma
+   esperada, se usa la decoración y sale la nota `arrow-path-fallback`): tramos diagonales (R020),
+   curvas que no son codos (R021), tramos registrados para cruces (R152) y choques (R041, R150).
+   El aviso sale en `\__idefz_path_finish:`.
+5. Etiqueta, código ICOM, túnel y marca de nota se colocan (Labels, ICOM codes and tunnels; Notes).
+6. Al cerrar el diagrama, `\__idefz_check_arrows:` vuelve a ver todas las flechas: a qué está unido cada
+   extremo, las *redes* (flechas unidas por ramificaciones y uniones cuentan como una), qué cajas
+   conectan y las reglas (R025, R030, R031, R046/R066, R063, R065, R067…).
+
+## 5. Lo que se guarda
+
+**En el `.aux`** (se lee en la compilación siguiente; si cambia, aviso "Rerun"):
+
+| Entrada | Para qué |
+|---|---|
+| `\idefz@diagram{id}{…}` | Tamaño uniforme, tamaño de la escalera, número de cajas en ella, orden de las cajas libres. `id` = referencia de página (número + modelo + tipo de página). |
+| `\idefz@node{ref}{número}{caja}{nodo}` | `\idefnoderef` antes del dibujo. |
+| `\idefz@boxes{ref}{…}` | Cajas de un diagrama: CONTEXT y título de sus hijos (R144, R146). |
+| `\idefz@extent`, `\idefz@settle` | Espacio alrededor de la escalera en una hoja y la cuenta de reruns (máximo 3, `\c__idefz_settle_max_int`). |
+| `\idefz@family` | Registro padre ↔ hijo; solo se usa con `\includeonly`. |
+
+**En memoria hasta `\AtEndDocument`**: `\g__idefz_family_prop`, que compara padres e hijos de esta
+misma compilación (`\__idefz_family_check:`; R016, R069, R071/R144, R083).
+
+**Con memoize**: cada diagrama se guarda con sus datos en `\idefzreplay{tipo}{datos}` dentro de la
+caché, también sus avisos de reglas (que se repiten con la línea actual). La clave incluye versión,
+motor, valores de las opciones globales (`\idefzoptions`), estilos `idef0 …` y `every …`, fuente,
+color, archivo, tamaños guardados y caja padre. Solo se guarda un dibujo final (que no pediría otro
+paso de escalera). Con `external`, los diagramas siempre se dibujan y se saltan en los procesos
+secundarios.
+
+## 6. Dónde buscar ante un reporte
+
+| Síntoma | Sección del manual de código |
+|---|---|
+| Error o aviso con texto raro | Messages; quién lo da: buscar su nombre en el `.dtx` |
+| Un aviso que debería ser error con `strict`, o al revés | Reporting a broken rule |
+| Anchor mal colocado, `at` | Moving an anchor along its side; Geometry of the box |
+| Cajas de distinto tamaño, escalera rara, "Rerun" que no para | Boxes in a diagram; The diagram sheet (settle) |
+| Número de nodo o `\idefnoderef` que da **??** | Diagram numbers, node numbers and the context diagram |
+| Ruta que va por donde no debe, radio extraño | Routes |
+| Aviso de diagonal o de curva en una flecha correcta | Checking arrows drawn by hand |
+| Etiqueta o código mal colocado, túnel | Labels, ICOM codes and tunnels |
+| Aviso de cruce o de choque de más o de menos | Crossings and collisions |
+| R025, R030, R031, R063, R065, R066 | Checking the arrows of a diagram |
+| R016, R069, R070, R083, R084 entre diagramas | Checking a parent box and its child diagram |
+| Error de un extremo en `\idefarrow` | Commands |
+| Distinto con memoize o external | Externalization |
+| Una versión nueva de pgf rompe la lectura del trazo | Routes (`\__idefz_path_read:TF`) y la nota `arrow-path-fallback` |
+
+Antes de corregir: reproducir con un `.lvt` mínimo. Todo error que se corrige lleva su prueba de
+regresión (CLAUDE.md, regla 5).
+
+## 7. Cómo se prueba
+
+- **`l3build check`**: primero `bench/tutorial.lua` (los avisos citados en el tutorial deben ser los
+  reales) y luego todas las pruebas en pdfTeX, LuaTeX y XeTeX. Una sola: `l3build check -e pdftex
+  nombre`; guardar un resultado nuevo: `l3build save nombre` (revisar el `.tlg` antes). Los `.tlg`
+  por motor (`.luatex.tlg`, `.xetex.tlg`) existen solo cuando las fuentes cambian medidas.
+- **`l3build check -c config-memoize`**: las pruebas de memoize (8 compilaciones cada una).
+- **`l3build doc`**: los dos manuales. El de usuarios debe salir sin overfull ni avisos.
+- **Galerías** (`examples/*.tex`): compilan con la validación activa y sin avisos; se revisan a ojo
+  tras cada cambio de dibujo.
+- **`texlua bench/identity.lua`**: compila las galerías con y sin memoize hasta estabilizarse y
+  compara páginas (600 ppp), mensajes y `.aux`. Antes de cada versión.
+- **`texlua bench/bench.lua -r <versión anterior>`**: velocidad respecto a TikZ normal (hoja típica,
+  60 flechas, 30 hojas). Opciones: `-q` sin las 30 hojas, `-e lualatex`, `-o` genera
+  `build/overleaf.zip`. Se comparan proporciones, no segundos.
+- **`texlua bench/inventory.lua -c`**: todo nombre público documentado y en una tabla de llaves; la
+  referencia de llaves en orden; la tabla de reglas con los mismos IDs, clase y letras del paquete
+  que `docs/norma.md`; todo mensaje que no es de regla en "Other messages". Con `-k` imprime las filas
+  de la referencia de llaves.
+- **`texlua bench/tutorial.lua`**: la comprobación del tutorial, sola.

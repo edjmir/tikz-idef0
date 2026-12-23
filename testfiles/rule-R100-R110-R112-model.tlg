@@ -96,7 +96,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'QA/B0' ha
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
 \idefz@diagram{BK/A1}{70pt}{40pt}{70pt}{40pt}{2}{}
 \idefz@boxes{BK/B2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
-Package tikz-idef0 Warning: Diagram 'BK/B2': the node letter 'B' differs from the 'A' of diagram 'BK/A0'. A model uses one node letter (rule R100, IEEE 1320.1 section 10.2). If they are different models, give each its 'model'.
+Package tikz-idef0 Warning: Diagram 'BK/B2': the node letter 'B' differs from the 'A' of diagram 'BK/A0'. A model uses one node letter (rule R100, IEEE 1320.1 section 10.2). If they are different models, give each its own abbreviation with 'model': models with the same abbreviation count as one.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/B2' have changed. Rerun to get them right.
 \idefz@diagram{BK/B2}{70pt}{40pt}{70pt}{40pt}{2}{}
 ---strict
@@ -110,7 +110,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'QA/B0' ha
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' have changed. Rerun to get them right.
 \idefz@diagram{BK/A1}{70pt}{40pt}{70pt}{40pt}{2}{}
 \idefz@boxes{BK/B2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
-! Package tikz-idef0 Error: Diagram 'BK/B2': the node letter 'B' differs from the 'A' of diagram 'BK/A0'. A model uses one node letter (rule R100, IEEE 1320.1 section 10.2). If they are different models, give each its 'model'.
+! Package tikz-idef0 Error: Diagram 'BK/B2': the node letter 'B' differs from the 'A' of diagram 'BK/A0'. A model uses one node letter (rule R100, IEEE 1320.1 section 10.2). If they are different models, give each its own abbreviation with 'model': models with the same abbreviation count as one.
 Type <return> to continue.
  ...                                              
 l. ...}

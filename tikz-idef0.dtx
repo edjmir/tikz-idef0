@@ -39,9 +39,11 @@
 \def\IdefzFull{full}
 \ifx\IdefzDocMode\IdefzFull
   \renewcommand\CodeMargins
-    {\newgeometry{textwidth=388pt, right=14mm, top=30mm, bottom=32mm,
-      footskip=12mm, marginparwidth=143pt, marginparsep=7pt}}
+    {\newgeometry{textwidth=397pt, right=12mm, top=30mm, bottom=32mm,
+      footskip=12mm, marginparwidth=156pt, marginparsep=6pt}}
   \renewcommand\CodeEnd{\restoregeometry\PrintIndex}
+  % the index in a smaller size: long names fit in its columns
+  \AddToHook{cmd/IndexParms/after}{\footnotesize}
   \renewcommand\CodeTitle{\\[1ex]\large Documented implementation}
 \else
   % \cs writes to the index, which is not printed here
@@ -60,6 +62,10 @@
 \definecolor{idefmark}{RGB}{0,90,200}
 \definecolor{idefwarn}{RGB}{252,246,229}
 \definecolor{idefwarnframe}{RGB}{200,150,40}
+% Links in a medium blue, as in many journals, not the red of hypdoc.
+\definecolor{ideflink}{RGB}{12,93,165}
+\hypersetup{linkcolor=ideflink, citecolor=ideflink, urlcolor=ideflink,
+  filecolor=ideflink}
 % Code in the .dtx (fancyvrb removes the percent sign at the start of
 % each line, also when it reads a file, so the examples are shown with
 % \verbatiminput of the package verbatim).
@@ -78,7 +84,7 @@
 \newtcolorbox{IdefzExBox}[1]{idef code, bicolor, colbacklower=white,
   breakable,
   left=2pt, right=2pt,
-  segmentation style={solid, idefhead!30}, #1}
+  segmentation style={solid, draw=idefhead!30}, #1}
 \newcommand\IdefzExBegin
   {\VerbatimEnvironment
    \begin{VerbatimOut}{\IdefzExFile}}
@@ -2687,8 +2693,125 @@
 %     ^^A msg: path-decoration
 % \end{ideftablelong}
 %
-% ^^A Phase 7 (7d): sections "Known limitations", "Gallery" and "Change
-% ^^A history".
+% \section{Known limitations}\label{sec:limits}
+%
+% \begin{itemize}
+%   \item \emph{Only what the package draws is checked.} An arrow drawn
+%     with \cs{draw} without the style \texttt{idef0 arrow}, or a box that
+%     is a plain TikZ node, is not known to the package: it takes no part in
+%     the rules (section~\ref{sec:rules}).
+%   \item \emph{Routes do not avoid boxes.} The package finds the kind of
+%     route from its ends, but it does not search for a way around the other
+%     boxes. It warns when an arrow runs over a box (rule R025); the route
+%     keys \texttt{x} and \texttt{y} move it (section~\ref{sec:routes}).
+%   \item \emph{At most 9 arrows on a side of a box.} The anchors of a box
+%     are declared beforehand. Many arrows on a side are better grouped
+%     under a broader label (rule R154).
+%   \item \emph{Text pages, glossaries and node trees} are not drawn by the
+%     package (rules R004, R005, R007): write them with \LaTeX, and use the
+%     diagram sheet if they should have the same form. The key
+%     \texttt{page type} only accepts \texttt{diagram} and \texttt{feo}.
+%   \item \emph{Optional context diagrams.} A-1 to A-9 are numbered and
+%     drawn, but their own rules (R114 to R116) are not checked yet.
+%   \item \emph{Rules that cannot be checked}, such as a box name that is a
+%     verb phrase (rule R013), are only explained in table~\ref{tab:rules}
+%     (letter M). The lexical checks are off by default; they only see
+%     lower-case letters of ASCII, and do not find abbreviations (rule
+%     R045).
+%   \item \emph{Overlaps.} Labels, codes and notes are compared with the
+%     boxes, with each other and with the straight segments of the arrows;
+%     the rounded corners of the arrows are not compared.
+%   \item \emph{One abbreviation, one model.} Two models with the same
+%     abbreviation (\texttt{model}), or both without one, in one document
+%     are taken as one: their
+%     boxes are compared for rule R046, their node letters for rule R100,
+%     and a box of one may be taken as the parent of a diagram of the
+%     other. Give each model its own abbreviation; the warnings of R046
+%     and R100 say so.
+%   \item \emph{Parent and child} are compared when both diagrams are in the
+%     same document, or, with \cs{includeonly}, when the data of the parent
+%     is in the \texttt{.aux} file.
+%   \item \emph{Narrow sheets.} At the text width of a portrait page, a long
+%     date runs into the status column (section~\ref{sec:sheet}). The package
+%     does not turn pages: use the package \pkg{pdflscape}.
+%   \item \emph{Caches.} \pkg{memoize} does not see a change in a macro of
+%     the document or in a TikZ style that is not one of the package: delete
+%     the directory of the cache. With the library \texttt{external}, the
+%     diagrams of the package are always drawn, not externalized
+%     (section~\ref{sec:cache}).
+% \end{itemize}
+%
+% \section{Gallery}\label{sec:gallery}
+%
+% The three diagrams of this section are the start of a model of a bicycle
+% workshop (model BW): the context diagram, its decomposition A0 and the
+% decomposition A2 of box~2. All three are checked by the package, also
+% against each other, and give no warning. They show forks of controls and
+% mechanisms, labels on two lines, a tunnel (\emph{Tools} does not appear in
+% the A2), a call arrow (box~3 is detailed in the model AC) and the ICOM
+% codes that tie the A2 to its parent box.
+%
+% \begin{idefexample}
+% \begin{idef0diagram}[number=A-0, model=BW, model name=Bicycle Workshop,
+%     title=Bicycle Repair, viewpoint=Workshop manager,
+%     purpose=To show how a repair is done and billed.]
+%   \idefbox[inputs=2, controls=2, outputs=2, mechanisms=2,
+%     detailed]{run}{Repair Bicycles}
+%   \idefarrow{I}{run.I1}{Damaged Bicycles}
+%   \idefarrow{I}{run.I2}{Spare Parts}
+%   \idefarrow[length=5.5em]{C}{run.C1}{Repair\\Standards}
+%   \idefarrow{C}{run.C2}{Customer\\Requests}
+%   \idefarrow{run.O1}{O}{Repaired Bicycles}
+%   \idefarrow{run.O2}{O}{Invoices}
+%   \idefarrow{M}{run.M1}{Mechanics}
+%   \idefarrow[length=5em]{M}{run.M2}{Tools}
+% \end{idef0diagram}
+% \end{idefexample}
+%
+% \begin{idefexample}
+% \begin{idef0diagram}[number=A0, model=BW, gap x=4em, gap y=3em]
+%     [scale=0.88, transform shape]
+%   \idefbox[outputs=2]{insp}{Inspect Bicycles}
+%   \idefbox[inputs=2, controls=2, outputs=2, mechanisms=2,
+%     detailed]{fix}{Fix Bicycles}
+%   \idefbox[call=AC/A0]{bill}{Bill Customers}
+%   \idefarrow{I1}{insp.I1}{Damaged\\Bicycles}
+%   \idefarrow{C2}{insp.C1}{Customer Requests}
+%   \idefarrow{insp.O1}{fix.C1}{Work Orders}
+%   \idefarrow{insp.O2[label side=left]}{fix.I1}{Inspected\\Bicycles}
+%   \idefarrow{I2}{fix.I2}{Spare Parts}
+%   \idefarrow{C1}{fix.C2}{Repair\\Standards}
+%   \idefarrow{fix.O1}{O1}{Repaired Bicycles}
+%   \idefarrow{fix.O2}{bill.C1}{Labour Record}
+%   \idefarrow{bill.O1}{O2}{Invoices}
+%   \idefarrow{M1}{fix.M1, bill.M1}{Mechanics}
+%   \idefarrow{M2}{fix.M2[tunnel]}{Tools}
+% \end{idef0diagram}
+% \end{idefexample}
+%
+% \begin{idefexample}
+% \begin{idef0diagram}[number=A2, model=BW, gap x=5em, gap y=3em]
+%     [scale=0.78, transform shape]
+%   \idefbox{strip}{Remove Worn Parts}
+%   \idefbox[inputs=2, controls=2]{fit}{Fit New Parts}
+%   \idefbox[controls=2, outputs=2]{test}{Test Bicycles}
+%   \idefarrow{I1}{strip.I1}{Inspected\\Bicycles}
+%   \idefarrow{C1}{strip.C1, test.C2}{Work Orders}
+%   \idefarrow{strip.O1}{fit.I1}{Stripped\\Bicycles}
+%   \idefarrow{I2}{fit.I2}{Spare Parts}
+%   \idefarrow{C2}{fit.C2, test.C1}{Repair\\Standards}
+%   \idefarrow{fit.O1[label side=left]}{test.I1}{Assembled\\Bicycles}
+%   \idefarrow{test.O1}{O1}{Repaired Bicycles}
+%   \idefarrow{test.O2}{O2}{Labour Record}
+%   \idefarrow{M1}{strip.M1, fit.M1, test.M1}{Mechanics}
+% \end{idef0diagram}
+% \end{idefexample}
+%
+% \section{Change history}\label{sec:changes}
+%
+% \begin{description}
+%   \item[Version 0.1] First release.
+% \end{description}
 %
 % \section{License}
 %
@@ -3285,7 +3408,8 @@
   {
     \@@_where: #1~has~the~same~name~as~#2.~Different~boxes~have~
     different~names~(rule~R046,~IEEE~1320.1~section~5.3).~If~they~are~
-    boxes~of~different~models,~give~each~model~its~'model'.
+    boxes~of~different~models,~give~each~model~its~own~abbreviation~
+    with~'model':~models~with~the~same~abbreviation~count~as~one.
   }
 \msg_new:nnn { tikz-idef0 } { context-no-box }
   {
@@ -3307,7 +3431,9 @@
   {
     \@@_where: the~node~letter~'#1'~differs~from~the~'#2'~of~diagram~
     '#3'.~A~model~uses~one~node~letter~(rule~R100,~IEEE~1320.1~section~
-    10.2).~If~they~are~different~models,~give~each~its~'model'.
+    10.2).~If~they~are~different~models,~give~each~its~own~
+    abbreviation~with~'model':~models~with~the~same~abbreviation~count~
+    as~one.
   }
 \msg_new:nnn { tikz-idef0 } { lexical-character }
   {
@@ -5224,9 +5350,12 @@
 %   The boxes of a diagram with a valid number go to the \texttt{.aux}
 %   file, for the context field of its child diagrams (rule R146) and for
 %   their titles (rule R144): for each box its number, its corners on the
-%   canvas and its name, as |\idefz@boxes{|\meta{page
-%   reference}|}{{|\meta{number}|}{|\meta{x1}|}{|\meta{y1}|}{|\meta{x2}%
+%   canvas and its name, as
+%   \begin{quote}
+%   |\idefz@boxes{|\meta{page reference}|}|\\
+%   |  {{|\meta{number}|}{|\meta{x1}|}{|\meta{y1}|}{|\meta{x2}%
 %   |}{|\meta{y2}|}{|\meta{name}|}|\ldots|}|.
+%   \end{quote}
 %    \begin{macrocode}
 \seq_new:N \g_@@_dg_boxes_seq
 \tl_new:N \l_@@_dg_boxes_tl
@@ -6715,7 +6844,8 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_check_count:, \@@_check_context:, \@@_check_letter:}
+% \begin{macro}{\@@_check_count:, \@@_check_context:,
+%   \@@_check_missing:Nn, \@@_check_letter:}
 %   The number of boxes (rule R060): from 2 to 9 in the IEEE standard,
 %   from 3 to 6 in FIPS 183 with \texttt{box count=fips}. The context
 %   diagram A-0 has one box (rule R110), the texts of its model (rule
@@ -10619,7 +10749,7 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_route_add:nn, \@@_route_add_aux:nnnn, \@@_box_edge:nn}
+% \begin{macro}{\@@_route_add:nn, \@@_route_add_aux:nnnn}
 %   Appends a point to the route; reads the |y| of the top (|north|) or
 %   bottom (|south|) side of a box.
 %    \begin{macrocode}
@@ -10646,6 +10776,12 @@
       { \dim_compare_p:n { \dim_abs:n { #2 - #4 } < 0.01pt } }
       { \seq_put_right:Nn \l_@@_route_seq { {#3} {#4} } }
   }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_box_edge:nn}
+%   The $y$ coordinate of an anchor of a box, in \cs{l_@@_ym_dim}.
+%    \begin{macrocode}
 \cs_new_protected:Npn \@@_box_edge:nn #1#2
   { \pgfpointanchor {#1} {#2} \dim_set_eq:NN \l_@@_ym_dim \pgf@y }
 %    \end{macrocode}

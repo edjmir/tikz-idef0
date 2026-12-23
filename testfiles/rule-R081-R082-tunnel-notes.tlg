@@ -334,8 +334,8 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have 
 \idefz@node{A42}{A42}{b}{A422}
 \idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
 \idefz@note{A42}{A42}{n}{{model}{1}}
-Package tikz-idef0 Warning: Diagram 'A42': box 1 'Mix' has the same name as box 1 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its 'model'.
-Package tikz-idef0 Warning: Diagram 'A42': box 2 'Bake' has the same name as box 4 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its 'model'.
+Package tikz-idef0 Warning: Diagram 'A42': box 1 'Mix' has the same name as box 1 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its own abbreviation with 'model': models with the same abbreviation count as one.
+Package tikz-idef0 Warning: Diagram 'A42': box 2 'Bake' has the same name as box 4 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its own abbreviation with 'model': models with the same abbreviation count as one.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
 \idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
 end of the document
@@ -357,14 +357,14 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A0' have 
 \idefz@node{A42}{A42}{b}{A422}
 \idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
 \idefz@note{A42}{A42}{n}{{model}{1}}
-! Package tikz-idef0 Error: Diagram 'A42': box 1 'Mix' has the same name as box 1 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its 'model'.
+! Package tikz-idef0 Error: Diagram 'A42': box 1 'Mix' has the same name as box 1 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its own abbreviation with 'model': models with the same abbreviation count as one.
 Type <return> to continue.
  ...                                              
 l. ...}
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package tikz-idef0 Error: Diagram 'A42': box 2 'Bake' has the same name as box 4 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its 'model'.
+! Package tikz-idef0 Error: Diagram 'A42': box 2 'Bake' has the same name as box 4 of diagram 'A0'. Different boxes have different names (rule R046, IEEE 1320.1 section 5.3). If they are boxes of different models, give each model its own abbreviation with 'model': models with the same abbreviation count as one.
 Type <return> to continue.
  ...                                              
 l. ...}

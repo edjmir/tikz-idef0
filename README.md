@@ -46,8 +46,20 @@ implementation.
     \end{idef0diagram}
 
 The boxes are placed and numbered by the package, and it finds the path of
-every arrow. Run LaTeX twice. The manual describes the commands, the keys and
-the rules that are checked.
+every arrow. Run LaTeX twice.
+
+## Documentation
+
+- `tikz-idef0.pdf`, the manual: a short introduction to IDEF0, a tutorial,
+  the commands and keys in tables, what the package checks and how to read
+  its warnings, the rules of the standard with what the package does for
+  each, known limitations and a gallery.
+- `tikz-idef0-code.pdf`: the same manual with the documented
+  implementation.
+
+The package follows IEEE Std 1320.1-1998; the manual names the section of
+each rule, but does not reproduce the standard. Readers who need its text
+should obtain it from the IEEE.
 
 ## License
 
