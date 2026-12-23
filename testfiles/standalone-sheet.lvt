@@ -1,0 +1,18 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The class standalone without options: a sheet takes the letter size in
+% landscape by default (rule R149): see the size in the trace.
+\documentclass{standalone}
+\input{regression-test}
+\nofiles
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\IGNORE{}
+\tikzset{idef0={trace}}
+\begin{document}
+\START
+\begin{idef0sheet}[number=A1, model=SA, author=E. J.]
+\input{small-model}
+\end{idef0sheet}
+\END

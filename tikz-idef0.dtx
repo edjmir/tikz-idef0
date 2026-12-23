@@ -404,6 +404,28 @@
 % picture does not accept an active |=|: give such settings in the
 % preamble, where |=| is not active yet, or in the options of the picture.
 %
+% \emph{Slides and single pictures.} In \cls{beamer}, a diagram or a sheet
+% goes in a frame like any picture. \cls{beamer} typesets a frame once for
+% every overlay, so a diagram in a frame with |\pause|, |\only| or
+% |\uncover| is drawn several times; the package takes it as one diagram,
+% also when \cs{againframe} shows the frame again. Its warnings are given
+% once, and describe the diagram as it is on the last overlay of the frame,
+% which is supposed to be the complete one: if something is hidden in the
+% last steps, they describe that incomplete diagram. When all the arrows
+% must exist on every overlay and only appear step by step, make them
+% invisible on the first overlays instead of leaving them out, with the key
+% |visible on| of the TikZ library \texttt{overlay-beamer-styles} (package
+% \pkg{aobs-tikz}, in \TeX~Live):
+% \begin{idefcodebox}
+% \usetikzlibrary{overlay-beamer-styles}
+% ...
+% \idefarrow[tikz={visible on=<2->}]{bake.O1}{O1}{Bread}
+% \end{idefcodebox}
+% With the class \cls{standalone}, a sheet is a page of the size
+% \texttt{letter-landscape} (section~\ref{sec:sheet}); with its option
+% \texttt{tikz}, every diagram, every sheet and every other picture is a
+% page of its own.
+%
 % \emph{Several runs.} Like the cross-references of \LaTeX, the package
 % keeps in the \texttt{.aux} file what it learns at the end of a diagram:
 % the size of the boxes, the staircase, the node numbers, the boxes of the
@@ -2700,6 +2722,10 @@
 %     & A new version of pgf; the arrows are read in a slower way. Please
 %       report it. \\
 %     ^^A msg: path-decoration
+%   Only in the log: the internals of beamer do not have the expected form.
+%     & A new version of \cls{beamer}; in a frame with overlays, the warnings
+%       describe the first overlay instead of the last. Please report it. \\
+%     ^^A msg: beamer-fallback
 % \end{ideftablelong}
 %
 % \section{Known limitations}\label{sec:limits}
@@ -3339,6 +3365,12 @@
     The~loopback~#1~runs~on~top~of~the~loopback~#2.~
     Give~one~of~them~its~own~'loop~clearance'~(rule~R064).
   }
+\msg_new:nnn { tikz-idef0 } { beamer-fallback }
+  {
+    The~internals~of~beamer~do~not~have~the~expected~form:~in~a~frame~
+    with~overlays,~the~messages~of~the~rules~describe~its~first~overlay,~
+    not~its~last.
+  }
 \msg_new:nnn { tikz-idef0 } { path-decoration }
   {
     The~paths~of~pgf~do~not~have~the~expected~form:~the~arrows~are~read~with~
@@ -3746,12 +3778,11 @@
           { ! \str_if_eq_p:nn {#1} { E } }
           {
             \@@_uncached:
-            \msg_error:nnnnnn { tikz-idef0 }
-              {#3} {#4} {#5} {#6} {#7}
+            \@@_report_out:nnnnnn { error } {#3} {#4} {#5} {#6} {#7}
           }
           {
             \@@_memo_message:nnnnn {#3} {#4} {#5} {#6} {#7}
-            \msg_warning:nnnnnn { tikz-idef0 } {#3} {#4} {#5} {#6} {#7}
+            \@@_report_out:nnnnnn { warning } {#3} {#4} {#5} {#6} {#7}
           }
       }
   }
@@ -3770,6 +3801,184 @@
         ':~
       }
   }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_report_out:nnnnnn, \@@_report_now:nnnnnn}
+%   A message of a rule, |#1| being |error| or |warning|. In a frame of
+%   \cls{beamer} it waits for the end of the overlay (see below);
+%   elsewhere it is given at once.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_report_out:nnnnnn #1#2#3#4#5#6
+  {
+    \@@_if_beamer_frame:TF
+      {
+        \str_case_e:nnF { \g_@@_beamer_tl }
+          {
+            { B }
+              {
+                \seq_gput_right:Ne \g_@@_beamer_msgs_seq
+                  {
+                    { #1 } { #2 } { \exp_not:n {#3} } { \exp_not:n {#4} }
+                    { \exp_not:n {#5} } { \exp_not:n {#6} }
+                    {
+                      \bool_if:NTF \l_@@_in_diagram_bool
+                        { \exp_not:N \c_true_bool }
+                        { \exp_not:N \c_false_bool }
+                    }
+                    { \exp_not:V \l_@@_dg_reference_tl }
+                    { \exp_not:V \l_@@_dg_id_tl }
+                  }
+              }
+            { A }
+              {
+                \int_compare:nNnT { \use:c { beamer@slideinframe } } = { 1 }
+                  { \@@_report_now:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6} }
+              }
+          }
+          { \@@_report_now:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6} }
+      }
+      { \@@_report_now:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6} }
+  }
+\cs_new_protected:Npn \@@_report_now:nnnnnn #1#2#3#4#5#6
+  { \use:c { msg_#1:nnnnnn } { tikz-idef0 } {#2} {#3} {#4} {#5} {#6} }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_warning:n, \@@_warning:nn, \@@_warning:nnn,
+%   \@@_warning:nnnn}
+%   The other warnings of the package (the requests to run \LaTeX{} again,
+%   the advice on the drawing) take the same way: in a frame of
+%   \cls{beamer} they also wait for the last overlay.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_warning:n #1
+  { \@@_report_out:nnnnnn { warning } {#1} { } { } { } { } }
+\cs_new_protected:Npn \@@_warning:nn #1#2
+  { \@@_report_out:nnnnnn { warning } {#1} {#2} { } { } { } }
+\cs_new_protected:Npn \@@_warning:nnn #1#2#3
+  { \@@_report_out:nnnnnn { warning } {#1} {#2} {#3} { } { } }
+\cs_new_protected:Npn \@@_warning:nnnn #1#2#3#4
+  { \@@_report_out:nnnnnn { warning } {#1} {#2} {#3} {#4} { } }
+\cs_generate_variant:Nn \@@_warning:nn { nV , ne }
+\cs_generate_variant:Nn \@@_warning:nnn { nee , nVV }
+\cs_generate_variant:Nn \@@_warning:nnnn { neee }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_beamer_detect:, \@@_if_beamer_frame:TF,
+%   \@@_beamer_slide_end:, \@@_beamer_emit:n, \@@_beamer_emit:nnnnnnnnn}
+%   \cls{beamer} typesets a frame once for every overlay, so a diagram in a
+%   frame with overlays is drawn several times, and an arrow may be shown
+%   only from a given overlay on. The messages of the rules are therefore
+%   kept during each overlay, and only those of the last one are given:
+%   the diagram as it is when complete. Whether another overlay follows is
+%   known at the end of each one, from \cs{ifbeamer@anotherslide}, an
+%   internal switch of \cls{beamer}. If it, the switch \cs{ifbeamer@inframe}
+%   or the counter \cs{beamer@slideinframe} do not have the expected form,
+%   the messages describe the first overlay instead (|A|), with a note in
+%   the log; without the counter, every overlay gives its messages. A
+%   design choice, not normative. \cs{g_@@_beamer_tl} is |B|, |A|, or empty
+%   (no \cls{beamer}, or no frames known).
+%    \begin{macrocode}
+\tl_new:N \g_@@_beamer_tl
+\seq_new:N \g_@@_beamer_msgs_seq
+\cs_new_protected:Npn \@@_beamer_detect:
+  {
+    \tl_gclear:N \g_@@_beamer_tl
+    \IfClassLoadedT { beamer }
+      {
+        \bool_lazy_and:nnTF
+          { \@@_if_switch_p:n { beamer@inframe } }
+          { \@@_if_count_p:n { beamer@slideinframe } }
+          {
+            \@@_if_switch:nTF { beamer@anotherslide }
+              { \tl_gset:Nn \g_@@_beamer_tl { B } }
+              {
+                \tl_gset:Nn \g_@@_beamer_tl { A }
+                \msg_info:nn { tikz-idef0 } { beamer-fallback }
+              }
+          }
+          { \msg_info:nn { tikz-idef0 } { beamer-fallback } }
+      }
+  }
+\AtBeginDocument { \@@_beamer_detect: }
+%    \end{macrocode}
+% A switch made by \cs{newif} means \cs{iftrue} or \cs{iffalse}; a counter
+% made by \cs{newcount} means |\count|\meta{number}.
+%    \begin{macrocode}
+\prg_new_conditional:Npnn \@@_if_switch:n #1 { p , TF }
+  {
+    \bool_lazy_or:nnTF
+      {
+        \str_if_eq_p:ee
+          { \cs_meaning:c { if#1 } } { \token_to_str:N \iftrue }
+      }
+      {
+        \str_if_eq_p:ee
+          { \cs_meaning:c { if#1 } } { \token_to_str:N \iffalse }
+      }
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\prg_new_conditional:Npnn \@@_if_count:n #1 { p }
+  {
+    \str_if_eq:eeTF
+      { \exp_args:Ne \str_range:nnn { \cs_meaning:c {#1} } { 1 } { 6 } }
+      { \token_to_str:N \count }
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\prg_new_conditional:Npnn \@@_if_beamer_frame: { T , TF }
+  {
+    \tl_if_empty:NTF \g_@@_beamer_tl
+      { \prg_return_false: }
+      {
+        \legacy_if:nTF { beamer@inframe }
+          { \prg_return_true: } { \prg_return_false: }
+      }
+  }
+\cs_new_protected:Npn \@@_beamer_slide_end:
+  {
+    \str_if_eq:VnT \g_@@_beamer_tl { B }
+      {
+        \legacy_if:nF { beamer@anotherslide }
+          {
+            \seq_map_function:NN \g_@@_beamer_msgs_seq
+              \@@_beamer_emit:n
+          }
+        \seq_gclear:N \g_@@_beamer_msgs_seq
+      }
+  }
+\AddToHook { env / beamer@frameslide / after } { \@@_beamer_slide_end: }
+\cs_new_protected:Npn \@@_beamer_emit:n #1
+  { \@@_beamer_emit:nnnnnnnnn #1 }
+\cs_new_protected:Npn \@@_beamer_emit:nnnnnnnnn #1#2#3#4#5#6#7#8#9
+  {
+    \group_begin:
+      \bool_set:Nn \l_@@_in_diagram_bool {#7}
+      \tl_set:Nn \l_@@_dg_reference_tl {#8}
+      \tl_set:Nn \l_@@_dg_id_tl {#9}
+      \@@_report_now:nnnnnn {#1} {#2} {#3} {#4} {#5} {#6}
+    \group_end:
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_beamer_frame_key:}
+%   Which frame of \cls{beamer} is being typeset: the label of the frame,
+%   which \cs{againframe} repeats, or else the page where the frame
+%   starts, the same for all its overlays. Empty outside of a frame. Used
+%   so that a diagram drawn again in the same frame is not a second
+%   diagram with the same reference.
+%    \begin{macrocode}
+\cs_new:Npn \@@_beamer_frame_key:
+  {
+    \@@_if_beamer_frame:T
+      {
+        \tl_if_empty:cTF { beamer@againname }
+          { page~ \use:c { beamer@framestartpage } }
+          { label~ \use:c { beamer@againname } }
+      }
+  }
+\prop_new:N \g_@@_beamer_frames_prop
 %    \end{macrocode}
 % \end{macro}
 %
@@ -5059,7 +5268,7 @@
         \bool_if:NT \l_@@_at_clamped_bool
           {
             \@@_uncached:
-            \msg_warning:nnee { tikz-idef0 } { at-clamped }
+            \@@_warning:nee { at-clamped }
               { \l_@@_at_box_tl } { \@@_anchor:nn {#1} {##1} }
           }
       }
@@ -5131,6 +5340,7 @@
 \tl_new:N \l_@@_dg_number_tl
 \tl_new:N \l_@@_dg_id_tl
 \tl_new:N \l_@@_dg_page_tl
+\tl_new:N \l_@@_dg_frame_tl
 \tl_new:N \l_@@_dg_box_size_tl
 \tl_set:Nn \l_@@_dg_box_size_tl { uniform }
 \tl_new:N \l_@@_dg_step_x_tl
@@ -5184,14 +5394,27 @@
     \tl_if_blank:VTF \l_@@_dg_reference_tl
       { \tl_set_eq:NN \l_@@_dg_page_tl \l_@@_dg_id_tl }
       { \tl_set_eq:NN \l_@@_dg_page_tl \l_@@_dg_reference_tl }
+    \tl_set:Ne \l_@@_dg_frame_tl { \@@_beamer_frame_key: }
     \seq_if_in:NVTF \g_@@_dg_ids_seq \l_@@_dg_page_tl
       {
         \bool_set_true:N \l_@@_dg_again_bool
         \@@_uncached:
-        \msg_warning:nnV { tikz-idef0 } { diagram-duplicate }
-          \l_@@_dg_page_tl
+        \prop_get:NVNF \g_@@_beamer_frames_prop \l_@@_dg_page_tl
+          \l_tmpa_tl
+          { \tl_clear:N \l_tmpa_tl }
+        \bool_lazy_or:nnT
+          { \tl_if_empty_p:N \l_@@_dg_frame_tl }
+          { ! \tl_if_eq_p:NN \l_tmpa_tl \l_@@_dg_frame_tl }
+          {
+            \@@_warning:nV { diagram-duplicate }
+              \l_@@_dg_page_tl
+          }
       }
-      { \seq_gput_right:NV \g_@@_dg_ids_seq \l_@@_dg_page_tl }
+      {
+        \seq_gput_right:NV \g_@@_dg_ids_seq \l_@@_dg_page_tl
+        \prop_gput:NVV \g_@@_beamer_frames_prop \l_@@_dg_page_tl
+          \l_@@_dg_frame_tl
+      }
     \prop_get:NVNF \g_@@_aux_extent_prop \l_@@_dg_page_tl
       \l_@@_dg_extent_tl
       { \tl_clear:N \l_@@_dg_extent_tl }
@@ -5275,7 +5498,7 @@
     \str_if_eq:VVF \l_@@_dg_new_tl \l_@@_dg_saved_tl
       {
         \@@_uncached:
-        \msg_warning:nnV { tikz-idef0 } { diagram-rerun }
+        \@@_warning:nV { diagram-rerun }
           \l_@@_dg_page_tl
       }
     \@@_export:ne { diagram }
@@ -5286,7 +5509,6 @@
 \cs_new:Npn \@@_saved_new:n #1
   { \tl_item:Nn \l_@@_dg_new_tl {#1} }
 \cs_generate_variant:Nn \str_if_eq:nnF { VV }
-\cs_generate_variant:Nn \msg_warning:nnn { nnV }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -5995,7 +6217,7 @@
         \int_incr:N \l_@@_dg_reruns_int
         \@@_settle_set:
         \@@_uncached:
-        \msg_warning:nnV { tikz-idef0 } { diagram-rerun }
+        \@@_warning:nV { diagram-rerun }
           \l_@@_dg_page_tl
       }
       {
@@ -6004,7 +6226,7 @@
         \dim_set:Nn \l_@@_next_y_dim { \g_@@_dg_sy_dim }
         \@@_settle_set:
         \@@_uncached:
-        \msg_warning:nnee { tikz-idef0 } { sheet-unsettled }
+        \@@_warning:nee { sheet-unsettled }
           { \l_@@_dg_page_tl }
           { \int_use:N \c_@@_settle_max_int }
       }
@@ -6135,7 +6357,7 @@
               }
               {
                 \@@_uncached:
-                \msg_warning:nnee { tikz-idef0 } { stair-moved }
+                \@@_warning:nee { stair-moved }
                   { \l_@@_number_tl } { \l_@@_dg_id_tl }
               }
           }
@@ -6701,7 +6923,7 @@
         \str_if_eq:VnF \l_tmpa_tl {#2}
           {
             \@@_uncached:
-            \msg_warning:nnee { tikz-idef0 } { node-rerun }
+            \@@_warning:nee { node-rerun }
               {#1} { \l_@@_dg_page_tl }
           }
       }
@@ -6741,7 +6963,7 @@
         { * }
           {
             \@@_uncached:
-            \msg_warning:nnV { tikz-idef0 } { node-ambiguous }
+            \@@_warning:nV { node-ambiguous }
               \l_@@_ref_name_tl
             \tl_set:Nn \l_tmpa_tl { ?? }
             \textbf { ?? }
@@ -6749,7 +6971,7 @@
         { }
           {
             \@@_uncached:
-            \msg_warning:nne { tikz-idef0 } { node-unknown }
+            \@@_warning:ne { node-unknown }
               { \l_@@_ref_name_tl \IfValueT {#1} { ~ in ~ #1 } }
             \tl_set:Nn \l_tmpa_tl { ?? }
             \textbf { ?? }
@@ -9434,7 +9656,7 @@
           }
           {
             \@@_uncached:
-            \msg_warning:nnee { tikz-idef0 } { sheet-too-large }
+            \@@_warning:nee { sheet-too-large }
               {
                 \@@_pt:n
                   { \l_@@_sh_w_dim + 2 \l_@@_sh_print_dim } pt~x~
@@ -9506,7 +9728,7 @@
               {
                 \str_if_eq:nnT {#1} { before }
                   { \@@_uncached:
-                    \msg_warning:nn { tikz-idef0 } { sheet-no-break } }
+                    \@@_warning:n { sheet-no-break } }
               }
           }
         { false } { }
@@ -9633,7 +9855,7 @@
       { \dim_compare_p:nNn { \l_tmpa_dim } > { \l_@@_sh_msg_h_dim } }
       {
         \@@_uncached:
-        \msg_warning:nnee { tikz-idef0 } { sheet-drawing-large }
+        \@@_warning:nee { sheet-drawing-large }
           {
             \@@_pt:n { \box_wd:N \l_@@_sheet_box } pt~x~
             \@@_pt:n { \l_tmpa_dim } pt
@@ -9647,7 +9869,7 @@
       {
         \regex_match:nnF { \A ( [1-9] | 10 ) \Z } {##1}
           { \@@_uncached:
-            \msg_warning:nnn { tikz-idef0 } { sheet-note-number } {##1} }
+            \@@_warning:nn { sheet-note-number } {##1} }
       }
     \mode_if_vertical:T { \noindent }
     \hbox:n { \@@_sheet_draw: }
@@ -10850,7 +11072,7 @@
         \tl_if_blank:VF \l_@@_route_x_tl
           {
             \@@_uncached:
-            \msg_warning:nneee { tikz-idef0 } { route-key-unused }
+            \@@_warning:neee { route-key-unused }
               { x } { \l_@@_route_kind_tl } { \g_@@_name_tl }
           }
       }
@@ -10859,7 +11081,7 @@
         \tl_if_blank:VF \l_@@_route_y_tl
           {
             \@@_uncached:
-            \msg_warning:nneee { tikz-idef0 } { route-key-unused }
+            \@@_warning:neee { route-key-unused }
               { y } { \l_@@_route_kind_tl } { \g_@@_name_tl }
           }
       }
@@ -11612,7 +11834,7 @@
     \str_if_eq:eeT { \l_@@_seg_dir_tl } { \@@_opposite:n {#2} }
       {
         \@@_uncached:
-        \msg_warning:nneee { tikz-idef0 } { junction-against }
+        \@@_warning:neee { junction-against }
           {#1} {#2} { \g_@@_name_tl }
       }
   }
@@ -11815,7 +12037,7 @@
 \cs_new_protected:Npn \@@_short_end:n #1
   {
     \@@_uncached:
-    \msg_warning:nneee { tikz-idef0 } { route-short-end }
+    \@@_warning:neee { route-short-end }
       { \g_@@_name_tl }
       {
         \@@_pt:n
@@ -12505,7 +12727,7 @@
     \str_if_eq:VnTF \l_@@_bend_tl { none }
       {
         \@@_uncached:
-        \msg_warning:nnVV { tikz-idef0 } { icom-no-free-end }
+        \@@_warning:nVV { icom-no-free-end }
           \l_@@_route_icom_tl \g_@@_name_tl
       }
       {
@@ -12548,7 +12770,6 @@
           { idef0~label~\int_use:N \g_@@_label_int }
       }
   }
-\cs_generate_variant:Nn \msg_warning:nnnn { nnVV }
 \prg_generate_conditional_variant:Nnn \regex_match:nn { nV } { TF }
 %    \end{macrocode}
 % A label on a segment. |label segment| counts the segments from the
@@ -13359,7 +13580,7 @@
             \str_if_eq:VnF \l_tmpa_tl { {#1} {#3} }
               {
                 \@@_uncached:
-                \msg_warning:nnee { tikz-idef0 } { note-rerun }
+                \@@_warning:nee { note-rerun }
                   {#2} { \l_@@_dg_page_tl }
               }
           }
@@ -13380,14 +13601,14 @@
         { * }
           {
             \@@_uncached:
-            \msg_warning:nnV { tikz-idef0 } { note-ambiguous }
+            \@@_warning:nV { note-ambiguous }
               \l_@@_ref_name_tl
             \textbf { ?? }
           }
         { }
           {
             \@@_uncached:
-            \msg_warning:nne { tikz-idef0 } { note-unknown }
+            \@@_warning:ne { note-unknown }
               { \l_@@_ref_name_tl \IfValueT {#1} { ~ in ~ #1 } }
             \textbf { ?? }
           }
@@ -15116,7 +15337,7 @@
     \tl_if_empty:NF #1
       {
         \@@_uncached:
-        \msg_warning:nnn { tikz-idef0 } { arrow-key-unused } {#2}
+        \@@_warning:nn { arrow-key-unused } {#2}
       }
   }
 \cs_new_protected:Npn \@@_cmd_single_draw:
@@ -16501,7 +16722,7 @@
   }
 \cs_new_protected:Npn \@@_replay_message:
   {
-    \exp_last_unbraced:Nno \msg_warning:nnnnnn { tikz-idef0 }
+    \exp_last_unbraced:Nno \@@_report_out:nnnnnn { warning }
       \l_@@_memo_data_tl
   }
 \cs_new_protected:Npn \@@_replay_boxes:
@@ -17082,6 +17303,29 @@
   }
 %    \end{macrocode}
 % \end{environment}
+%
+% With the option \texttt{tikz} (or \texttt{multi}) of the class
+% \pkg{standalone}, every \texttt{tikzpicture} that is not inside another
+% one becomes a page, and what is outside of them is left out. A sheet
+% draws its diagram inside a box and its frame and fields around it, and a
+% diagram may add texts to its picture: both environments are made pages
+% of their own with \cs{standaloneenv}, so that the pictures inside them
+% are not pages. The class calls \cs{standaloneenv} for its own
+% environments at the beginning of the document too.
+%    \begin{macrocode}
+\AtBeginDocument
+  {
+    \IfClassLoadedT { standalone }
+      {
+        \cs_if_exist:NT \ifsa@multi
+          {
+            \ifsa@multi
+              \standaloneenv { idef0sheet , idef0diagram }
+            \fi
+          }
+      }
+  }
+%    \end{macrocode}
 %
 %    \begin{macrocode}
 %</package>

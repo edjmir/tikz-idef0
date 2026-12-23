@@ -56,8 +56,15 @@
     \TYPE { #2~of~#1:~\g__idefz_last_node_tl }
     \OMIT
   }
-\cs_set_protected:Npn \msg_warning:nnV #1#2#3
-  { \TIMO \TYPE { message~#2:~#3 } \OMIT }
+\cs_set_eq:NN \REPORT \__idefz_report_now:nnnnnn
+\cs_set_protected:Npn \__idefz_report_now:nnnnnn #1#2#3#4#5#6
+  {
+    \clist_if_in:nnTF
+      { diagram-duplicate , diagram-rerun , node-ambiguous , note-ambiguous }
+      {#2}
+      { \TIMO \TYPE { message~#2:~#3 } \OMIT }
+      { \REPORT {#1} {#2} {#3} {#4} {#5} {#6} }
+  }
 \ExplSyntaxOff
 \newcommand\ARG[1]{#1}
 \newcommand\BOXES[2]{%

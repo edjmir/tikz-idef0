@@ -1,0 +1,12 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Two boxes, complete: the body of the diagrams of the tests standalone-*
+% and beamer-*.
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow{bake.O1}{O1}{Bread}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}

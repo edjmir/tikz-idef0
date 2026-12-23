@@ -1,0 +1,91 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+(small-model.tex
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+)
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BM/A1' have changed. Rerun to get them right.
+[1
+]
+--- three overlays, a complete diagram
+(small-model.tex
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+) [2
+] (small-model.tex
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+) [3
+] (small-model.tex
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+)
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BX/A2' have changed. Rerun to get them right.
+[4
+]
+--- arrows that appear on later overlays
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+[5
+]
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+[6
+]
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BY/A3' have changed. Rerun to get them right.
+[7
+]
+--- the last overlay hides an arrow: its warnings, once
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+[8
+]
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Warning: Diagram 'BV/A5': box 2 'Bake Loaves' has no output. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Package tikz-idef0 Warning: Diagram 'BV/A5': no path of arrows and boxes joins box 1 'Mix Dough' and box 2 'Bake Loaves' to a boundary output. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BV/A5' have changed. Rerun to get them right.
+[9
+]
+--- a frame with a label, and the same frame again
+(small-model.tex
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+) [10
+] (small-model.tex
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+)
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BU/A6' have changed. Rerun to get them right.
+[11
+] (small-model.tex
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+) [12
+] (small-model.tex
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+)
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BU/A6' have changed. Rerun to get them right.
+[13
+]
+--- warnings that are not of a rule: once, also the requests to rerun
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+[14
+]
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+[15
+]
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Warning: The key 'direction' is for the fork or join of an arrow with several ends; here it has no effect.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BS/A8' have changed. Rerun to get them right.
+[16
+]
+--- a sheet in a frame
+(small-model.tex
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 1.61pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+)
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BZ/A4' have changed. Rerun to get them right.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BZ/A4' have changed. Rerun to get them right.
+[17
+]
+--- internals of beamer of another form: the first overlay
+Package tikz-idef0 Info: The internals of beamer do not have the expected form: in a frame with overlays, the messages of the rules describe its first overlay, not its last.
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+Package tikz-idef0 Warning: Diagram 'BT/A7': box 2 'Bake Loaves' has no output. Every box has at least one control and one output (rule R031, IEEE 1320.1 section 5.4). An arrow drawn with \draw but without the style 'idef0 arrow' is not known to the package.
+Package tikz-idef0 Warning: Diagram 'BT/A7': no path of arrows and boxes joins box 1 'Mix Dough' and box 2 'Bake Loaves' to a boundary output. Every box is connected to a boundary control and to a boundary output (rule R063, IEEE 1320.1 section 9.2).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BT/A7' have changed. Rerun to get them right.
+[18
+]
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ...) were drawn with radius 4.01pt instead of 5.47pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+[19
+]

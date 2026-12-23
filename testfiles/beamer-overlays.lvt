@@ -1,0 +1,104 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% beamer typesets a frame once for every overlay, so a diagram in a frame
+% with overlays is drawn several times: these are not different diagrams
+% with the same reference, also with \againframe. The messages of the rules
+% and the other warnings are those of the last overlay, once; if the
+% internals of beamer have another form, those of the first overlay, with a
+% note in the log. A sheet in a frame does not break the page.
+%
+% \againframe repeats the destinations of the frame, and the engines warn
+% about it in their own words: the test has no links nor destinations.
+\documentclass[hyperref={draft}]{beamer}
+\input{regression-test}
+\nofiles
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\IGNORE{}
+\begin{document}
+\START
+\begin{frame}{No overlays}
+\begin{idef0diagram}[number=A1, model=BM][scale=0.8, transform shape]
+\input{small-model}
+\end{idef0diagram}
+\end{frame}
+\TYPE{--- three overlays, a complete diagram}
+\begin{frame}{Pauses}
+First line.\pause Second line.\pause
+\begin{idef0diagram}[number=A2, model=BX][scale=0.8, transform shape]
+\input{small-model}
+\end{idef0diagram}
+\end{frame}
+\TYPE{--- arrows that appear on later overlays}
+\begin{frame}{Arrows one by one}
+\begin{idef0diagram}[number=A3, model=BY][scale=0.8, transform shape]
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \only<2->{\idefarrow{bake.O1}{O1}{Bread}}
+  \only<3->{\idefarrow{M1}{mix.M1, bake.M1}{Bakers}}
+\end{idef0diagram}
+\end{frame}
+\TYPE{--- the last overlay hides an arrow: its warnings, once}
+\begin{frame}{Hidden at the end}
+\begin{idef0diagram}[number=A5, model=BV][scale=0.8, transform shape]
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \only<1>{\idefarrow{bake.O1}{O1}{Bread}}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+  \only<2>{}
+\end{idef0diagram}
+\end{frame}
+\TYPE{--- a frame with a label, and the same frame again}
+\begin{frame}[label=again]{Again}
+First line.\pause
+\begin{idef0diagram}[number=A6, model=BU][scale=0.8, transform shape]
+\input{small-model}
+\end{idef0diagram}
+\end{frame}
+\againframe{again}
+\TYPE{--- warnings that are not of a rule: once, also the requests to rerun}
+\begin{frame}{Not a rule}
+First line.\pause Second line.\pause
+\begin{idef0diagram}[number=A8, model=BS][scale=0.8, transform shape]
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow[direction=east]{mix.O1}{bake.I1}{Dough}
+  \idefarrow{bake.O1}{O1}{Bread}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0diagram}
+\end{frame}
+\TYPE{--- a sheet in a frame}
+\begin{frame}{A sheet}
+\begin{idef0sheet}[number=A4, model=BZ, size={\linewidth}{0.85\textheight}]
+  [scale=0.5, transform shape]
+\input{small-model}
+\end{idef0sheet}
+\end{frame}
+\TYPE{--- internals of beamer of another form: the first overlay}
+\makeatletter
+\begingroup
+  \let\ifbeamer@anotherslide\relax
+  \csname __idefz_beamer_detect:\endcsname
+\endgroup
+\makeatother
+\begin{frame}{Fallback}
+\begin{idef0diagram}[number=A7, model=BT][scale=0.8, transform shape]
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \only<2->{\idefarrow{bake.O1}{O1}{Bread}}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0diagram}
+\end{frame}
+\END

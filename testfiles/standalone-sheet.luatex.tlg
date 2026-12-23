@@ -1,0 +1,45 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 738.06pt x 557.39pt, working zone 47.5pt, identification 32.3pt, message field 738.06pt x 477.59pt, print margin 28.45pt
+idef0 trace: diagram A1: reference SA/A1, context unknown, title ''
+(small-model.tex
+idef0 trace: diagram A1, box 1: staircase 1 at (0, 0), steps 100, 65
+idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram SA/A1, box mix: node A11
+idef0 trace: text colour: default
+idef0 trace: diagram A1, box 2: staircase 2 at (100, -65), steps 100, 65
+idef0 trace: box 2: I=1, C=1, O=1, M=1, call=no, corner=none
+idef0 trace: diagram SA/A1, box bake: node A12
+idef0 trace: text colour: default
+idef0 trace: label 'I1': (-93.4, 0) anchor east
+idef0 trace: label 'Flour': (-87.4, 3) anchor south west
+idef0 trace: route straight: (-90.4, 0) (-35.4, 0) 
+idef0 trace: label 'C1': (0, 68.4) anchor south
+idef0 trace: label 'Recipe': after the ICOM code anchor base west
+idef0 trace: route straight: (0, 65.4) (0, 40.4) 
+idef0 trace: route straight: (0, 40.4) (0, 20.4) 
+idef0 trace: route vertical-z: (0, 40.4) (0, 35.4) (100, 35.4) (100, -44.6) 
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+idef0 trace: label 'Dough': (53, -32.5) anchor west
+idef0 trace: route z: (35.4, 0) (50, 0) (50, -65) (64.6, -65) 
+idef0 trace: label 'O1': (193.4, -65) anchor west
+idef0 trace: label 'Bread': (187.4, -62) anchor south east
+idef0 trace: route straight: (135.4, -65) (190.4, -65) 
+idef0 trace: label 'M1': (100, -133.4) anchor north
+idef0 trace: label 'Bakers': after the ICOM code anchor base west
+idef0 trace: route straight: (100, -130.4) (100, -105.4) 
+idef0 trace: route vertical-z: (100, -105.4) (100, -100.4) (0, -100.4) (0, -20.4) 
+idef0 trace: route straight: (100, -105.4) (100, -85.4) 
+)
+idef0 trace: diagram SA/A1: room around the staircase 139pt x 112pt
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'SA/A1' have changed. Rerun to get them right.
+idef0 trace: diagram SA/A1: next steps 130, 90, reruns 1
+idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'SA/A1' have changed. Rerun to get them right.
+idef0 trace: sheet: node 'SA/A1', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 308.19pt x 216.01pt
+idef0 trace: sheet: drawing moved by 2.09, 0.17
+idef0 trace: sheet: page break after: no
+Bad grouping: 3!
