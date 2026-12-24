@@ -49,7 +49,14 @@
   \SIZE{\DIAGRAM}
   \SIZE{\SHEET}
 }
-% Another picture is left to the library.
-\PICTURE
+% Another picture is left to the library: in this mode it is only listed,
+% not drawn. What the library writes in the log is left out of the test.
+\TEST{Another picture is left to the library}{%
+  \OMIT
+  \setbox0=\hbox{\PICTURE}%
+  \TIMO
+  \TYPE{\ifdim\wd0>60pt drawn\else not drawn\fi}
+}
+\OMIT
 \END
 \end{document}

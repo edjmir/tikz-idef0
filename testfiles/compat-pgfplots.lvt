@@ -17,6 +17,9 @@
 \tikzset{idef0={trace}}
 \IGNORE{}
 \begin{document}
+% The math fonts are loaded the first time they are used: before the test,
+% so that the messages of LaTeX about them are left out.
+\sbox0{$x$}
 \START
 \setbox0=\hbox{\begin{tikzpicture}
   \begin{axis}[width=5cm] \addplot coordinates {(0,0) (1,1)}; \end{axis}

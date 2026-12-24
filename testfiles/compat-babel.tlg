@@ -3,10 +3,6 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Spanish
 ============================================================
-LaTeX Info: Redefining \. on input line ....
-LaTeX Info: Redefining \% on input line ....
-Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line ....
 active:":=<
 (compat-model.tex (compat-aux.tex)
 --- A-0
@@ -153,8 +149,6 @@ note w is BW/A2.{model}{1}
 ============================================================
 TEST 2: French
 ============================================================
-Package babel Info: 'french' activates 'french' shorthands.
-(babel)             Reported on input line ....
 active:":=<
 (compat-model.tex (compat-aux.tex)
 --- A-0
@@ -301,8 +295,6 @@ note w is BW/A2.{model}{1}
 ============================================================
 TEST 3: German
 ============================================================
-Package babel Info: 'ngerman' activates 'ngerman' shorthands.
-(babel)             Reported on input line ....
 active:":=<
 (compat-model.tex (compat-aux.tex)
 --- A-0
@@ -449,8 +441,6 @@ note w is BW/A2.{model}{1}
 ============================================================
 TEST 4: Turkish
 ============================================================
-Package babel Info: 'turkish' activates 'turkish' shorthands.
-(babel)             Reported on input line ....
 active:":=<
 (compat-model.tex (compat-aux.tex)
 --- A-0

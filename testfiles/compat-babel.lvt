@@ -3,7 +3,8 @@
 %
 % With babel in Spanish, French, German and Turkish, whose shorthands make
 % characters active (. < > ~ " : ; ! ? =): for each language, the log of
-% the model must be that of compat-plain.lvt.
+% the model must be that of compat-plain.lvt. The messages of babel when the
+% language changes are left out: they change between versions of babel.
 \documentclass{article}
 \input{regression-test}
 \usepackage[T1]{fontenc}
@@ -18,8 +19,8 @@
   \ifnum\catcode`\==13\space=\fi\ifnum\catcode`\<=13\space<\fi}}
 \begin{document}
 \START
-\TEST{Spanish}{\selectlanguage{spanish}\ACTIVE\input{compat-model}}
-\TEST{French}{\selectlanguage{french}\ACTIVE\input{compat-model}}
-\TEST{German}{\selectlanguage{ngerman}\ACTIVE\input{compat-model}}
-\TEST{Turkish}{\selectlanguage{turkish}\ACTIVE\input{compat-model}}
+\TEST{Spanish}{\OMIT\selectlanguage{spanish}\TIMO\ACTIVE\input{compat-model}}
+\TEST{French}{\OMIT\selectlanguage{french}\TIMO\ACTIVE\input{compat-model}}
+\TEST{German}{\OMIT\selectlanguage{ngerman}\TIMO\ACTIVE\input{compat-model}}
+\TEST{Turkish}{\OMIT\selectlanguage{turkish}\TIMO\ACTIVE\input{compat-model}}
 \END

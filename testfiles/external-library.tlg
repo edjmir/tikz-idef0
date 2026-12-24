@@ -15,7 +15,8 @@ TEST 2: A run of the library for one picture
 not drawn
 not drawn
 ============================================================
-Opening 'external-library.figlist' for writing.
-\tikzexternal@outfile=\write...
-Writing 'external-library-figure0' to 'external-library.figlist'.
-! Package tikz Warning: Some images are not up-to-date and need to be generated.  (external-library.aux)
+============================================================
+TEST 3: Another picture is left to the library
+============================================================
+not drawn
+============================================================

@@ -3,7 +3,9 @@
 %
 % The commands, the styles and both together, with the characters that babel
 % makes active in Spanish (< > . ~ ") and in French (: ; ! ?). The drawings
-% must be the same as without babel (TEST 1), except for the labels.
+% must be the same as without babel (TEST 1), except for the labels. The
+% messages of babel when the language changes are left out: they change
+% between versions of babel.
 \documentclass{article}
 \input{regression-test}
 \usepackage[T1]{fontenc}
@@ -16,9 +18,9 @@
 \input{idefz-test}
 \begin{document}
 \START
-\TEST{English}{\selectlanguage{english}\input{babel-commands}}
-\TEST{Spanish}{\selectlanguage{spanish}\SHOWACTIVE\input{babel-commands}}
-\TEST{French}{\selectlanguage{french}\SHOWACTIVE\input{babel-commands}}
+\TEST{English}{\OMIT\selectlanguage{english}\TIMO\input{babel-commands}}
+\TEST{Spanish}{\OMIT\selectlanguage{spanish}\TIMO\SHOWACTIVE\input{babel-commands}}
+\TEST{French}{\OMIT\selectlanguage{french}\TIMO\SHOWACTIVE\input{babel-commands}}
 \catcode`\.=\active \def.{\string.}
 \TEST{The point as an active character}{%
   \PICTURE{\tikzset{idef0={trace}}%

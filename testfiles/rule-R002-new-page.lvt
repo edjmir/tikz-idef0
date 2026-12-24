@@ -14,6 +14,9 @@
 \nofiles
 \tikzset{idef0={trace}}
 \begin{document}
+% The math fonts are loaded the first time they are used: before the test,
+% so that the messages of LaTeX about them are left out.
+\sbox0{$x$}
 \START
 \TEST{Page breaks}{
   \begin{idef0sheet}[number=A31, size={10cm}{6cm}]\end{idef0sheet}

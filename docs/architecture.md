@@ -16,7 +16,7 @@ línea cambian, así que se buscan por nombre de sección o de macro.
 | `config-memoize.lua` | Segunda configuración de pruebas: `testfiles-memoize/`, 8 compilaciones, sin XeTeX. |
 | `testfiles/` | Pruebas `.lvt`/`.tlg`; `testfiles/support/idefz-test.tex` tiene las órdenes comunes (`\IGNORE`, `\FAMILY`…). |
 | `examples/` | Galerías de desarrollo (no van a CTAN). |
-| `bench/` | Herramientas: `bench.lua`, `identity.lua`, `inventory.lua`, `tutorial.lua`, `overleaf/`. |
+| `bench/` | Herramientas: `bench.lua`, `identity.lua`, `inventory.lua`, `tutorial.lua`, `texlive.sh` (pruebas en la imagen del CI), `overleaf/`. |
 | `docs/norma.md` | Las reglas R001–R157 con palabras propias; su columna "Paquete" debe coincidir con la tabla del manual (`inventory.lua -c`). |
 
 ## 2. Organización de la implementación
@@ -146,6 +146,36 @@ regresión (CLAUDE.md, regla 5).
   que `docs/norma.md`; todo mensaje que no es de regla en "Other messages". Con `-k` imprime las filas
   de la referencia de llaves.
 - **`texlua bench/tutorial.lua`**: la comprobación del tutorial, sola.
+
+**Misma TeX Live que el CI.** Los `.tlg` se guardan con la TeX Live de la imagen
+`texlive/texlive:latest` (hoy, 2026), la misma del CI, aunque la instalación local sea otra.
+`bench/texlive.sh` corre cualquier orden en esa imagen con Podman, con el repositorio montado en
+`/work`:
+
+```
+podman pull docker.io/texlive/texlive:latest   # al empezar y cuando cambie la imagen
+bench/texlive.sh l3build check -q
+bench/texlive.sh l3build check -q -c config-memoize
+bench/texlive.sh l3build save -e luatex compat-babel
+bench/texlive.sh                               # una terminal en el contenedor
+```
+
+Los archivos quedan con el usuario propio (`--userns=keep-id`); las cachés de fuentes de LuaLaTeX se
+guardan en el volumen `tikz-idef0-texlive-home`. `IMAGE=...` elige otra imagen (p. ej. una TeX Live
+anterior, para la 8d). Una lista de órdenes se le pasa por la entrada (`bench/texlive.sh sh -s <
+guion.sh`). Para guardar un resultado nuevo, borrar antes `build/test`: el `.aux` de una corrida
+anterior puede cambiar la escalera. `l3build save -e luatex` escribe el `.luatex.tlg` aunque sea igual
+al `.tlg`: se borra si `cmp` no encuentra diferencias (solo se guardan los que difieren).
+
+**Las pruebas solo registran lo del paquete.** Los mensajes de otros paquetes y del motor cambian
+entre versiones de TeX Live, así que se dejan fuera del registro:
+
+- `\OMIT ... \TIMO` alrededor de lo que los produce (p. ej. `\selectlanguage` de babel);
+- lo que se carga la primera vez que se usa, antes de `\START` (p. ej. `\sbox0{$x$}` carga las
+  fuentes matemáticas);
+- si el mensaje ajeno sale en el mismo trozo que lo que se comprueba, se evita su causa (p. ej.
+  `hyperref={draft}` en `beamer-overlays`, sin destinos repetidos por `\againframe`);
+- `\nofiles` en las pruebas que no simulan el `.aux`: si no, el de un motor lo lee el siguiente.
 
 ## 8. Integración continua (Forgejo Actions)
 
