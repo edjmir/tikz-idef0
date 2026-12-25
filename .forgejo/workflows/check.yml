@@ -3,6 +3,9 @@
 #
 # On every push and pull request: the tests (with the check of the
 # tutorial), the tests with memoize and the inventory of public names.
+# A push that only changes files that neither the package nor these
+# checks read (notes, the README, examples, tools of the job "slow") does
+# not start the workflow; docs/norma.md is read by the inventory.
 # Every Monday, or by hand: also both manuals and the comparison with and
 # without memoize, which take longer.
 #
@@ -14,6 +17,17 @@ name: check
 
 on:
   push:
+    paths-ignore:
+      - CLAUDE.md
+      - README.md
+      - LICENSE
+      - .gitignore
+      - docs/architecture.md
+      - examples/**
+      - bench/bench.lua
+      - bench/identity.lua
+      - bench/texlive.sh
+      - bench/overleaf/**
   pull_request:
   schedule:
     - cron: "0 5 * * 1"
