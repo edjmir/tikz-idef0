@@ -1,12 +1,17 @@
 #!/usr/bin/env texlua
 --[[
-  Is the PDF file with memoize the same as without it? Development tool, not
-  part of the CTAN distribution. Run it from the root of the repository:
+  Is the PDF file with memoize the same as without it? Or, with -x, with the
+  TikZ library external? Development tool, not part of the CTAN
+  distribution. Run it from the root of the repository:
 
       texlua bench/identity.lua [options] [file.tex ...]
 
   -e ENG   engine (default pdflatex)
   -d DPI   resolution of the comparison (default 600: a pixel is 0.04 mm)
+  -x       the library external instead of memoize, in its usual mode: each
+           picture that is not a diagram is made by another run of the
+           engine, which needs -shell-escape. Only this tool uses it; the
+           package never does.
 
   Without files, the galleries of examples/. Each document is compiled from
   scratch, with and without memoize, until its .aux file does not change (and
@@ -18,15 +23,17 @@
   memoize puts a diagram in the page as a separate PDF file, with its
   position rounded, so the smoothed edge of a line can have another shade
   of grey. This is not a difference: a pixel is only counted if its value is
-  not between those of the pixel and its neighbours in the other page.
+  not between those of the pixel and its neighbours in the other page. The
+  same holds for the pictures that external makes.
 ]]
-local engine, dpi, files = "pdflatex", 600, {}
+local engine, dpi, files, external = "pdflatex", 600, {}, false
 local maxruns = 8
 local i = 1
 while arg[i] do
   local a = arg[i]
   if a == "-e" then i = i + 1; engine = arg[i]
   elseif a == "-d" then i = i + 1; dpi = tonumber(arg[i])
+  elseif a == "-x" then external = true
   elseif a:sub(1, 1) == "-" then
     io.stderr:write("unknown option " .. a .. "\n"); os.exit(2)
   else files[#files + 1] = a end
@@ -52,10 +59,11 @@ end
 local function sh(cmd) return os.execute(cmd .. " > /dev/null 2>&1") end
 
 -- compiles until nothing changes; returns the number of runs, or nil
-local function settle(where)
+local function settle(where, escape)
   local last
   for run = 1, maxruns do
-    sh(("cd %s && %s -interaction=nonstopmode doc.tex"):format(where, engine))
+    sh(("cd %s && %s %s-interaction=nonstopmode doc.tex")
+      :format(where, engine, escape and "-shell-escape " or ""))
     local now = read(where .. "/doc.aux")
     local new = read(where .. "/doc.mmz"):find("\\mmzNewExtern", 1, true)
     if now == last and not new then return run end
@@ -127,30 +135,58 @@ local function fail(text) bad = true; print("  DIFFERENT: " .. text) end
 for k, f in ipairs(files) do
   local text = read(f)
   assert(text:find("\\usepackage[^\n]-{tikz%-idef0}"), "no package in " .. f)
+  -- external does not work with the option tikz of standalone, with or
+  -- without the package, and is not needed there
+  local skip = external
+    and text:find("\\documentclass%[[^]\n]-tikz[^]\n]-%]{standalone}")
+  if skip then
+    print(f .. ": skipped, the option tikz of standalone")
+    goto next
+  end
   local at = {}
-  for _, kind in ipairs { "plain", "memoize" } do
+  local other = external and "external" or "memoize"
+  for _, kind in ipairs { "plain", other } do
     local d = ("%s/%d-%s"):format(dir, k, kind)
     at[kind] = d
     sh("rm -rf " .. d); sh("mkdir -p " .. d)
     sh(("cp build/unpacked/tikz-idef0.sty %s/"):format(d))
     local t = text
+    -- in one line: the same line numbers
     if kind == "memoize" then
-      t = "\\RequirePackage{memoize}" .. t   -- in one line: same numbers
+      t = "\\RequirePackage{memoize}" .. t
+    elseif kind == "external" then
+      t = t:gsub("(\\usepackage[^\n]-{tikz%-idef0})", function (p)
+        return p .. "\\usetikzlibrary{external}\\tikzset{external/system "
+          .. "call={" .. engine .. " \\tikzexternalcheckshellescape "
+          .. "-halt-on-error -interaction=batchmode -jobname \"\\image\" "
+          .. "\"\\texsource\"}}\\tikzexternalize[prefix=ext-]"
+      end, 1)
     end
     write(d .. "/doc.tex", t)
   end
-  local r1, r2 = settle(at.plain), settle(at.memoize)
-  local n1, n2 = pages(at.plain), pages(at.memoize)
-  local _, used = read(at.memoize .. "/doc.mmz"):gsub("\\mmzUsedCCMemo", "")
-  print(("%s: %d pages; stable in run %s, with memoize in run %s; "
-    .. "%d pictures from the cache"):format(f, n1, r1 or "-", r2 or "-", used))
+  local r1, r2 = settle(at.plain), settle(at[other], external)
+  local n1, n2 = pages(at.plain), pages(at[other])
+  local used
+  if external then
+    used = 0
+    local list = io.popen("ls " .. at.external)
+    for name in list:lines() do
+      if name:match("^ext%-.*%.pdf$") then used = used + 1 end
+    end
+    list:close()
+  else
+    _, used = read(at.memoize .. "/doc.mmz"):gsub("\\mmzUsedCCMemo", "")
+  end
+  print(("%s: %d pages; stable in run %s, with %s in run %s; %d pictures %s")
+    :format(f, n1, r1 or "-", other, r2 or "-", used,
+      external and "made by external" or "from the cache"))
   if not (r1 and r2) then fail("not stable after " .. maxruns .. " runs") end
   if n1 == 0 or n1 ~= n2 then fail(n1 .. " and " .. n2 .. " pages") end
-  if messages(at.plain) ~= messages(at.memoize) then fail("messages") end
-  if exported(at.plain) ~= exported(at.memoize) then fail(".aux files") end
+  if messages(at.plain) ~= messages(at[other]) then fail("messages") end
+  if exported(at.plain) ~= exported(at[other]) then fail(".aux files") end
   for p = 1, math.min(n1, n2) do
     local a, w, h, from = page(at.plain, p)
-    local b, w2, h2, from2 = page(at.memoize, p)
+    local b, w2, h2, from2 = page(at[other], p)
     if not w or w ~= w2 or h ~= h2 or from ~= from2 then
       fail("size of page " .. p)
     elseif a ~= b then
@@ -158,6 +194,8 @@ for k, f in ipairs(files) do
       if n > 0 then fail(("page %d, %d pixels"):format(p, n)) end
     end
   end
+  ::next::
 end
-print(bad and "NOT the same" or "the same with and without memoize")
+print(bad and "NOT the same"
+  or ("the same with and without " .. (external and "external" or "memoize")))
 os.exit(bad and 1 or 0)

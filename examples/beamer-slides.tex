@@ -1,0 +1,57 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Slides (Phase 8): diagrams in beamer frames, with pauses, \only, the key
+% "visible on" of the TikZ library overlay-beamer-styles, \againframe and a
+% sheet. bench/identity.lua compares it with and without memoize or the
+% library external. The model (a bakery) is our own example.
+\documentclass{beamer}
+\usepackage{tikz-idef0}
+\usetikzlibrary{overlay-beamer-styles}
+\newcommand\BAKERY{%
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}}
+\begin{document}
+\begin{frame}{A diagram}
+\begin{idef0diagram}[number=A1, model=SL][scale=0.8, transform shape]
+  \BAKERY
+  \idefarrow{bake.O1}{O1}{Bread}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0diagram}
+\end{frame}
+\begin{frame}{After a pause}
+The first step.\pause
+\begin{idef0diagram}[number=A2, model=SM][scale=0.8, transform shape]
+  \BAKERY
+  \idefarrow{bake.O1}{O1}{Bread}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0diagram}
+\end{frame}
+\begin{frame}{One arrow after another}
+\begin{idef0diagram}[number=A3, model=SN][scale=0.8, transform shape]
+  \BAKERY
+  \only<2->{\idefarrow{bake.O1}{O1}{Bread}}
+  \idefarrow[tikz={visible on=<3->}]{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0diagram}
+\end{frame}
+\begin{frame}[label=again]{Once more}
+The first step.\pause
+\begin{idef0diagram}[number=A4, model=SO][scale=0.8, transform shape]
+  \BAKERY
+  \idefarrow{bake.O1}{O1}{Bread}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0diagram}
+\end{frame}
+\againframe{again}
+\begin{frame}{A sheet}
+\begin{idef0sheet}[number=A5, model=SP, author=E. J.,
+    size={\linewidth}{0.85\textheight}][scale=0.5, transform shape]
+  \BAKERY
+  \idefarrow{bake.O1}{O1}{Bread}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0sheet}
+\end{frame}
+\end{document}
