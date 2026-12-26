@@ -1,0 +1,60 @@
+% Proyecto de prueba de tikz-idef0 en Windows (instrucciones en LEEME.txt).
+% El modelo del taller de bicicletas de la galería del manual: A-0 y A0
+% como diagramas, A2 en una hoja, una nota y las citas. Completo y sin
+% avisos de reglas (solo "Rerun" en las primeras compilaciones).
+\section*{A-0}
+\begin{idef0diagram}[number=A-0, model=BW, model name=Bicycle Workshop,
+    title=Bicycle Repair, viewpoint=Workshop manager,
+    purpose=To show how a repair is done and billed.]
+  \idefbox[inputs=2, controls=2, outputs=2, mechanisms=2,
+    detailed]{run}{Repair Bicycles}
+  \idefarrow{I}{run.I1}{Damaged Bicycles}
+  \idefarrow{I}{run.I2}{Spare Parts}
+  \idefarrow[length=5.5em]{C}{run.C1}{Repair\\Standards}
+  \idefarrow{C}{run.C2}{Customer\\Requests}
+  \idefarrow{run.O1}{O}{Repaired Bicycles}
+  \idefarrow{run.O2}{O}{Invoices}
+  \idefarrow{M}{run.M1}{Mechanics}
+  \idefarrow[length=5em]{M}{run.M2}{Tools}
+\end{idef0diagram}
+
+\section*{A0}
+\begin{idef0diagram}[number=A0, model=BW, gap x=4em, gap y=3em]
+  \idefbox[outputs=2]{insp}{Inspect Bicycles}
+  \idefbox[inputs=2, controls=2, outputs=2, mechanisms=2,
+    detailed]{fix}{Fix Bicycles}
+  \idefbox[call=AC/A0]{bill}{Bill Customers}
+  \idefarrow{I1}{insp.I1}{Damaged\\Bicycles}
+  \idefarrow{C2}{insp.C1}{Customer Requests}
+  \idefarrow{insp.O1}{fix.C1}{Work Orders}
+  \idefarrow{insp.O2[label side=left]}{fix.I1}{Inspected\\Bicycles}
+  \idefarrow{I2}{fix.I2}{Spare Parts}
+  \idefarrow{C1}{fix.C2}{Repair\\Standards}
+  \idefarrow{fix.O1}{O1}{Repaired Bicycles}
+  \idefarrow{fix.O2}{bill.C1}{Labour Record}
+  \idefarrow{bill.O1}{O2}{Invoices}
+  \idefarrow{M1}{fix.M1, bill.M1}{Mechanics}
+  \idefarrow{M2}{fix.M2[tunnel]}{Tools}
+\end{idef0diagram}
+
+Box \idefnoderef[BW/A0]{fix} is detailed on the next page; note
+\idefnoteref[BW/A2]{w} is on it.
+
+\begin{landscape}
+\begin{idef0sheet}[number=A2, model=BW, author=E. J.,
+    status=draft, c number=EJ3, gap x=5em, gap y=3em]
+  \idefbox{strip}{Remove Worn Parts}
+  \idefbox[inputs=2, controls=2]{fit}{Fit New Parts}
+  \idefbox[controls=2, outputs=2]{test}{Test Bicycles}
+  \idefarrow{I1}{strip.I1}{Inspected\\Bicycles}
+  \idefarrow{C1}{strip.C1, test.C2}{Work Orders}
+  \idefarrow{strip.O1}{fit.I1}{Stripped\\Bicycles}
+  \idefarrow{I2}{fit.I2}{Spare Parts}
+  \idefarrow{C2}{fit.C2, test.C1}{Repair\\Standards}
+  \idefarrow{fit.O1[label side=left]}{test.I1}{Assembled\\Bicycles}
+  \idefarrow{test.O1}{O1}{Repaired Bicycles}
+  \idefarrow[note=w]{test.O2}{O2}{Labour Record}
+  \idefarrow{M1}{strip.M1, fit.M1, test.M1}{Mechanics}
+  \idefmodelnote{w}{Hours of each step.}
+\end{idef0sheet}
+\end{landscape}

@@ -1,0 +1,24 @@
+% Proyecto de prueba de tikz-idef0 en Windows: la clase standalone con su
+% opción tikz, una página por diagrama, hoja y dibujo suelto.
+% Instrucciones en LEEME.txt.
+\documentclass[tikz]{standalone}
+\usepackage{tikz-idef0}
+\newcommand\BAKERY{%
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow{bake.O1}{O1}{Bread}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}}
+\begin{document}
+\begin{idef0diagram}[number=A1, model=WE]
+  \BAKERY
+\end{idef0diagram}
+\begin{idef0sheet}[number=A1, model=WF, author=E. J.]
+  \BAKERY
+\end{idef0sheet}
+\begin{tikzpicture}
+  \idefbox[number=1]{loose}{Loose Box}
+\end{tikzpicture}
+\end{document}

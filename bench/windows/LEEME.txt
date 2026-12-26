@@ -1,0 +1,129 @@
+PRUEBA DE tikz-idef0 EN WINDOWS (TeX Live y MiKTeX)
+=================================================
+
+Qué se quiere saber
+  1. ¿El paquete funciona en Windows con TeX Live y con MiKTeX: documento
+     con diagramas y una hoja, beamer y standalone?
+  2. ¿Qué paquetes instala MiKTeX al vuelo, y falta alguno?
+  3. ¿memoize llena su caché en Windows con su extracción por defecto (un
+     programa de Perl) y con extract=tex (sin Perl ni Python)?
+
+Archivos
+  documento.tex      article: A-0 y A0 como diagramas, A2 en una hoja
+                     (horizontal, con pdflscape), una nota y las citas
+  modelo.tex         el modelo que leen documento.tex y los dos de memoize
+  diapositivas.tex   beamer: pausas, \only, "visible on", \againframe, hoja
+  paginas.tex        standalone con la opción tikz: diagrama, hoja y dibujo
+  memoize-perl.tex   documento.tex con \usepackage{memoize}
+  memoize-tex.tex    documento.tex con \usepackage[extract=tex]{memoize}
+  tikz-idef0.sty     el paquete (versión de desarrollo)
+  Ninguno da avisos de tikz-idef0, salvo "Rerun" en la primera compilación.
+
+Todo se hace en una ventana de "Símbolo del sistema" (cmd.exe) abierta en
+la carpeta descomprimida. Compilar = escribir el comando y pulsar Enter.
+Cada compilación deja un .log con el mismo nombre del documento.
+
+
+PARTE A: TeX Live
+-----------------
+Preparación
+  a. Comprueba qué TeX se usa:
+       where pdflatex
+       pdflatex --version
+       tlmgr --version
+     Anota las tres salidas (la primera línea de cada una basta). Si
+     "where" muestra una ruta de MiKTeX antes que la de TeX Live, para esta
+     parte pon TeX Live primero:
+       set PATH=C:\texlive\2026\bin\windows;%PATH%
+     (cambia 2026 por tu año).
+  b. Anota también si tienes Perl y Python aparte de TeX Live:
+       where perl
+       where python
+     ("where" puede decir que no encuentra nada: anótalo igual).
+
+Paso 1: documento, beamer y standalone
+  1. pdflatex documento      (cuatro veces)
+  2. pdflatex diapositivas   (cuatro veces)
+  3. pdflatex paginas        (cuatro veces)
+  4. Después de la cuarta compilación de cada uno, busca en su .log las
+     líneas con "Error", "Warning" o que empiecen con "!". Copia las que
+     encuentres; no hace falta copiar las de "Rerun" de la primera vez.
+  5. Abre los tres PDF. Deben tener: documento 2 páginas (la segunda
+     horizontal, con la hoja y su marco), diapositivas 11 páginas, paginas
+     3 páginas (diagrama, hoja y una caja sola). Anota cualquier cosa rara.
+
+Paso 2: memoize con su extracción por defecto (Perl)
+  6. pdflatex memoize-perl   (cuatro veces). Anota cuánto tarda cada vez.
+  7. Después de cada compilación, anota:
+       - si salió algún error (líneas con "!" en memoize-perl.log, sobre
+         todo "Extraction of extern ... was unsuccessful");
+       - las líneas de memoize-perl.log que contengan "runsystem";
+       - cuántos .pdf hay en la caché:
+           dir /b memoize-perl.memo.dir\*.pdf
+     Si todo va bien, en la 3.ª o la 4.ª compilación hay 3 archivos .pdf y
+     el documento sale de la caché (más rápido).
+  8. Abre memoize-perl.pdf: debe tener 2 páginas, iguales a documento.pdf,
+     sin una página extra al final.
+  Nota: según el manual de memoize, en Windows el Perl que trae TeX Live no
+  basta para su extracción (le falta la biblioteca PDF::API2); si falla, es
+  lo esperado. No instales nada para arreglarlo: solo anótalo.
+
+Paso 3: memoize con extract=tex
+  extract=tex extrae con pdfTeX, sin Perl ni Python, pero memoize tiene que
+  poder llamar a pdftex, y eso exige -shell-escape.
+  9. pdflatex memoize-tex      (cuatro veces, SIN -shell-escape). Anota los
+     errores (esperado: "Extraction of extern page 1 ... using method "tex"
+     was unsuccessful" desde la 3.ª compilación).
+ 10. Borra la caché y los auxiliares:
+       rmdir /s /q memoize-tex.memo.dir
+       del memoize-tex.aux memoize-tex.mmz memoize-tex.pdf
+ 11. pdflatex -shell-escape memoize-tex   (cuatro veces). Anota lo mismo que
+     en el paso 7 (errores, "runsystem", número de .pdf en
+     memoize-tex.memo.dir, tiempos) y revisa el PDF como en el paso 8.
+
+Paso 4 (opcional): Python
+ 12. Solo si "where python" encontró Python y quieres probarlo:
+       pip install pdfrw2
+     Cambia en memoize-perl.tex \usepackage{memoize} por
+     \usepackage[extract=python]{memoize}, borra su caché (como en el paso
+     10, con memoize-perl) y repite los pasos 6 a 8.
+
+
+PARTE B: MiKTeX
+---------------
+Preparación
+  c. Si no lo tienes, instala MiKTeX desde https://miktex.org/download
+     ("Install just for me"). En la pregunta "Install missing packages on
+     the fly" elige "Ask me": así MiKTeX muestra el nombre de cada paquete
+     antes de instalarlo, y puedes anotarlos todos.
+  d. Abre MiKTeX Console y pulsa "Check for updates" y "Update now".
+  e. En una ventana nueva de cmd.exe, pon MiKTeX primero (TeX Live sigue
+     instalado y no se toca):
+       set PATH=%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64;%PATH%
+       where pdflatex
+       pdflatex --version
+       miktex --version
+     La primera ruta de "where" debe ser la de MiKTeX. Anota las versiones.
+  f. Copia la carpeta descomprimida en otra carpeta nueva para MiKTeX, para
+     no mezclar sus auxiliares y cachés con los de TeX Live.
+
+Pasos
+  13. Repite los pasos 1 a 11 en esa carpeta. Cada vez que MiKTeX pregunte
+      por un paquete, anota su nombre y acepta.
+  14. Si en el paso 11 MiKTeX no reconoce -shell-escape, usa
+      --enable-write18.
+
+
+Qué reportar
+  - Las versiones de la preparación (a, b, e) y el sistema (Windows 10/11).
+  - Por cada parte (TeX Live y MiKTeX):
+      - paso 1–5: errores o avisos de cada documento; número de páginas;
+        cualquier diferencia que veas en los PDF;
+      - paso 6–8 (memoize-perl): errores, líneas "runsystem", número de .pdf
+        en la caché tras cada compilación, tiempos y páginas del PDF;
+      - paso 9 (memoize-tex sin -shell-escape): errores;
+      - paso 11 (memoize-tex con -shell-escape): lo mismo que en 6–8;
+      - paso 12, si lo hiciste.
+  - Solo MiKTeX: la lista de paquetes que instaló al vuelo y si alguno no
+    se pudo instalar.
+  Si algo falla, manda también el .log completo de ese documento.
