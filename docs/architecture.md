@@ -13,7 +13,7 @@ línea cambian, así que se buscan por nombre de sección o de macro.
 | `tikz-idef0.ins` | Genera `tikz-idef0.sty`. |
 | `tikz-idef0-code.tex` | Lee el `.dtx` en modo `full`: manual con la implementación e índice. El driver del `.dtx` usa `onlydoc`. |
 | `build.lua` | l3build: motores, zip de CTAN, `tag` (versión y fecha en el `.dtx` y el README), `checkinit_hook` (comprobación del tutorial). |
-| `config-memoize.lua` | Segunda configuración de pruebas: `testfiles-memoize/`, 8 compilaciones, sin XeTeX. |
+| `config-memoize.lua` | Segunda configuración de pruebas: `testfiles-memoize/`, 8 compilaciones; XeLaTeX como motor `xepdf`, para que genere el PDF. |
 | `testfiles/` | Pruebas `.lvt`/`.tlg`; `testfiles/support/idefz-test.tex` tiene las órdenes comunes (`\IGNORE`, `\FAMILY`…). |
 | `examples/` | Galerías de desarrollo (no van a CTAN). |
 | `bench/` | Herramientas: `bench.lua`, `identity.lua`, `inventory.lua`, `tutorial.lua`, `texlive.sh` (pruebas en la imagen del CI), `overleaf/`. |
@@ -132,12 +132,19 @@ regresión (CLAUDE.md, regla 5).
   reales) y luego todas las pruebas en pdfTeX, LuaTeX y XeTeX. Una sola: `l3build check -e pdftex
   nombre`; guardar un resultado nuevo: `l3build save nombre` (revisar el `.tlg` antes). Los `.tlg`
   por motor (`.luatex.tlg`, `.xetex.tlg`) existen solo cuando las fuentes cambian medidas.
-- **`l3build check -c config-memoize`**: las pruebas de memoize (8 compilaciones cada una).
+- **`l3build check -c config-memoize`**: las pruebas de memoize (8 compilaciones cada una), en pdfTeX,
+  LuaTeX y XeTeX. l3build da `-no-pdf` a todo motor cuyo nombre lleva "xetex", y memoize necesita el
+  PDF: XeLaTeX corre como el motor `xepdf` (`specialformats`), con sus resultados en `.xepdf.tlg`.
 - **`l3build doc`**: los dos manuales. El de usuarios debe salir sin overfull ni avisos.
 - **Galerías** (`examples/*.tex`): compilan con la validación activa y sin avisos; se revisan a ojo
   tras cada cambio de dibujo.
 - **`texlua bench/identity.lua`**: compila las galerías con y sin memoize hasta estabilizarse y
-  compara páginas (600 ppp), mensajes y `.aux`. Antes de cada versión.
+  compara páginas (600 ppp), mensajes y `.aux`. Antes de cada versión. `-e lualatex`, `-e xelatex`;
+  `-x` compara con la librería external en su modo normal (con `-shell-escape`, solo en esta
+  herramienta). Otros documentos como argumentos, p. ej. `examples/beamer-slides.tex` y
+  `examples/standalone-pages.tex` (con `-x` se salta, porque external no funciona con la opción `tikz`
+  de standalone). Se corre en la imagen del CI: la imagen no trae `pdftoppm`, así que se instala antes
+  (`apt-get install poppler-utils`, sin `--userns=keep-id`).
 - **`texlua bench/bench.lua -r <versión anterior>`**: velocidad respecto a TikZ normal (hoja típica,
   60 flechas, 30 hojas). Opciones: `-q` sin las 30 hojas, `-e lualatex`, `-o` genera
   `build/overleaf.zip`. Se comparan proporciones, no segundos.
@@ -181,15 +188,23 @@ entre versiones de TeX Live, así que se dejan fuera del registro:
 
 `.forgejo/workflows/check.yml` corre en un contenedor `texlive/texlive:latest`:
 
-- en cada push y pull request: `l3build check`, `l3build check -c config-memoize` e
-  `inventory.lua -c`;
+- en cada push y pull request: `l3build check -c build` (solo la configuración principal; sin `-c`,
+  l3build corre también la de memoize, que es el paso siguiente), `l3build check -c config-memoize` e
+  `inventory.lua -c`. Un push que solo cambia archivos que ni el paquete ni estas comprobaciones leen
+  (`CLAUDE.md`, `README.md`, `LICENSE`, `.gitignore`, `docs/architecture.md`, `examples/`, y
+  `bench/bench.lua`, `identity.lua`, `texlive.sh` y `overleaf/`) no lanza el workflow (`paths-ignore`);
+  `docs/norma.md` sí, porque lo lee `inventory.lua`;
 - los lunes, o a mano (botón "Run workflow"): además `l3build doc` (el manual de usuarios sin overfull
-  ni avisos) e `identity.lua`.
+  ni avisos) e `identity.lua` con pdfLaTeX y LuaLaTeX. XeLaTeX y `-x` quedan fuera por ahora: con
+  XeLaTeX, memoize pierde la transparencia y coloca mal una figura abandonada (de memoize, no del
+  paquete).
 
 No usa secretos. La imagen trae `git` pero no Node.js, así que no se usa la acción `checkout` (que
 necesita Node.js): cada trabajo clona el repositorio con `git` y el token automático del trabajo
-(`github.token`) y pasa al commit del evento. Tiempos máximos: 60 min (`check`; aquí tarda unos 6) y
-120 min (`slow`; aquí unos 8), para equipos más lentos que este.
+(`github.token`) y pasa al commit del evento. Tiempos máximos: 90 min (`check`) y 120 min (`slow`).
+El runner tarda unas 2.4 veces lo que el equipo local: `check -c build` tarda aquí unos 14 min (en el
+contenedor) y en Actions unos 33; las pruebas de memoize, aquí unos 2 y allá unos 5; `identity.lua`
+con pdfLaTeX y LuaLaTeX, aquí unos 2.5 min por motor.
 
 **¿Sirve un runner que ya existe?** En el servidor:
 

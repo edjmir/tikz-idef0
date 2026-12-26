@@ -421,10 +421,24 @@
 % ...
 % \idefarrow[tikz={visible on=<2->}]{bake.O1}{O1}{Bread}
 % \end{idefcodebox}
+% With XeLaTeX and \pkg{memoize}, |visible on| no longer hides anything:
+% the pictures of the cache lose their transparency, which is how the key
+% hides a part. This comes from \pkg{memoize} with XeLaTeX, not from this
+% package. There, compile with pdfLaTeX or LuaLaTeX, leave the arrow out
+% with |\only| (the warnings then describe the last overlay, as said
+% above), or draw the diagrams of that frame without the cache, with the
+% key \texttt{externalize=false} (section~\ref{sec:cache}).
+%
 % With the class \cls{standalone}, a sheet is a page of the size
 % \texttt{letter-landscape} (section~\ref{sec:sheet}); with its option
 % \texttt{tikz}, every diagram, every sheet and every other picture is a
-% page of its own.
+% page of its own. With that option, \pkg{memoize} and the library
+% \texttt{external} fail in every \texttt{tikzpicture}, with or without
+% this package: with \pkg{memoize}, add
+% |\mmzset{deactivate=tikzpicture}| (the diagrams and the sheets are still
+% kept in the cache); the library \texttt{external} is not needed there,
+% as every picture is a page already. Without the option \texttt{tikz},
+% both work as in any other document.
 %
 % \emph{Several runs.} Like the cross-references of \LaTeX, the package
 % keeps in the \texttt{.aux} file what it learns at the end of a diagram:
@@ -2215,6 +2229,23 @@
 % A diagram with an error (also because of \texttt{strict}) or with a
 % ``Rerun'' is not kept.
 %
+% \emph{The end of a diagram.} With \pkg{memoize}, the package reads the
+% body of a diagram or a sheet as text, to know the line of every arrow,
+% and it looks for |\end{idef0diagram}| or |\end{idef0sheet}| written
+% exactly like that. With a space or a line break before the brace, as in
+% |\end {idef0diagram}|, the end is not found and \TeX\ stops with ``File
+% ended while scanning use of \cs{begin}\{idef0diagram\}''. Write the end
+% without the space, or turn the cache off for that diagram with the key
+% \texttt{externalize=false}. The mode \texttt{verbatim} of \pkg{memoize}
+% has the same limit.
+%
+% \emph{XeLaTeX.} With XeLaTeX, the pictures that \pkg{memoize} keeps lose
+% their transparency (so the key |visible on| of \cls{beamer} no longer
+% hides, section~\ref{sec:install}), and a picture with an error is placed
+% to the left and lower than it should be. Both come from \pkg{memoize} with
+% XeLaTeX, also with TikZ alone; pdfLaTeX and LuaLaTeX give the same
+% document with and without the cache.
+%
 % \emph{\pkg{latexmk}.} \pkg{latexmk} runs \LaTeX\ again when an auxiliary
 % file changes, but it does not know about the additional pages of
 % \pkg{memoize}. After a change that leaves the \texttt{.aux} file as it was
@@ -2726,6 +2757,12 @@
 %     & A new version of \cls{beamer}; in a frame with overlays, the warnings
 %       describe the first overlay instead of the last. Please report it. \\
 %     ^^A msg: beamer-fallback
+%   File ended while scanning use of \cs{begin}\{idef0diagram\} (or
+%     \{idef0sheet\}).
+%     & An error of \TeX, with \pkg{memoize}: the end of the environment is
+%       not written as \cs{end}\texttt{\{idef0diagram\}} or
+%       \cs{end}\texttt{\{idef0sheet\}}, with no space before the brace (section~\ref{sec:cache}). Write it so, or
+%       give the diagram the key \texttt{externalize=false}. \\
 % \end{ideftablelong}
 %
 % \section{Known limitations}\label{sec:limits}
@@ -2775,9 +2812,21 @@
 %     does not turn pages: use the package \pkg{pdflscape}.
 %   \item \emph{Caches.} \pkg{memoize} does not see a change in a macro of
 %     the document or in a TikZ style that is not one of the package: delete
-%     the directory of the cache. With the library \texttt{external}, the
-%     diagrams of the package are always drawn, not externalized
-%     (section~\ref{sec:cache}).
+%     the directory of the cache. With \pkg{memoize}, the end of a diagram
+%     or a sheet must be written |\end{idef0diagram}| or |\end{idef0sheet}|,
+%     without a space. With XeLaTeX, the cache loses transparency. With
+%     the library \texttt{external}, the diagrams of the package are always
+%     drawn, not externalized (section~\ref{sec:cache}).
+%   \item \emph{\TeX\ Live 2025, pdfLaTeX and \cls{standalone}.} There, a
+%     TikZ node placed at an anchor such as \texttt{base east} of another
+%     node lands at the left of the picture, also with TikZ alone; in the
+%     package, the label of a boundary arrow next to its ICOM code, below or
+%     above a box. LuaLaTeX, the class \cls{article} and \TeX\ Live 2026
+%     (pgf 3.1.12) are right: update \TeX\ Live.
+%   \item \emph{The option \texttt{tikz} of \cls{standalone}} does not work
+%     with the library \texttt{external}, in any picture, nor with
+%     \pkg{memoize}, unless the document has
+%     |\mmzset{deactivate=tikzpicture}| (section~\ref{sec:install}).
 % \end{itemize}
 %
 % \section{Gallery}\label{sec:gallery}
