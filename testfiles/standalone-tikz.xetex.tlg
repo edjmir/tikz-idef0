@@ -69,7 +69,6 @@ idef0 trace: diagram SB/A1: room around the staircase 139pt x 112pt
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'SB/A1' have changed. Rerun to get them right.
 idef0 trace: diagram SB/A1: next steps 130, 90, reruns 1
 idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
-Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'SB/A1' have changed. Rerun to get them right.
 idef0 trace: sheet: node 'SB/A1', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 308.19pt x 216.01pt

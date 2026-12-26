@@ -5418,14 +5418,25 @@
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{macro}{\@@_diagram_begin:n, \@@_diagram_end:}
+% \begin{macro}{\@@_diagram_begin:n, \@@_diagram_end:, \@@_dg_rerun:}
 %   The saved values of a diagram are, in order: the size of its uniform
 %   boxes, the size of the largest box of the staircase, the number of
 %   boxes on the staircase, and the boxes off the diagonal in the order of
-%   their numbers.
+%   their numbers. A diagram asks for another run once, although both its
+%   saved values and the step of its sheet change (\cs{@@_dg_rerun:}).
 %    \begin{macrocode}
+\bool_new:N \g_@@_dg_rerun_bool
+\cs_new_protected:Npn \@@_dg_rerun:
+  {
+    \bool_if:NF \g_@@_dg_rerun_bool
+      {
+        \bool_gset_true:N \g_@@_dg_rerun_bool
+        \@@_warning:nV { diagram-rerun } \l_@@_dg_page_tl
+      }
+  }
 \cs_new_protected:Npn \@@_diagram_begin:n #1
   {
+    \bool_gset_false:N \g_@@_dg_rerun_bool
     \dim_set:Nn \l_@@_dg_em_dim { 1em }
     \bool_set_true:N \l_@@_in_diagram_bool
     \pgfqkeys { /idef0/diagram } {#1}
@@ -5547,8 +5558,7 @@
     \str_if_eq:VVF \l_@@_dg_new_tl \l_@@_dg_saved_tl
       {
         \@@_uncached:
-        \@@_warning:nV { diagram-rerun }
-          \l_@@_dg_page_tl
+        \@@_dg_rerun:
       }
     \@@_export:ne { diagram }
       {
@@ -6266,8 +6276,7 @@
         \int_incr:N \l_@@_dg_reruns_int
         \@@_settle_set:
         \@@_uncached:
-        \@@_warning:nV { diagram-rerun }
-          \l_@@_dg_page_tl
+        \@@_dg_rerun:
       }
       {
         \int_set:Nn \l_@@_dg_reruns_int { \c_@@_settle_max_int + 1 }

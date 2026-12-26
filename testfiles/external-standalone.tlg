@@ -12,7 +12,6 @@ drawn
 Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 )
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'SB/A1' have changed. Rerun to get them right.
-Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'SB/A1' have changed. Rerun to get them right.
 drawn
 ============================================================
 ============================================================

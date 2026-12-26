@@ -283,7 +283,6 @@ idef0 trace: diagram A3: next steps 130, 90, reruns 1
 \idefz@extent{A3}{5pt}{39pt}
 \idefz@settle{A3}{{1}{130pt}{90pt}{2;70;40;500;270.2}}
 idef0 trace: diagram A3: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
-Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
 \idefz@diagram{A3}{70pt}{40pt}{70pt}{40pt}{2}{}
 idef0 trace: sheet: node 'A3', title '', c-number '', status working, notes used 2
 idef0 trace: sheet: context empty
