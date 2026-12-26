@@ -14,7 +14,9 @@
 %     about them comes in every run;
 % A7  with an error (one box, with "strict"): drawn in every run;
 % the two diagrams without a number are told apart.
-% A picture that is not a diagram is kept by memoize as always.
+% A picture that is not a diagram is kept by memoize as always; one with a
+% warning is not kept, and its warning gives the line where the picture ends,
+% as "near line" (#10, finding 6: memoize reads the picture whole first).
 \input{idefz-fresh}
 \documentclass{article}
 \input{regression-test}
@@ -60,7 +62,10 @@
 \cs_set_protected:Npn \__idefz_report_now:nnnnnn #1#2#3#4#5#6
   {
     \clist_if_in:nnTF
-      { diagram-duplicate , diagram-rerun , node-ambiguous , note-ambiguous }
+      {
+        diagram-duplicate , diagram-rerun , node-ambiguous , note-ambiguous ,
+        diagonal-segment
+      }
       {#2}
       { \TIMO \TYPE { message~#2:~#3 } \OMIT }
       { \REPORT {#1} {#2} {#3} {#4} {#5} {#6} }
@@ -126,6 +131,12 @@
 
 \begin{tikzpicture}
   \draw (0,0) circle (1pt);
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \idefbox[number=1]{weigh}{Weigh}
+  \draw [idef0 arrow] (weigh.O1) --
+    ++(1,1);
 \end{tikzpicture}
 \TIMO
 \end{document}

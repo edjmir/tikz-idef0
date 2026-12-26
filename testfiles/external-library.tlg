@@ -22,7 +22,7 @@ not drawn
 ============================================================
 TEST 4: A picture with elements of the package is drawn, with its warnings
 ============================================================
-Package tikz-idef0 Warning: The arrow from box 1 'Mix', anchor O1 (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+Package tikz-idef0 Warning: The arrow from box 1 'Mix', anchor O1 (drawn near line 92, the end of its picture) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
 drawn
 Package tikz-idef0 Warning: An IDEF0 box has no number (rule R014). Give it one with 'number=<digit>'.
 drawn

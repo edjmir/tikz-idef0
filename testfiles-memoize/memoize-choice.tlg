@@ -3,6 +3,7 @@ Don't change this file in any respect.
 two of A5: A52
 one of A2: A21
 message diagram-duplicate: A6
+message diagonal-segment: from box 1 'Weigh', anchor O1 (drawn near line 140, the end of its picture)
 run 1, drawn: A1 A2 A3 A4 A5 A6 A6 A7 unnumbered 1 unnumbered 2
 run 2, drawn: A1 A2 A3 A4 A5 A6 A6 A7 unnumbered 1 unnumbered 2
 run 3, drawn: A2 A3 A7

@@ -2230,7 +2230,11 @@
 % ``Rerun'' is not kept. A picture that is not a diagram but holds elements
 % of the package is kept by \pkg{memoize} as any other picture, but only
 % when it gives no warning: until its warnings are dealt with, it is drawn
-% in every compilation and they come back each time.
+% in every compilation and they come back each time. \pkg{memoize} reads
+% such a picture whole before it is drawn, so its warnings cannot know the
+% line of each arrow: they give the line where the picture ends, as
+% ``drawn near line \meta{n}, the end of its picture''. The diagrams give
+% the exact line.
 %
 % \emph{The end of a diagram.} With \pkg{memoize}, the package reads the
 % body of a diagram or a sheet as text, to know the line of every arrow,
@@ -2302,8 +2306,9 @@
 % box or an arrow hidden in a command of the user is not found: the picture
 % is externalized, and its messages are lost. And the word |idef0| anywhere
 % in the picture, also in a comment or in a name, keeps it from being
-% externalized. A picture that is not a diagram
-% can be externalized although it cites a box with \cs{idefnoderef}, but the
+% externalized. As with \pkg{memoize}, the warnings of such a picture give
+% the line where it ends (``near line \meta{n}, the end of its picture'').
+% A picture that is not a diagram can be externalized although it cites a box with \cs{idefnoderef}, but the
 % library does not see when the number changes.
 %
 % \section{Key reference}\label{sec:keyref}
@@ -2838,6 +2843,10 @@
 %     of the package. These are found by their text: a box hidden in a
 %     command of the user is missed, and a picture with the word |idef0| in
 %     a comment or a name is drawn too (section~\ref{sec:cache}).
+%   \item \emph{Lines in a picture that is not a diagram.} Under
+%     \pkg{memoize} or the library \texttt{external}, its warnings give the
+%     line where the picture ends, not the line of the arrow, and say so
+%     (``near line''). In a diagram the line is exact.
 %   \item \emph{\TeX\ Live 2025, pdfLaTeX and \cls{standalone}.} There, a
 %     TikZ node placed at an anchor such as \texttt{base east} of another
 %     node lands at the left of the picture, also with TikZ alone; in the
@@ -13770,7 +13779,10 @@
 %   the anchor. Only an arrow with nothing of that is named by its
 %   coordinates. The line of the file where it was drawn always follows
 %   (\cs{g_@@_arrow_where_tl}), because most messages come at the end of
-%   the diagram; also the file, if it is not the main one.
+%   the diagram; also the file, if it is not the main one. A picture that
+%   is not a diagram, under \pkg{memoize} or the library \texttt{external}
+%   (\cs{l_@@_line_near_bool}), has been read whole before it is drawn:
+%   the line is then the one of its end, and the message says so.
 %
 %   The results are global, and the work is done in a group, so that the
 %   callers keep their scratch variables. The description of an arrow is
@@ -13789,14 +13801,25 @@
 \tl_new:N \l_@@_name_code_tl
 \prop_new:N \g_@@_box_names_prop
 \bool_new:N \l_@@_dg_ordered_bool
+\bool_new:N \l_@@_line_near_bool
+\bool_new:N \l_@@_name_near_bool
 \cs_new_protected:Npn \@@_name_where:
   {
+    \bool_set_eq:NN \l_@@_name_near_bool \l_@@_line_near_bool
+    \bool_if:NF \l_@@_in_diagram_bool
+      {
+        \@@_if_flag:nT { memoizing }
+          { \bool_set_true:N \l_@@_name_near_bool }
+      }
     \tl_gset:Ne \g_@@_arrow_where_tl
       {
-        drawn~on~line~
+        drawn~
+        \bool_if:NTF \l_@@_name_near_bool { near } { on } ~line~
         \int_eval:n { \l_@@_line_base_int + \tex_inputlineno:D }
         \tl_if_empty:NF \CurrentFile
           { \c_space_tl of~\tl_to_str:N \CurrentFile }
+        \bool_if:NT \l_@@_name_near_bool
+          { ,~the~end~of~its~picture }
       }
   }
 %    \end{macrocode}
@@ -17164,6 +17187,7 @@
           { \tikzexternal@closeenvironments }
           {
             \tikzexternaldisable
+            \bool_set_true:N \l_@@_line_near_bool
             \tikzpicture #1 \end { tikzpicture }
           }
       }
