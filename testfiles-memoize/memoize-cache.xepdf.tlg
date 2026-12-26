@@ -1,0 +1,23 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+cut of A2: A21
+knead of A1: A12
+(memoize-cache.memo.dir/7DC482AF6AD595905FB2066F3CED550A.memo)
+Package tikz-idef0 Warning: Diagram 'A3': character '&' in the label 'Money & 50% #1 @p' (drawn on line ...). Names and labels have only letters, digits, spaces and hyphens, except in proper names (rule R043, IEEE 1320.1 section 5.3).
+Package tikz-idef0 Warning: Diagram 'A3': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: Diagram 'A3': Label 'Money \& 50\% \#1 @p' (drawn on line ...) overlaps box 1 'Sell Loaves'. Labels keep a reasonable distance from boxes (rule R150, FIPS 183 section B.2.4.2).
+Package tikz-idef0 Warning: Diagram 'A1': the boundary arrow 'Times' (drawn on line ... of memoize-cache-x.tex) has the ICOM code 'C2', but its parent box, box 1 'Take Dough' of diagram 'A0', has only 1 control (rule R069, IEEE 1320.1 section 9.3).
+Package tikz-idef0 Warning: Diagram 'A2': its title 'Other Name' is not the name of its parent box, box 2 'Bake Loaves' of diagram 'A0'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
+Package tikz-idef0 Warning: Diagram 'A2': the boundary arrow 'Colour' (drawn on line ... of memoize-cache-x.tex) has the ICOM code 'C2', but its parent box, box 2 'Bake Loaves' of diagram 'A0', has only 1 control (rule R069, IEEE 1320.1 section 9.3).
+lines of A0: 'Recipe' 7, 'Dough' 8, 'Oven Plan' 10, 'Bread' 11
+lines of A1: 'Recipe' 17, 'Mass' 18, 'Times' 20, 'Dough' 21
+lines of A2: 'Dough' 29, 'Oven Plan' 30, 'Pieces' 31, 'Colour' 33, 'Bread' 34
+lines of A3: 'Prices' 97
+run 1, drawn: A0 A1 A2 A3
+run 2, drawn: A0 A1 A2 A3
+run 3, drawn: A2
+run 4, drawn: A0 A1
+run 5, drawn:
+run 6, drawn:
+run 7, drawn:
+run 8, drawn:

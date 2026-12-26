@@ -1,0 +1,54 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The TikZ library external with beamer: diagrams in frames with overlays
+% are never externalized. They are drawn on every overlay, with the
+% messages of the last one, once; in the runs that the library starts for
+% one picture, they are skipped.
+%
+% \againframe is not used, so there are no destinations twice.
+\input{idefz-fresh}
+\documentclass[hyperref={draft}]{beamer}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\IGNORE{}
+\usetikzlibrary{external}
+\tikzexternalize[mode=list only]
+\ExplSyntaxOn
+\cs_new_protected:Npn \SKIP
+  { \use:c { pgf@external@grabshipouttrue } }
+\cs_new_protected:Npn \WIDTH #1
+  {
+    \TYPE
+      {
+        overlay~\int_use:c { beamer@slideinframe } :~
+        \dim_compare:nNnTF { \box_wd:N #1 } > { 60pt }
+          { drawn } { not~drawn }
+      }
+  }
+\ExplSyntaxOff
+\newcommand\MODEL[2]{%
+  \setbox0=\hbox{\begin{idef0diagram}[number=#1, model=#2]
+    \idefbox{mix}{Mix Dough}
+    \idefbox{bake}{Bake Loaves}
+    \idefarrow{I1}{mix.I1}{Flour}
+    \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+    \idefarrow{mix.O1}{bake.I1}{Dough}
+    \only<2->{\idefarrow{bake.O1}{O1}{Bread}}
+    \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+  \end{idef0diagram}}%
+  \WIDTH0\box0}
+\begin{document}
+\START
+\TYPE{--- an arrow on the second overlay: drawn on both, no warning}
+\begin{frame}{Overlays}
+\MODEL{A1}{BE}
+\end{frame}
+\TYPE{--- a run of the library for one picture}
+\SKIP
+\begin{frame}{Skipped}
+\MODEL{A2}{BF}
+\end{frame}
+\OMIT
+\END

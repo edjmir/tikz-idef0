@@ -32,10 +32,6 @@ idef0 trace: route straight: (100, -105.4) (100, -85.4)
 )
 idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'SA/A1' have changed. Rerun to get them right.
-[1
-Non-PDF special ignored!
-<special> papersize=308.18936pt,215.46695pt
-]
 pages after the diagram: 1
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 738.06pt x 557.39pt, working zone 47.5pt, identification 32.3pt, message field 738.06pt x 477.59pt, print margin 28.45pt
@@ -79,15 +75,7 @@ idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 308.19pt x 215.47pt
 idef0 trace: sheet: drawing moved by 2.08, 0
 idef0 trace: sheet: page break after: no
-[2
-Non-PDF special ignored!
-<special> papersize=794.96999pt,614.295pt
-]
 pages after the sheet: 2
 idef0 trace: box 1: I=1, C=1, O=1, M=1, call=no, corner=none
 idef0 trace: text colour: default
-[3
-Non-PDF special ignored!
-<special> papersize=70.80008pt,40.80005pt
-]
 pages after the picture: 3

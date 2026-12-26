@@ -1,0 +1,28 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Diagrams and sheets are drawn
+============================================================
+(small-model.tex
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+)
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'SA/A1' have changed. Rerun to get them right.
+drawn
+(small-model.tex
+Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 4.9pt instead of 5pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
+)
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'SB/A1' have changed. Rerun to get them right.
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'SB/A1' have changed. Rerun to get them right.
+drawn
+============================================================
+============================================================
+TEST 2: A run of the library for one picture
+============================================================
+not drawn
+not drawn
+============================================================
+============================================================
+TEST 3: Another picture is left to the library
+============================================================
+not drawn
+============================================================

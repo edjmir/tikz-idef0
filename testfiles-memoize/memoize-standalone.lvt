@@ -1,0 +1,72 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The class standalone with the option tikz, with memoize. The test runs
+% eight times, and this is the log of the last one; the .aux file keeps, for
+% each run, which diagrams were drawn, which messages came and how many pages
+% the document had. A diagram, a sheet and a picture of the package are a
+% page each, also when they come from the cache.
+%
+% memoize and the option tikz of standalone do not work together on a
+% tikzpicture, with or without this package: memoize is kept away from
+% them with "deactivate=tikzpicture". Diagrams and sheets are still kept.
+% The errors that a picture would give then are seen by bench/identity.lua,
+% with examples/standalone-pages.tex.
+\input{idefz-fresh}
+\documentclass[tikz]{standalone}
+\input{regression-test}
+\usepackage{memoize}
+\mmzset{deactivate=tikzpicture}
+\AtEndDocument{\SAVERUN}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\IGNORE{}
+\ExplSyntaxOn
+\int_new:N \g_RUN_int
+\tl_new:N \g_HISTORY_tl
+\cs_new_protected:Npn \RUN #1#2
+  { \int_gset:Nn \g_RUN_int {#1} \tl_gset:Nn \g_HISTORY_tl {#2} }
+\tl_new:N \g_DRAWN_tl
+\cs_new_protected:Npn \DRAW #1#2
+  {
+    \cs_new_eq:NN #2 #1
+    \cs_set_protected:Npn #1
+      {
+        \tl_gput_right:Ne \g_DRAWN_tl { ~ \l__idefz_dg_page_tl }
+        #2
+      }
+  }
+\DRAW \__idefz_picture_open: \OPENPICTURE
+% each message is noted instead of written
+\cs_set_protected:Npn \msg_warning:nnnnnn #1#2#3#4#5#6
+  { \tl_gput_right:Nn \g_DRAWN_tl { ~ (warning~#2~#3) } }
+\cs_set_protected:Npn \msg_error:nnnnnn #1#2#3#4#5#6
+  { \tl_gput_right:Nn \g_DRAWN_tl { ~ (error~#2~#3) } }
+\cs_generate_variant:Nn \iow_now:Nn { ce }
+\cs_new_protected:Npn \SAVERUN
+  {
+    \tl_gput_right:Ne \g_HISTORY_tl
+      {
+        {
+          run~ \int_eval:n { \g_RUN_int + 1 } ,~
+          pages~ \int_use:c { c@sapage } ,~drawn: \g_DRAWN_tl
+        }
+      }
+    \iow_now:ce { @auxout }
+      { \RUN { \int_eval:n { \g_RUN_int + 1 } } { \g_HISTORY_tl } }
+    \tl_map_inline:Nn \g_HISTORY_tl { \TIMO \TYPE {##1} \OMIT }
+  }
+\ExplSyntaxOff
+\begin{document}
+\START
+\OMIT
+\begin{idef0diagram}[number=A1, model=SA]
+\input{small-model}
+\end{idef0diagram}
+\begin{idef0sheet}[number=A1, model=SB, author=E. J.]
+\input{small-model}
+\end{idef0sheet}
+\begin{tikzpicture}
+  \idefbox[number=1]{loose}{Loose Box}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,62 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The TikZ library external with the class standalone: as in
+% external-library, diagrams and sheets are never externalized; other
+% pictures are. In the runs that the library starts for one picture, the
+% diagrams are skipped.
+%
+% Without the option tikz of the class: with it, the library does not work,
+% not even on a tikzpicture without this package, and it is not needed,
+% since each picture is a page already.
+\input{idefz-fresh}
+\documentclass{standalone}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\usetikzlibrary{external}
+\tikzexternalize[mode=list only]
+\ExplSyntaxOn
+\cs_new_protected:Npn \SIZE #1
+  {
+    \hbox_set:Nn \l_tmpa_box {#1}
+    \TYPE
+      {
+        \dim_compare:nNnTF { \box_wd:N \l_tmpa_box } > { 60pt }
+          { drawn } { not~drawn }
+      }
+  }
+\cs_new_protected:Npn \SKIP
+  { \use:c { pgf@external@grabshipouttrue } }
+\ExplSyntaxOff
+\newcommand\DIAGRAM{%
+  \begin{idef0diagram}[number=A1, model=SA]
+  \input{small-model}
+  \end{idef0diagram}}
+\newcommand\SHEET{%
+  \begin{idef0sheet}[number=A1, model=SB]
+  \input{small-model}
+  \end{idef0sheet}}
+\newcommand\PICTURE{%
+  \begin{tikzpicture} \draw (0,0) -- (80pt,0); \end{tikzpicture}}
+\begin{document}
+\START
+\TEST{Diagrams and sheets are drawn}{%
+  \SIZE{\DIAGRAM}
+  \SIZE{\SHEET}
+}
+\TEST{A run of the library for one picture}{%
+  \SKIP
+  \SIZE{\DIAGRAM}
+  \SIZE{\SHEET}
+}
+% In this mode the library only lists another picture. What it writes in
+% the log is left out of the test.
+\TEST{Another picture is left to the library}{%
+  \OMIT
+  \setbox0=\hbox{\PICTURE}%
+  \TIMO
+  \TYPE{\ifdim\wd0>60pt drawn\else not drawn\fi}
+}
+\OMIT
+\END

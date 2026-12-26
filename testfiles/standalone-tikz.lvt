@@ -4,11 +4,17 @@
 % The class standalone with the option tikz, which makes a page of every
 % picture: a diagram, a sheet and a picture of the package are a page each,
 % and the pictures inside a sheet do not start pages of their own.
+%
+% What the engine writes for each page (and the size of the paper, which
+% standalone gives in a \special) is left out; \value{sapage} counts the
+% pages.
 \documentclass[tikz]{standalone}
 \input{regression-test}
 \nofiles
 \usepackage{tikz-idef0}
 \input{idefz-test}
+\AddToHook{shipout/before}{\OMIT}
+\AddToHook{shipout/after}{\TIMO}
 \IGNORE{}
 \tikzset{idef0={trace}}
 \begin{document}

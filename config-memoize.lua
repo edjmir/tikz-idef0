@@ -5,9 +5,13 @@
 --
 -- The cache needs several runs of each test; the result is the log of the
 -- last one.
--- l3build runs XeTeX without making a PDF file, and memoize needs it: these
--- tests leave XeTeX out.
+-- memoize needs a PDF file, and l3build runs every engine whose name has
+-- "xetex" in it without one: XeLaTeX runs here as the engine "xepdf", with
+-- its results in the files .xepdf.tlg.
 testfiledir  = "testfiles-memoize"
-checkengines = {"pdftex", "luatex"}
+checkengines = {"pdftex", "luatex", "xepdf"}
+specialformats = specialformats or {}
+specialformats.latex = specialformats.latex or {}
+specialformats.latex.xepdf = {binary = "xetex", format = "xelatex"}
 testsuppdir  = "testfiles/support"
 checkruns    = 8

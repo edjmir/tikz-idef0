@@ -1,0 +1,136 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Diagrams of beamer frames with overlays, kept by memoize. The test runs
+% eight times, and this is the log of the last one; the .aux file keeps, for
+% each run, which diagrams were drawn (reference/overlay) and which messages
+% came.
+%
+% memoize keeps each overlay of a diagram by itself. The messages of the rules
+% are those of the last overlay, once per run, also when they come from the
+% cache (A5); with the internals of beamer of another form, those of the first
+% overlay (A7). A frame repeated with \againframe is not a second diagram with
+% the same reference (A6). In run 4 a box of A8 has another name: only the
+% overlays of A8 are drawn again.
+%
+% memoize is loaded before the class, as it asks with beamer. \againframe
+% repeats the destinations of the frame: the test has no links.
+\input{idefz-fresh}
+\RequirePackage{memoize}
+\documentclass[hyperref={draft}]{beamer}
+\input{regression-test}
+\AtEndDocument{\SAVERUN}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\IGNORE{}
+\ExplSyntaxOn
+\int_new:N \g_RUN_int
+\tl_new:N \g_HISTORY_tl
+\cs_new_protected:Npn \RUN #1#2
+  { \int_gset:Nn \g_RUN_int {#1} \tl_gset:Nn \g_HISTORY_tl {#2} }
+\tl_new:N \g_DRAWN_tl
+\cs_new_protected:Npn \DRAW #1#2
+  {
+    \cs_new_eq:NN #2 #1
+    \cs_set_protected:Npn #1
+      {
+        \tl_gput_right:Ne \g_DRAWN_tl
+          { ~ \l__idefz_dg_page_tl / \int_use:c { beamer@slideinframe } }
+        #2
+      }
+  }
+\DRAW \__idefz_picture_open: \OPENPICTURE
+% each message is noted instead of written
+\cs_set_protected:Npn \msg_warning:nnnnnn #1#2#3#4#5#6
+  { \tl_gput_right:Nn \g_DRAWN_tl { ~ (warning~#2~#3) } }
+\cs_set_protected:Npn \msg_error:nnnnnn #1#2#3#4#5#6
+  { \tl_gput_right:Nn \g_DRAWN_tl { ~ (error~#2~#3) } }
+\cs_generate_variant:Nn \iow_now:Nn { ce }
+\cs_new_protected:Npn \SAVERUN
+  {
+    \tl_gput_right:Ne \g_HISTORY_tl
+      { { run~ \int_eval:n { \g_RUN_int + 1 } ,~drawn: \g_DRAWN_tl } }
+    \iow_now:ce { @auxout }
+      { \RUN { \int_eval:n { \g_RUN_int + 1 } } { \g_HISTORY_tl } }
+    \tl_map_inline:Nn \g_HISTORY_tl { \TIMO \TYPE {##1} \OMIT }
+  }
+% the diagram A8 is copied from one of two files: memoize compares the text
+% of a diagram
+\cs_new_protected:Npn \COPY #1
+  {
+    \ior_open:Nn \g_tmpa_ior {#1}
+    \iow_open:Nn \g_tmpa_iow { memoize-beamer-x.tex }
+    \ior_str_map_inline:Nn \g_tmpa_ior { \iow_now:Nn \g_tmpa_iow {##1} }
+    \ior_close:N \g_tmpa_ior
+    \iow_close:N \g_tmpa_iow
+  }
+\cs_new_protected:Npn \LATER #1#2
+  { \int_compare:nNnTF \g_RUN_int < 3 {#1} {#2} }
+\ExplSyntaxOff
+\begin{document}
+\START
+\OMIT
+\LATER{\COPY{memoize-beamer-a.tex}}{\COPY{memoize-beamer-b.tex}}
+\begin{frame}{No overlays}
+\begin{idef0diagram}[number=A1, model=BM]
+\input{small-model}
+\end{idef0diagram}
+\end{frame}
+\begin{frame}{Pauses}
+First line.\pause Second line.\pause
+\begin{idef0diagram}[number=A2, model=BX]
+\input{small-model}
+\end{idef0diagram}
+\end{frame}
+\begin{frame}{Arrows one by one}
+\begin{idef0diagram}[number=A3, model=BY]
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \only<2->{\idefarrow{bake.O1}{O1}{Bread}}
+  \only<3->{\idefarrow{M1}{mix.M1, bake.M1}{Bakers}}
+\end{idef0diagram}
+\end{frame}
+\begin{frame}{Hidden at the end}
+\begin{idef0diagram}[number=A5, model=BV]
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \only<1>{\idefarrow{bake.O1}{O1}{Bread}}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+  \only<2>{}
+\end{idef0diagram}
+\end{frame}
+\begin{frame}[label=again]{Again}
+First line.\pause
+\begin{idef0diagram}[number=A6, model=BU]
+\input{small-model}
+\end{idef0diagram}
+\end{frame}
+\againframe{again}
+\begin{frame}{Changed in run 4}
+First line.\pause
+\input{memoize-beamer-x}
+\end{frame}
+\makeatletter
+\begingroup
+  \let\ifbeamer@anotherslide\relax
+  \csname __idefz_beamer_detect:\endcsname
+\endgroup
+\makeatother
+\begin{frame}{Fallback}
+\begin{idef0diagram}[number=A7, model=BT]
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \only<2->{\idefarrow{bake.O1}{O1}{Bread}}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0diagram}
+\end{frame}
+\end{document}

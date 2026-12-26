@@ -1,0 +1,10 @@
+% Diagram A8 of memoize-beamer.lvt, from run 4 on: box 2 has another name.
+\begin{idef0diagram}[number=A8, model=BW]
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Bread}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow{bake.O1}{O1}{Bread}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0diagram}
