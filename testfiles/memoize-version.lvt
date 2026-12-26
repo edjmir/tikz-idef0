@@ -1,0 +1,33 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The cache of the package is tested with memoize 1.4.1 (2024-12-02): an
+% older version gives a warning at the beginning of the document, once,
+% unless the key "memoize version warning" is false.
+% memoize is not loaded; its version is what the kernel knows about it.
+\documentclass{article}
+\input{regression-test}
+\nofiles
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\begin{document}
+\START
+\ExplSyntaxOn
+\cs_new_protected:Npn \VERSION #1#2
+  {
+    \TYPE { --- ~ #1 }
+    \tl_if_empty:nTF {#2}
+      { \cs_undefine:c { ver@memoize.sty } }
+      { \tl_set:cn { ver@memoize.sty } {#2} }
+    \__idefz_memoize_version:
+  }
+\ExplSyntaxOff
+\VERSION{no memoize}{}
+\VERSION{an older version: a warning}{2024/01/21 v1.1.2 Fast and flexible externalization}
+\VERSION{the tested version}{2024/12/02 v1.4.1 Fast and flexible externalization}
+\VERSION{a newer version}{2025/06/30 v1.5.0 Fast and flexible externalization}
+\tikzset{idef0={memoize version warning=false}}
+\VERSION{an older version, warning turned off}{2024/01/21 v1.1.2 Fast and flexible externalization}
+\tikzset{idef0={memoize version warning}}
+\VERSION{an older version, warning on again}{2024/01/21 v1.1.2 Fast and flexible externalization}
+\END

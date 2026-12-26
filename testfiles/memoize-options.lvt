@@ -6,8 +6,8 @@
 %   \idefzoptions, also if it is given with \pgfkeys.
 % TEST 2: no key of the package is missing in the list of TEST 1: the names
 %   of the keys are looked for in the code. The keys of one box, one route or
-%   one note are not options, and "externalize" and "new page" do not change
-%   a diagram in the cache.
+%   one note are not options, and "externalize", "memoize version warning"
+%   and "new page" do not change a diagram in the cache.
 % TEST 3: the styles that the user can change.
 \documentclass{article}
 \input{regression-test}
@@ -152,7 +152,7 @@
   \KEY{labels/kit page}{x}
 }
 \TEST{Keys of the code that are not in the list}{%
-  \SKIPKEYS{externalize, sheet/new page,
+  \SKIPKEYS{externalize, memoize version warning, sheet/new page,
     box/number, box/size, box/place, box/nudge, box/inputs, box/controls,
     box/outputs, box/mechanisms, box/call, box/detailed, box/detail ref,
     box/detail marker, detail marker/corner, detail marker/reference,

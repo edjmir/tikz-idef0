@@ -1,0 +1,10 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+--- no memoize
+--- an older version: a warning
+Package tikz-idef0 Warning: This document uses memoize '....-..-.. v... Fast and flexible externalization'. The cache of this package is tested with memoize 1.4.1 (....-..-..); with an older version it may behave differently. Update memoize if you can, or turn this warning off in the preamble with \tikzset{idef0={memoize version warning=false}}.
+--- the tested version
+--- a newer version
+--- an older version, warning turned off
+--- an older version, warning on again
+Package tikz-idef0 Warning: This document uses memoize '....-..-.. v... Fast and flexible externalization'. The cache of this package is tested with memoize 1.4.1 (....-..-..); with an older version it may behave differently. Update memoize if you can, or turn this warning off in the preamble with \tikzset{idef0={memoize version warning=false}}.

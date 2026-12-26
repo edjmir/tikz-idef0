@@ -1036,6 +1036,10 @@
 %     & The colour of the gaps, that of the page. & white \\
 %   crossing warnings=true\textbar false
 %     & Warns about every pair of arrows that cross. & true \\
+%   memoize version warning=true\textbar false
+%     & Warns, at the beginning of the document, when \pkg{memoize} is
+%       older than the version the package is tested with
+%       (section~\ref{sec:cache}). Give it in the preamble. & true \\
 %   context prefix=\meta{text}
 %     & The prefix of the title of a context diagram; a space follows it.
 %       Empty, no prefix. & {Context of} \\
@@ -2216,6 +2220,15 @@
 % The document is the same as without \pkg{memoize}. With \cls{beamer}, write
 % |\RequirePackage{memoize}| before |\documentclass|.
 %
+% \emph{Version.} This support is tested with \pkg{memoize} 1.4.1
+% (2024-12-02). An older version, such as 1.1.2 in \TeX~Live 2023, may keep
+% the diagrams or give them back differently, and the package says so with a
+% warning at the beginning of the document. Where \pkg{memoize} cannot be
+% updated (\TeX~Live 2023 is frozen), turn the warning off in the preamble:
+% \begin{idefcodebox}
+% \tikzset{idef0={memoize version warning=false}}
+% \end{idefcodebox}
+%
 % \emph{Number of compilations.} In the first compilation the sizes of the
 % boxes are not known yet. The second one draws the final diagrams and keeps
 % them; its PDF file has additional pages, which \pkg{memoize} cuts out at
@@ -2411,6 +2424,7 @@
 %   max gap x & sheet & \ref{tab:sheet} \\
 %   max gap y & sheet & \ref{tab:sheet} \\
 %   mechanisms & box & \ref{tab:box} \\
+%   memoize version warning & global & \ref{tab:global} \\
 %   minimum height & box & \ref{tab:boxlook} \\
 %   minimum width & box & \ref{tab:boxlook} \\
 %   model & diagram & \ref{tab:diagram} \\
@@ -2787,6 +2801,15 @@
 %       not written as \cs{end}\texttt{\{idef0diagram\}} or
 %       \cs{end}\texttt{\{idef0sheet\}}, with no space before the brace (section~\ref{sec:cache}). Write it so, or
 %       give the diagram the key \texttt{externalize=false}. \\
+%   This document uses memoize `\meta{version}'. The cache of this package
+%     is tested with memoize 1.4.1 (2024-12-02); with an older version it may
+%     behave differently.
+%     & An older \pkg{memoize}, such as 1.1.2 in \TeX~Live 2023. The
+%       diagrams may be kept or come back from the cache in another way
+%       (section~\ref{sec:cache}). Update \pkg{memoize}; if the
+%       distribution is frozen, turn the warning off with the key
+%       \texttt{memoize version warning=false} in the preamble. \\
+%     ^^A msg: memoize-old
 % \end{ideftablelong}
 %
 % \section{Known limitations}\label{sec:limits}
@@ -2859,7 +2882,8 @@
 %     kernel of 2023-11-01 (section~\ref{sec:install}). With \TeX~Live 2022
 %     or older it does not load: its kernel lacks many functions of
 %     \pkg{expl3} that the package uses, such as the \texttt{e}-type
-%     variants (\cs{tl_set:Ne}).
+%     variants (\cs{tl_set:Ne}). Its cache is tested with \pkg{memoize}
+%     1.4.1; with an older one, the package gives a warning.
 %   \item \emph{The option \texttt{tikz} of \cls{standalone}} does not work
 %     with the library \texttt{external}, in any picture, nor with
 %     \pkg{memoize}, unless the document has
@@ -3465,6 +3489,15 @@
     The~internals~of~the~TikZ~library~'external'~do~not~have~the~
     expected~form:~the~pictures~that~are~not~diagrams~are~externalized,~
     also~if~they~hold~elements~of~this~package.
+  }
+\msg_new:nnn { tikz-idef0 } { memoize-old }
+  {
+    This~document~uses~memoize~'#1'.~The~cache~of~this~package~is~
+    tested~with~memoize~1.4.1~(2024-12-02);~with~an~older~version~it~may~
+    behave~differently.~Update~memoize~if~you~can,~or~turn~this~
+    warning~off~in~the~preamble~with~
+    \iow_char:N\\tikzset\iow_char:N\{idef0=\iow_char:N\{memoize~version~
+    warning=false\iow_char:N\}\iow_char:N\}.
   }
 \msg_new:nnn { tikz-idef0 } { path-decoration }
   {
@@ -16346,6 +16379,12 @@
           \l_@@_overlap_warn_bool {#1}
       } ,
     /idef0/overlap~warnings/.default = true ,
+    /idef0/memoize~version~warning/.code =
+      {
+        \@@_set_bool:nNn { memoize~version~warning }
+          \l_@@_memoize_warn_bool {#1}
+      } ,
+    /idef0/memoize~version~warning/.default = true ,
     /idef0/boundary~length~x/.code =
       { \tl_set:Nn \l_@@_boundary_x_tl {#1} } ,
     /idef0/boundary~length~y/.code =
@@ -17237,6 +17276,37 @@
       }
   }
 \hook_gput_code:nnn { begindocument } { tikz-idef0 } { \@@_ext_install: }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_memoize_version:}
+%   The cache of the package is tested with \pkg{memoize} 1.4.1, of
+%   2024-12-02. An older version may keep or give back the diagrams in
+%   another way (version 1.1.2, in \TeX~Live 2023, names its files
+%   differently), so at the beginning of the document a warning says so,
+%   once. A frozen distribution cannot update \pkg{memoize}: the key
+%   \texttt{memoize version warning=false} turns the warning off. A design
+%   choice, not normative.
+%    \begin{macrocode}
+\bool_new:N \l_@@_memoize_warn_bool
+\bool_set_true:N \l_@@_memoize_warn_bool
+\cs_new_protected:Npn \@@_memoize_version:
+  {
+    \bool_if:NT \l_@@_memoize_warn_bool
+      {
+        \IfPackageLoadedTF { memoize }
+          {
+            \IfPackageAtLeastTF { memoize } { 2024/12/02 } { }
+              {
+                \msg_warning:nne { tikz-idef0 } { memoize-old }
+                  { \tl_to_str:c { ver@memoize.sty } }
+              }
+          }
+          { }
+      }
+  }
+\hook_gput_code:nnn { begindocument } { tikz-idef0 }
+  { \@@_memoize_version: }
 %    \end{macrocode}
 % \end{macro}
 %
