@@ -42,7 +42,7 @@ env:
 jobs:
   check:
     runs-on: docker
-    timeout-minutes: 60
+    timeout-minutes: 90
     container:
       image: texlive/texlive:latest
     steps:
@@ -55,9 +55,10 @@ jobs:
           git -C repo log --oneline -1
       - name: TeX Live
         run: tex --version | head -1 && l3build --version
+      # only the main configuration: the one of memoize is the next step
       - name: Tests
         working-directory: repo
-        run: l3build check -q
+        run: l3build check -q -c build
       - name: Tests with memoize
         working-directory: repo
         run: l3build check -q -c config-memoize
@@ -97,6 +98,11 @@ jobs:
           l3build doc -q
           ! grep -l 'Overfull\|LaTeX Warning\|Package tikz-idef0 Warning' \
             build/doc/tikz-idef0.log
-      - name: The same with and without memoize
+      # XeLaTeX and the library external (-x) are left out for now: see
+      # docs/architecture.md, section 7
+      - name: The same with and without memoize, pdfLaTeX
         working-directory: repo
         run: texlua bench/identity.lua
+      - name: The same with and without memoize, LuaLaTeX
+        working-directory: repo
+        run: texlua bench/identity.lua -e lualatex
