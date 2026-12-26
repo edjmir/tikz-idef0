@@ -25,6 +25,16 @@
   of grey. This is not a difference: a pixel is only counted if its value is
   not between those of the pixel and its neighbours in the other page. The
   same holds for the pictures that external makes.
+
+  One page is expected to differ: page 9 of the rules gallery, section 18,
+  two pictures that are not diagrams and print their warnings. With memoize,
+  the package cannot know the exact line of their arrows, so the warnings
+  say "near line N, the end of its picture" instead of "on line N". With -x,
+  the boxes of the first picture are hidden in the command \CROSSING, so the
+  package does not see them and external makes that picture, which loses its
+  warning (limits stated in the manual). The page is accepted if it is the
+  only one that differs and, with -x, that is the only picture that external
+  makes there; any other difference still fails.
 ]]
 local engine, dpi, files, external = "pdflatex", 600, {}, false
 local maxruns = 8
@@ -129,6 +139,23 @@ local function pages(where)
   return tonumber(n or 0)
 end
 
+-- memoize or external -> document -> the pages expected to differ and, with
+-- external, the pictures that it makes
+local expected = {
+  memoize = {
+    ["examples/rules-gallery.tex"] = {
+      pages = { [9] = true },
+      why = "section 18, the warnings of two pictures say \"near line\"",
+    },
+  },
+  external = {
+    ["examples/rules-gallery.tex"] = {
+      pictures = 1, pages = { [9] = true },
+      why = "section 18, the picture in \\CROSSING is made by external",
+    },
+  },
+}
+
 assert(sh("l3build unpack"), "l3build unpack failed")
 local bad = false
 local function fail(text) bad = true; print("  DIFFERENT: " .. text) end
@@ -180,6 +207,12 @@ for k, f in ipairs(files) do
   print(("%s: %d pages; stable in run %s, with %s in run %s; %d pictures %s")
     :format(f, n1, r1 or "-", other, r2 or "-", used,
       external and "made by external" or "from the cache"))
+  local known = expected[other][f]
+  if external and used ~= (known and known.pictures or 0) then
+    fail(used .. " pictures made by external, "
+      .. (known and known.pictures or 0) .. " expected")
+    known = nil
+  end
   if not (r1 and r2) then fail("not stable after " .. maxruns .. " runs") end
   if n1 == 0 or n1 ~= n2 then fail(n1 .. " and " .. n2 .. " pages") end
   if messages(at.plain) ~= messages(at[other]) then fail("messages") end
@@ -191,7 +224,9 @@ for k, f in ipairs(files) do
       fail("size of page " .. p)
     elseif a ~= b then
       local n = unexplained(a, b, w, h, from) + unexplained(b, a, w, h, from)
-      if n > 0 then fail(("page %d, %d pixels"):format(p, n)) end
+      if n > 0 and known and known.pages[p] then
+        print(("  expected: page %d, %d pixels (%s)"):format(p, n, known.why))
+      elseif n > 0 then fail(("page %d, %d pixels"):format(p, n)) end
     end
   end
   ::next::

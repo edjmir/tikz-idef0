@@ -143,7 +143,11 @@ regresión (CLAUDE.md, regla 5).
   `-x` compara con la librería external en su modo normal (con `-shell-escape`, solo en esta
   herramienta). Otros documentos como argumentos, p. ej. `examples/beamer-slides.tex` y
   `examples/standalone-pages.tex` (con `-x` se salta, porque external no funciona con la opción `tikz`
-  de standalone). Se corre en la imagen del CI: la imagen no trae `pdftoppm`, así que se instala antes
+  de standalone). Hay una diferencia esperada: la página 9 de la galería de reglas (sección 18, dos
+  dibujos sueltos que imprimen sus avisos). Con memoize sus avisos dicen "near line" en vez de "on line";
+  con `-x`, además, external hace el dibujo de la macro `\CROSSING`, porque el paquete no ve sus cajas. Se
+  acepta si es la única página distinta y, con `-x`, la única figura que hace external; en las demás
+  galerías external no debe hacer ninguna figura. Se corre en la imagen del CI: la imagen no trae `pdftoppm`, así que se instala antes
   (`apt-get install poppler-utils`, sin `--userns=keep-id`).
 - **`texlua bench/bench.lua -r <versión anterior>`**: velocidad respecto a TikZ normal (hoja típica,
   60 flechas, 30 hojas). Opciones: `-q` sin las 30 hojas, `-e lualatex`, `-o` genera
