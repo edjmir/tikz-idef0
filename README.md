@@ -15,8 +15,8 @@ IEEE 1320.1 and FIPS 183, and testing by the maintainer.
 
 ## Requirements
 
-- LaTeX kernel 2022-06-01 or later.
-- PGF/TikZ.
+- LaTeX kernel 2023-11-01 or later (TeX Live 2023 with its last updates, or newer).
+- PGF/TikZ 3.1.10 or later.
 - pdfLaTeX, LuaLaTeX or XeLaTeX.
 
 ## Installation

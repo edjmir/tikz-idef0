@@ -355,9 +355,11 @@
 %
 % \section{Installation and loading}\label{sec:install}
 %
-% The package needs a \LaTeX{} kernel dated 2022-06-01 or later and
-% PGF/TikZ, both in every current \TeX{} distribution. It works with
-% pdf\LaTeX{}, Lua\LaTeX{} and Xe\LaTeX{}.
+% The package needs a \LaTeX{} kernel dated 2023-11-01 or later and
+% PGF/TikZ 3.1.10 or later: \TeX~Live 2023 with its last updates, or a newer
+% one, and a current MiK\TeX{} have them. It does not work with \TeX~Live
+% 2022 or older (section~\ref{sec:limits}). It works with pdf\LaTeX{},
+% Lua\LaTeX{} and Xe\LaTeX{}.
 %
 % \begin{description}
 %   \item[\TeX~Live.] Install it with the \TeX~Live Manager, or with
@@ -2853,6 +2855,11 @@
 %     package, the label of a boundary arrow next to its ICOM code, below or
 %     above a box. LuaLaTeX, the class \cls{article} and \TeX\ Live 2026
 %     (pgf 3.1.12) are right: update \TeX\ Live.
+%   \item \emph{Older distributions.} The package needs the \LaTeX{}
+%     kernel of 2023-11-01 (section~\ref{sec:install}). With \TeX~Live 2022
+%     or older it does not load: its kernel lacks many functions of
+%     \pkg{expl3} that the package uses, such as the \texttt{e}-type
+%     variants (\cs{tl_set:Ne}).
 %   \item \emph{The option \texttt{tikz} of \cls{standalone}} does not work
 %     with the library \texttt{external}, in any picture, nor with
 %     \pkg{memoize}, unless the document has
@@ -2954,11 +2961,14 @@
 %
 % \subsection{Identification}
 %
-% The package declares the minimum kernel it needs: key-value package
-% options are processed with the kernel
-% mechanism available since 2022-06-01.
+% The package declares the minimum kernel it needs: the code uses the
+% \texttt{e}-type variants of \pkg{expl3} (such as \cs{tl_set:Ne}), first
+% included in the kernel of 2023-11-01, and key-value package options,
+% processed with the kernel mechanism available since 2022-06-01.
+% It was tried with \TeX~Live 2023 (kernel 2023-11-01, patch level 1) and
+% 2024; with \TeX~Live 2022 (kernel 2022-11-01) it does not load.
 %    \begin{macrocode}
-\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
 \ProvidesExplPackage{tikz-idef0}{2026-12-16}{0.1}
   {IDEF0 function diagrams with TikZ}
 %    \end{macrocode}
@@ -3970,7 +3980,7 @@
 \cs_new_protected:Npn \@@_beamer_detect:
   {
     \tl_gclear:N \g_@@_beamer_tl
-    \IfClassLoadedT { beamer }
+    \IfClassLoadedTF { beamer }
       {
         \bool_lazy_and:nnTF
           { \@@_if_switch_p:n { beamer@inframe } }
@@ -3985,6 +3995,7 @@
           }
           { \msg_info:nn { tikz-idef0 } { beamer-fallback } }
       }
+      { }
   }
 \AtBeginDocument { \@@_beamer_detect: }
 %    \end{macrocode}
@@ -17512,7 +17523,7 @@
 %    \begin{macrocode}
 \AtBeginDocument
   {
-    \IfClassLoadedT { standalone }
+    \IfClassLoadedTF { standalone }
       {
         \cs_if_exist:NT \ifsa@multi
           {
@@ -17521,6 +17532,7 @@
             \fi
           }
       }
+      { }
   }
 %    \end{macrocode}
 %

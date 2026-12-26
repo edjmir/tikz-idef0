@@ -1,0 +1,12 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+standalone: pages for idef0sheet,idef0diagram
+\IfClassLoadedT is undefined
+--- three overlays, a diagram with one box: its warning, once
+[1
+] [2
+]
+Package tikz-idef0 Warning: Diagram 'OK/A2': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
+Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'OK/A2' have changed. Rerun to get them right.
+[3
+]

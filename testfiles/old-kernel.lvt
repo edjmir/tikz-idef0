@@ -1,0 +1,39 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The kernel of TeX Live 2023 (2023-11-01) has no \IfClassLoadedT, which
+% the package used to find beamer and standalone: the error at the
+% beginning of the document put text on the page (#10, finding 7). Here
+% that command does not exist, in a beamer document that also seems to be
+% of the class standalone, in its mode "multi": both are still found, the
+% diagrams become pages of standalone, and a diagram with overlays gives
+% its warnings once.
+\documentclass[hyperref={draft}]{beamer}
+\input{regression-test}
+\nofiles
+\let\IfClassLoadedT\undefined
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\IGNORE{}
+\makeatletter
+\expandafter\def\csname ver@standalone.cls\endcsname{2025/02/22}
+\newif\ifsa@multi \sa@multitrue
+\def\SAENV{(none)}
+\def\standaloneenv#1{\gdef\SAENV{#1}}
+\makeatother
+\begin{document}
+\START
+\TYPE{standalone: pages for \SAENV}
+\TYPE{\string\IfClassLoadedT\space is
+  \ifdefined\IfClassLoadedT defined\else undefined\fi}
+\TYPE{--- three overlays, a diagram with one box: its warning, once}
+\begin{frame}{Pauses}
+First line.\pause Second line.\pause
+\begin{idef0diagram}[number=A2, model=OK][scale=0.8, transform shape]
+  \idefbox{mix}{Mix Dough}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1}{Recipe}
+  \idefarrow{mix.O1}{O1}{Dough}
+\end{idef0diagram}
+\end{frame}
+\END
