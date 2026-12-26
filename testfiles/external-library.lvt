@@ -1,10 +1,13 @@
 % Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
 % LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
 %
-% The TikZ library external: diagrams are never externalized, other pictures
-% are. The library only writes the list of pictures here, so that no other
-% program is needed. In the runs that the library starts for one picture,
-% the diagrams are skipped.
+% The TikZ library external: diagrams are never externalized, nor are other
+% pictures with elements of the package (#10, finding 5: their messages were
+% lost); other pictures are. The library only writes the list of pictures
+% here, so that no other program is needed. In the runs that the library
+% starts for one picture, the diagrams and the pictures with elements of the
+% package are skipped. If the library does not have the expected internals,
+% the package leaves it alone, with a note in the log.
 \input{idefz-fresh}
 \documentclass{article}
 \input{regression-test}
@@ -24,6 +27,19 @@
   }
 \cs_new_protected:Npn \SKIP
   { \use:c { pgf@external@grabshipouttrue } }
+% the library as it was; while the package looks at it, one of the internals
+% that it needs is missing
+\cs_new_protected:Npn \FALLBACK
+  {
+    \cs_gset_eq:cN { tikzexternal@tikzpicture@replacement }
+      \__idefz_ext_replacement:
+    \cs_gset_eq:NN \tikzpicture \__idefz_ext_replacement:
+    \group_begin:
+      \cs_set_eq:cN { tikzexternal@TEXDIALECT@collectpicture }
+        \tex_undefined:D
+      \__idefz_ext_install:
+    \group_end:
+  }
 \ExplSyntaxOff
 \newcommand\DIAGRAM{%
   \begin{idef0diagram}[number=A1]
@@ -37,6 +53,15 @@
   \end{idef0sheet}}
 \newcommand\PICTURE{%
   \begin{tikzpicture} \draw (0,0) -- (80pt,0); \end{tikzpicture}\par}
+\newcommand\LOOSE[1]{%
+  \begin{tikzpicture}
+    \idefbox[number=1]{#1}{Mix}
+    \draw [idef0 arrow] (#1.O1) -- ++(20pt,10pt);
+  \end{tikzpicture}}
+% whether the picture made its box: the library writes a text instead of
+% the picture here, so the size does not tell
+\newcommand\MADE[1]{%
+  \TYPE{\ifcsname pgf@sh@ns@#1\endcsname drawn\else not drawn\fi}}
 \begin{document}
 \START
 \IGNORE{R015,R060,R062,R031,R063}
@@ -56,6 +81,27 @@
   \setbox0=\hbox{\PICTURE}%
   \TIMO
   \TYPE{\ifdim\wd0>60pt drawn\else not drawn\fi}
+}
+\TEST{A picture with elements of the package is drawn, with its warnings}{%
+  \SIZE{\LOOSE{mix}}
+  \SIZE{\tikz \node [idef0 box] {Bake};}
+  \SIZE{%
+    \begin{tikzpicture}
+      \foreach \k in {Sell} { \idefbox[number=1]{sell}{\k} }
+    \end{tikzpicture}}
+}
+\TEST{It is skipped in a run of the library for one picture}{%
+  \SKIP
+  \SIZE{\LOOSE{shape}}
+  \SIZE{\tikz \node [idef0 box] {Bake};}
+}
+% Last: it changes the library for the rest of the document.
+\TEST{Without the expected internals, the library is left alone}{%
+  \FALLBACK
+  \OMIT
+  \setbox0=\hbox{\LOOSE{cut}}%
+  \TIMO
+  \MADE{cut}
 }
 \OMIT
 \END

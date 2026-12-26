@@ -2227,7 +2227,10 @@
 % \emph{Messages.} The warnings about the rules are kept with the diagram
 % and come back in every compilation, with the present numbers of the lines.
 % A diagram with an error (also because of \texttt{strict}) or with a
-% ``Rerun'' is not kept.
+% ``Rerun'' is not kept. A picture that is not a diagram but holds elements
+% of the package is kept by \pkg{memoize} as any other picture, but only
+% when it gives no warning: until its warnings are dealt with, it is drawn
+% in every compilation and they come back each time.
 %
 % \emph{The end of a diagram.} With \pkg{memoize}, the package reads the
 % body of a diagram or a sheet as text, to know the line of every arrow,
@@ -2292,6 +2295,14 @@
 % this package are therefore drawn in every compilation, and the other
 % pictures of the document are externalized as always; the key
 % \texttt{externalize} does not matter here. A picture that is not a diagram
+% but holds boxes, arrows or notes of the package is drawn in every
+% compilation too, so that its warnings and errors reach the document:
+% made in a separate run, they would only be in the log of that run. The
+% package finds such a picture by its text, which has two consequences. A
+% box or an arrow hidden in a command of the user is not found: the picture
+% is externalized, and its messages are lost. And the word |idef0| anywhere
+% in the picture, also in a comment or in a name, keeps it from being
+% externalized. A picture that is not a diagram
 % can be externalized although it cites a box with \cs{idefnoderef}, but the
 % library does not see when the number changes.
 %
@@ -2757,6 +2768,12 @@
 %     & A new version of \cls{beamer}; in a frame with overlays, the warnings
 %       describe the first overlay instead of the last. Please report it. \\
 %     ^^A msg: beamer-fallback
+%   Only in the log: the internals of the TikZ library `external' do not
+%     have the expected form.
+%     & A new version of the library; pictures with elements of the package
+%       are externalized, and their messages only reach the log of their
+%       own runs. Please report it. \\
+%     ^^A msg: external-fallback
 %   File ended while scanning use of \cs{begin}\{idef0diagram\} (or
 %     \{idef0sheet\}).
 %     & An error of \TeX, with \pkg{memoize}: the end of the environment is
@@ -2812,11 +2829,15 @@
 %     does not turn pages: use the package \pkg{pdflscape}.
 %   \item \emph{Caches.} \pkg{memoize} does not see a change in a macro of
 %     the document or in a TikZ style that is not one of the package: delete
-%     the directory of the cache. With \pkg{memoize}, the end of a diagram
+%     the directory of the cache. A picture that is not a diagram is only
+%     kept when it gives no warning. With \pkg{memoize}, the end of a diagram
 %     or a sheet must be written |\end{idef0diagram}| or |\end{idef0sheet}|,
 %     without a space. With XeLaTeX, the cache loses transparency. With
 %     the library \texttt{external}, the diagrams of the package are always
-%     drawn, not externalized (section~\ref{sec:cache}).
+%     drawn, not externalized, and so are the other pictures with elements
+%     of the package. These are found by their text: a box hidden in a
+%     command of the user is missed, and a picture with the word |idef0| in
+%     a comment or a name is drawn too (section~\ref{sec:cache}).
 %   \item \emph{\TeX\ Live 2025, pdfLaTeX and \cls{standalone}.} There, a
 %     TikZ node placed at an anchor such as \texttt{base east} of another
 %     node lands at the left of the picture, also with TikZ alone; in the
@@ -3419,6 +3440,12 @@
     The~internals~of~beamer~do~not~have~the~expected~form:~in~a~frame~
     with~overlays,~the~messages~of~the~rules~describe~its~first~overlay,~
     not~its~last.
+  }
+\msg_new:nnn { tikz-idef0 } { external-fallback }
+  {
+    The~internals~of~the~TikZ~library~'external'~do~not~have~the~
+    expected~form:~the~pictures~that~are~not~diagrams~are~externalized,~
+    also~if~they~hold~elements~of~this~package.
   }
 \msg_new:nnn { tikz-idef0 } { path-decoration }
   {
@@ -17087,6 +17114,94 @@
       }
     \@@_env_skip:w
   }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_ext_install:, \@@_ext_picture:, \@@_ext_picture:n,
+%   \@@_ext_if_ours:nTF}
+%   With the library \texttt{external}, a picture that is not a diagram but
+%   holds boxes, arrows or notes of the package is not externalized either:
+%   its messages would only reach the log of the run that makes its image.
+%   The library replaces \cs{tikzpicture}; at the beginning of the document
+%   the package puts itself in front of that replacement. It collects the
+%   picture as the library does, up to |\end{tikzpicture}|, and looks in
+%   its text for the commands of the package or for |idef0| (the styles and
+%   the key |idef0|). Such a picture is drawn in the document and skipped
+%   in the runs for one picture, as the diagrams are, so that the numbers
+%   of the images are the same in both; any other picture goes to the
+%   library unchanged. A command of the user that hides the package is not
+%   seen. If the library does not have the internals that this needs, the
+%   package leaves it alone, with a note in the log.
+%    \begin{macrocode}
+\str_new:N \l_@@_ext_str
+\tl_const:Ne \c_@@_ext_marks_tl
+  {
+    { \c_backslash_str idefbox } { \c_backslash_str idefarrow }
+    { \c_backslash_str idefmodel } { \c_backslash_str idefreader }
+    { idef0 }
+  }
+\prg_new_protected_conditional:Npnn \@@_ext_if_ours:n #1 { TF }
+  {
+    \str_set:Nn \l_@@_ext_str {#1}
+    \tl_map_inline:Nn \c_@@_ext_marks_tl
+      {
+        \str_if_in:NnT \l_@@_ext_str {##1}
+          { \tl_map_break:n { \use_i:nn \prg_return_true: } }
+      }
+    \prg_return_false:
+  }
+\cs_new_protected:Npn \@@_ext_picture:
+  {
+    \use:c { tikzexternal@TEXDIALECT@collectpicture }
+      \@@_ext_picture:n
+  }
+\cs_new_protected:Npn \@@_ext_picture:n #1
+  {
+    \@@_ext_if_ours:nTF {#1}
+      {
+        \tikzsetnextfilename { }
+        \@@_if_flag:nTF { pgf@external@grabshipout }
+          { \tikzexternal@closeenvironments }
+          {
+            \tikzexternaldisable
+            \tikzpicture #1 \end { tikzpicture }
+          }
+      }
+      { \@@_ext_replacement: #1 \end { tikzpicture } }
+  }
+\cs_new_protected:Npn \@@_ext_replacement: { }
+\cs_new_protected:Npn \@@_ext_install:
+  {
+    \cs_if_exist:NT \tikzexternalize
+      {
+        \bool_lazy_all:nTF
+          {
+            { \cs_if_exist_p:N \tikzexternal@tikzpicture@replacement }
+            {
+              \cs_if_exist_p:c
+                { tikzexternal@TEXDIALECT@collectpicture }
+            }
+            { \cs_if_exist_p:N \tikzexternal@closeenvironments }
+            { \cs_if_exist_p:N \tikzexternaldisable }
+            { \cs_if_exist_p:N \tikzsetnextfilename }
+          }
+          {
+            \cs_if_eq:NNF \tikzexternal@tikzpicture@replacement
+              \@@_ext_picture:
+              {
+                \cs_gset_eq:NN \@@_ext_replacement:
+                  \tikzexternal@tikzpicture@replacement
+                \cs_if_eq:NNT \tikzpicture
+                  \tikzexternal@tikzpicture@replacement
+                  { \cs_gset_eq:NN \tikzpicture \@@_ext_picture: }
+                \cs_gset_eq:NN \tikzexternal@tikzpicture@replacement
+                  \@@_ext_picture:
+              }
+          }
+          { \msg_info:nn { tikz-idef0 } { external-fallback } }
+      }
+  }
+\hook_gput_code:nnn { begindocument } { tikz-idef0 } { \@@_ext_install: }
 %    \end{macrocode}
 % \end{macro}
 %

@@ -19,3 +19,24 @@ TEST 3: Another picture is left to the library
 ============================================================
 not drawn
 ============================================================
+============================================================
+TEST 4: A picture with elements of the package is drawn, with its warnings
+============================================================
+Package tikz-idef0 Warning: The arrow from box 1 'Mix', anchor O1 (drawn on line ...) has a diagonal segment. Arrows are made of horizontal and vertical segments only (rule R020, IEEE 1320.1 section 5.2).
+drawn
+Package tikz-idef0 Warning: An IDEF0 box has no number (rule R014). Give it one with 'number=<digit>'.
+drawn
+drawn
+============================================================
+============================================================
+TEST 5: It is skipped in a run of the library for one picture
+============================================================
+not drawn
+not drawn
+============================================================
+============================================================
+TEST 6: Without the expected internals, the library is left alone
+============================================================
+Package tikz-idef0 Info: The internals of the TikZ library 'external' do not have the expected form: the pictures that are not diagrams are externalized, also if they hold elements of this package.
+not drawn
+============================================================
