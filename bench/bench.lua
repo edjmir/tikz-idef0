@@ -11,7 +11,8 @@
   -e ENG   engine (default pdflatex)
   -q       quick: without the document of 30 sheets
   -o       only write build/overleaf.zip, a project with 20 typical sheets to
-           try the package and memoize on Overleaf (see bench/overleaf/)
+           try the package and memoize on Overleaf (see bench/overleaf/);
+           its LEEME.txt gets the date and the git commit of the zip
 
   The documents are compiled in turns, so that a change in the speed of the
   processor affects all of them alike. Compare the ratios, not the seconds.
@@ -119,6 +120,7 @@ if overleaf then
   assert(os.execute("cp bench/overleaf/* " .. out))
   assert(os.execute("l3build unpack > /dev/null"))
   assert(os.execute("cp build/unpacked/tikz-idef0.sty " .. out))
+  dofile("bench/zipstamp.lua")(out .. "/LEEME.txt")
   assert(os.execute("cd build && zip -qr overleaf.zip overleaf"))
   print("written: build/overleaf.zip"); os.exit(0)
 end

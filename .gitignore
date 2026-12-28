@@ -12,6 +12,9 @@ fipspub183.pdf
 # --- l3build output ---
 build/
 
+# --- Results of the maintainer's tests on other systems ---
+windows-results/
+
 # --- LaTeX auxiliary files ---
 *.aux
 *.log

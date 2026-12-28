@@ -45,6 +45,7 @@ Si en el paso 5 hay errores de extracción
      usa "Recompile from scratch" y repite los pasos 4 y 5.
 
 Qué reportar
+  - La línea "Zip generado el ..." del principio de este archivo.
   - Versión de TeX Live.
   - Parte 1: tiempo con 20 hojas, o el mayor número que compila.
   - Parte 2: tiempos de los pasos 4, 6 y 7; número de páginas del PDF.
