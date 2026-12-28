@@ -371,15 +371,11 @@
 %   \item[Windows.] With \TeX~Live or MiK\TeX{} on Windows, the cache of
 %     \pkg{memoize} works best with Python, its module pdfrw2 and the
 %     option |extract=python| of \pkg{memoize} (section~\ref{sec:cache}).
-%   \item[Overleaf.] Overleaf has the packages of its \TeX~Live, which it
-%     updates once a year. Choose \TeX~Live 2024 or later in Menu $>$
-%     Settings: its \TeX~Live 2023 has an older kernel (2023-06-01), with
-%     which the package is not loaded. If the version of the package
-%     there is older than the one you need, upload \texttt{tikz-idef0.sty}
-%     to the project: it is then used instead. To compile faster with
-%     \pkg{memoize}, also upload the file \texttt{latexmkrc} described in
-%     section~\ref{sec:cache}; without it, the PDF can have an additional
-%     page.
+%   \item[Online editors.] They use the packages of the \TeX~Live they
+%     offer. Choose one with a kernel of 2023-11-01 or later; if the
+%     version of the package there is older than the one you need, upload
+%     \texttt{tikz-idef0.sty} to the project: it is then used instead
+%     (Overleaf, for example: section~\ref{sec:overleaf}).
 %   \item[By hand.] Run \verb|tex tikz-idef0.ins| (or \verb|l3build unpack|)
 %     to get \texttt{tikz-idef0.sty}, and put that file in the folder of
 %     the document or in \texttt{tex/latex/tikz-idef0} of your personal
@@ -463,6 +459,35 @@
 % and a sheet sometimes a third: run \LaTeX{} until the log has no
 % warning that asks for it. \texttt{latexmk} does this by itself, as in
 % \verb|latexmk -pdf model.tex|.
+%
+% \subsection{Overleaf}\label{sec:overleaf}
+%
+% This subsection describes Overleaf as it was in December 2026: the
+% versions of \TeX~Live it offers, how often it updates them and the time
+% limit of its free plan. These data can change.
+%
+% \emph{\TeX~Live.} Overleaf has the packages of its \TeX~Live, which it
+% updates once a year. Choose \TeX~Live 2024 or later in Menu $>$
+% Settings $>$ \TeX~Live version: its \TeX~Live 2023 has an older kernel
+% (2023-06-01), with which the package gives a single error and draws a
+% framed note instead of each diagram. If the version of the package there
+% is older than the one you need, upload \texttt{tikz-idef0.sty} to the
+% project.
+%
+% \emph{\pkg{memoize}.} \pkg{memoize} works in Overleaf
+% (section~\ref{sec:cache}). Overleaf compiles with \pkg{latexmk} and
+% reads a file \texttt{latexmkrc} at the top of the project: upload
+% \texttt{memoize\_latexmkrc} under this name, so that no PDF file has an
+% additional page. With \TeX~Live 2023, remove the file or rename it (as
+% \texttt{latexmkrc.off}, for example): its \pkg{latexmk} stops before
+% compiling.
+%
+% \emph{Time of a compilation.} The number of diagrams that fit in one
+% compilation depends on the maximum time of compilation of the plan. With
+% the 10 seconds of the free plan, a document of typical sheets (6 boxes and
+% 20 arrows) reached at most 4 sheets without \pkg{memoize}, and sometimes
+% the time ran out before. With \pkg{memoize}, add the sheets 2 at a time:
+% those in the cache take almost no time.
 %
 % \section{Tutorial: a model of a bakery}\label{sec:tutorial}
 %
@@ -2344,15 +2369,10 @@
 % compiling, with ``Initialization file 'latexmkrc' gave an error''. With an
 % older \TeX~Live, do not use the file.
 %
-% \emph{Overleaf.} \pkg{memoize} works there. Overleaf compiles with
-% \pkg{latexmk} and reads a file \texttt{latexmkrc} at the top of the
-% project: upload \texttt{memoize\_latexmkrc} under this name, so that no
-% PDF file has an additional page. When the
-% time of a compilation is limited, add the diagrams of a long document a
-% few at a time: those in the cache take almost no time. With the limit of
-% 10 seconds of the free plan (December 2026), a document of typical sheets
-% (6 boxes and 20 arrows) stopped at 4 sheets without \pkg{memoize}, and
-% reached 20 with it, adding 3 at a time.
+% \emph{Limited compilation time.} When the time of a compilation is
+% limited, add the diagrams of a long document a few at a time: those in the
+% cache take almost no time (Overleaf, for example:
+% section~\ref{sec:overleaf}).
 %
 % \emph{What is not noticed.} A diagram is drawn again if its text, the keys
 % of this package, the font, the colour, the size of the sheet or the engine
