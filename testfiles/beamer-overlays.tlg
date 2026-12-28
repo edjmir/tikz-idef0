@@ -75,6 +75,7 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BS/A8' ha
 Package tikz-idef0 Info: The bends of the arrow 'Dough' (drawn on line ... of small-model.tex) were drawn with radius 1.61pt instead of 5.48pt, because one of its segments is too short. If its two ends are almost aligned, consider aligning the anchors with the key 'at' of the box.
 )
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BZ/A4' have changed. Rerun to get them right.
+Package tikz-idef0 Warning: Sheet 'BZ/A4' (307.29pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts. On a slide, use the key 'publication': it leaves out the working zone and gives the drawing more room.
 [17
 ]
 --- internals of beamer of another form: the first overlay

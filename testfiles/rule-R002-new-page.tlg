@@ -11,6 +11,8 @@ idef0 trace: diagram A31: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A31', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'A31' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 [1
@@ -24,6 +26,8 @@ idef0 trace: diagram A32: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A32', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'A32' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -35,6 +39,8 @@ idef0 trace: diagram A33: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A33', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'A33' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -47,6 +53,8 @@ idef0 trace: diagram A34: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A34', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'A34' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -58,6 +66,8 @@ idef0 trace: diagram A35: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A35', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'A35' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -76,6 +86,8 @@ idef0 trace: diagram A36: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A36', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'A36' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no

@@ -6,6 +6,7 @@ TEST 1: Diagrams are drawn
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 drawn
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have changed. Rerun to get them right.
+Package tikz-idef0 Warning: Sheet 'A2' (300pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 drawn
 ============================================================
 ============================================================

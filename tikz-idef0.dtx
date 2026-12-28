@@ -433,6 +433,12 @@
 % above), or draw the diagrams of that frame without the cache, with the
 % key \texttt{externalize=false} (section~\ref{sec:cache}).
 %
+% A sheet on a slide is narrow: its working zone takes room from the
+% drawing, and its fields hardly fit. Give the sheet the key
+% \texttt{publication}, which leaves out the working zone
+% (section~\ref{sec:sheet}); on a slide, the package suggests it when a
+% field does not fit.
+%
 % With the class \cls{standalone}, a sheet is a page of the size
 % \texttt{letter-landscape} (section~\ref{sec:sheet}); with its option
 % \texttt{tikz}, every diagram, every sheet and every other picture is a
@@ -1954,12 +1960,17 @@
 % \end{idefcodebox}
 %
 % \emph{Narrow sheets.} The sheet is made for a landscape page, and that
-% is how it should be used. On a portrait page its working zone has
-% little room: at the text width of the class \texttt{article}
-% (345\,pt), a full date such as \texttt{2026-12-17} in \texttt{date} or
-% \texttt{rev} runs into the status column. If the sheet must be that
-% narrow, keep the texts of these fields short, or use
-% \texttt{publication}, which has no working zone.
+% is how it should be used. On a portrait page or a slide its fields have
+% little room. When a text does not fit, the package moves the line next
+% to it if the next field has room: the date and the revision move inside
+% the author field, and the kit page, the number and the node take room
+% from their neighbours. What still does not fit is named in a warning,
+% ``Sheet \ldots{} is too narrow for these fields''. Then make the sheet
+% wider (on a landscape page), keep the texts short, or use
+% \texttt{publication}, which has no working zone: on a slide this is the
+% best choice, as it also leaves more room for the drawing. At about
+% 11\,cm or less, the numbers of the reader notes do not fit in the
+% working zone, whatever its texts.
 %
 % A small sheet, here 9\,cm high and without page breaks:
 % \begin{idefexample}
@@ -2795,6 +2806,11 @@
 %     & Give smaller steps or gaps, shorter boundary arrows, or a larger
 %       \texttt{size}. \\
 %     ^^A msg: sheet-drawing-large
+%   Sheet \ldots{} is too narrow for these fields.
+%     & A label or a text does not fit in its field, even after the package
+%       moved the lines it could. Give a larger \texttt{size}, shorter
+%       texts, or \texttt{publication} (section~\ref{sec:sheet}). \\
+%     ^^A msg: sheet-narrow
 %   `new page=true' cannot break the page inside a float, a minipage or a
 %     box.
 %     & Use \texttt{new page=auto} there. \\
@@ -2881,9 +2897,11 @@
 %   \item \emph{Parent and child} are compared when both diagrams are in the
 %     same document, or, with \cs{includeonly}, when the data of the parent
 %     is in the \texttt{.aux} file.
-%   \item \emph{Narrow sheets.} At the text width of a portrait page, a long
-%     date runs into the status column (section~\ref{sec:sheet}). The package
-%     does not turn pages: use the package \pkg{pdflscape}.
+%   \item \emph{Narrow sheets.} At about 11\,cm or less, and on slides, the
+%     working zone of a sheet does not have room for its fields: the
+%     package says so and suggests \texttt{publication}
+%     (section~\ref{sec:sheet}). The package does not turn pages: use the
+%     package \pkg{pdflscape}.
 %   \item \emph{Caches.} \pkg{memoize} does not see a change in a macro of
 %     the document or in a TikZ style that is not one of the package: delete
 %     the directory of the cache. A picture that is not a diagram is only
@@ -3456,6 +3474,21 @@
     The~drawing~(#1)~does~not~fit~in~the~message~field~of~its~sheet~
     (#2).~Give~smaller~steps,~or~a~larger~'size'.
   }
+\msg_new:nnn { tikz-idef0 } { sheet-narrow }
+  {
+    Sheet~'#1'~(#2~wide)~is~too~narrow~for~these~fields~
+    \msg_line_context: :~#3.~Give~it~a~larger~'size'~or~shorter~texts
+    \str_case:nn {#4}
+      {
+        { W }
+          { ,~or~use~the~key~'publication',~which~leaves~out~the~
+            working~zone }
+        { B }
+          { .~On~a~slide,~use~the~key~'publication':~it~leaves~out~the~
+            working~zone~and~gives~the~drawing~more~room }
+      }
+    .
+  }
 \msg_new:nnn { tikz-idef0 } { sheet-no-break }
   {
     'new~page=true'~cannot~break~the~page~inside~a~float,~a~minipage~or~
@@ -4001,7 +4034,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_warning:n, \@@_warning:nn, \@@_warning:nnn,
-%   \@@_warning:nnnn}
+%   \@@_warning:nnnn, \@@_warning:nnnnn}
 %   The other warnings of the package (the requests to run \LaTeX{} again,
 %   the advice on the drawing) take the same way: in a frame of
 %   \cls{beamer} they also wait for the last overlay.
@@ -4014,9 +4047,12 @@
   { \@@_report_out:nnnnnn { warning } {#1} {#2} {#3} { } { } }
 \cs_new_protected:Npn \@@_warning:nnnn #1#2#3#4
   { \@@_report_out:nnnnnn { warning } {#1} {#2} {#3} {#4} { } }
+\cs_new_protected:Npn \@@_warning:nnnnn #1#2#3#4#5
+  { \@@_report_out:nnnnnn { warning } {#1} {#2} {#3} {#4} {#5} }
 \cs_generate_variant:Nn \@@_warning:nn { nV , ne }
 \cs_generate_variant:Nn \@@_warning:nnn { nee , nVV }
 \cs_generate_variant:Nn \@@_warning:nnnn { neee }
+\cs_generate_variant:Nn \@@_warning:nnnnn { neeee }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -10036,6 +10072,7 @@
           { \@@_uncached:
             \@@_warning:nn { sheet-note-number } {##1} }
       }
+    \@@_sheet_fit:
     \mode_if_vertical:T { \noindent }
     \hbox:n { \@@_sheet_draw: }
   }
@@ -10110,6 +10147,239 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}{\@@_sheet_fit:}
+%   The columns of the sheet are fixed before it is drawn. The fractions
+%   above hold while the texts fit in them. When a text does not fit, a
+%   line between two fields moves, as little as needed, if the next field
+%   has room: the date and the revision move inside the author field, and
+%   the lines of the identification zone make room for the kit page, the
+%   number and the node. What still does not fit is named in one warning
+%   (a design choice, not normative). When the working zone is the
+%   problem, or in \cls{beamer} on a sheet with a working zone, it
+%   suggests the key \texttt{publication}.
+%    \begin{macrocode}
+\dim_new:N \l_@@_sh_xt_dim
+\dim_new:N \l_@@_sh_xn_dim
+\dim_new:N \l_@@_sh_xk_dim
+\dim_new:N \l_@@_sh_xtitle_dim
+\dim_new:N \l_@@_sh_xkit_dim
+\clist_new:N \l_@@_sh_tight_clist
+\tl_new:N \l_@@_sh_hint_tl
+\clist_new:N \l_@@_sh_moved_clist
+\cs_new_protected:Npn \@@_sheet_fit:
+  {
+    \clist_clear:N \l_@@_sh_tight_clist
+    \tl_clear:N \l_@@_sh_hint_tl
+    \clist_clear:N \l_@@_sh_moved_clist
+    \bool_if:NF \l_@@_sh_publication_bool
+      {
+        \@@_sheet_columns:
+        \@@_sheet_fit_date:
+        \@@_sheet_fit_working:
+        \clist_if_empty:NF \l_@@_sh_tight_clist
+          { \tl_set:Nn \l_@@_sh_hint_tl { W } }
+      }
+    \@@_sheet_fit_identification:
+    \clist_if_empty:NF \l_@@_sh_moved_clist
+      {
+        \@@_trace:e
+          {
+            sheet:~fields~moved:~
+            \clist_use:Nn \l_@@_sh_moved_clist { ,~ }
+          }
+      }
+    \clist_if_empty:NF \l_@@_sh_tight_clist
+      {
+        \bool_if:NF \l_@@_sh_publication_bool
+          {
+            \IfClassLoadedTF { beamer }
+              { \tl_set:Nn \l_@@_sh_hint_tl { B } } { }
+          }
+        \@@_uncached:
+        \@@_warning:neeee { sheet-narrow }
+          { \l_@@_dg_page_tl }
+          { \@@_pt:n { \l_@@_sh_w_dim } pt }
+          {
+            \clist_use:Nnnn \l_@@_sh_tight_clist
+              { ~and~ } { ,~ } { ~and~ }
+          }
+          { \l_@@_sh_hint_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_sheet_fit_move:nNn #1#2#3
+  {
+    \dim_set:Nn #2 {#3}
+    \clist_put_right:Nn \l_@@_sh_moved_clist {#1}
+  }
+%    \end{macrocode}
+% The width a field needs: the wider of its label and its value, with
+% the padding at the left and 1pt at the right, so that the text does not
+% touch the next line.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_fit_need:Nnn #1#2#3
+  {
+    \@@_sh_hbox:Nn \l_tmpa_box {#2}
+    \@@_sh_hbox:Nn \l_tmpb_box {#3}
+    \dim_set:Nn #1
+      {
+        \dim_max:nn { \box_wd:N \l_tmpa_box } { \box_wd:N \l_tmpb_box }
+        + \l_@@_sh_pad_dim + 1pt
+      }
+  }
+%    \end{macrocode}
+% The date and the revision start at five eighths of the author field.
+% They move right when the author or the project would touch them, and
+% left when they would touch the status, leaving the padding as a gap if
+% there is room; if both happen, they stay half way and the fields are
+% named in the warning.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_fit_date:
+  {
+    \dim_set:Nn \l_@@_sh_xdate_dim
+      {
+        \fp_to_dim:n
+          {
+            \l_@@_sh_xa_dim
+            + 0.625 * ( \l_@@_sh_xb_dim - \l_@@_sh_xa_dim )
+          }
+      }
+    \@@_sheet_fit_widest:Nnn \l_tmpa_dim { author } { project }
+    \@@_sheet_fit_widest:Nnn \l_tmpb_dim { date } { rev }
+    \dim_set:Nn \l_tmpa_dim { \l_@@_sh_xa_dim + \l_tmpa_dim }
+    \dim_set:Nn \l_tmpb_dim
+      { \l_@@_sh_xb_dim - \l_@@_sh_pad_dim - \l_tmpb_dim }
+    \dim_compare:nNnTF { \l_tmpa_dim } > { \l_tmpb_dim }
+      {
+        \clist_put_right:Nn \l_@@_sh_tight_clist { author/date }
+        \@@_sheet_fit_move:nNn { date~to~the~middle }
+          \l_@@_sh_xdate_dim { ( \l_tmpa_dim + \l_tmpb_dim ) / 2 }
+      }
+      {
+        \dim_compare:nNnTF { \l_@@_sh_xdate_dim } < { \l_tmpa_dim }
+          {
+            \@@_sheet_fit_move:nNn { date~to~the~right }
+              \l_@@_sh_xdate_dim
+              {
+                \dim_min:nn { \l_tmpa_dim + \l_@@_sh_pad_dim }
+                  { \l_tmpb_dim }
+              }
+          }
+          {
+            \dim_compare:nNnT { \l_@@_sh_xdate_dim } > { \l_tmpb_dim }
+              {
+                \@@_sheet_fit_move:nNn { date~to~the~left }
+                  \l_@@_sh_xdate_dim
+                  {
+                    \dim_max:nn { \l_tmpb_dim - \l_@@_sh_pad_dim }
+                      { \l_tmpa_dim }
+                  }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_sheet_fit_widest:Nnn #1#2#3
+  {
+    \dim_zero:N #1
+    \clist_map_inline:nn { #2 , #3 }
+      {
+        \@@_sh_hbox:Nn \l_tmpa_box
+          {
+            \scriptsize \tl_use:c { l_@@_label_ ##1 _tl } \
+            \footnotesize \tl_use:c { l_@@_sh_ ##1 _tl }
+          }
+        \dim_set:Nn #1 { \dim_max:nn {#1} { \box_wd:N \l_tmpa_box } }
+      }
+  }
+%    \end{macrocode}
+% The numbers of the reader notes must not touch (1pt between them),
+% and the label of the context field needs its own width.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_fit_working:
+  {
+    \dim_compare:nNnT
+      {
+        ( \l_@@_sh_xb_dim - \l_@@_sh_xa_dim - 2 \l_@@_sh_pad_dim
+          - \l_@@_sh_notes_dim ) / 10
+      }
+      < { 1pt }
+      { \clist_put_right:Nn \l_@@_sh_tight_clist { reader~notes } }
+    \@@_sh_hbox:Nn \l_tmpa_box { \scriptsize \l_@@_label_context_tl }
+    \dim_compare:nNnT
+      { \box_wd:N \l_tmpa_box + \l_@@_sh_pad_dim + 1pt }
+      > { \l_@@_sh_w_dim - \l_@@_sh_xd_dim }
+      { \clist_put_right:Nn \l_@@_sh_tight_clist { context } }
+  }
+%    \end{macrocode}
+% The identification zone, from the right: the kit page takes room from
+% the number, the number from the title, and the node from the title.
+% The title stays in the middle of its field.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_sheet_fit_identification:
+  {
+    \dim_set:Nn \l_@@_sh_xt_dim { \@@_sh_fx:n { 0.17 } }
+    \dim_set:Nn \l_@@_sh_xn_dim { \@@_sh_fx:n { 0.75 } }
+    \dim_set:Nn \l_@@_sh_xk_dim { \@@_sh_fx:n { 0.93 } }
+    \dim_set:Nn \l_@@_sh_xtitle_dim { \@@_sh_fx:n { 0.46 } }
+    \dim_set:Nn \l_@@_sh_xkit_dim { \@@_sh_fx:n { 0.965 } }
+    \@@_sheet_fit_need:Nnn \l_tmpa_dim
+      { \scriptsize \l_@@_label_kit_page_tl }
+      { \footnotesize \l_@@_sh_kit_page_tl }
+    \dim_compare:nNnT
+      { \l_@@_sh_w_dim - \l_@@_sh_xk_dim } < { \l_tmpa_dim }
+      {
+        \@@_sheet_fit_move:nNn { kit~page } \l_@@_sh_xk_dim
+          { \l_@@_sh_w_dim - \l_tmpa_dim }
+        \dim_set:Nn \l_@@_sh_xkit_dim
+          { ( \l_@@_sh_xk_dim + \l_@@_sh_w_dim ) / 2 }
+      }
+    \@@_sheet_fit_need:Nnn \l_tmpa_dim
+      { \scriptsize \l_@@_label_number_tl }
+      { \footnotesize \l_@@_sh_c_number_tl }
+    \dim_compare:nNnT
+      { \l_@@_sh_xk_dim - \l_@@_sh_xn_dim } < { \l_tmpa_dim }
+      {
+        \@@_sheet_fit_move:nNn { number } \l_@@_sh_xn_dim
+          { \l_@@_sh_xk_dim - \l_tmpa_dim }
+      }
+    \@@_sheet_fit_need:Nnn \l_tmpa_dim
+      { \scriptsize \l_@@_label_node_tl }
+      {
+        \skip_horizontal:N \l_@@_sh_pad_dim
+        \tl_if_blank:VTF \l_@@_sh_node_tl
+          { \g_@@_sh_node_tl } { \l_@@_sh_node_tl }
+      }
+    \dim_compare:nNnT { \l_@@_sh_xt_dim } < { \l_tmpa_dim }
+      {
+        \@@_sheet_fit_move:nNn { node } \l_@@_sh_xt_dim
+          { \l_tmpa_dim }
+      }
+    \bool_lazy_and:nnF
+      {
+        \dim_compare_p:nNn
+          { \l_@@_sh_xt_dim } = { \@@_sh_fx:n { 0.17 } }
+      }
+      {
+        \dim_compare_p:nNn
+          { \l_@@_sh_xn_dim } = { \@@_sh_fx:n { 0.75 } }
+      }
+      {
+        \dim_set:Nn \l_@@_sh_xtitle_dim
+          { ( \l_@@_sh_xt_dim + \l_@@_sh_xn_dim ) / 2 }
+      }
+    \@@_sheet_fit_need:Nnn \l_tmpa_dim
+      { \scriptsize \l_@@_label_title_tl }
+      {
+        \cs_set:Npn \\ { ~ }
+        \cs_set:Npn \newline { ~ }
+        \g_@@_sh_title_tl
+      }
+    \dim_compare:nNnT
+      { \l_@@_sh_xn_dim - \l_@@_sh_xt_dim } < { \l_tmpa_dim }
+      { \clist_put_right:Nn \l_@@_sh_tight_clist { title } }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}{\@@_sheet_working:}
 %   The working zone (rule R141).
 %    \begin{macrocode}
@@ -10122,14 +10392,8 @@
 \dim_new:N \l_@@_sh_xb_dim
 \dim_new:N \l_@@_sh_xc_dim
 \dim_new:N \l_@@_sh_xd_dim
-\cs_new:Npn \@@_sh_xdate:
-  {
-    \fp_to_dim:n
-      {
-        \l_@@_sh_xa_dim
-        + 0.625 * ( \l_@@_sh_xb_dim - \l_@@_sh_xa_dim )
-      }
-  }
+\dim_new:N \l_@@_sh_xdate_dim
+\cs_new:Npn \@@_sh_xdate: { \dim_use:N \l_@@_sh_xdate_dim }
 \cs_new:Npn \@@_sh_xr:n #1
   {
     \fp_to_dim:n
@@ -10234,7 +10498,6 @@
       { \l_@@_sh_h_dim - \l_@@_sh_top_dim }
     \@@_sh_line:nnnn { 0pt } { \l_@@_sh_y_dim }
       { \l_@@_sh_w_dim } { \l_@@_sh_y_dim }
-    \@@_sheet_columns:
     \clist_map_inline:nn
       {
         \l_@@_sh_xa_dim , \l_@@_sh_xb_dim , \l_@@_sh_xc_dim ,
@@ -10639,21 +10902,19 @@
   {
     \@@_sh_line:nnnn { 0pt } { \l_@@_sh_bottom_dim }
       { \l_@@_sh_w_dim } { \l_@@_sh_bottom_dim }
-    \clist_map_inline:nn { 0.17 , 0.75 , 0.93 }
+    \clist_map_inline:nn
+      { \l_@@_sh_xt_dim , \l_@@_sh_xn_dim , \l_@@_sh_xk_dim }
       {
-        \@@_sh_line:nnnn { \@@_sh_fx:n {##1} } { 0pt }
-          { \@@_sh_fx:n {##1} } { \l_@@_sh_bottom_dim }
+        \@@_sh_line:nnnn {##1} { 0pt }
+          {##1} { \l_@@_sh_bottom_dim }
       }
     \@@_sh_label:nnn { 0pt } { \l_@@_sh_bottom_dim }
       { \l_@@_label_node_tl }
-    \@@_sh_label:nnn { \@@_sh_fx:n { 0.17 } } {
-      \l_@@_sh_bottom_dim }
+    \@@_sh_label:nnn { \l_@@_sh_xt_dim } { \l_@@_sh_bottom_dim }
       { \l_@@_label_title_tl }
-    \@@_sh_label:nnn { \@@_sh_fx:n { 0.75 } } {
-      \l_@@_sh_bottom_dim }
+    \@@_sh_label:nnn { \l_@@_sh_xn_dim } { \l_@@_sh_bottom_dim }
       { \l_@@_label_number_tl }
-    \@@_sh_label:nnn { \@@_sh_fx:n { 0.93 } } {
-      \l_@@_sh_bottom_dim }
+    \@@_sh_label:nnn { \l_@@_sh_xk_dim } { \l_@@_sh_bottom_dim }
       { \l_@@_label_kit_page_tl }
     \dim_set:Nn \l_@@_sh_y_dim { 0.3 \l_@@_sh_bottom_dim }
     \@@_sh_text:nnnn { left , base }
@@ -10662,8 +10923,8 @@
         \tl_if_blank:VTF \l_@@_sh_node_tl
           { \g_@@_sh_node_tl } { \l_@@_sh_node_tl }
       }
-    \@@_sh_text:nnnn { base } { \@@_sh_fx:n { 0.46 } } {
-      \l_@@_sh_y_dim }
+    \@@_sh_text:nnnn { base } { \l_@@_sh_xtitle_dim }
+      { \l_@@_sh_y_dim }
       {
         \group_begin:
           \cs_set:Npn \\ { ~ }
@@ -10672,10 +10933,10 @@
         \group_end:
       }
     \@@_sh_text:nnnn { left , base }
-      { \dim_eval:n { \@@_sh_fx:n { 0.75 } + \l_@@_sh_pad_dim } }
+      { \dim_eval:n { \l_@@_sh_xn_dim + \l_@@_sh_pad_dim } }
       { \dim_eval:n { 1.5 \l_@@_sh_pad_dim } }
       { \footnotesize \l_@@_sh_c_number_tl }
-    \@@_sh_text:nnnn { base } { \@@_sh_fx:n { 0.965 } }
+    \@@_sh_text:nnnn { base } { \l_@@_sh_xkit_dim }
       { \dim_eval:n { 1.5 \l_@@_sh_pad_dim } }
       { \footnotesize \l_@@_sh_kit_page_tl }
   }

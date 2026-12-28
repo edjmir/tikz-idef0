@@ -1,0 +1,66 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% Finding 8 of issue #10: narrow sheets (a design choice, not normative).
+% The fields of a sheet keep their fractions of its width while their
+% texts fit; when a text does not fit, the line next to it moves if the
+% next field has room (the date inside the author field, the kit page,
+% the number and the node in the identification zone), and what still
+% does not fit is named in the warning 'sheet-narrow'. In beamer the
+% warning suggests 'publication'. The trace names the fields that moved,
+% not their places, so the result does not depend on the fonts.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\tikzset{idef0={trace, validate=false}}
+\START
+\setlength{\textwidth}{17cm}\setlength{\linewidth}{17cm}
+\TEST{A sheet where everything fits: nothing moves}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A1, size={16cm}{10cm},
+      author=EJ, date=17/12, kit page=4, c number=EJ1]
+  \end{idef0sheet}}
+}
+\TEST{The date moves right, after a long author}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A2, size={16cm}{10cm},
+      author=Eduardo Jimenez]
+  \end{idef0sheet}}
+}
+\TEST{The date moves left, before the status}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A3, size={345pt}{10cm},
+      date=2026-12-17, rev=2026-12-18]
+  \end{idef0sheet}}
+}
+\TEST{The kit page, the number and the node take room}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A4, size={12cm}{8cm},
+      publication, kit page=12a-bis, c number=EJ1234567890ABC,
+      node=QA/A4F12D3]
+  \end{idef0sheet}}
+}
+\TEST{Too narrow: the reader notes and the title}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A5, size={307pt}{8cm},
+      author=E. J.,
+      title=Inspect the Loaves Before Packing Them in Their Boxes]
+  \end{idef0sheet}}
+}
+\TEST{Too narrow for publication: only the title}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A6, size={6cm}{4cm},
+      publication, title=Inspect Loaves Before Packing Them]
+  \end{idef0sheet}}
+}
+\TEST{Too narrow: the author and the date at once}{
+  \setbox0\hbox{\begin{idef0sheet}[number=A7, size={8cm}{6cm},
+      author=Eduardo Jimenez, date=2026-12-17]
+  \end{idef0sheet}}
+}
+\TEST{In beamer the warning suggests publication, unless it is given}{
+  \begingroup
+  \expandafter\def\csname ver@beamer.cls\endcsname{2026/01/01}%
+  \setbox0\hbox{\begin{idef0sheet}[number=A8, size={8cm}{6cm}]
+  \end{idef0sheet}}
+  \setbox0\hbox{\begin{idef0sheet}[number=A9, size={6cm}{4cm},
+      publication, title=Inspect Loaves Before Packing Them]
+  \end{idef0sheet}}
+  \endgroup
+}
+\END

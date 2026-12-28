@@ -1,0 +1,149 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: A sheet where everything fits: nothing moves
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 455.24pt x 284.53pt, working zone 47.5pt, identification 32.3pt, message field 455.24pt x 204.73pt
+idef0 trace: diagram A1: reference A1, context unknown, title ''
+\idefz@boxes{A1}{}
+idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A1}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A1', title '', c-number 'EJ1', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 2: The date moves right, after a long author
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 455.24pt x 284.53pt, working zone 47.5pt, identification 32.3pt, message field 455.24pt x 204.73pt
+idef0 trace: diagram A2: reference A2, context unknown, title ''
+\idefz@boxes{A2}{}
+idef0 trace: diagram A2: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A2}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A2', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the right
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 3: The date moves left, before the status
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 345pt x 284.53pt, working zone 47.5pt, identification 32.3pt, message field 345pt x 204.73pt
+idef0 trace: diagram A3: reference A3, context unknown, title ''
+\idefz@boxes{A3}{}
+idef0 trace: diagram A3: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A3}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A3', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 4: The kit page, the number and the node take room
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 341.43pt x 227.62pt, working zone 0pt, identification 32.3pt, message field 341.43pt x 195.32pt
+idef0 trace: diagram A4: reference A4, context unknown, title ''
+\idefz@boxes{A4}{}
+idef0 trace: diagram A4: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A4}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A4', title '', c-number 'EJ1234567890ABC', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: kit page, number, node
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 5: Too narrow: the reader notes and the title
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 307pt x 227.62pt, working zone 47.5pt, identification 32.3pt, message field 307pt x 147.82pt
+idef0 trace: diagram A5: reference A5, context unknown, title 'Inspect the Loaves Before Packing Them in Their Boxes'
+\idefz@boxes{A5}{}
+idef0 trace: diagram A5: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A5}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A5', title 'Inspect the Loaves Before Packing Them in Their Boxes', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the right, kit page
+Package tikz-idef0 Warning: Sheet 'A5' (307pt wide) is too narrow for these fields on line ...: reader notes and title. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 6: Too narrow for publication: only the title
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 170.72pt x 113.81pt, working zone 0pt, identification 32.3pt, message field 170.72pt x 81.51pt
+idef0 trace: diagram A6: reference A6, context unknown, title 'Inspect Loaves Before Packing Them'
+\idefz@boxes{A6}{}
+idef0 trace: diagram A6: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A6}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A6', title 'Inspect Loaves Before Packing Them', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: kit page, number
+Package tikz-idef0 Warning: Sheet 'A6' (170.72pt wide) is too narrow for these fields on line ...: title. Give it a larger 'size' or shorter texts.
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 7: Too narrow: the author and the date at once
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 227.62pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 227.62pt x 90.92pt
+idef0 trace: diagram A7: reference A7, context unknown, title ''
+\idefz@boxes{A7}{}
+idef0 trace: diagram A7: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A7}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A7', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the middle, kit page
+Package tikz-idef0 Warning: Sheet 'A7' (227.62pt wide) is too narrow for these fields on line ...: author/date and reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+============================================================
+============================================================
+TEST 8: In beamer the warning suggests publication, unless it is given
+============================================================
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 227.62pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 227.62pt x 90.92pt
+idef0 trace: diagram A8: reference A8, context unknown, title ''
+\idefz@boxes{A8}{}
+idef0 trace: diagram A8: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A8}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A8', title '', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the middle, kit page
+Package tikz-idef0 Warning: Sheet 'A8' (227.62pt wide) is too narrow for these fields on line ...: author/date and reader notes. Give it a larger 'size' or shorter texts. On a slide, use the key 'publication': it leaves out the working zone and gives the drawing more room.
+idef0 trace: sheet: no room for the reader notes
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+idef0 trace: sheet: page break before: no
+idef0 trace: sheet: 170.72pt x 113.81pt, working zone 0pt, identification 32.3pt, message field 170.72pt x 81.51pt
+idef0 trace: diagram A9: reference A9, context unknown, title 'Inspect Loaves Before Packing Them'
+\idefz@boxes{A9}{}
+idef0 trace: diagram A9: uniform size  x , staircase box  x , 0 on the staircase, off the diagonal: none
+\idefz@diagram{A9}{}{}{}{}{0}{}
+idef0 trace: sheet: node 'A9', title 'Inspect Loaves Before Packing Them', c-number '', status working, notes used none
+idef0 trace: sheet: context empty
+idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: kit page, number
+Package tikz-idef0 Warning: Sheet 'A9' (170.72pt wide) is too narrow for these fields on line ...: title. Give it a larger 'size' or shorter texts.
+idef0 trace: sheet: drawing moved by 0, 0
+idef0 trace: sheet: page break after: no
+============================================================

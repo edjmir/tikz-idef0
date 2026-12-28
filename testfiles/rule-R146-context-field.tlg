@@ -37,6 +37,8 @@ idef0 trace: diagram A0: uniform size  x , staircase box  x , 0 on the staircase
 idef0 trace: sheet: node 'PB/A0', title 'Run the Bakery', c-number '', status working, notes used none
 idef0 trace: sheet: context A-0, 1 boxes, box 0 highlighted in black!40
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'PB/A0' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -50,6 +52,8 @@ idef0 trace: diagram A2: uniform size  x , staircase box  x , 0 on the staircase
 idef0 trace: sheet: node 'BK/A2', title 'Bake\\Loaves', c-number '', status working, notes used none
 idef0 trace: sheet: context A0, 2 boxes, box 2 highlighted in black!40
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'BK/A2' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -63,6 +67,8 @@ idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase
 idef0 trace: sheet: node 'BK/A1', title 'Prepare Dough', c-number '', status working, notes used none
 idef0 trace: sheet: context A0, 2 boxes, box 1 highlighted in black!40
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'BK/A1' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -76,6 +82,8 @@ idef0 trace: diagram A1: uniform size  x , staircase box  x , 0 on the staircase
 idef0 trace: sheet: node 'QA/A1', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'QA/A1' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -95,6 +103,8 @@ idef0 trace: diagram A-0: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'A-0', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context TOP
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'A-0' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -108,6 +118,8 @@ idef0 trace: diagram A-1: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'BK/A-1', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context NONE
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'BK/A-1' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -121,6 +133,8 @@ idef0 trace: diagram A-2: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'BK/A-2', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context A-3, 1 boxes
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'BK/A-2' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -134,6 +148,8 @@ idef0 trace: diagram A43: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'BK/A43', title '', c-number '', status working, notes used none
 idef0 trace: sheet: context empty
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'BK/A43' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
@@ -165,6 +181,8 @@ idef0 trace: diagram A71: uniform size  x , staircase box  x , 0 on the staircas
 idef0 trace: sheet: node 'BK/A71', title 'Pack Bread', c-number '', status working, notes used none
 idef0 trace: sheet: context A7, 1 boxes, box 1 highlighted in blue!30
 idef0 trace: sheet: drawing 0pt x 0pt
+idef0 trace: sheet: fields moved: date to the left, kit page
+Package tikz-idef0 Warning: Sheet 'BK/A71' (284.53pt wide) is too narrow for these fields on line ...: reader notes. Give it a larger 'size' or shorter texts, or use the key 'publication', which leaves out the working zone.
 idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
