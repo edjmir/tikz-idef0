@@ -363,11 +363,12 @@
 %
 % \begin{description}
 %   \item[\TeX~Live.] Install it with the \TeX~Live Manager, or with
-%     \verb|tlmgr install tikz-idef0| in a terminal. On Windows, the cache
-%     of \pkg{memoize} needs Strawberry Perl, or a \TeX~Live updated after
-%     June 2026 and |-shell-escape| (section~\ref{sec:cache}).
+%     \verb|tlmgr install tikz-idef0| in a terminal.
 %   \item[MiK\TeX.] Install it with the MiK\TeX{} Console, or let MiK\TeX{}
 %     install it the first time a document loads it.
+%   \item[Windows.] With \TeX~Live or MiK\TeX{} on Windows, the cache of
+%     \pkg{memoize} works best with Python, its module pdfrw2 and the
+%     option |extract=python| of \pkg{memoize} (section~\ref{sec:cache}).
 %   \item[Overleaf.] Overleaf has the packages of its \TeX~Live, which it
 %     updates once a year. If the version there is older than the one you
 %     need, upload \texttt{tikz-idef0.sty} to the project: it is then used
@@ -2243,29 +2244,46 @@
 % \end{idefcodebox}
 %
 % \emph{Windows.} \pkg{memoize} cuts the diagrams it keeps out of the PDF
-% file with a separate program. Its default one is written in Perl and needs
-% the Perl module PDF::API2 (or PDF::Builder), which the Perl that comes
-% with \TeX~Live for Windows does not have: the compilation stops with
-% ``No suitable Perl module for PDF processing was found''. Install
-% Strawberry Perl and its module PDF::API2 (|cpan PDF::API2|), and tell
-% \TeX~Live to use that Perl:
+% file with a separate program, and on Windows its default one does not work
+% as installed. It is written in Perl and needs the Perl module PDF::API2
+% (or PDF::Builder): the Perl that comes with \TeX~Live for Windows does not
+% have it, and MiK\TeX{} has no Perl. The compilation stops with ``No
+% suitable Perl module for PDF processing was found'' (\TeX~Live) or
+% ``Extraction of externs \dots{} using method "perl" was unsuccessful''
+% (MiK\TeX), and the PDF file keeps the diagrams as additional pages. The
+% recommended way on Windows is the program written in Python: install
+% Python and its module pdfrw2 (|pip install pdfrw2|), and load
+% \pkg{memoize} with
+% \begin{idefcodebox}
+% \usepackage[extract=python]{memoize}
+% \end{idefcodebox}
+% It needs no |-shell-escape|, and it works with \TeX~Live and with
+% MiK\TeX. There are two other ways. With \TeX~Live, install Strawberry
+% Perl and its module PDF::API2 (|cpan PDF::API2|), and tell \TeX~Live to
+% use that Perl:
 % \begin{idefcodebox}
 % tlmgr conf texmf TEXLIVE_WINDOWS_TRY_EXTERNAL_PERL 1
 % \end{idefcodebox}
-% Without Perl, \pkg{memoize} can cut the diagrams out with \TeX{} itself:
-% \begin{idefcodebox}
-% \usepackage[extract=tex]{memoize}
-% \end{idefcodebox}
-% This needs |-shell-escape| on the command line:
+% Or let \pkg{memoize} cut the diagrams out with \TeX{} itself, with
+% |extract=tex|; this needs |-shell-escape| on the command line:
 % \begin{idefcodebox}
 % pdflatex -shell-escape document
 % \end{idefcodebox}
 % Without it, the compilation stops with ``Extraction of extern page 1
-% \dots{} was unsuccessful''. It also needs an updated distribution: with
-% the \LaTeX{} kernel 2026-06-01, an option given to \pkg{memoize} in
-% |\usepackage| stops the compilation with ``Illegal parameter number in
-% definition of \cs{mmz@extraction@method}'', an error of the kernel that
-% was corrected on 2026-06-02.
+% \dots{} was unsuccessful''. In MiK\TeX, without Perl, |extract=tex| still
+% calls the Perl program to make the directory of the cache, and every
+% compilation shows ``Sorry, but memoize-extract.pl did not succeed''; the
+% directory is made anyway and the document is right. All these ways need
+% an updated distribution: with the \LaTeX{} kernel 2026-06-01, an option
+% given to \pkg{memoize} in |\usepackage| stops the compilation with
+% ``Illegal parameter number in definition of \cs{mmz@extraction@method}'',
+% an error of the kernel that was corrected on 2026-06-02.
+%
+% \emph{Small documents.} The cache saves the time of drawing, but
+% \pkg{memoize} runs its extraction program in every compilation. With only
+% a few diagrams this costs as much as it saves: in a test on Windows with
+% three diagrams, the document compiled as fast or slower with the cache as
+% without it. The cache pays off in a document with many diagrams.
 %
 % \emph{Number of compilations.} In the first compilation the sizes of the
 % boxes are not known yet. The second one draws the final diagrams and keeps
