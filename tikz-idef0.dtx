@@ -363,7 +363,9 @@
 %
 % \begin{description}
 %   \item[\TeX~Live.] Install it with the \TeX~Live Manager, or with
-%     \verb|tlmgr install tikz-idef0| in a terminal.
+%     \verb|tlmgr install tikz-idef0| in a terminal. On Windows, the cache
+%     of \pkg{memoize} needs Strawberry Perl, or a \TeX~Live updated after
+%     June 2026 and |-shell-escape| (section~\ref{sec:cache}).
 %   \item[MiK\TeX.] Install it with the MiK\TeX{} Console, or let MiK\TeX{}
 %     install it the first time a document loads it.
 %   \item[Overleaf.] Overleaf has the packages of its \TeX~Live, which it
@@ -2228,6 +2230,31 @@
 % \begin{idefcodebox}
 % \tikzset{idef0={memoize version warning=false}}
 % \end{idefcodebox}
+%
+% \emph{Windows.} \pkg{memoize} cuts the diagrams it keeps out of the PDF
+% file with a separate program. Its default one is written in Perl and needs
+% the Perl module PDF::API2 (or PDF::Builder), which the Perl that comes
+% with \TeX~Live for Windows does not have: the compilation stops with
+% ``No suitable Perl module for PDF processing was found''. Install
+% Strawberry Perl and its module PDF::API2 (|cpan PDF::API2|), and tell
+% \TeX~Live to use that Perl:
+% \begin{idefcodebox}
+% tlmgr conf texmf TEXLIVE_WINDOWS_TRY_EXTERNAL_PERL 1
+% \end{idefcodebox}
+% Without Perl, \pkg{memoize} can cut the diagrams out with \TeX{} itself:
+% \begin{idefcodebox}
+% \usepackage[extract=tex]{memoize}
+% \end{idefcodebox}
+% This needs |-shell-escape| on the command line:
+% \begin{idefcodebox}
+% pdflatex -shell-escape document
+% \end{idefcodebox}
+% Without it, the compilation stops with ``Extraction of extern page 1
+% \dots{} was unsuccessful''. It also needs an updated distribution: with
+% the \LaTeX{} kernel 2026-06-01, an option given to \pkg{memoize} in
+% |\usepackage| stops the compilation with ``Illegal parameter number in
+% definition of \cs{mmz@extraction@method}'', an error of the kernel that
+% was corrected on 2026-06-02.
 %
 % \emph{Number of compilations.} In the first compilation the sizes of the
 % boxes are not known yet. The second one draws the final diagrams and keeps

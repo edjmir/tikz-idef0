@@ -18,6 +18,9 @@ Archivos
   memoize-tex.tex    documento.tex con \usepackage[extract=tex]{memoize}
   tikz-idef0.sty     el paquete (versión de desarrollo)
   Ninguno da avisos de tikz-idef0, salvo "Rerun" en la primera compilación.
+  Otros paquetes sí dan dos avisos, que no son del paquete y salen igual en
+  Linux: beamer en diapositivas ("Label `again' multiply defined", por el
+  \againframe) y standalone en paginas ("key `multi' has been disabled").
 
 Todo se hace en una ventana de "Símbolo del sistema" (cmd.exe) abierta en
 la carpeta descomprimida. Compilar = escribir el comando y pulsar Enter.
@@ -27,6 +30,12 @@ Cada compilación deja un .log con el mismo nombre del documento.
 PARTE A: TeX Live
 -----------------
 Preparación
+  0. Actualiza TeX Live antes de empezar. Abre cmd.exe como administrador
+     (clic derecho > "Ejecutar como administrador") y escribe:
+       tlmgr update --self --all
+     Con el kernel de LaTeX 2026-06-01 las opciones de memoize fallan
+     ("Illegal parameter number in definition of \mmz@extraction@method"):
+     es un error del kernel, corregido el 2026-06-02.
   a. Comprueba qué TeX se usa:
        where pdflatex
        pdflatex --version
@@ -47,7 +56,8 @@ Paso 1: documento, beamer y standalone
   3. pdflatex paginas        (cuatro veces)
   4. Después de la cuarta compilación de cada uno, busca en su .log las
      líneas con "Error", "Warning" o que empiecen con "!". Copia las que
-     encuentres; no hace falta copiar las de "Rerun" de la primera vez.
+     encuentres; no hace falta copiar las de "Rerun" de la primera vez
+     ni los dos avisos de beamer y standalone de "Archivos".
   5. Abre los tres PDF. Deben tener: documento 2 páginas (la segunda
      horizontal, con la hoja y su marco), diapositivas 11 páginas, paginas
      3 páginas (diagrama, hoja y una caja sola). Anota cualquier cosa rara.
@@ -115,7 +125,9 @@ Pasos
 
 
 Qué reportar
-  - Las versiones de la preparación (a, b, e) y el sistema (Windows 10/11).
+  - La línea "Zip generado el ..." del principio de este archivo.
+  - Si hiciste la actualización del paso 0, las versiones de la
+    preparación (a, b, e) y el sistema (Windows 10/11).
   - Por cada parte (TeX Live y MiKTeX):
       - paso 1–5: errores o avisos de cada documento; número de páginas;
         cualquier diferencia que veas en los PDF;
