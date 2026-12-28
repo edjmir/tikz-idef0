@@ -2,55 +2,90 @@ PRUEBA DE tikz-idef0 Y memoize EN OVERLEAF
 ==========================================
 
 Qué se quiere saber
-  1. ¿20 hojas típicas (6 cajas y 20 flechas cada una) pasan del límite de
+  1. ¿En qué versiones de TeX Live de Overleaf carga el paquete? Debe
+     coincidir con el mínimo declarado: kernel de LaTeX 2023-11-01 o
+     posterior (TeX Live 2023 con sus últimas actualizaciones, o más nueva).
+  2. ¿20 hojas típicas (6 cajas y 20 flechas cada una) pasan del límite de
      10 s del plan gratuito sin caché?
-  2. ¿memoize funciona en Overleaf, y cuánto baja el tiempo?
+  3. ¿memoize funciona en Overleaf con su latexmkrc, y cuánto baja el
+     tiempo?
+  4. ¿Una hoja en beamer con publication se ve bien?
 
 Archivos
-  sin-memoize.tex   documento normal
+  pequeno.tex       documento pequeño: un diagrama A0 de dos cajas; escribe
+                    en la página las versiones de LaTeX, pgf y tikz-idef0
+  diapositivas.tex  beamer: un diagrama y una hoja con publication
+  sin-memoize.tex   las hojas típicas, sin caché
   con-memoize.tex   el mismo documento, con \usepackage{memoize}
   hojas.tex         las 20 hojas, escritas con \idefbox e \idefarrow
+  latexmkrc         el memoize_latexmkrc de latexmk (copiado de TeX Live):
+                    hace que latexmk quite las páginas extra de memoize
   tikz-idef0.sty    el paquete (versión de desarrollo)
-  En los dos documentos, \HOJAS es el número de hojas (1 a 20).
+  En sin-memoize.tex y con-memoize.tex, \HOJAS es el número de hojas
+  (1 a 20).
 
 Preparación
-  a. En Overleaf: New Project > Upload Project > overleaf.zip.
-  b. En la configuración del proyecto: Compiler = pdfLaTeX y la versión de
-     TeX Live más nueva. Anota cuál es.
+  a. En Overleaf: New Project > Upload Project > overleaf.zip. Se crea un
+     proyecto nuevo con todos los archivos; comprueba que latexmkrc está en
+     la carpeta principal del proyecto (no dentro de otra carpeta).
+  b. En Menú > Configuración (Menu > Settings): Compiler = pdfLaTeX.
 
-Parte 1: sin memoize
-  1. Main document = sin-memoize.tex. Compila.
-  2. Anota el tiempo con un cronómetro, o si sale el aviso de tiempo agotado
+Parte 1: versiones de TeX Live (documento pequeño)
+  1. Main document = pequeno.tex.
+  2. En Menú > Configuración, TeX Live version: elige la más nueva. Usa
+     "Recompile from scratch" (en el menú junto a Recompile).
+  3. Anota la versión de TeX Live, si compila, y la primera línea de la
+     página (LaTeX ..., pgf ..., tikz-idef0 ...).
+  4. Repite los pasos 2 y 3 con cada versión que ofrezca Overleaf, de la
+     más nueva a la más vieja. Si una no compila, abre "Logs and output
+     files" y copia el primer error (la primera línea que empieza con "!")
+     y, si sale, el aviso "You have requested release ... of LaTeX".
+  5. Al terminar, vuelve a la versión más nueva para las partes siguientes.
+
+Parte 2: una hoja en beamer
+  6. Main document = diapositivas.tex. Compila dos veces.
+  7. Deben salir 2 diapositivas: un diagrama, y una hoja sin zona de
+     trabajo arriba (publication), con el marco completo y "Node:",
+     "Title:", "Number:" y "Page:" dentro del marco. Anota cualquier cosa
+     rara y los avisos de tikz-idef0 del log, si hay.
+
+Parte 3: sin memoize
+  8. Main document = sin-memoize.tex. Compila.
+  9. Anota el tiempo con un cronómetro, o si sale el aviso de tiempo agotado
      ("compile timeout").
-  3. Si se agota, baja \HOJAS a 15, 10 y 5 hasta que compile. Anota el mayor
+ 10. Si se agota, baja \HOJAS a 15, 10 y 5 hasta que compile. Anota el mayor
      número que funciona. Usa cada vez "Recompile from scratch".
 
-Parte 2: con memoize
-  4. Main document = con-memoize.tex y \HOJAS = 5. Compila cuatro veces; para
+Parte 4: con memoize
+ 11. Main document = con-memoize.tex y \HOJAS = 5. Compila cuatro veces; para
      forzar cada compilación, añade un espacio en hojas.tex, en una línea
      vacía al final.
-  5. Abre "Logs and output files" y después "Raw logs". Busca "memoize" y
+ 12. Abre "Logs and output files" y después "Raw logs". Busca "memoize" y
      copia las líneas que encuentres, sobre todo las que digan Warning o
-     Error, o "runsystem".
-  6. Si todo va bien, sube \HOJAS a 10, 15 y 20, compilando dos o tres veces
+     Error, o "runsystem". Busca también "I am memoize's latexmkrc": dice
+     que Overleaf usó el latexmkrc.
+ 13. Si todo va bien, sube \HOJAS a 10, 15 y 20, compilando dos o tres veces
      en cada paso: las hojas ya guardadas no se vuelven a dibujar. Anota los
      tiempos y si alguna vez se agota el límite.
-  7. Con 20 hojas y todo guardado, cambia en hojas.tex el texto {Do AB} por
+ 14. Con 20 hojas y todo guardado, cambia en hojas.tex el texto {Do AB} por
      {Do ABX} y compila. Anota el tiempo.
-  8. Comprueba que el PDF tiene 20 páginas (sin páginas extra al final) y que
-     se ve igual que el de la parte 1.
+ 15. Comprueba que el PDF tiene 20 páginas (sin páginas extra al final) y que
+     se ve igual que el de la parte 3.
 
-Si en el paso 5 hay errores de extracción
-  9. Cambia \usepackage{memoize} por \usepackage[extract=python]{memoize},
-     usa "Recompile from scratch" y repite los pasos 4 y 5.
+Si en el paso 12 hay errores de extracción
+ 16. Cambia \usepackage{memoize} por \usepackage[extract=python]{memoize},
+     usa "Recompile from scratch" y repite los pasos 11 y 12.
 
 Qué reportar
   - La línea "Zip generado el ..." del principio de este archivo.
-  - Versión de TeX Live.
-  - Parte 1: tiempo con 20 hojas, o el mayor número que compila.
-  - Parte 2: tiempos de los pasos 4, 6 y 7; número de páginas del PDF.
-  - Las líneas del paso 5 (y las del 9, si hizo falta).
-  - Cualquier diferencia entre los dos PDF.
+  - Parte 1: una línea por versión de TeX Live: si compila, la primera
+    línea de la página, o el primer error.
+  - Parte 2: número de diapositivas, cómo se ve la hoja y los avisos.
+  - Parte 3: tiempo con 20 hojas, o el mayor número que compila.
+  - Parte 4: tiempos de los pasos 11, 13 y 14; número de páginas del PDF;
+    las líneas del paso 12 (y las del 16, si hizo falta); si salió "I am
+    memoize's latexmkrc".
+  - Cualquier diferencia entre los PDF de las partes 3 y 4.
 
-Nota: las 20 hojas no dan ningún aviso de tikz-idef0, ni con memoize ni sin él,
-salvo los de "Rerun" de las primeras compilaciones.
+Nota: los documentos no dan ningún aviso de tikz-idef0, ni con memoize ni
+sin él, salvo los de "Rerun" de las primeras compilaciones.

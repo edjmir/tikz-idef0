@@ -1,0 +1,29 @@
+% Proyecto de prueba de tikz-idef0 en Overleaf: una hoja en beamer con
+% publication (instrucciones en LEEME.txt). Modelo propio: una panadería.
+\documentclass{beamer}
+\usepackage{tikz-idef0}
+\begin{document}
+\begin{frame}{A diagram}
+\begin{idef0diagram}[number=A0, model=OP][scale=0.8, transform shape]
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow{bake.O1}{O1}{Bread}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0diagram}
+\end{frame}
+\begin{frame}{A sheet for publication}
+\begin{idef0sheet}[number=A0, model=OQ, publication,
+    size={\linewidth}{0.85\textheight}][scale=0.5, transform shape]
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow{bake.O1}{O1}{Bread}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0sheet}
+\end{frame}
+\end{document}

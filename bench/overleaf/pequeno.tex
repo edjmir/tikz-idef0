@@ -1,0 +1,25 @@
+% Proyecto de prueba de tikz-idef0 en Overleaf: el documento pequeño, para
+% probar en qué versiones de TeX Live de Overleaf carga el paquete
+% (instrucciones en LEEME.txt). Modelo propio: una panadería.
+\documentclass{article}
+\typeout{VERSIONES: LaTeX \fmtversion}
+\usepackage{tikz-idef0}
+\makeatletter
+\typeout{VERSIONES: pgf \pgfversion, tikz-idef0 \csname ver@tikz-idef0.sty\endcsname}
+\makeatother
+\begin{document}
+\makeatletter
+LaTeX \fmtversion, pgf \pgfversion,
+tikz-idef0 \csname ver@tikz-idef0.sty\endcsname.
+\makeatother
+
+\begin{idef0diagram}[number=A0, model=OP]
+  \idefbox{mix}{Mix Dough}
+  \idefbox{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{C1}{mix.C1, bake.C1}{Recipe}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefarrow{bake.O1}{O1}{Bread}
+  \idefarrow{M1}{mix.M1, bake.M1}{Bakers}
+\end{idef0diagram}
+\end{document}
