@@ -203,6 +203,21 @@ entre versiones de TeX Live, así que se dejan fuera del registro:
   XeLaTeX, memoize pierde la transparencia y coloca mal una figura abandonada (de memoize, no del
   paquete).
 
+**Huella de la ejecución de los lunes.** Si no cambió nada de lo que se prueba, la ejecución programada
+no corre `check` ni `slow`: el resultado sería el mismo. El trabajo `gate` calcula una huella con los
+archivos que leen esos trabajos (todos menos los de `paths-ignore` que tampoco lee `slow`: `examples/` y
+`bench/identity.lua` sí cuentan; las dos listas del workflow van juntas) y con la suma de
+`tlpkg/texlive.tlpdb` de la imagen, que cambia con cualquier paquete de TeX Live. La compara con la del
+archivo `fingerprint` de una carpeta del servidor del runner, montada como `/state`. El trabajo
+`remember` guarda la huella nueva solo si `check` y `slow` pasaron los dos. Un push, un pull request o
+una ejecución a mano corren siempre. Sin la carpeta (o sin su línea en `valid_volumes`), no se salta
+nada. Para que la huella cambie cuando sale una TeX Live nueva, el servidor descarga la imagen de vez en
+cuando (`docker pull`); el runner usa la copia que ya tiene.
+
+Preparación en el servidor (una vez): la carpeta `/srv/forgejo-runner/state/tikz-idef0`, su ruta exacta
+en `container.valid_volumes` del `config.yml` del runner, y una tarea mensual que haga
+`docker pull texlive/texlive:latest` y después `docker image prune -f`.
+
 No usa secretos. La imagen trae `git` pero no Node.js, así que no se usa la acción `checkout` (que
 necesita Node.js): cada trabajo clona el repositorio con `git` y el token automático del trabajo
 (`github.token`) y pasa al commit del evento. Tiempos máximos: 90 min (`check`) y 120 min (`slow`).

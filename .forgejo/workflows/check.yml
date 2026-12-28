@@ -9,6 +9,14 @@
 # Every Monday, or by hand: also both manuals and the comparison with and
 # without memoize, which take longer.
 #
+# The run of Mondays is skipped when nothing it tests has changed since
+# the last run in which "check" and "slow" both passed. The job "gate"
+# computes a fingerprint of the files that these jobs read and of the
+# list of packages of TeX Live in the image (texlive.tlpdb), and compares
+# it with the one kept in a folder of the server of the runner, mounted
+# as /state (docs/architecture.md, section 8). Without that folder,
+# nothing is skipped. A push, a pull request or a run by hand always runs.
+#
 # The runner needs the label "docker", for jobs in containers; see
 # docs/architecture.md, section 8. The image texlive/texlive (Debian with
 # the whole of TeX Live) has git but no Node.js, so the repository is
@@ -40,7 +48,57 @@ env:
   REPO_TOKEN: ${{ github.token }}
 
 jobs:
+  gate:
+    runs-on: docker
+    timeout-minutes: 10
+    container:
+      image: texlive/texlive:latest
+      volumes:
+        - /srv/forgejo-runner/state/tikz-idef0:/state
+    outputs:
+      run: ${{ steps.fingerprint.outputs.run }}
+      key: ${{ steps.fingerprint.outputs.key }}
+    steps:
+      - name: Clone
+        run: |
+          auth=$(printf 'x:%s' "$REPO_TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: Basic $auth" \
+            clone --quiet "$REPO_URL" repo
+          git -C repo checkout --quiet "$REPO_SHA"
+      # The files left out are those of paths-ignore that neither "check"
+      # nor "slow" read: keep both lists in step. examples/ and
+      # bench/identity.lua stay in, because "slow" reads them.
+      - name: Fingerprint
+        id: fingerprint
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          key=$( {
+            git -C repo ls-files -s -- . ':!CLAUDE.md' ':!README.md' \
+              ':!LICENSE' ':!.gitignore' ':!docs/architecture.md' \
+              ':!bench/bench.lua' ':!bench/texlive.sh' \
+              ':!bench/overleaf/**'
+            sha256sum /usr/local/texlive/*/tlpkg/texlive.tlpdb
+          } | sha256sum | cut -d' ' -f1 )
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+          old=
+          if mountpoint -q /state; then
+            [ -f /state/fingerprint ] && old=$(cat /state/fingerprint)
+          else
+            echo "No folder /state: the run is not skipped."
+          fi
+          echo "fingerprint: $key"
+          echo "last passed: ${old:-none}"
+          if [ "$EVENT" = schedule ] && [ "$key" = "$old" ]; then
+            echo "Nothing changed: check and slow are skipped."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   check:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: docker
     timeout-minutes: 90
     container:
@@ -54,7 +112,11 @@ jobs:
           git -C repo checkout --quiet "$REPO_SHA"
           git -C repo log --oneline -1
       - name: TeX Live
-        run: tex --version | head -1 && l3build --version
+        run: |
+          tex --version | head -1 && l3build --version
+          head -1 /usr/local/texlive/*/release-texlive.txt
+          db=$(echo /usr/local/texlive/*/tlpkg/texlive.tlpdb)
+          echo "packages of $(date -r "$db" +%F)"
       # only the main configuration: the one of memoize is the next step
       - name: Tests
         working-directory: repo
@@ -75,12 +137,21 @@ jobs:
           true
 
   slow:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: gate
+    if: >-
+      needs.gate.outputs.run == 'true' &&
+      (github.event_name == 'schedule' ||
+       github.event_name == 'workflow_dispatch')
     runs-on: docker
     timeout-minutes: 120
     container:
       image: texlive/texlive:latest
     steps:
+      - name: TeX Live
+        run: |
+          head -1 /usr/local/texlive/*/release-texlive.txt
+          db=$(echo /usr/local/texlive/*/tlpkg/texlive.tlpdb)
+          echo "packages of $(date -r "$db" +%F)"
       - name: pdftoppm, for the comparison of pages
         run: |
           apt-get update -q
@@ -106,3 +177,25 @@ jobs:
       - name: The same with and without memoize, LuaLaTeX
         working-directory: repo
         run: texlua bench/identity.lua -e lualatex
+
+  # Only after "check" and "slow" have both passed: a job that is
+  # skipped (as "slow" on a push) or fails skips this one too.
+  remember:
+    needs: [gate, check, slow]
+    runs-on: docker
+    timeout-minutes: 10
+    container:
+      image: texlive/texlive:latest
+      volumes:
+        - /srv/forgejo-runner/state/tikz-idef0:/state
+    steps:
+      - name: Keep the fingerprint
+        env:
+          KEY: ${{ needs.gate.outputs.key }}
+        run: |
+          if mountpoint -q /state; then
+            echo "$KEY" > /state/fingerprint
+            echo "kept: $KEY"
+          else
+            echo "No folder /state: the fingerprint is not kept."
+          fi
