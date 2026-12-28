@@ -1,0 +1,16 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+--- an old kernel: one error, and the package is not loaded
+(tikz-idef0.sty
+! Package tikz-idef0 Error: tikz-idef0 needs a LaTeX kernel of ....-..-.. or later,
+(tikz-idef0)                but this one is ....-..-... The package is not loaded.
+See the tikz-idef0 package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+l. ...  \endinput}
+Update your TeX distribution. In Overleaf, choose TeX Live
+2024 or later in Menu > Settings > TeX Live version.
+)
+\idefbox is undefined
+--- a diagram, a sheet and the two citations: no other error
+done

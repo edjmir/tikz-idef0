@@ -358,7 +358,9 @@
 % The package needs a \LaTeX{} kernel dated 2023-11-01 or later and
 % PGF/TikZ 3.1.10 or later: \TeX~Live 2023 with its last updates, or a newer
 % one, and a current MiK\TeX{} have them. It does not work with \TeX~Live
-% 2022 or older (section~\ref{sec:limits}). It works with pdf\LaTeX{},
+% 2022 or older (section~\ref{sec:limits}): with an older kernel the
+% package gives a single error, ``tikz-idef0 needs a LaTeX kernel of
+% 2023-11-01 or later'', and is not loaded. It works with pdf\LaTeX{},
 % Lua\LaTeX{} and Xe\LaTeX{}.
 %
 % \begin{description}
@@ -370,11 +372,14 @@
 %     \pkg{memoize} works best with Python, its module pdfrw2 and the
 %     option |extract=python| of \pkg{memoize} (section~\ref{sec:cache}).
 %   \item[Overleaf.] Overleaf has the packages of its \TeX~Live, which it
-%     updates once a year. If the version there is older than the one you
-%     need, upload \texttt{tikz-idef0.sty} to the project: it is then used
-%     instead. To compile faster with \pkg{memoize}, also upload the file
-%     \texttt{latexmkrc} described in section~\ref{sec:cache}; without it,
-%     the PDF can have an additional page.
+%     updates once a year. Choose \TeX~Live 2024 or later in Menu $>$
+%     Settings: its \TeX~Live 2023 has an older kernel (2023-06-01), with
+%     which the package is not loaded. If the version of the package
+%     there is older than the one you need, upload \texttt{tikz-idef0.sty}
+%     to the project: it is then used instead. To compile faster with
+%     \pkg{memoize}, also upload the file \texttt{latexmkrc} described in
+%     section~\ref{sec:cache}; without it, the PDF can have an additional
+%     page.
 %   \item[By hand.] Run \verb|tex tikz-idef0.ins| (or \verb|l3build unpack|)
 %     to get \texttt{tikz-idef0.sty}, and put that file in the folder of
 %     the document or in \texttt{tex/latex/tikz-idef0} of your personal
@@ -2334,7 +2339,10 @@
 % the directory \texttt{doc/support/latexmk/example\_rcfiles} of \TeX\ Live,
 % as \texttt{latexmkrc} next to the document (or add it to the
 % \texttt{latexmkrc} that is there already). Then \pkg{latexmk} cuts out the
-% additional pages and compiles again by itself.
+% additional pages and compiles again by itself. This file needs the
+% \pkg{latexmk} of \TeX~Live 2024 or later: an older one stops before
+% compiling, with ``Initialization file 'latexmkrc' gave an error''. With an
+% older \TeX~Live, do not use the file.
 %
 % \emph{Overleaf.} \pkg{memoize} works there. Overleaf compiles with
 % \pkg{latexmk} and reads a file \texttt{latexmkrc} at the top of the
@@ -2915,6 +2923,12 @@
 %   \item \emph{Parent and child} are compared when both diagrams are in the
 %     same document, or, with \cs{includeonly}, when the data of the parent
 %     is in the \texttt{.aux} file.
+%   \item \emph{Old kernels.} With a \LaTeX{} kernel older than 2023-11-01
+%     the package gives one error and is not loaded: its diagrams and sheets
+%     become a framed note and its citations ``??''. \cs{idefbox},
+%     \cs{idefarrow} and the notes outside a diagram, and the styles of the
+%     package in other pictures, give their own errors
+%     (section~\ref{sec:install}).
 %   \item \emph{Narrow sheets.} At about 11\,cm or less, and on slides, the
 %     working zone of a sheet does not have room for its fields: the
 %     package says so and suggests \texttt{publication}
@@ -3054,8 +3068,38 @@
 % processed with the kernel mechanism available since 2022-06-01.
 % It was tried with \TeX~Live 2023 (kernel 2023-11-01, patch level 1) and
 % 2024; with \TeX~Live 2022 (kernel 2022-11-01) it does not load.
+%
+% \cs{NeedsTeXFormat} only warns when the kernel is older, and the code
+% below then fails with dozens of errors that do not say why (\TeX~Live
+% 2023 of Overleaf has the kernel 2023-06-01). So an older kernel gets a
+% single error, and the package stops here, before any \pkg{expl3} code.
+% The test uses \cs{@ifl@t@r}, which every \LaTeXe{} kernel has; the
+% \cs{endinput} acts at the end of its line, after the closing brace
+% (design choice, not normative). So that the document still gives a PDF
+% file, TikZ is loaded, the two environments throw their contents away
+% with \pkg{environ} (loaded only here) and leave a framed note, and the
+% two citing commands write ``??''. The other commands are not defined:
+% inside the environments they are thrown away, and outside them they
+% give their own errors (section~\ref{sec:limits}).
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\@ifl@t@r\fmtversion{2023/11/01}{}{%
+  \PackageError{tikz-idef0}{%
+    tikz-idef0 needs a LaTeX kernel of 2023-11-01 or later,\MessageBreak
+    but this one is \fmtversion. The package is not loaded}{%
+    Update your TeX distribution. In Overleaf, choose TeX Live\MessageBreak
+    2024 or later in Menu > Settings > TeX Live version.}%
+  \RequirePackage{tikz}%
+  \RequirePackage{environ}%
+  \def\idefz@oldkernel{%
+    \par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+      \centering IDEF0 diagram not drawn: tikz-idef0 needs a LaTeX
+      kernel of 2023-11-01 or later}}\par}%
+  \NewEnviron{idef0diagram}{\idefz@oldkernel}%
+  \NewEnviron{idef0sheet}{\idefz@oldkernel}%
+  \newcommand\idefnoderef[2][]{\textbf{??}}%
+  \newcommand\idefnoteref[2][]{\textbf{??}}%
+  \endinput}
 \ProvidesExplPackage{tikz-idef0}{2026-12-16}{0.1}
   {IDEF0 function diagrams with TikZ}
 %    \end{macrocode}

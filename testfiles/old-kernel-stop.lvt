@@ -1,0 +1,49 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% With a kernel older than 2023-11-01 (TeX Live 2023 of Overleaf has the
+% kernel 2023-06-01), the package gave dozens of errors that did not say
+% why (#10, finding 10). Now it gives a single error and is not loaded;
+% its diagrams and sheets become a framed note and its citations "??", so
+% that the document still gives a PDF file without other errors.
+% Here the date of the kernel is faked while the package loads; the
+% warning of \NeedsTeXFormat, a message of the kernel, is left out.
+\documentclass{article}
+\input{regression-test}
+\nofiles
+% loaded before, so that their messages are not in the log
+\usepackage{tikz,environ}
+\makeatletter
+\let\SAVEDfmtversion\fmtversion
+\let\SAVEDNeedsTeXFormat\NeedsTeXFormat
+\def\NeedsTeXFormat#1[#2]{}
+\def\fmtversion{2023-06-01}
+\makeatother
+\START
+\TYPE{--- an old kernel: one error, and the package is not loaded}
+\usepackage{tikz-idef0}
+\makeatletter
+\let\fmtversion\SAVEDfmtversion
+\let\NeedsTeXFormat\SAVEDNeedsTeXFormat
+\TYPE{\string\idefbox\space is \ifdefined\idefbox defined\else undefined\fi}
+\makeatother
+\OMIT
+\begin{document}
+x $x$ \textbf{x}\par % loads the fonts, whose messages are left out
+\TIMO
+\TYPE{--- a diagram, a sheet and the two citations: no other error}
+\begin{idef0diagram}[number=A0, model=OK][scale=0.8]
+  \idefbox{mix}{Mix Dough}
+  \idefbox[call=XY]{bake}{Bake Loaves}
+  \idefarrow{I1}{mix.I1}{Flour}
+  \idefarrow{mix.O1}{bake.I1}{Dough}
+  \idefmodelnote{n}{A note}
+  \draw [idef0 arrow] (mix.C1) -- ++(0,1);
+\end{idef0diagram}
+\begin{idef0sheet}[number=A1, model=OK, author=E. J.]
+  \idefbox{cut}{Cut Dough}
+  \node at (cut.north) {x};
+\end{idef0sheet}
+Box \idefnoderef{mix}, note \idefnoteref[A0]{n}.
+\TYPE{done}
+\END

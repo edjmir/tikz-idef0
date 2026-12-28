@@ -19,7 +19,12 @@ Archivos
   con-memoize.tex   el mismo documento, con \usepackage{memoize}
   hojas.tex         las 20 hojas, escritas con \idefbox e \idefarrow
   latexmkrc         el memoize_latexmkrc de latexmk (copiado de TeX Live):
-                    hace que latexmk quite las páginas extra de memoize
+                    hace que latexmk quite las páginas extra de memoize.
+                    Necesita el latexmk de TeX Live 2024 o posterior; con
+                    una versión anterior, latexmk se detiene antes de
+                    compilar ("Initialization file 'latexmkrc' gave an
+                    error"). Con esas versiones no se usa: renómbralo a
+                    latexmkrc.off.
   tikz-idef0.sty    el paquete (versión de desarrollo)
   En sin-memoize.tex y con-memoize.tex, \HOJAS es el número de hojas
   (1 a 20).
@@ -37,10 +42,14 @@ Parte 1: versiones de TeX Live (documento pequeño)
   3. Anota la versión de TeX Live, si compila, y la primera línea de la
      página (LaTeX ..., pgf ..., tikz-idef0 ...).
   4. Repite los pasos 2 y 3 con cada versión que ofrezca Overleaf, de la
-     más nueva a la más vieja. Si una no compila, abre "Logs and output
+     más nueva a la más vieja. Antes de TeX Live 2024, renombra latexmkrc a
+     latexmkrc.off (ver "Archivos"). Con un kernel anterior al 2023-11-01
+     (TeX Live 2023 de Overleaf), el paquete da un solo error, "tikz-idef0
+     needs a LaTeX kernel of 2023-11-01 or later", y no se carga. Si una no compila, abre "Logs and output
      files" y copia el primer error (la primera línea que empieza con "!")
      y, si sale, el aviso "You have requested release ... of LaTeX".
-  5. Al terminar, vuelve a la versión más nueva para las partes siguientes.
+  5. Al terminar, vuelve a la versión más nueva para las partes siguientes
+     y devuélvele a latexmkrc su nombre.
 
 Parte 2: una hoja en beamer
   6. Main document = diapositivas.tex. Compila dos veces.
