@@ -206,9 +206,9 @@ entre versiones de TeX Live, así que se dejan fuera del registro:
 No usa secretos. La imagen trae `git` pero no Node.js, así que no se usa la acción `checkout` (que
 necesita Node.js): cada trabajo clona el repositorio con `git` y el token automático del trabajo
 (`github.token`) y pasa al commit del evento. Tiempos máximos: 90 min (`check`) y 120 min (`slow`).
-El runner tarda unas 2.4 veces lo que el equipo local: `check -c build` tarda aquí unos 14 min (en el
-contenedor) y en Actions unos 33; las pruebas de memoize, aquí unos 2 y allá unos 5; `identity.lua`
-con pdfLaTeX y LuaLaTeX, aquí unos 2.5 min por motor.
+En el contenedor de un equipo de escritorio, `check -c build` tarda unos 14 min, las pruebas de
+memoize unos 2 e `identity.lua` unos 2.5 min por motor; un runner puede tardar bastante más, y los
+tiempos máximos lo tienen en cuenta.
 
 **¿Sirve un runner que ya existe?** En el servidor:
 

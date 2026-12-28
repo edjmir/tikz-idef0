@@ -63,6 +63,8 @@ should obtain it from the IEEE.
 
 ## License
 
+Copyright (C) 2026 Eduardo Jiménez M.
+
 This work may be distributed and/or modified under the conditions of the
 LaTeX Project Public License, version 1.3c or (at your option) any later
 version. See the file `LICENSE`.
