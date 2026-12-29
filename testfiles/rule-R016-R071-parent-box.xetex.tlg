@@ -82,19 +82,15 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' ha
 \idefz@diagram{BK/A1}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'BK/A0': box 1 'Mix Dough' is detailed by diagram 'BK/A1', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R016. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R016}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'BK/A1': its title 'Mixing Dough' is not the name of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R071. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R071}' or 'strict=false'. The diagram is drawn anyway.
 ---normal
 \idefz@node{BK/A4}{A4}{a}{A41}
 \idefz@node{BK/A4}{A4}{b}{A42}
@@ -122,19 +118,15 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A41' h
 \idefz@diagram{BK/A41}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'BK/A4': box 1 'Mix Dough' is detailed by diagram 'BK/A41', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R016. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R016}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'BK/A41': its title 'Mixing Dough' is not the name of its parent box, box 1 'Mix Dough' of diagram 'BK/A4'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R071. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R071}' or 'strict=false'. The diagram is drawn anyway.
 ============================================================
 ============================================================
 TEST 3: Box 0 and diagram A0
@@ -164,19 +156,15 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' ha
 \idefz@diagram{BK/A0}{70pt}{44.88pt}{70pt}{44.88pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'BK/A-0': box 0 'Operate Bakery' is detailed by diagram 'BK/A0', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R016. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R016}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'BK/A0': its title 'Run Bakery' is not the name of its parent box, box 0 'Operate Bakery' of diagram 'BK/A-0'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R071. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R071}' or 'strict=false'. The diagram is drawn anyway.
 ============================================================
 ============================================================
 TEST 4: Not compared: no parent, no such box, other model, FEO, not checked
@@ -321,12 +309,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' ha
 \idefz@diagram{BK/A1}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'BK/A1': its title 'X' is not the name of its parent box, box 1 'Mix Dough' of diagram 'BK/A0'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R071. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R071}' or 'strict=false'. The diagram is drawn anyway.
 ---normal
 \idefz@node{BK/A0}{A0}{a}{A1}
 \idefz@node{BK/A0}{A0}{b}{A2}
@@ -353,12 +339,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' ha
 \idefz@diagram{BK/A1}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'BK/A0': box 1 'Mix Dough' is detailed by diagram 'BK/A1', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R016. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R016}' or 'strict=false'. The diagram is drawn anyway.
 ============================================================
 ============================================================
 TEST 6: A chapter left out by includeonly: the record of the last run
@@ -428,12 +412,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A2' ha
 \idefz@diagram{BK/A2}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'BK/A0': box 2 'Bake Loaves' is detailed by diagram 'BK/A2', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R016. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R016}' or 'strict=false'. The diagram is drawn anyway.
 ---normal
 \idefz@node{BK/A0}{A0}{a}{A1}
 \idefz@node{BK/A0}{A0}{b}{A2}
@@ -461,17 +443,13 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A2' ha
 \idefz@diagram{BK/A2}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'BK/A0': box 2 'Bake Loaves' is detailed by diagram 'BK/A2', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R016. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R016}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'BK/A2': its title 'Bake Rolls' is not the name of its parent box, box 2 'Bake Loaves' of diagram 'BK/A0'. A child diagram takes the name of the box that it details (rule R071, IEEE 1320.1 section 7.1). Without the key 'title', the package does it.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R071. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R071}' or 'strict=false'. The diagram is drawn anyway.
 ============================================================

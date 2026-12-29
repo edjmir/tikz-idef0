@@ -2415,6 +2415,9 @@
 %
 % Table~\ref{tab:keyref} lists every key and style of the package in
 % alphabetical order, with the table that describes it.
+% Keys, styles and macros that this manual does not describe are
+% internal: they can change in any version, and a document should not
+% use them.
 %
 % \begin{ideftablelong}[caption={Key reference}, label={tab:keyref}]
 %   {colspec={Q[l,font=\small\ttfamily] X[l] Q[l]},
@@ -3142,12 +3145,14 @@
 %
 % An unknown option raises the standard kernel error.
 %
-% \begin{variable}{\l_@@_strict_bool}
+% \begin{variable}{\l_@@_strict_bool, \l_@@_externalize_bool}
 %   The package option \texttt{strict}, also a key: the checks of
 %   mandatory rules give errors instead of warnings. The option
 %   \texttt{externalize}, also a key: with the package \pkg{memoize}, the
 %   diagrams are kept for the next compilation.
 %    \begin{macrocode}
+\bool_new:N \l_@@_strict_bool
+\bool_new:N \l_@@_externalize_bool
 \keys_define:nn { tikz-idef0 }
   {
     strict .bool_set:N = \l_@@_strict_bool ,
@@ -3169,6 +3174,49 @@
   { #1 ~ \int_compare:nNnTF {#1} = { 1 } {#2} {#3} }
 %    \end{macrocode}
 %
+% \begin{macro}{\@@_msg_rule:nnn, \@@_msg_rule:nn, \@@_msg_key:nn}
+%   A message about a rule of the standard. It is a warning, but with
+%   the key \texttt{strict} \cs{@@_report:nnnnnnn} gives it as an error,
+%   and then \LaTeX{} shows this help text, which names the rule that
+%   \texttt{ignore rules} needs: |#2| of \cs{@@_msg_rule:nnn}, or for
+%   \cs{@@_msg_rule:nn} the first rule that the text of the message
+%   cites. A message of class \texttt{K} (the package ignores a key) is
+%   given even with \texttt{ignore rules}, so its help does not offer it.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_msg_rule:nnn #1#2#3
+  {
+    \msg_new:nnnn { tikz-idef0 } {#1} {#3}
+      {
+        The~diagram~breaks~rule~#2.~This~is~an~error~because~of~the~key~
+        'strict';~without~it,~it~would~be~a~warning.~Correct~the~diagram,~
+        or~give~'ignore~rules={#2}'~or~'strict=false'.~The~diagram~is~
+        drawn~anyway.
+      }
+  }
+\cs_generate_variant:Nn \@@_msg_rule:nnn { nV }
+\cs_new_protected:Npn \@@_msg_rule:nn #1#2
+  {
+    \str_set:Nn \l_tmpa_str {#2}
+    \regex_extract_once:nVNTF { R [0-9]{3} } \l_tmpa_str \l_tmpa_seq
+      { \tl_set:Ne \l_tmpa_tl { \seq_item:Nn \l_tmpa_seq { 1 } } }
+      { \tl_set:Nn \l_tmpa_tl { <rule> } }
+    \@@_msg_rule:nVn {#1} \l_tmpa_tl {#2}
+  }
+\cs_generate_variant:Nn \regex_extract_once:nnNTF { nV }
+\cs_new_protected:Npn \@@_msg_key:nn #1#2
+  {
+    \msg_new:nnnn { tikz-idef0 } {#1} {#2}
+      {
+        The~package~ignores~the~key~named~in~the~message,~because~of~the~
+        rule~that~it~cites.~This~is~an~error~because~of~the~key~'strict';~
+        without~it,~it~would~be~a~warning.~Remove~the~key,~or~give~
+        'strict=false'.~'ignore~rules'~does~not~turn~this~message~off.~
+        The~diagram~is~drawn~anyway.
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 %    \begin{macrocode}
 \msg_new:nnnn { tikz-idef0 } { too-many-arrows }
   { A~box~can~have~at~most~9~#1~arrows;~'#2'~were~requested. }
@@ -3189,7 +3237,7 @@
     sections~2.1.20~and~10.1;~rule~R015).~The~numbers~-1~to~-8~are~
     reserved~for~optional~context~diagrams.
   }
-\msg_new:nnn { tikz-idef0 } { missing-box-number }
+\@@_msg_rule:nn { missing-box-number }
   {
     \@@_where: 
     An~IDEF0~box~has~no~number~(rule~R014).~
@@ -3230,7 +3278,7 @@
     The~direction~of~a~junction~is~the~direction~in~which~its~trunk~
     flows:~east,~west,~north~or~south.~'east'~is~used.
   }
-\msg_new:nnn { tikz-idef0 } { junction-segments }
+\@@_msg_rule:nn { junction-segments }
   {
     \@@_where: 
     Junction~'#1'~joins~
@@ -3245,13 +3293,13 @@
     The~arrow~#3~runs~against~the~direction~of~the~trunk~(#2)~of~
     junction~'#1'.~Move~the~junction~or~change~its~direction.
   }
-\msg_new:nnn { tikz-idef0 } { squiggle-boundary }
+\@@_msg_key:nn { squiggle-boundary }
   {
     \@@_where: 
     The~label~of~the~boundary~arrow~#1~is~never~joined~by~a~squiggle~
     (rule~R042,~IEEE~1320.1~section~5.2):~'squiggle'~is~ignored.
   }
-\msg_new:nnn { tikz-idef0 } { icom-no-free-end }
+\@@_msg_rule:nn { icom-no-free-end }
   {
     ICOM~code~'#1'~of~the~arrow~#2~is~ignored:~it~goes~at~the~free~end~
     of~a~boundary~arrow,~and~this~arrow~has~none~(rule~R157).
@@ -3267,33 +3315,33 @@
 \msg_new:nnnn { tikz-idef0 } { tunnel-value }
   { Unknown~tunnel~'#1',~in~the~arrow~#2. }
   { Use~'tunnel=head',~'tunnel=tail'~or~'tunnel=both'. }
-\msg_new:nnn { tikz-idef0 } { tunnel-junction }
+\@@_msg_key:nn { tunnel-junction }
   {
     The~tunnel~of~the~arrow~#1~is~ignored:~a~tunnel~is~drawn~at~an~end~
     attached~to~a~box~or~at~a~free~end,~not~at~a~fork~or~a~join~(rules~
     R080--R082).
   }
-\msg_new:nnn { tikz-idef0 } { arrows-cross }
+\@@_msg_rule:nn { arrows-cross }
   {
     \@@_where: 
     The~arrows~#1~and~#2~cross.~Crossings~are~kept~few~(rule~
     R152,~FIPS~183~section~B.2.4.3).~This~warning~can~be~turned~off~
     with~'crossing~warnings=false'.
   }
-\msg_new:nnn { tikz-idef0 } { label-box }
+\@@_msg_rule:nn { label-box }
   {
     \@@_where: 
     Label~'#1'~(#2)~overlaps~#3.~Labels~keep~a~reasonable~distance~
     from~boxes~(rule~R150,~FIPS~183~section~B.2.4.2).
   }
-\msg_new:nnn { tikz-idef0 } { label-over-arrow }
+\@@_msg_rule:nn { label-over-arrow }
   {
     \@@_where: 
     Label~'#1'~(#2)~lies~over~the~arrow~#3:~it~is~not~obvious~which~
     segment~it~names~(rule~R041,~IEEE~1320.1~section~5.2).~This~
     warning~can~be~turned~off~with~'overlap~warnings=false'.
   }
-\msg_new:nnn { tikz-idef0 } { label-label }
+\@@_msg_rule:nn { label-label }
   {
     \@@_where: 
     Label~'#1'~(#2)~overlaps~label~'#3'~(#4)~(rule~R150).
@@ -3448,14 +3496,14 @@
     Anchor~'#2'~of~box~#1~was~aligned~with~a~point~beyond~its~side~
     (or~too~close~to~a~corner):~it~was~moved~back~along~the~side.
   }
-\msg_new:nnn { tikz-idef0 } { at-order }
+\@@_msg_rule:nn { at-order }
   {
     \@@_where: 
     Anchors~'#2'~and~'#3'~of~box~#1~are~in~the~wrong~order.~Inputs~and~
     outputs~are~numbered~from~top~to~bottom,~controls~and~mechanisms~
     from~left~to~right~(rule~R038,~IEEE~1320.1~section~9.3.2).
   }
-\msg_new:nnn { tikz-idef0 } { at-close }
+\@@_msg_rule:nn { at-close }
   {
     \@@_where: 
     '#2'~and~'#3'~of~box~#1~are~less~than~1em~apart,~so~the~arrows~
@@ -3473,29 +3521,29 @@
     from~1~to~9,~or~by~a~hyphen~and~such~digits,~as~in~A0,~A42,~A-0~or~
     A-12~(rules~R100~to~R102).~No~node~numbers~are~given~to~its~boxes.
   }
-\msg_new:nnn { tikz-idef0 } { model-abbreviation }
+\@@_msg_rule:nn { model-abbreviation }
   {
     \@@_where: 
     The~model~abbreviation~'#1'~should~be~2~or~3~capital~letters~or~
     digits~(rule~R111).
   }
-\msg_new:nnn { tikz-idef0 } { context-title-prefix }
+\@@_msg_rule:nn { context-title-prefix }
   {
     The~title~of~diagram~'#1'~already~starts~with~'#2',~which~the~
     package~adds~to~the~title~of~a~context~diagram~(rule~R112).~Give~
     only~the~noun~form~of~the~name~of~its~box.
   }
-\msg_new:nnn { tikz-idef0 } { context-boxes }
+\@@_msg_rule:nn { context-boxes }
   {
     The~context~diagram~'#1'~has~more~than~one~box~(rule~R110,~IEEE~
     1320.1~section~7.2).
   }
-\msg_new:nnn { tikz-idef0 } { context-box-number }
+\@@_msg_rule:nn { context-box-number }
   {
     The~box~of~the~context~diagram~'#1'~is~numbered~#2:~it~should~be~0~
     (rule~R110,~IEEE~1320.1~section~7.2).
   }
-\msg_new:nnn { tikz-idef0 } { context-boundary }
+\@@_msg_key:nn { context-boundary }
   {
     The~boundary~arrows~of~the~context~diagram~'#1'~have~no~ICOM~codes~
     and~no~tunnels~(rule~R085,~IEEE~1320.1~section~7.2):~
@@ -3521,23 +3569,42 @@
     numbers:~give~the~diagram,~as~in~\token_to_str:N \idefnoderef [A0] {#1},~
     or~the~page~reference,~as~in~\token_to_str:N \idefnoderef [BK/A0] {#1}.
   }
-\msg_new:nnn { tikz-idef0 } { sheet-size-value }
+\msg_new:nnnn { tikz-idef0 } { sheet-size-value }
   {
     Unknown~sheet~size~'#1'.~Use~'text',~'letter-landscape',~
     'a4-landscape'~or~{<width>}{<height>}.
   }
-\msg_new:nnn { tikz-idef0 } { sheet-new-page-value }
+  {
+    Give~the~key~'size'~one~of~these~values;~a~width~and~a~height~go~
+    in~two~groups,~as~in~'size={20cm}{15cm}'.~The~sheet~takes~the~
+    width~of~the~line~and~the~height~of~the~text~instead.
+  }
+\msg_new:nnnn { tikz-idef0 } { sheet-new-page-value }
   { Unknown~value~'#1'~of~'new~page'.~Use~'auto',~'true'~or~'false'. }
-\msg_new:nnn { tikz-idef0 } { sheet-status-value }
+  {
+    'auto'~starts~a~new~page~only~in~the~body~of~the~document;~'true'~
+    also~warns~when~it~cannot;~'false'~never~does.~The~sheet~does~not~
+    start~a~new~page~now.
+  }
+\msg_new:nnnn { tikz-idef0 } { sheet-status-value }
   {
     Unknown~status~'#1'.~Use~'working',~'draft',~'recommended'~or~
     'publication'~(rule~R141).
   }
-\msg_new:nnn { tikz-idef0 } { sheet-print-margin }
+  {
+    The~key~'status'~marks~one~of~the~four~boxes~of~the~working~
+    information.~The~status~keeps~its~value~from~before,~if~any.
+  }
+\msg_new:nnnn { tikz-idef0 } { sheet-print-margin }
   {
     Invalid~print~margin~'#1'~\msg_line_context: .~It~must~not~be~
     negative,~nor~larger~than~a~quarter~of~the~height~of~the~paper;~
     10mm~is~used.
+  }
+  {
+    The~key~'print~margin'~is~the~room~between~the~edge~of~the~paper~
+    and~the~frame,~with~'letter-landscape'~and~'a4-landscape'.~Give~it~
+    a~length~such~as~'10mm'.
   }
 \msg_new:nnn { tikz-idef0 } { sheet-unsettled }
   {
@@ -3546,7 +3613,7 @@
     smallest~step~it~found~\msg_line_context: .~Give~the~keys~'step~x'~
     and~'step~y'~to~choose~the~step.
   }
-\msg_new:nnn { tikz-idef0 } { sheet-too-large }
+\@@_msg_rule:nn { sheet-too-large }
   {
     The~diagram~sheet~(#1)~is~larger~than~the~text~area~(#2).~For~a~
     landscape~sheet~in~a~portrait~document,~use~the~'landscape'~
@@ -3577,7 +3644,7 @@
     'new~page=true'~cannot~break~the~page~inside~a~float,~a~minipage~or~
     a~box.
   }
-\msg_new:nnn { tikz-idef0 } { sheet-note-number }
+\@@_msg_rule:nn { sheet-note-number }
   { Reader~note~number~'#1'~is~not~between~1~and~10~(rule~R148). }
 \msg_new:nnn { tikz-idef0 } { node-rerun }
   {
@@ -3604,7 +3671,7 @@
     'at'.~Use~'nudge'~to~move~it~a~little,~or~'place=free'~for~a~box~
     off~the~diagonal.
   }
-\msg_new:nnn { tikz-idef0 } { route-wrong-side }
+\@@_msg_rule:nn { route-wrong-side }
   {
     \@@_where: 
     With~its~key~'y',~the~arrow~#1~enters~#2~from~the~wrong~side~(rule~
@@ -3615,7 +3682,7 @@
     Route~key~'#1'~has~no~effect~on~the~arrow~#3:~its~route~is~of~the~
     kind~'#2'.
   }
-\msg_new:nnn { tikz-idef0 } { loops-overlap }
+\@@_msg_rule:nn { loops-overlap }
   {
     \@@_where: 
     The~loopback~#1~runs~on~top~of~the~loopback~#2.~
@@ -3661,89 +3728,89 @@
     Move~the~segment~before~it~with~the~route~keys~'x'~or~'y',~or~
     move~the~box.
   }
-\msg_new:nnn { tikz-idef0 } { diagonal-segment }
+\@@_msg_rule:nn { diagonal-segment }
   {
     \@@_where: 
     The~arrow~#1~has~a~diagonal~segment.~Arrows~are~made~of~horizontal~
     and~vertical~segments~only~(rule~R020,~IEEE~1320.1~section~5.2).
   }
-\msg_new:nnn { tikz-idef0 } { curved-segment }
+\@@_msg_rule:nn { curved-segment }
   {
     \@@_where: 
     The~arrow~#1~has~a~curve~that~is~not~a~90-degree~bend.~Arrows~are~
     made~of~horizontal~and~vertical~segments~joined~by~90-degree~arcs~
     (rules~R020~and~R021,~IEEE~1320.1~section~5.2).
   }
-\msg_new:nnn { tikz-idef0 } { box-count }
+\@@_msg_rule:nn { box-count }
   {
     \@@_where: \@@_plural:nnn {#1} { box } { boxes } .~
     A~diagram~other~than~A-0~has~from~2~to~9~boxes~(rule~R060,~
     IEEE~1320.1~section~9.1).
   }
-\msg_new:nnn { tikz-idef0 } { box-count-fips }
+\@@_msg_rule:nn { box-count-fips }
   {
     \@@_where: \@@_plural:nnn {#1} { box } { boxes } .~
     With~'box~count=fips',~a~diagram~other~than~
     A-0~has~from~3~to~6~boxes~(rule~R060,~FIPS~183~section~3.3.2.6).
   }
-\msg_new:nnn { tikz-idef0 } { box-number-context }
+\@@_msg_rule:nn { box-number-context }
   {
     \@@_where: the~number~of~#1~is~only~for~the~boxes~of~context~
     diagrams.~Boxes~are~numbered~from~1~to~9~(rule~R015,~IEEE~1320.1~
     section~10.1).
   }
-\msg_new:nnn { tikz-idef0 } { box-number-twice }
+\@@_msg_rule:nn { box-number-twice }
   {
     \@@_where: two~boxes~have~the~number~#1.~Boxes~are~numbered~1,~2,~3~
     and~so~on~(rule~R062,~IEEE~1320.1~section~10.1).
   }
-\msg_new:nnn { tikz-idef0 } { box-number-gap }
+\@@_msg_rule:nn { box-number-gap }
   {
     \@@_where: its~box~numbers~are~#1.~They~go~from~1~to~#2,~without~
     gaps~(rule~R062,~IEEE~1320.1~section~10.1).
   }
-\msg_new:nnn { tikz-idef0 } { box-number-order }
+\@@_msg_rule:nn { box-number-order }
   {
     \@@_where: #1~is~in~place~#2~of~the~staircase.~Boxes~are~numbered~
     from~the~upper~left~down~the~diagonal,~and~then~those~off~it~(rule~
     R062,~IEEE~1320.1~section~10.1).
   }
-\msg_new:nnn { tikz-idef0 } { call-detailed }
+\@@_msg_rule:nn { call-detailed }
   {
     \@@_where: #1~has~a~call~arrow~and~is~marked~as~detailed~
     (key~'detailed'~or~'detail~ref').~A~box~with~a~call~arrow~is~detailed~by~
     the~diagram~it~calls~(rule~R018,~IEEE~1320.1~section~5.5).
   }
-\msg_new:nnn { tikz-idef0 } { call-context }
+\@@_msg_rule:nn { call-context }
   {
     \@@_where: #1~calls~'#2',~a~context~diagram.~A~call~reference~
     points~to~a~decomposition~diagram~(rule~R036,~IEEE~1320.1~section~
     5.5).
   }
-\msg_new:nnn { tikz-idef0 } { box-name-twice }
+\@@_msg_rule:nn { box-name-twice }
   {
     \@@_where: #1~has~the~same~name~as~#2.~Different~boxes~have~
     different~names~(rule~R046,~IEEE~1320.1~section~5.3).~If~they~are~
     boxes~of~different~models,~give~each~model~its~own~abbreviation~
     with~'model':~models~with~the~same~abbreviation~count~as~one.
   }
-\msg_new:nnn { tikz-idef0 } { context-no-box }
+\@@_msg_rule:nn { context-no-box }
   {
     \@@_where: no~box.~The~context~diagram~has~one~box,~numbered~0~
     (rule~R110,~IEEE~1320.1~section~7.2).
   }
-\msg_new:nnn { tikz-idef0 } { context-missing }
+\@@_msg_rule:nn { context-missing }
   {
     \@@_where: the~context~diagram~lacks~#1.~It~shows~the~name~of~the~
     model~with~its~abbreviation,~the~viewpoint~and~the~purpose~(rule~
     R111,~IEEE~1320.1~section~7.2).
   }
-\msg_new:nnn { tikz-idef0 } { context-no-title }
+\@@_msg_rule:nn { context-no-title }
   {
     \@@_where: the~context~diagram~has~no~'title'.~Give~the~noun~form~
     of~the~name~of~its~box~(rule~R112,~IEEE~1320.1~section~7.1).
   }
-\msg_new:nnn { tikz-idef0 } { node-letter }
+\@@_msg_rule:nn { node-letter }
   {
     \@@_where: the~node~letter~'#1'~differs~from~the~'#2'~of~diagram~
     '#3'.~A~model~uses~one~node~letter~(rule~R100,~IEEE~1320.1~section~
@@ -3751,119 +3818,119 @@
     abbreviation~with~'model':~models~with~the~same~abbreviation~count~
     as~one.
   }
-\msg_new:nnn { tikz-idef0 } { lexical-character }
+\@@_msg_rule:nn { lexical-character }
   {
     \@@_where: character~'#2'~in~the~#1.~Names~and~labels~have~only~
     letters,~digits,~spaces~and~hyphens,~except~in~proper~names~(rule~
     R043,~IEEE~1320.1~section~5.3).
   }
-\msg_new:nnn { tikz-idef0 } { lexical-word }
+\@@_msg_rule:nn { lexical-word }
   {
     \@@_where: word~'#2'~in~the~#1.~Names~and~labels~have~no~articles,~
     prepositions~or~conjunctions,~except~in~a~term~of~art~defined~in~
     the~glossary~(rule~R045,~IEEE~1320.1~section~5.3).
   }
-\msg_new:nnn { tikz-idef0 } { lexical-case }
+\@@_msg_rule:nn { lexical-case }
   {
     \@@_where: word~'#2'~in~the~#1~has~no~capital.~Every~word~of~a~name~
     or~a~label~starts~with~a~capital~(rule~R044,~IEEE~1320.1~section~
     5.3).
   }
-\msg_new:nnn { tikz-idef0 } { lexical-box-word }
+\@@_msg_rule:nn { lexical-box-word }
   {
     \@@_where: word~'#2'~in~the~#1.~The~name~of~a~box~does~not~use~it~
     (rule~R047,~IEEE~1320.1~section~5.3a).
   }
-\msg_new:nnn { tikz-idef0 } { lexical-label-word }
+\@@_msg_rule:nn { lexical-label-word }
   {
     \@@_where: the~#1~only~names~a~kind~of~arrow~or~object.~Say~what~
     the~arrow~carries~(rule~R048,~IEEE~1320.1~section~5.3b).
   }
-\msg_new:nnn { tikz-idef0 } { arrow-over-box }
+\@@_msg_rule:nn { arrow-over-box }
   {
     \@@_where: the~arrow~#1~runs~over~#2.~An~arrow~does~not~cover~a~
     box:~it~goes~around~it~(rule~R025,~IEEE~1320.1~section~9.1).~
     Move~it~with~the~route~keys~'x'~and~'y'.
   }
-\msg_new:nnn { tikz-idef0 } { arrow-near-box }
+\@@_msg_rule:nnn { arrow-near-box } { R025 }
   {
     \@@_where: the~arrow~#1~passes~very~close~to~#2~
     (less~than~'box~clearance'~=~#3;~advice~of~this~package,~not~a~
     rule).~Move~it~with~the~route~keys~'x'~and~'y'.~This~warning~can~
     be~turned~off~with~'clearance~warnings=false'.
   }
-\msg_new:nnn { tikz-idef0 } { arrow-side-start }
+\@@_msg_rule:nn { arrow-side-start }
   {
     \@@_where: the~arrow~#1~starts~at~the~#2~side~of~#3.~An~arrow~
     leaves~a~box~only~by~its~right~side,~as~an~output~(rule~R030,~IEEE~
     1320.1~section~5.4).~The~call~arrow~is~drawn~with~the~key~'call'.
   }
-\msg_new:nnn { tikz-idef0 } { arrow-side-end }
+\@@_msg_rule:nn { arrow-side-end }
   {
     \@@_where: the~arrow~#1~ends~at~the~right~side~of~#2.~An~arrow~
     enters~a~box~by~the~left~side~(input),~the~top~(control)~or~the~
     bottom~(mechanism)~(rule~R030,~IEEE~1320.1~section~5.4).
   }
-\msg_new:nnn { tikz-idef0 } { box-no-arrow }
+\@@_msg_rule:nn { box-no-arrow }
   {
     \@@_where: #1~has~no~#2.~Every~box~has~at~least~one~control~and~one~
     output~(rule~R031,~IEEE~1320.1~section~5.4).~An~arrow~drawn~with~
     \token_to_str:N \draw\c_space_tl but~without~the~style~'idef0~
     arrow'~is~not~known~to~the~package.
   }
-\msg_new:nnn { tikz-idef0 } { box-unconnected }
+\@@_msg_rule:nn { box-unconnected }
   {
     \@@_where: no~path~of~arrows~and~boxes~joins~#1~to~a~boundary~#2.~
     Every~box~is~connected~to~a~boundary~control~and~to~a~boundary~
     output~(rule~R063,~IEEE~1320.1~section~9.2).
   }
-\msg_new:nnn { tikz-idef0 } { arrow-two-free }
+\@@_msg_rule:nn { arrow-two-free }
   {
     \@@_where: both~ends~of~the~arrow~#1~are~free.~A~boundary~arrow~has~
     one~end~at~a~box,~a~fork~or~a~join~(rule~R065,~IEEE~1320.1~section~
     9.3).
   }
-\msg_new:nnn { tikz-idef0 } { boundary-twice }
+\@@_msg_rule:nn { boundary-twice }
   {
     \@@_where: the~boundary~arrows~#1~and~#2~have~the~same~#3.~Draw~one~
     boundary~arrow,~with~an~'idef0~fork'~for~inputs,~controls~and~
     mechanisms~or~an~'idef0~join'~for~outputs~(rule~R066,~IEEE~1320.1~
     section~9.3).
   }
-\msg_new:nnn { tikz-idef0 } { arrow-label-twice }
+\@@_msg_rule:nn { arrow-label-twice }
   {
     \@@_where: the~arrows~#1~and~#2~have~the~same~label~'#3'.~Different~
     arrows~have~different~labels~(rule~R046,~IEEE~1320.1~section~5.3).~
     If~they~are~parts~of~one~arrow,~join~them~with~an~'idef0~fork'~or~
     an~'idef0~join'.
   }
-\msg_new:nnn { tikz-idef0 } { boundary-no-code }
+\@@_msg_rule:nn { boundary-no-code }
   {
     \@@_where: the~boundary~arrow~#1~has~no~ICOM~code,~but~others~have~
     one.~With~ICOM~codes,~every~free~end~without~a~tunnel~has~its~code~
     (rule~R067,~IEEE~1320.1~section~9.3.2).
   }
-\msg_new:nnn { tikz-idef0 } { context-tunnel }
+\@@_msg_rule:nn { context-tunnel }
   {
     \@@_where: the~arrow~#1~has~a~tunnel.~The~optional~context~diagrams~
     have~no~tunnels,~except~those~that~diagram~A-0~shows~at~box~0~(rule~
     R086,~IEEE~1320.1~section~7.6).
   }
-\msg_new:nnn { tikz-idef0 } { code-role }
+\@@_msg_rule:nn { code-role }
   {
     \@@_where: the~boundary~arrow~#1~has~the~ICOM~code~'#2',~but~it~
     #3.~An~output~of~the~parent~box~goes~out~of~the~diagram;~an~input,~a~
     control~or~a~mechanism~comes~in~(rule~R070,~IEEE~1320.1~section~
     9.3.2).
   }
-\msg_new:nnn { tikz-idef0 } { tunnel-no-code }
+\@@_msg_rule:nn { tunnel-no-code }
   {
     \@@_where: the~boundary~arrow~#1~has~a~tunnel~at~its~free~end~but~
     no~ICOM~code,~and~other~arrows~have~one.~Give~it~the~complete~code~of~
     the~box~at~the~other~end~of~the~tunnel,~as~in~A42.3C3~(rule~R084,~
     IEEE~1320.1~section~9.4.2).
   }
-\msg_new:nnn { tikz-idef0 } { tunnel-no-note }
+\@@_msg_rule:nnn { tunnel-no-note } {#3}
   {
     \@@_where: the~boundary~arrow~#1~has~a~tunnel~at~its~free~end,~but~
     #2.~It~needs~the~complete~ICOM~code~of~the~box~at~the~other~end~of~
@@ -3871,7 +3938,7 @@
     model~note~given~with~the~key~'note'~(rule~#3,~IEEE~1320.1~section~
     9.4.1).
   }
-\msg_new:nnn { tikz-idef0 } { tunnel-output-note }
+\@@_msg_rule:nn { tunnel-output-note }
   {
     \@@_where: the~arrow~#1~comes~out~of~a~tunnel~at~its~box,~but~#2.~
     It~needs~a~model~note,~given~with~the~key~'note',~whose~text~has~
@@ -3881,13 +3948,13 @@
 \msg_new:nnnn { tikz-idef0 } { note-number }
   { The~number~of~a~note~is~a~positive~integer,~not~'#1'. }
   { The~note~takes~the~next~number. }
-\msg_new:nnn { tikz-idef0 } { note-numbers }
+\@@_msg_rule:nn { note-numbers }
   {
     \@@_where: the~numbers~of~its~model~notes~are~#1.~They~are~
     consecutive,~from~1,~and~each~note~has~its~own~(rule~R090,~IEEE~
     1320.1~section~9.5).
   }
-\msg_new:nnn { tikz-idef0 } { note-missing }
+\@@_msg_rule:nn { note-missing }
   {
     \@@_where: there~is~no~#1~note~'#2'~for~its~mark~(#3).~A~mark~is~in~
     the~same~diagram~as~its~note~(rule~R094,~IEEE~1320.1~section~9.5).
@@ -3910,7 +3977,7 @@
     The~number~of~note~'#1'~of~diagram~'#2'~has~changed.~Rerun~to~get~
     the~references~right.
   }
-\msg_new:nnn { tikz-idef0 } { tunnel-code-form }
+\@@_msg_rule:nn { tunnel-code-form }
   {
     \@@_where: '#2',~the~code~of~the~boundary~arrow~#1,~is~not~a~
     complete~ICOM~code.~At~a~tunnel~it~is~the~number~of~a~diagram,~a~
@@ -3918,75 +3985,75 @@
     for~box~0,~A-0.0C2~or~0C2,~or~0C~if~diagram~A-0~does~not~show~the~
     arrow;~never~A-1~(rule~R084,~IEEE~1320.1~section~9.4.2).
   }
-\msg_new:nnn { tikz-idef0 } { tunnel-code-box }
+\@@_msg_rule:nn { tunnel-code-box }
   {
     \@@_where: '#2',~the~code~of~the~boundary~arrow~#1,~is~not~of~a~box~
     above~this~diagram.~The~tunnel~joins~the~diagram~to~a~box~that~
     contains~it~(rule~R084,~IEEE~1320.1~section~9.4.2).
   }
-\msg_new:nnn { tikz-idef0 } { tunnel-code-parent }
+\@@_msg_rule:nn { tunnel-code-parent }
   {
     \@@_where: '#2',~the~code~of~the~boundary~arrow~#1,~is~of~its~own~
     parent~box.~An~arrow~in~a~tunnel~passes~at~least~one~diagram~before~
     it~appears~again~(rule~R083,~IEEE~1320.1~section~9.4).
   }
-\msg_new:nnn { tikz-idef0 } { family-title }
+\@@_msg_rule:nn { family-title }
   {
     \@@_where: its~title~'#1'~is~not~the~name~of~its~parent~box,~#2.~A~
     child~diagram~takes~the~name~of~the~box~that~it~details~(rule~R071,~
     IEEE~1320.1~section~7.1).~Without~the~key~'title',~the~package~
     does~it.
   }
-\msg_new:nnn { tikz-idef0 } { family-detail }
+\@@_msg_rule:nn { family-detail }
   {
     \@@_where: #1~is~detailed~by~diagram~'#2',~but~it~is~not~
     marked~as~detailed~(key~'detailed';~rule~R016,~IEEE~1320.1~section~
     5.1).
   }
-\msg_new:nnn { tikz-idef0 } { family-missing }
+\@@_msg_rule:nn { family-missing }
   {
     \@@_where: no~boundary~arrow~for~the~arrow~#1,~which~is~#2~of~its~
     parent~box,~#3.~Every~arrow~of~a~box~appears~in~its~child~diagram,~
     unless~it~has~a~tunnel~at~the~box~(rule~R069,~IEEE~1320.1~section~
     9.2).
   }
-\msg_new:nnn { tikz-idef0 } { family-extra }
+\@@_msg_rule:nn { family-extra }
   {
     \@@_where: the~boundary~arrow~#1~is~not~an~arrow~of~its~parent~box,~
     #2.~Draw~it~there~with~the~same~label,~or~give~its~free~end~a~tunnel~
     (rule~R069,~IEEE~1320.1~section~9.3).
   }
-\msg_new:nnn { tikz-idef0 } { family-code }
+\@@_msg_rule:nn { family-code }
   {
     \@@_where: the~boundary~arrow~#1~has~the~ICOM~code~'#2',~but~its~
     parent~box,~#3,~has~#4~(rule~R069,~IEEE~1320.1~section~9.3).
   }
-\msg_new:nnn { tikz-idef0 } { family-label }
+\@@_msg_rule:nn { family-label }
   {
     \@@_where: the~boundary~arrow~#1~has~the~ICOM~code~'#2',~but~that~
     arrow~of~its~parent~box,~#3,~is~#4.~The~two~labels~have~to~be~the~
     same~(rule~R069,~IEEE~1320.1~section~9.2).
   }
-\msg_new:nnn { tikz-idef0 } { family-count }
+\@@_msg_rule:nn { family-count }
   {
     \@@_where: #1,~without~a~match~in~its~parent~box,~#3,~and~#2~of~
     the~box~without~a~match~in~the~diagram.~They~correspond~
     one~to~one~(rule~R069,~IEEE~1320.1~section~9.3).~Labels~or~ICOM~
     codes~in~all~of~them~would~tell~which~ones.
   }
-\msg_new:nnn { tikz-idef0 } { family-hidden }
+\@@_msg_rule:nn { family-hidden }
   {
     \@@_where: the~boundary~arrow~#1~is~the~arrow~#2~of~its~parent~box,~
     #3,~which~has~a~tunnel~at~the~box:~the~child~diagram~does~not~show~it~
     (rule~R083,~IEEE~1320.1~section~9.4).
   }
-\msg_new:nnn { tikz-idef0 } { family-visible }
+\@@_msg_rule:nn { family-visible }
   {
     \@@_where: the~boundary~arrow~#1~has~a~tunnel~at~its~free~end,~but~
     its~parent~box,~#3,~shows~it:~the~arrow~#2.~An~arrow~in~a~tunnel~is~
     not~seen~in~the~parent~diagram~(rule~R083,~IEEE~1320.1~section~9.4).
   }
-\msg_new:nnn { tikz-idef0 } { family-target }
+\@@_msg_rule:nn { family-target }
   {
     \@@_where: the~code~'#2'~of~the~boundary~arrow~#1~is~of~#3,~which~
     #4~(rule~R083,~IEEE~1320.1~section~9.4).~An~arrow~has~a~tunnel~at~both~
@@ -4332,10 +4399,10 @@
 %    \end{macrocode}
 %
 % The arrowhead is a filled triangle whose length and width are multiples
-% of the arrow line width (rules R023 and R028).
+% of the arrow line width (rules R023 and R028): 8 and 6 times. Only the
+% length is needed in the code.
 %    \begin{macrocode}
 \int_const:Nn \c_@@_tip_length_factor_int { 8 }
-\int_const:Nn \c_@@_tip_width_factor_int { 6 }
 %    \end{macrocode}
 %
 % Scratch variables.
@@ -7159,7 +7226,6 @@
       }
       { \prop_gput:Nnn #1 {#2} {#3} }
   }
-\cs_generate_variant:Nn \@@_node_store:Nnnnn { NVVeV }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -9422,7 +9488,6 @@
         { O } { output } { M } { mechanism }
       }
   }
-\cs_generate_variant:Nn \@@_family_role:n { e }
 %    \end{macrocode}
 % The box named by a complete code, if its diagram is in the document (the
 % parent of this diagram need not be): it has that arrow, with a tunnel. A code without a number is of an arrow
@@ -14249,7 +14314,7 @@
         { \tl_gset:Nn \g_@@_name_box_tl { box~'#1' } }
     \group_end:
   }
-\cs_generate_variant:Nn \@@_name_box:n { V , e }
+\cs_generate_variant:Nn \@@_name_box:n { V }
 \cs_new_protected:Npn \@@_name_box:nnnn #1#2#3#4
   {
     \tl_set:Nn \l_tmpb_tl {#1}
@@ -15955,7 +16020,7 @@
           (#1) to (#2) ;
       }
   }
-\cs_generate_variant:Nn \@@_cmd_draw:nnnn { eeeV , eeee }
+\cs_generate_variant:Nn \@@_cmd_draw:nnnn { eeeV }
 %    \end{macrocode}
 % Places the boundary end |#1| at the other end |#2|: straight before it
 % (|#3| is |-|) or after it, in the direction of the arrow there. At a
@@ -16191,7 +16256,7 @@
       { \@@_dir_dx:n {#1} \dimexpr #2 \relax
         + \@@_dir_dy:n {#1} \dimexpr #3 \relax }
   }
-\cs_generate_variant:Nn \@@_cmd_along:nnn { Vee , eee }
+\cs_generate_variant:Nn \@@_cmd_along:nnn { eee }
 \cs_new:Npn \@@_cmd_item_along:nn #1#2
   {
     \@@_cmd_along:eee {#1}
@@ -16799,9 +16864,9 @@
 %    \end{macrocode}
 %
 % Styles. The arrowhead is a filled triangle whose size follows the arrow
-% line width (rule R028). The factors 8 and 6 must match
-% \cs{c_@@_tip_length_factor_int} and \cs{c_@@_tip_width_factor_int}: the
-% arrow specification is parsed by TikZ and cannot use those constants. The
+% line width (rule R028). The length factor 8 must match
+% \cs{c_@@_tip_length_factor_int}: the arrow specification is parsed by
+% TikZ and cannot use that constant. The
 % path of every \texttt{to} of an \texttt{idef0 arrow} is computed by
 % \cs{@@_route:}, with the keys given to the style.
 %    \begin{macrocode}

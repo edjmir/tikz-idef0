@@ -72,12 +72,10 @@ idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 ! Package tikz-idef0 Error: Unknown value 'maybe' of 'new page'. Use 'auto', 'true' or 'false'.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+'auto' starts a new page only in the body of the document; 'true' also warns when it cannot; 'false' never does. The sheet does not start a new page now.
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A36: reference A36, context unknown, title ''

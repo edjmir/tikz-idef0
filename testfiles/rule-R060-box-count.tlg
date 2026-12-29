@@ -23,21 +23,17 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'unnumbere
 ---strict
 \idefz@boxes{A1}{}
 ! Package tikz-idef0 Error: Diagram 'A1': 0 boxes. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R060. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R060}' or 'strict=false'. The diagram is drawn anyway.
 \idefz@diagram{A1}{}{}{}{}{0}{}
 \idefz@boxes{A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}}
 ! Package tikz-idef0 Error: Diagram 'A2': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R060. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R060}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have changed. Rerun to get them right.
 \idefz@diagram{A2}{70pt}{40pt}{70pt}{40pt}{1}{}
 \idefz@boxes{A3}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
@@ -47,12 +43,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have 
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A4' have changed. Rerun to get them right.
 \idefz@diagram{A4}{70pt}{40pt}{70pt}{40pt}{9}{}
 ! Package tikz-idef0 Error: Diagram 'unnumbered 2': 1 box. A diagram other than A-0 has from 2 to 9 boxes (rule R060, IEEE 1320.1 section 9.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R060. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R060}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'unnumbered 2' have changed. Rerun to get them right.
 \idefz@diagram{unnumbered 2}{70pt}{40pt}{70pt}{40pt}{1}{}
 ============================================================
@@ -77,12 +71,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A6' have 
 ---strict
 \idefz@boxes{A3}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
 ! Package tikz-idef0 Error: Diagram 'A3': 2 boxes. With 'box count=fips', a diagram other than A-0 has from 3 to 6 boxes (rule R060, FIPS 183 section 3.3.2.6).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R060. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R060}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A3' have changed. Rerun to get them right.
 \idefz@diagram{A3}{70pt}{40pt}{70pt}{40pt}{2}{}
 \idefz@boxes{A4}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
@@ -93,12 +85,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A5' have 
 \idefz@diagram{A5}{70pt}{40pt}{70pt}{40pt}{6}{}
 \idefz@boxes{A6}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}{{4}{264.6}{-215.4}{335.4}{-174.6}{}}{{5}{364.6}{-280.4}{435.4}{-239.6}{}}{{6}{464.6}{-345.4}{535.4}{-304.6}{}}{{7}{564.6}{-410.4}{635.4}{-369.6}{}}}
 ! Package tikz-idef0 Error: Diagram 'A6': 7 boxes. With 'box count=fips', a diagram other than A-0 has from 3 to 6 boxes (rule R060, FIPS 183 section 3.3.2.6).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R060. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R060}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A6' have changed. Rerun to get them right.
 \idefz@diagram{A6}{70pt}{40pt}{70pt}{40pt}{7}{}
 ============================================================

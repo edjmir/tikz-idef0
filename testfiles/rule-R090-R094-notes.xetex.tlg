@@ -77,20 +77,16 @@ idef0 trace: text colour: default
 idef0 trace: model note 1: 'Text a.'
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
 ! Package tikz-idef0 Error: Diagram 'A1': there is no model note 'zz' for its mark (drawn on line ...). A mark is in the same diagram as its note (rule R094, IEEE 1320.1 section 9.5).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R094. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R094}' or 'strict=false'. The diagram is drawn anyway.
 idef0 trace: mark of model note ?
 ! Package tikz-idef0 Error: Diagram 'A1': there is no reader note 'a' for its mark (drawn on line ...). A mark is in the same diagram as its note (rule R094, IEEE 1320.1 section 9.5).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R094. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R094}' or 'strict=false'. The diagram is drawn anyway.
 idef0 trace: mark of reader note ?
 \idefz@note{A1}{A1}{a}{{model}{1}}
 idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
@@ -131,12 +127,10 @@ idef0 trace: model note 3: 'Text b.'
 \idefz@note{A1}{A1}{a}{{model}{1}}
 \idefz@note{A1}{A1}{b}{{model}{3}}
 ! Package tikz-idef0 Error: Diagram 'A1': the numbers of its model notes are 1, 3. They are consecutive, from 1, and each note has its own (rule R090, IEEE 1320.1 section 9.5).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R090. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R090}' or 'strict=false'. The diagram is drawn anyway.
 idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
@@ -171,12 +165,10 @@ idef0 trace: model note 1: 'Text b.'
 \idefz@note{A1}{A1}{a}{{model}{1}}
 \idefz@note{A1}{A1}{b}{{model}{1}}
 ! Package tikz-idef0 Error: Diagram 'A1': the numbers of its model notes are 1, 1. They are consecutive, from 1, and each note has its own (rule R090, IEEE 1320.1 section 9.5).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R090. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R090}' or 'strict=false'. The diagram is drawn anyway.
 idef0 trace: diagram A1: uniform size 70pt x 40pt, staircase box 70pt x 40pt, 2 on the staircase, off the diagonal: none
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}

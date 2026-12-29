@@ -45,22 +45,18 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have 
 ---strict
 \idefz@boxes{A1}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': the number of box 0 is only for the boxes of context diagrams. Boxes are numbered from 1 to 9 (rule R015, IEEE 1320.1 section 10.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R015. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R015}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{2}{}
 \idefz@boxes{A2}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{-2}{64.6}{-85.4}{135.4}{-44.6}{}}}
 ! Package tikz-idef0 Error: Diagram 'A2': the number of box -2 is only for the boxes of context diagrams. Boxes are numbered from 1 to 9 (rule R015, IEEE 1320.1 section 10.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R015. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R015}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A2' have changed. Rerun to get them right.
 \idefz@diagram{A2}{70pt}{40pt}{70pt}{40pt}{2}{}
 ============================================================
@@ -75,12 +71,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 ---strict
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{1}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': two boxes have the number 1. Boxes are numbered 1, 2, 3 and so on (rule R062, IEEE 1320.1 section 10.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ......BOTH{\DIAGRAM{A1}{\B{}\B{number=1}\B{}}} }
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R062. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R062}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
 ============================================================
@@ -95,12 +89,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 ---strict
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{64.6}{-85.4}{135.4}{-44.6}{}}{{5}{164.6}{-150.4}{235.4}{-109.6}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': its box numbers are 1, 2, 5. They go from 1 to 3, without gaps (rule R062, IEEE 1320.1 section 10.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ......BOTH{\DIAGRAM{A1}{\B{}\B{}\B{number=5}}} }
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R062. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R062}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
 ============================================================
@@ -115,12 +107,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 ---strict
 \idefz@boxes{A1}{{{2}{-35.4}{-20.4}{35.4}{20.4}{}}{{1}{64.6}{-85.4}{135.4}{-44.6}{}}{{3}{164.6}{-150.4}{235.4}{-109.6}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': box 2 is in place 1 of the staircase. Boxes are numbered from the upper left down the diagonal, and then those off it (rule R062, IEEE 1320.1 section 10.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R062. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R062}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
 ============================================================

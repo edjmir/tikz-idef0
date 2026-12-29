@@ -126,12 +126,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have
 \idefz@node{A42}{A42}{bake}{A422}
 \idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
 ! Package tikz-idef0 Error: Diagram 'A42': 'A4.2C1', the code of the boundary arrow 'Rules' (drawn on line ...), is of its own parent box. An arrow in a tunnel passes at least one diagram before it appears again (rule R083, IEEE 1320.1 section 9.4).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R083. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R083}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
 \idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
 ---normal
@@ -146,12 +144,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have
 \idefz@node{A42}{A42}{bake}{A422}
 \idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
 ! Package tikz-idef0 Error: Diagram 'A42': the boundary arrow 'Rules' (drawn on line ...) has a tunnel at its free end, but it has no note. It needs the complete ICOM code of the box at the other end of the tunnel, as in A42.3C3, in the key 'icom' or in the text of a model note given with the key 'note' (rule R081, IEEE 1320.1 section 9.4.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R081. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R081}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
 \idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
 ---normal
@@ -166,12 +162,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have
 \idefz@node{A42}{A42}{bake}{A422}
 \idefz@boxes{A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Mix}}{{2}{64.6}{-85.4}{135.4}{-44.6}{Bake}}}
 ! Package tikz-idef0 Error: Diagram 'A42': the arrow 'Dough' (drawn on line ...) comes out of a tunnel at its box, but it has no note. It needs a model note, given with the key 'note', whose text has the number of the diagram where the arrow enters the tunnel, as in A42 (rule R082, IEEE 1320.1 section 9.4.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R082. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R082}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A42' have changed. Rerun to get them right.
 \idefz@diagram{A42}{70pt}{40pt}{70pt}{40pt}{2}{}
 ---normal
@@ -183,12 +177,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' h
 ---strict
 \idefz@node{BK/A-0}{A-0}{run}{A0}
 ! Package tikz-idef0 Error: The boundary arrows of the context diagram 'BK/A-0' have no ICOM codes and no tunnels (rule R085, IEEE 1320.1 section 7.2): the key 'tunnel' of the arrow 'Rules' (drawn on line ...) is ignored.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The package ignores the key named in the message, because of the rule that it cites. This is an error because of the key 'strict'; without it, it would be a warning. Remove the key, or give 'strict=false'. 'ignore rules' does not turn this message off. The diagram is drawn anyway.
 \idefz@boxes{BK/A-0}{{{0}{-35.4}{-20.4}{35.4}{20.4}{Run}}}
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' have changed. Rerun to get them right.
 \idefz@diagram{BK/A-0}{70pt}{40pt}{70pt}{40pt}{1}{}
@@ -204,12 +196,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-1' h
 \idefz@node{BK/A-1}{A-1}{sell}{A-11}
 \idefz@boxes{BK/A-1}{{{0}{-35.4}{-20.4}{35.4}{20.4}{Run}}{{1}{64.6}{-85.4}{135.4}{-44.6}{Sell}}}
 ! Package tikz-idef0 Error: Diagram 'BK/A-1': the arrow 'Rules' (drawn on line ...) has a tunnel. The optional context diagrams have no tunnels, except those that diagram A-0 shows at box 0 (rule R086, IEEE 1320.1 section 7.6).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R086. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R086}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-1' have changed. Rerun to get them right.
 \idefz@diagram{BK/A-1}{70pt}{40pt}{70pt}{40pt}{2}{}
 ============================================================
@@ -243,17 +233,13 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A41' have
 \idefz@diagram{A41}{70pt}{40pt}{70pt}{40pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'A4': box 1 'Mix' is detailed by diagram 'A41', but it is not marked as detailed (key 'detailed'; rule R016, IEEE 1320.1 section 5.1).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R016. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R016}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'A41': the boundary arrow 'Rules' (drawn on line ...) is the arrow 'Rules' (drawn on line ...) of its parent box, box 1 'Mix' of diagram 'A4', which has a tunnel at the box: the child diagram does not show it (rule R083, IEEE 1320.1 section 9.4).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R083. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R083}' or 'strict=false'. The diagram is drawn anyway.
 ============================================================

@@ -44,19 +44,15 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@node{A1}{A1}{b}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-22.9}{35.4}{22.9}{}}{{2}{64.6}{-92.9}{135.4}{-47.1}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': the boundary arrow to box 1, anchor C1 (drawn on line ...) has no ICOM code, but others have one. With ICOM codes, every free end without a tunnel has its code (rule R067, IEEE 1320.1 section 9.3.2).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R067. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R067}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'A1': the boundary arrow from box 2, anchor O1 (drawn on line ...) has no ICOM code, but others have one. With ICOM codes, every free end without a tunnel has its code (rule R067, IEEE 1320.1 section 9.3.2).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R067. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R067}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{45pt}{70pt}{45pt}{2}{}
 ============================================================
@@ -76,19 +72,15 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-1' have
 \idefz@node{A-1}{A-1}{b}{A-11}
 \idefz@boxes{A-1}{{{0}{-35.4}{-20.4}{35.4}{20.4}{}}{{1}{64.6}{-85.4}{135.4}{-44.6}{}}}
 ! Package tikz-idef0 Error: Diagram 'A-1': the arrow to box 1, anchor C1 (drawn on line ...) has a tunnel. The optional context diagrams have no tunnels, except those that diagram A-0 shows at box 0 (rule R086, IEEE 1320.1 section 7.6).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R086. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R086}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'A-1': the arrow to box 0, anchor I1 (drawn on line ...) has a tunnel. The optional context diagrams have no tunnels, except those that diagram A-0 shows at box 0 (rule R086, IEEE 1320.1 section 7.6).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R086. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R086}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A-1' have changed. Rerun to get them right.
 \idefz@diagram{A-1}{70pt}{40pt}{70pt}{40pt}{2}{}
 ============================================================

@@ -35,12 +35,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@node{A1}{A1}{z}{A13}
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': the arrow from box 1, anchor O1, to box 3, anchor I1 (drawn on line ...) runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R025. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R025}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
 ---normal
@@ -57,12 +55,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@node{A1}{A1}{z}{A13}
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': the arrow from box 1, anchor O1, to box 3, anchor I1 (drawn on line ...) runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R025. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R025}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
 ---normal
@@ -79,12 +75,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@node{A1}{A1}{z}{A13}
 \idefz@boxes{A1}{{{1}{-12.64}{-20.4}{58.16}{20.4}{}}{{2}{87.36}{-85.4}{158.16}{-44.6}{}}{{3}{187.36}{-150.4}{258.16}{-109.6}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': the arrow from box 1, anchor O1, to box 3, anchor I1 (drawn on line ...) runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R025. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R025}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
 ============================================================
@@ -105,12 +99,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@node{A1}{A1}{z}{A13}
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-77.31}{149.21}{-36.51}{}}{{3}{192.22}{-134.21}{263.02}{-93.41}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': the arrow to box 2, anchor C1 (drawn on line ...) runs over box 1. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R025. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R025}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{3}{}
 ---normal
@@ -125,12 +117,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@node{A1}{A1}{b}{A12}
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{78.41}{-20.4}{149.21}{20.4}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': the arrow from box 1, anchor O1 (drawn on line ...) runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R025. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R025}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{free 1}
 ============================================================
@@ -230,19 +220,15 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have 
 \idefz@node{A1}{A1}{z}{A13}
 \idefz@boxes{A1}{{{1}{-35.4}{-20.4}{35.4}{20.4}{}}{{2}{-35.4}{-77.31}{35.4}{-36.51}{}}{{4}{78.41}{-20.4}{149.21}{20.4}{}}{{3}{78.41}{-77.31}{149.21}{-36.51}{}}}
 ! Package tikz-idef0 Error: Diagram 'A1': the arrow 'call' of box 1 (drawn on line ...) runs over box 2. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R025. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R025}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'A1': the arrow 'call' of box 4 (drawn on line ...) runs over box 3. An arrow does not cover a box: it goes around it (rule R025, IEEE 1320.1 section 9.1). Move it with the route keys 'x' and 'y'.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R025. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R025}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'A1' have changed. Rerun to get them right.
 \idefz@diagram{A1}{70pt}{40pt}{70pt}{40pt}{1}{free 1,free 3,free 2}
 ============================================================

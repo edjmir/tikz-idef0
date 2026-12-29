@@ -38,40 +38,30 @@ end of the document
 \idefz@node{BK/A42}{A42}{b}{A422}
 \idefz@boxes{BK/A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Weigh Flour}}{{2}{84.6}{-87.89}{155.4}{-42.11}{Knead Dough}}}
 ! Package tikz-idef0 Error: Diagram 'BK/A42': 'C3', the code of the boundary arrow 'A' (drawn on line ...), is not a complete ICOM code. At a tunnel it is the number of a diagram, a period, a box number, an ICOM letter and a number, as in A42.3C3; for box 0, A-0.0C2 or 0C2, or 0C if diagram A-0 does not show the arrow; never A-1 (rule R084, IEEE 1320.1 section 9.4.2).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R084. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R084}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'BK/A42': 'A-1.0C2', the code of the boundary arrow 'B' (drawn on line ...), is not a complete ICOM code. At a tunnel it is the number of a diagram, a period, a box number, an ICOM letter and a number, as in A42.3C3; for box 0, A-0.0C2 or 0C2, or 0C if diagram A-0 does not show the arrow; never A-1 (rule R084, IEEE 1320.1 section 9.4.2).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R084. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R084}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'BK/A42': 'A0.4C', the code of the boundary arrow 'C' (drawn on line ...), is not a complete ICOM code. At a tunnel it is the number of a diagram, a period, a box number, an ICOM letter and a number, as in A42.3C3; for box 0, A-0.0C2 or 0C2, or 0C if diagram A-0 does not show the arrow; never A-1 (rule R084, IEEE 1320.1 section 9.4.2).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R084. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R084}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'BK/A42': the boundary arrow 'D' (drawn on line ...) has a tunnel at its free end but no ICOM code, and other arrows have one. Give it the complete code of the box at the other end of the tunnel, as in A42.3C3 (rule R084, IEEE 1320.1 section 9.4.2).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R084. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R084}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'BK/A42': 'A0.0O1', the code of the boundary arrow 'E' (drawn on line ...), is not a complete ICOM code. At a tunnel it is the number of a diagram, a period, a box number, an ICOM letter and a number, as in A42.3C3; for box 0, A-0.0C2 or 0C2, or 0C if diagram A-0 does not show the arrow; never A-1 (rule R084, IEEE 1320.1 section 9.4.2).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R084. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R084}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A42' have changed. Rerun to get them right.
 \idefz@diagram{BK/A42}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
@@ -94,26 +84,20 @@ end of the document
 \idefz@node{BK/A42}{A42}{b}{A422}
 \idefz@boxes{BK/A42}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Weigh Flour}}{{2}{84.6}{-87.89}{155.4}{-42.11}{Knead Dough}}}
 ! Package tikz-idef0 Error: Diagram 'BK/A42': 'A4.2C3', the code of the boundary arrow 'A' (drawn on line ...), is of its own parent box. An arrow in a tunnel passes at least one diagram before it appears again (rule R083, IEEE 1320.1 section 9.4).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R083. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R083}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'BK/A42': 'A0.3C1', the code of the boundary arrow 'B' (drawn on line ...), is not of a box above this diagram. The tunnel joins the diagram to a box that contains it (rule R084, IEEE 1320.1 section 9.4.2).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R084. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R084}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'BK/A42': the boundary arrow 'C' (drawn on line ...) has the ICOM code 'A0.4O1', but it comes in. An output of the parent box goes out of the diagram; an input, a control or a mechanism comes in (rule R070, IEEE 1320.1 section 9.3.2).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R070. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R070}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A42' have changed. Rerun to get them right.
 \idefz@diagram{BK/A42}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
@@ -174,12 +158,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A-0' h
 \idefz@node{BK/A0}{A0}{b}{A2}
 \idefz@boxes{BK/A0}{{{1}{-35.4}{-20.4}{35.4}{20.4}{Weigh Flour}}{{2}{84.6}{-87.89}{155.4}{-42.11}{Knead Dough}}}
 ! Package tikz-idef0 Error: Diagram 'BK/A0': '0C2', the code of the boundary arrow 'Health Rules' (drawn on line ...), is of its own parent box. An arrow in a tunnel passes at least one diagram before it appears again (rule R083, IEEE 1320.1 section 9.4).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R083. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R083}' or 'strict=false'. The diagram is drawn anyway.
 Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A0' have changed. Rerun to get them right.
 \idefz@diagram{BK/A0}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
@@ -222,19 +204,15 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' ha
 \idefz@diagram{BK/A1}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'BK/A1': the code '0C5' of the boundary arrow 'Orders' (drawn on line ...) is of box 0 of diagram 'BK/A-0', which does not have that arrow (rule R083, IEEE 1320.1 section 9.4). An arrow has a tunnel at both ends: at the box and at the diagram.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R083. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R083}' or 'strict=false'. The diagram is drawn anyway.
 ! Package tikz-idef0 Error: Diagram 'BK/A1': the code '0C1' of the boundary arrow 'Recipes' (drawn on line ...) is of box 0 of diagram 'BK/A-0', which has that arrow without a tunnel (rule R083, IEEE 1320.1 section 9.4). An arrow has a tunnel at both ends: at the box and at the diagram.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R083. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R083}' or 'strict=false'. The diagram is drawn anyway.
 ============================================================
 ============================================================
 TEST 6: Seen in the child, with a code and with a label
@@ -265,12 +243,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' ha
 \idefz@diagram{BK/A1}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'BK/A1': the boundary arrow 'Bakers' (drawn on line ...) is the arrow 'Bakers' (drawn on line ...) of its parent box, box 1 'Mix Dough' of diagram 'BK/A0', which has a tunnel at the box: the child diagram does not show it (rule R083, IEEE 1320.1 section 9.4).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R083. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R083}' or 'strict=false'. The diagram is drawn anyway.
 ---normal
 \idefz@node{BK/A0}{A0}{a}{A1}
 \idefz@node{BK/A0}{A0}{b}{A2}
@@ -297,12 +273,10 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' ha
 \idefz@diagram{BK/A1}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'BK/A1': the boundary arrow 'Bakers' (drawn on line ...) is the arrow 'Bakers' (drawn on line ...) of its parent box, box 1 'Mix Dough' of diagram 'BK/A0', which has a tunnel at the box: the child diagram does not show it (rule R083, IEEE 1320.1 section 9.4).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R083. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R083}' or 'strict=false'. The diagram is drawn anyway.
 ============================================================
 ============================================================
 TEST 7: A tunnel in the child of an arrow that the parent shows
@@ -333,10 +307,8 @@ Package tikz-idef0 Warning: The box sizes or the staircase of diagram 'BK/A1' ha
 \idefz@diagram{BK/A1}{70pt}{44.99pt}{70pt}{44.99pt}{2}{}
 end of the document
 ! Package tikz-idef0 Error: Diagram 'BK/A1': the boundary arrow 'Recipes' (drawn on line ...) has a tunnel at its free end, but its parent box, box 1 'Mix Dough' of diagram 'BK/A0', shows it: the arrow 'Recipes' (drawn on line ...). An arrow in a tunnel is not seen in the parent diagram (rule R083, IEEE 1320.1 section 9.4).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The diagram breaks rule R083. This is an error because of the key 'strict'; without it, it would be a warning. Correct the diagram, or give 'ignore rules={R083}' or 'strict=false'. The diagram is drawn anyway.
 ============================================================

@@ -1,0 +1,157 @@
+% Copyright (C) 2026 Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
+% LPPL 1.3c or later; see tikz-idef0.dtx for the full license statement.
+%
+% The keys of appearance change what they say. Each test draws the same
+% element with the default value and with another one, and shows the
+% difference, so that the result does not depend on the fonts; a size
+% that does is only compared. Lengths are in pt: 1cm = 28.45pt.
+\documentclass{article}
+\input{regression-test}
+\usepackage{tikz-idef0}
+\input{idefz-test}
+\ExplSyntaxOn
+% \DIFF{<node a>}{<node b>}{<anchor>}: anchor of b minus anchor of a.
+\cs_new_protected:Npn \DIFF #1#2#3
+  {
+    \pgfpointanchor {#1} {#3}
+    \dim_set_eq:Nc \l_tmpa_dim { pgf@x }
+    \dim_set_eq:Nc \l_tmpb_dim { pgf@y }
+    \pgfpointanchor {#2} {#3}
+    \TYPE
+      {
+        #2~-~#1~at~#3~=~(
+        \fp_eval:n
+          { round ( \dim_to_fp:n { \dim_use:c { pgf@x } - \l_tmpa_dim } , 2 ) }
+        ,~
+        \fp_eval:n
+          { round ( \dim_to_fp:n { \dim_use:c { pgf@y } - \l_tmpb_dim } , 2 ) }
+        )
+      }
+  }
+% \DIFFX{<node a>}{<node b>}{<anchor>}: only the horizontal difference.
+\cs_new_protected:Npn \DIFFX #1#2#3
+  {
+    \pgfpointanchor {#1} {#3}
+    \dim_set_eq:Nc \l_tmpa_dim { pgf@x }
+    \pgfpointanchor {#2} {#3}
+    \TYPE
+      {
+        #2~-~#1~at~#3,~x~=~
+        \fp_eval:n
+          { round ( \dim_to_fp:n { \dim_use:c { pgf@x } - \l_tmpa_dim } , 2 ) }
+      }
+  }
+% \SHOWHEIGHT: height of the last \PICTURE.
+\cs_new_protected:Npn \SHOWHEIGHT
+  {
+    \TYPE
+      {
+        picture~height~=~
+        \fp_eval:n
+          {
+            round
+              ( \dim_to_fp:n { \box_ht:N \l_tmpa_box + \box_dp:N \l_tmpa_box }
+              , 2 )
+          }
+      }
+  }
+% \SHOWGAP: inside a path, the values that crossings=gap gives TikZ.
+\cs_new_protected:Npn \SHOWGAP
+  {
+    \TYPE
+      {
+        gap~width~=~\dim_use:N \l__idefz_gap_width_dim ,~
+        gap~color~=~\tl_use:N \l__idefz_crossing_color_tl
+      }
+  }
+\ExplSyntaxOff
+\START
+\TEST{Box size: minimum width, text width, inner sep}{
+  \PICTURE{
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=1, minimum width=12cm}] (b) {};
+    \node [idef0 box={number=1, text width=10cm}] (t) {};
+    \node [idef0 box={number=1, inner sep=3cm}] (s) {};
+    \SHOWANCHORS{a}{north east}
+    \SHOWANCHORS{b}{north east}
+    \SHOWANCHORS{t}{north east}
+    \SHOWANCHORS{s}{north east}}
+}
+\TEST{arrow sep: the box grows to keep its arrows apart}{
+  \PICTURE{\node [idef0 box={number=1, inputs=3, arrow sep=2cm}] (a) {};
+    \SHOWANCHORS{a}{I1, I2, I3, north east}}
+}
+\TEST{number sep and number font: the corner of the number}{
+  \PICTURE{
+    \node [idef0 box={number=1}] (a) {};
+    \node [idef0 box={number=1, number sep=1cm}] (b) {};
+    \node [idef0 box={number=1, number font=\Huge}] (h) {};
+    \DIFFX{a}{b}{number}
+    \pgfpointanchor{a}{number}\pgfgetlastxy{\ax}{\ay}
+    \pgfpointanchor{h}{number}\pgfgetlastxy{\hx}{\hy}
+    \TYPE{a larger number font moves the number left:
+      \ifdim\hx<\ax yes\else no\fi}}
+}
+% The call is longer than call length when its references need it, so
+% call length is compared between two values larger than that.
+\TEST{call length, call reference sep, detail ref sep}{
+  \PICTURE{
+    \node [idef0 box={number=1, call={A1,A2,A3,A4,A5}}] (a) {};
+    \node [idef0 box={number=1, call={A1,A2,A3,A4,A5},
+      call length=8cm}] (b) {};
+    \node [idef0 box={number=1, call={A1,A2,A3,A4,A5},
+      call length=9cm}] (n) {};
+    \node [idef0 box={number=1, call={A1,A2,A3,A4,A5},
+      call reference sep=1cm}] (r) {};
+    \node [idef0 box={number=1, detailed, detail ref={A2},
+      detail marker=reference}] (d) {};
+    \node [idef0 box={number=1, detailed, detail ref={A2},
+      detail marker=reference, detail ref sep=1cm}] (e) {};
+    \DIFF{b}{n}{call end}
+    \DIFF{a}{r}{call end}
+    \DIFF{a call references}{r call references}{west}
+    \DIFF{d detail reference}{e detail reference}{center}}
+}
+\TEST{box line width and arrow line width}{
+  \PICTURE{
+    \node [idef0 box={number=1, call={A1,A2,A3,A4,A5}}] (a) {};
+    \tikzset{idef0={box line width=4.8pt}}
+    \node [idef0 box={number=1, call={A1,A2,A3,A4,A5}}] (b) {};
+    \tikzset{idef0={box line width=0.8pt, arrow line width=1.6pt}}
+    \node [idef0 box={number=1, call={A1,A2,A3,A4,A5}}] (w) {};
+    \DIFF{a}{b}{north east}
+    \DIFF{a}{w}{call end}
+    \draw [idef0 arrow] (0,0) \pgfextra{\TYPE{arrow line width =
+      \the\pgflinewidth}} to (4,0);}
+}
+\TEST{label sep}{
+  \PICTURE{
+    \draw [idef0 arrow={label=Flour}] (0,0) to (4,0);
+    \tikzset{idef0={label sep=1cm}}
+    \draw [idef0 arrow={label=Flour}] (0,0) to (4,0);
+    \DIFF{idef0 label 1}{idef0 label 2}{center}}
+}
+\TEST{tunnel gap and tunnel depth: the ICOM code beyond the tunnel}{
+  \PICTURE{
+    \draw [idef0 arrow={icom=I1, tunnel=tail}] (0,0) to (4,0);
+    \tikzset{idef0={tunnel gap=2cm}}
+    \draw [idef0 arrow={icom=I1, tunnel=tail}] (0,3) to (4,3);
+    \tikzset{idef0={tunnel gap=0.6em, tunnel depth=1cm}}
+    \draw [idef0 arrow={icom=I1, tunnel=tail}] (0,6) to (4,6);
+    \DIFFX{idef0 label 3}{idef0 label 4}{center}
+    \DIFFX{idef0 label 3}{idef0 label 5}{center}}
+}
+\TEST{tunnel height: the height of the parentheses}{
+  \PICTURE{\draw [idef0 arrow={tunnel=tail}] (0,0) to (4,0);}
+  \SHOWHEIGHT
+  \PICTURE{\tikzset{idef0={tunnel height=3cm}}
+    \draw [idef0 arrow={tunnel=tail}] (0,0) to (4,0);}
+  \SHOWHEIGHT
+}
+\TEST{crossing gap and crossing gap color}{
+  \PICTURE{
+    \tikzset{idef0={crossings=gap, crossing gap=2pt,
+      crossing gap color=red}}
+    \draw [idef0 arrow] (0,0) \pgfextra{\SHOWGAP} to (4,0);}
+}
+\END

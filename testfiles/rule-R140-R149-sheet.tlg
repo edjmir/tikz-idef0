@@ -57,12 +57,10 @@ idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 ! Package tikz-idef0 Error: Unknown sheet size 'b4'. Use 'text', 'letter-landscape', 'a4-landscape' or {<width>}{<height>}.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+Give the key 'size' one of these values; a width and a height go in two groups, as in 'size={20cm}{15cm}'. The sheet takes the width of the line and the height of the text instead.
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 345pt x 550pt, working zone 47.5pt, identification 32.3pt, message field 345pt x 470.2pt
 idef0 trace: diagram A5: reference A5, context unknown, title ''
@@ -101,12 +99,10 @@ idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 ! Package tikz-idef0 Error: Unknown status 'final'. Use 'working', 'draft', 'recommended' or 'publication' (rule R141).
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The key 'status' marks one of the four boxes of the working information. The status keeps its value from before, if any.
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 284.53pt x 170.72pt, working zone 47.5pt, identification 32.3pt, message field 284.53pt x 90.92pt
 idef0 trace: diagram A12: reference A12, context unknown, title ''
@@ -260,12 +256,10 @@ idef0 trace: sheet: no room for the reader notes
 idef0 trace: sheet: drawing moved by 0, 0
 idef0 trace: sheet: page break after: no
 ! Package tikz-idef0 Error: Invalid print margin '-1mm' on line .... It must not be negative, nor larger than a quarter of the height of the paper; 10mm is used.
-Type <return> to continue.
+For immediate help type H <return>.
  ...                                              
 l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+The key 'print margin' is the room between the edge of the paper and the frame, with 'letter-landscape' and 'a4-landscape'. Give it a length such as '10mm'.
 Package tikz-idef0 Warning: The diagram sheet (845.05pt x 597.51pt) is larger than the text area (345pt x 550pt). For a landscape sheet in a portrait document, use the 'landscape' environment of the package pdflscape (rule R149).
 idef0 trace: sheet: page break before: no
 idef0 trace: sheet: 788.14pt x 540.6pt, working zone 47.5pt, identification 32.3pt, message field 788.14pt x 460.8pt, print margin 28.45pt

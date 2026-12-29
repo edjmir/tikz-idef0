@@ -269,12 +269,24 @@ for e in code:gmatch("\\NewDocumentEnvironment%s*{%s*([%w%-]+)%s*}") do
 end
 
 -- 2. The messages: their kind and their rules.
-local msgs, order = {}, {}
-for name, text in dtx:gmatch(
-    "\\msg_new:nnnn? { tikz%-idef0 }%s*{ ([%w%-]+) }%s*(%b{})") do
-  msgs[name] = { text = text, kinds = {}, rules = {} }
-  order[#order + 1] = name
-  for r in text:gmatch("R%d%d%d") do msgs[name].rules[r] = true end
+-- A message is defined with \msg_new:nnn(n) or, for a rule, with
+-- \@@_msg_rule:nn, \@@_msg_rule:nnn (with the rule before the text) or
+-- \@@_msg_key:nn; all are read in the order of the file.
+local msgs, order, found = {}, {}, {}
+for _, pattern in ipairs({
+    "()\\msg_new:nnnn? { tikz%-idef0 }%s*{ ([%w%-]+) }%s*(%b{})",
+    "()\\@@_msg_rule:nn { ([%w%-]+) }%s*(%b{})",
+    "()\\@@_msg_rule:nnn { ([%w%-]+) }%s*%b{}%s*(%b{})",
+    "()\\@@_msg_key:nn { ([%w%-]+) }%s*(%b{})" }) do
+  for pos, name, text in dtx:gmatch(pattern) do
+    found[#found + 1] = { pos = pos, name = name, text = text }
+  end
+end
+table.sort(found, function (a, b) return a.pos < b.pos end)
+for _, f in ipairs(found) do
+  msgs[f.name] = { text = f.text, kinds = {}, rules = {} }
+  order[#order + 1] = f.name
+  for r in f.text:gmatch("R%d%d%d") do msgs[f.name].rules[r] = true end
 end
 for kind, name in code:gmatch(
     "\\msg_(%a+):n%a* { tikz%-idef0 }%s*{ ([%w%-]+) }") do
