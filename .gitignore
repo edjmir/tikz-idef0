@@ -15,6 +15,9 @@ build/
 # --- Results of the maintainer's tests on other systems ---
 windows-results/
 
+# --- The maintainer's working notes: kept in a separate private repository ---
+CLAUDE.md
+
 # --- LaTeX auxiliary files ---
 *.aux
 *.log

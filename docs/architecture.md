@@ -124,7 +124,7 @@ secundarios.
 | Una versión nueva de pgf rompe la lectura del trazo | Routes (`\__idefz_path_read:TF`) y la nota `arrow-path-fallback` |
 
 Antes de corregir: reproducir con un `.lvt` mínimo. Todo error que se corrige lleva su prueba de
-regresión (CLAUDE.md, regla 5).
+regresión.
 
 ## 7. Cómo se prueba
 
