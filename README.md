@@ -1,6 +1,7 @@
 # tikz-idef0 — IDEF0 function diagrams with TikZ
 
-Version 0.1 (2026-12-16) — **development release.**
+Version 0.9 (2026-12-28). First release on CTAN; the interface may still
+change before version 1.0.
 
 `tikz-idef0` is a LaTeX package, based on PGF/TikZ, for drawing IDEF0
 function models that follow IEEE Std 1320.1-1998. Its goal is to make drawing
@@ -77,4 +78,6 @@ Eduardo Jiménez M. <eduardo.jimenez.mir@proton.me>
 
 ## Repository and bug tracker
 
-Not public yet.
+Repository: <https://github.com/edjmir/tikz-idef0>
+
+Bug reports and suggestions: <https://github.com/edjmir/tikz-idef0/issues>
