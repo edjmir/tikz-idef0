@@ -60,5 +60,50 @@ function update_tag(file, content, tagname, tagdate)
   return content
 end
 
--- Upload to CTAN: `uploadconfig` is prepared in Phase 9. Never run
--- `l3build upload` without the maintainer's explicit confirmation.
+-- Upload to CTAN with `l3build upload <version>`: it builds the CTAN zip
+-- and sends it with these fields. Never run it without the maintainer's
+-- explicit confirmation.
+uploadconfig = {
+  pkg         = "tikz-idef0",
+  author      = "Eduardo Jiménez M.",
+  uploader    = "Eduardo Jiménez M.",
+  email       = "eduardo.jimenez.mir@proton.me",
+  license     = "lppl1.3c",
+  summary     = "IDEF0 function diagrams with TikZ that follow IEEE 1320.1",
+  ctanPath    = "/graphics/pgf/contrib/tikz-idef0",
+  repository  = "https://github.com/edjmir/tikz-idef0",
+  bugtracker  = "https://github.com/edjmir/tikz-idef0/issues",
+  topic       = {"pgf-tikz", "diagram-flow", "engineering"},
+  update      = false,
+  description = [[
+The package draws IDEF0 function models (IEEE Std 1320.1-1998) with
+PGF/TikZ. Boxes, arrows with rounded bends, forks and joins, tunnels,
+labels, squiggles, ICOM codes, calls, notes and the diagram sheet are
+drawn with a few commands. Besides drawing, the package checks the rules
+of the standard that can be checked: within a diagram (number of boxes,
+sides of the arrows, connections, labels) and between a parent box and
+its child diagram. Each warning names its rule and the section of the
+standard; with the option strict, broken rules are errors. It works with
+pdfLaTeX, LuaLaTeX and XeLaTeX, with beamer and standalone, and keeps
+its diagrams in the cache of memoize. The package is not affiliated
+with, nor endorsed by, the IEEE or NIST.
+]],
+  announcement = [[
+tikz-idef0 is a new package for drawing IDEF0 function models with
+PGF/TikZ, following IEEE Std 1320.1-1998. Besides drawing boxes, arrows,
+forks, joins, tunnels, notes and the diagram sheet, it checks the rules
+of the standard and warns, naming the rule and its section, when a
+diagram breaks one. The manual includes a tutorial and a table of the
+rules. Version 0.9 is the first release; the interface may still change
+before version 1.0.
+]],
+  note = [[
+New package. The zip holds the .dtx, the .ins, the source of the second
+manual (tikz-idef0-code.tex) and both PDF manuals; tikz-idef0.sty is
+generated from the .dtx and is not included. The package contains no
+text or figures of the IEEE standard; its rules are written in the
+maintainer's own words with their section numbers.
+Developed with AI assistance (Claude Code); design decisions, review
+against IEEE 1320.1 and FIPS 183, and testing by the maintainer.
+]],
+}
